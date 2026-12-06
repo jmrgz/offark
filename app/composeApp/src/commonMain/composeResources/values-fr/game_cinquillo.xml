@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cinquillo">Cinquillo</string>
+    <string name="game_cinquillo_sub">Des suites à partir des cinq</string>
+    <string name="game_cinquillo_help">Toutes les cartes sont distribuées. Celui qui a le 5 de deniers commence en le posant. Ensuite, chacun son tour pose un 5 d’une autre couleur, ou la carte suivante d’une couleur déjà ouverte, vers le bas (4, 3, 2, as) ou vers le haut (6, 7, valet, cavalier, roi). Qui ne peut pas jouer passe (on ne passe que sans coup possible). Le premier à n’avoir plus de cartes gagne. Les cartes jouables sont mises en avant.</string>
+    <string name="game_cinquillo_passed">%1$s passe</string>
+    <string name="game_cinquillo_played">%1$s pose %2$s</string>
+    <string name="game_cinquillo_first">Vous avez le 5 de deniers : posez-le pour commencer</string>
+    <string name="game_cinquillo_tap">Touchez une carte mise en avant</string>
+    <string name="game_cinquillo_pass">Je ne peux pas : je passe</string>
+    <string name="game_cinquillo_passed_you">Vous passez</string>
+    <string name="game_cinquillo_played_you">Vous posez %1$s</string>
+</resources>

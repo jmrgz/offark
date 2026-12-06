@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/ahorcado (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_ahorcado">Forca</string>
+    <string name="game_ahorcado_sub">Adivinhe a palavra letra por letra</string>
+    <string name="game_ahorcado_help">Há uma palavra escondida sobre natureza ou sobrevivência; a categoria aparece em cima como pista. Toque nas letras do teclado: se estiverem na palavra, aparecem no lugar (vogais com acento ou til contam como sem acento; o ç é uma letra à parte). Cada erro desenha uma parte do boneco: com 7 erros, perde-se. Com vários jogadores, vocês se revezam: uma letra certa vale um ponto por cada vez que aparece e você continua; se errar, passa a vez. Quem completar a palavra ganha 3 pontos a mais. No final ganha quem tiver mais pontos. As palavras saem no idioma do celular que cria a partida.</string>
+    <string name="game_ahorcado_lang">pt</string>
+    <string name="game_ahorcado_hint">Pista: %1$s</string>
+    <string name="game_ahorcado_wrong">Erros: %1$d de %2$d</string>
+    <string name="game_ahorcado_tip">Letra certa: um ponto por cada vez que aparece e você continua. Completar a palavra: +%1$d.</string>
+    <string name="game_ahorcado_cat_0">Animais</string>
+    <string name="game_ahorcado_cat_1">Plantas</string>
+    <string name="game_ahorcado_cat_2">Equipamento</string>
+    <string name="game_ahorcado_cat_3">Tempo e céu</string>
+    <string name="game_ahorcado_cat_4">Paisagem</string>
+    <string name="game_ahorcado_cat_5">Corpo e primeiros socorros</string>
+    <string name="game_ahorcado_cat_6">Comida e água</string>
+</resources>

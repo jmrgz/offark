@@ -1,0 +1,140 @@
+[
+ {
+  "tag_name": "2026.11.11-39-android",
+  "draft": false,
+  "prerelease": false,
+  "name": "2026.11.11-39-android",
+  "published_at": "2026-11-11T22:19:00Z",
+  "assets": [
+   {
+    "name": "OrganicMaps-26111139-web-release.apk",
+    "size": 65750108,
+    "digest": "sha256:9dacaec3125d65ab03d803a7285a6ce14211c3a50921defbf78a98f643cbe7d5",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.11.11-39-android/OrganicMaps-26111139-web-release.apk"
+   },
+   {
+    "name": "OrganicMaps-26111139-web-release.apk.sha256sum",
+    "size": 103,
+    "digest": "sha256:4c7447cabcab2c7758ed43c2d115a138ebcab00915413ec8edad71293a5eb301",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.11.11-39-android/OrganicMaps-26111139-web-release.apk.sha256sum"
+   }
+  ]
+ },
+ {
+  "tag_name": "2026.09.29-32-android",
+  "draft": false,
+  "prerelease": false,
+  "name": "2026.09.29-32-android",
+  "published_at": "2026-09-29T21:16:46Z",
+  "assets": [
+   {
+    "name": "OrganicMaps-26092932-web-release.apk",
+    "size": 63888223,
+    "digest": "sha256:d7dbdfc3cbfdbcce6d437f11147f2cd15384c03052d2b4594fd8c1c7777dd497",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.09.29-32-android/OrganicMaps-26092932-web-release.apk"
+   },
+   {
+    "name": "OrganicMaps-26092932-web-release.apk.sha256sum",
+    "size": 103,
+    "digest": "sha256:7453f35e81dbd89588f992a77ea70404fac435bcfb32b3732f0b70c45cec78fa",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.09.29-32-android/OrganicMaps-26092932-web-release.apk.sha256sum"
+   }
+  ]
+ },
+ {
+  "tag_name": "2026.08.27-18-android",
+  "draft": false,
+  "prerelease": false,
+  "name": "2026.08.27-18-android",
+  "published_at": "2026-08-27T14:05:31Z",
+  "assets": [
+   {
+    "name": "OrganicMaps-26082718-web-release.apk",
+    "size": 64193127,
+    "digest": "sha256:1f19229d95b731862349d504b150dad63eb405caa83e98c96bfe93b7acae3c7a",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.08.27-18-android/OrganicMaps-26082718-web-release.apk"
+   },
+   {
+    "name": "OrganicMaps-26082718-web-release.apk.sha256sum",
+    "size": 103,
+    "digest": "sha256:e00180eda1bfac68ef5081d4dfabbf59d9d7a55cba59be575850b372d3ee5433",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.08.27-18-android/OrganicMaps-26082718-web-release.apk.sha256sum"
+   }
+  ]
+ },
+ {
+  "tag_name": "2026.07.23-6-android",
+  "draft": false,
+  "prerelease": false,
+  "name": "2026.07.23-6-android",
+  "published_at": "2026-07-23T17:37:04Z",
+  "assets": [
+   {
+    "name": "OrganicMaps-26072306-web-release.apk",
+    "size": 64138013,
+    "digest": "sha256:e4f70f286a967c7af9d7846258adb8de6f4d097c5dd1b676bb0fd837590bd016",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.07.23-6-android/OrganicMaps-26072306-web-release.apk"
+   },
+   {
+    "name": "OrganicMaps-26072306-web-release.apk.sha256sum",
+    "size": 103,
+    "digest": "sha256:14b40fada0bb8df0ba6fa551045326decedf44722688d0091b068051735250eb",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.07.23-6-android/OrganicMaps-26072306-web-release.apk.sha256sum"
+   }
+  ]
+ },
+ {
+  "tag_name": "2026.07.15-11-android",
+  "draft": false,
+  "prerelease": false,
+  "name": "2026.07.15-11-android",
+  "published_at": "2026-07-15T14:23:06Z",
+  "assets": [
+   {
+    "name": "OrganicMaps-26071511-web-release.apk",
+    "size": 64134403,
+    "digest": "sha256:d33d3dc19b05fc97c95075c94421c1635178c240f644f308404a98cf2037ecab",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.07.15-11-android/OrganicMaps-26071511-web-release.apk"
+   },
+   {
+    "name": "OrganicMaps-26071511-web-release.apk.sha256sum",
+    "size": 103,
+    "digest": "sha256:6f62cd6ae1475aed5533e7a689d19cb063d47ec83c3c67f093f21258d59ca2fe",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.07.15-11-android/OrganicMaps-26071511-web-release.apk.sha256sum"
+   }
+  ]
+ },
+ {
+  "tag_name": "2026.06.24-16-android",
+  "draft": false,
+  "prerelease": false,
+  "name": "2026.06.24-16-android",
+  "published_at": "2026-06-24T22:57:36Z",
+  "assets": [
+   {
+    "name": "OrganicMaps-26062416-web-release.apk",
+    "size": 63721154,
+    "digest": "sha256:32ddafd6dd9246d942c21f39f702336aef068db35938a986c4e524fcc1246358",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.06.24-16-android/OrganicMaps-26062416-web-release.apk"
+   },
+   {
+    "name": "OrganicMaps-26062416-web-release.apk.sha256sum",
+    "size": 103,
+    "digest": "sha256:bad761e61dc3bbde6e727398cc13f43c5e7685f0a408f166d7618963b71a9e08",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/organicmaps/organicmaps/releases/download/2026.06.24-16-android/OrganicMaps-26062416-web-release.apk.sha256sum"
+   }
+  ]
+ }
+]

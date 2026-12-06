@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/flota (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_flota">Bataille navale</string>
+    <string name="game_flota_sub">La bataille navale sur papier</string>
+    <string name="game_flota_help">Chaque joueur a une flotte cachée dans une mer de 10×10 : un navire de 4 cases, deux de 3, trois de 2 et quatre de 1. Les navires sont droits et ne se touchent jamais, même pas en diagonale. D’abord, place ta flotte : touche « Autre placement » jusqu’à ce qu’elle te plaise, puis « Prêt ». Ensuite, à tour de rôle, touche une case de la mer adverse pour tirer : « à l’eau » s’il n’y a rien, « touché » si tu atteins un navire et « coulé » quand toutes ses cases sont touchées. Règles maison : si tu touches ou coules, tu tires encore ; et quand un navire coule, l’eau autour est marquée pour toi, car aucun autre navire ne peut s’y trouver. Le premier qui coule toute la flotte adverse gagne. En dessous, tu vois ta propre flotte et les tirs reçus.</string>
+    <string name="game_flota_place">Ta flotte : place-la comme tu veux</string>
+    <string name="game_flota_shuffle">Autre placement</string>
+    <string name="game_flota_ready">Prêt</string>
+    <string name="game_flota_wait">On attend que l’adversaire place sa flotte…</string>
+    <string name="game_flota_enemy_sea">Mer adverse : touche pour tirer</string>
+    <string name="game_flota_my_fleet">Ta flotte</string>
+    <string name="game_flota_legend">• à l’eau   ✕ touché   ✕ rouge : coulé   · eau près d’un navire coulé</string>
+    <string name="game_flota_water">à l’eau</string>
+    <string name="game_flota_hit">touché !</string>
+    <string name="game_flota_sunk">coulé !</string>
+    <string name="game_flota_my_last">Ton tir en %1$s : %2$s</string>
+    <string name="game_flota_their_last">L’adversaire a tiré en %1$s : %2$s</string>
+    <string name="game_flota_shots_of">Tirs de %1$s</string>
+</resources>

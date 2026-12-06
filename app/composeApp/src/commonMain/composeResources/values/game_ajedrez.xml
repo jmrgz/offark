@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game "ajedrez" (games/ajedrez, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_ajedrez">Chess</string>
+    <string name="game_ajedrez_sub">The classic: checkmate the king</string>
+    <string name="game_ajedrez_help">White plays against Black; White moves first. Tap one of your pieces, then the square you want to move it to: the dots show where it can go. You win by checkmate: the other king is attacked and has no way out. Castling (the king moves two squares towards a rook), en passant and promotion are all allowed: a pawn that reaches the far end becomes a queen, rook, bishop or knight, your choice. The game is a draw if the player to move has no move and is not in check (stalemate), after 50 moves each with no capture or pawn move, or when nobody has enough pieces left to checkmate.</string>
+    <string name="game_ajedrez_check">Check!</string>
+    <string name="game_ajedrez_mate">Checkmate!</string>
+    <string name="game_ajedrez_stalemate">Draw: stalemate</string>
+    <string name="game_ajedrez_fifty">Draw: 50 moves with no capture or pawn move</string>
+    <string name="game_ajedrez_material">Draw: not enough pieces left to checkmate</string>
+    <string name="game_ajedrez_promote">Promote: choose a piece</string>
+    <string name="game_ajedrez_queen">Queen</string>
+    <string name="game_ajedrez_rook">Rook</string>
+    <string name="game_ajedrez_bishop">Bishop</string>
+    <string name="game_ajedrez_knight">Knight</string>
+</resources>

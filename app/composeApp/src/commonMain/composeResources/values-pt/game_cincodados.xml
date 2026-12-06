@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cinco dados (games/cincodados, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_dados">Cinco dados</string>
+    <string name="game_dados_sub">Três jogadas e uma casa para preencher</string>
+    <string name="game_dados_help">Joga-se com 5 dados e uma folha de 13 casas. Na sua vez, jogue até 3 vezes: depois de cada jogada guarde os dados que quiser (toque neles) e jogue os outros de novo. Depois anote o resultado numa casa livre (vale 0 se não servir). Casas: uns a seis (a soma dos dados desse número; 63 ou mais nessas seis dá um bônus de 35), trinca (três iguais: soma de todos), quadra (quatro iguais: soma de todos), full (três e dois: 25), sequência curta (quatro seguidos: 30), sequência longa (cinco seguidos: 40), cinco iguais (50) e soma livre (soma de todos). Depois de 13 rodadas ganha o maior total. Sozinho: tente superar sua melhor marca.</string>
+    <string name="game_dados_round">Rodada %1$d de %2$d</string>
+    <string name="game_dados_solo">Jogando sozinho: tente superar sua melhor marca</string>
+    <string name="game_dados_last">%1$s marcou %2$s: %3$d pontos</string>
+    <string name="game_dados_first">Jogue os dados para começar sua vez</string>
+    <string name="game_dados_keep_hint">Toque nos dados que quer guardar e jogue de novo, ou anote numa casa da folha</string>
+    <string name="game_dados_score_hint">Sem jogadas: toque numa casa livre para anotar</string>
+    <string name="game_dados_roll">Jogar (restam %1$d)</string>
+    <string name="game_dados_bonus">Bônus (%1$d+)</string>
+    <string name="game_dados_total">Total</string>
+    <string name="game_dados_c0">Uns</string>
+    <string name="game_dados_c1">Dois</string>
+    <string name="game_dados_c2">Três</string>
+    <string name="game_dados_c3">Quatros</string>
+    <string name="game_dados_c4">Cincos</string>
+    <string name="game_dados_c5">Seis</string>
+    <string name="game_dados_c6">Trinca</string>
+    <string name="game_dados_c7">Quadra</string>
+    <string name="game_dados_c8">Full</string>
+    <string name="game_dados_c9">Sequência curta</string>
+    <string name="game_dados_c10">Sequência longa</string>
+    <string name="game_dados_c11">Cinco iguais</string>
+    <string name="game_dados_c12">Soma livre</string>
+    <string name="game_dados_last_you">Você marcou %1$s: %2$d pontos</string>
+</resources>

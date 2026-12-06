@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/cajas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cajas">Points et carrés</string>
+    <string name="game_cajas_sub">Ferme des carrés et garde-les</string>
+    <string name="game_cajas_help">Il y a une grille de points (5×5 carrés). À tour de rôle, chaque joueur trace un trait entre deux points voisins, à l’horizontale ou à la verticale : touche près de l’espace entre les deux points. Si ton trait ferme le quatrième côté d’un carré, le carré est à toi (il prend ta couleur) et tu rejoues. Sinon, c’est au suivant. Attention à ne pas tracer le troisième côté d’un carré : tu l’offres au joueur suivant. Quand il ne reste plus de traits, celui qui a le plus de carrés gagne.</string>
+    <string name="game_cajas_tip">Touche entre deux points pour tracer un trait. Le dernier trait est mis en évidence.</string>
+</resources>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 170" font-family="sans-serif" font-size="12">
+  <!-- Tres uniones de madera sin clavos: media madera, caja y espiga, clavija. Textos traducibles con data-i18n -->
+  <style>
+    .b{font-weight:bold;font-size:13px}
+    .s{fill:#444;font-size:11px}
+    .w{fill:#d7b07a;stroke:#6d4c2f;stroke-width:1.5}
+    .d{fill:#a1764a;stroke:#6d4c2f;stroke-width:1.5}
+    .cut{fill:#fff;stroke:#6d4c2f;stroke-width:1.5;stroke-dasharray:3 2}
+  </style>
+  <!-- 1. Media madera: dos piezas con rebaje a la mitad, superpuestas -->
+  <rect class="w" x="15" y="50" width="95" height="22"/>
+  <rect class="d" x="70" y="30" width="22" height="70"/>
+  <rect class="cut" x="70" y="50" width="22" height="22"/>
+  <text class="b" x="15" y="125" data-i18n="lap">Media madera</text>
+  <text class="s" x="15" y="140" data-i18n="lapd">rebaje de la mitad</text>
+  <text class="s" x="15" y="154" data-i18n="lapd2">en cada pieza</text>
+  <!-- 2. Caja y espiga -->
+  <rect class="w" x="140" y="30" width="30" height="80"/>
+  <rect class="cut" x="148" y="58" width="14" height="24"/>
+  <rect class="d" x="190" y="50" width="70" height="40"/>
+  <rect class="d" x="172" y="60" width="18" height="20"/>
+  <text class="b" x="140" y="125" data-i18n="mt">Caja y espiga</text>
+  <text class="s" x="140" y="140" data-i18n="mtd">espiga = 1/3 del</text>
+  <text class="s" x="140" y="154" data-i18n="mtd2">grosor, entra justa</text>
+  <!-- 3. Clavija -->
+  <rect class="w" x="285" y="40" width="90" height="22"/>
+  <rect class="w" x="285" y="62" width="90" height="22"/>
+  <rect class="d" x="325" y="30" width="10" height="64"/>
+  <text class="b" x="285" y="125" data-i18n="peg">Clavija</text>
+  <text class="s" x="285" y="140" data-i18n="pegd">madera dura y seca,</text>
+  <text class="s" x="285" y="154" data-i18n="pegd2">algo más gruesa</text>
+</svg>

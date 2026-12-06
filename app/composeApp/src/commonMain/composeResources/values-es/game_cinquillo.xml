@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cinquillo">Cinquillo</string>
+    <string name="game_cinquillo_sub">Escaleras desde los cincos</string>
+    <string name="game_cinquillo_help">Se reparten todas las cartas. Empieza quien tiene el 5 de oros, que lo pone en la mesa. Después, por turnos, cada uno pone un 5 de otro palo o la carta que sigue en un palo ya abierto, hacia abajo (4, 3, 2, as) o hacia arriba (6, 7, sota, caballo, rey). Quien no puede poner, pasa (solo se pasa si no hay jugada). Gana el primero que se queda sin cartas. Las cartas que puedes echar se ven resaltadas.</string>
+    <string name="game_cinquillo_passed">%1$s pasa</string>
+    <string name="game_cinquillo_played">%1$s pone %2$s</string>
+    <string name="game_cinquillo_first">Tienes el 5 de oros: ponlo para empezar</string>
+    <string name="game_cinquillo_tap">Toca una carta resaltada</string>
+    <string name="game_cinquillo_pass">No puedo: paso</string>
+    <string name="game_cinquillo_passed_you">Has pasado</string>
+    <string name="game_cinquillo_played_you">Has puesto %1$s</string>
+</resources>

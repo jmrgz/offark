@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_brisca">Brisca</string>
+    <string name="game_brisca_sub">Gana bazas y cuenta los puntos</string>
+    <string name="game_brisca_help">Se juega con la baraja española de 40 cartas. Se reparten 3 cartas a cada uno y la siguiente se pone boca arriba bajo el mazo: es el triunfo y su palo manda. Por turnos, cada uno echa una carta (no hace falta asistir al palo). Gana la baza el triunfo más alto o, si no hay triunfos, la carta más alta del palo que salió. Orden: as, tres, rey, caballo, sota, 7, 6, 5, 4, 2. Quien gana la baza roba primero y sale en la siguiente; el triunfo es la última carta que se roba. Puntos: as 11, tres 10, rey 4, caballo 3, sota 2, el resto 0. En total hay 120: gana quien pase de 60 (60 a 60 es empate). Con 4 jugadores se juega por parejas; cada pareja se sienta frente a frente. Con 3 se quita el 2 de oros. Toca una carta de tu mano para echarla.</string>
+    <string name="game_brisca_trump">Triunfo</string>
+    <string name="game_brisca_deck">Mazo</string>
+    <string name="game_brisca_partner">Tu pareja: %1$s</string>
+    <string name="game_brisca_last">Última baza: %1$s (+%2$d)</string>
+    <string name="game_brisca_empty">La mesa está vacía</string>
+    <string name="game_brisca_tap">Toca una carta para echarla</string>
+    <string name="game_brisca_last_you">Última baza: tuya (+%1$d)</string>
+</resources>

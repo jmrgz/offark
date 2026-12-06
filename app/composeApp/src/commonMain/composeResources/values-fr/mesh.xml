@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mesh_title">Réseau entre téléphones</string>
+    <string name="mesh_home_title">Messages · réseau entre téléphones</string>
+    <string name="mesh_home_off">Le réseau entre téléphones est éteint. Activez-le et vos messages voyageront tout seuls, de téléphone en téléphone.</string>
+    <string name="mesh_home_searching">Réseau actif · recherche de téléphones à proximité</string>
+    <plurals name="mesh_nearby">
+        <item quantity="one">%1$d téléphone à proximité</item>
+        <item quantity="many">%1$d téléphones à proximité</item>
+        <item quantity="other">%1$d téléphones à proximité</item>
+    </plurals>
+    <string name="mesh_activate">Activer le réseau entre téléphones</string>
+    <string name="mesh_only_android">Le réseau entre téléphones nécessite l’appli Android (Bluetooth). Il n’est pas disponible dans cet aperçu.</string>
+
+    <string name="mesh_intro_title">Des messages qui voyagent tout seuls</string>
+    <string name="mesh_intro_what">Quand le réseau entre téléphones est activé, votre téléphone transmet les messages aux autres téléphones avec OffArk qui sont à proximité (environ 10 à 30 m), par Bluetooth, sans internet ni réseau mobile. Chaque message saute de poche en poche jusqu’à la bonne personne.</string>
+    <string name="mesh_intro_private">Ils voyagent fermés : seule la personne à qui ils sont destinés peut les lire. Les téléphones qui les transportent voient un code du destinataire, jamais qui l’a écrit ni ce qu’il dit.</string>
+    <string name="mesh_intro_notif">Vous verrez une notification permanente, « OffArk : réseau entre téléphones actif ». C’est ce qui permet au réseau de continuer à fonctionner écran éteint.</string>
+    <string name="mesh_intro_battery">Il consomme peu de batterie : le Bluetooth dort presque tout le temps. En mode Normal, nous estimons 2 à 5 % par jour (à confirmer) ; le mode Économie consomme moins mais met plus de temps à trouver les autres.</string>
+    <string name="mesh_intro_perms">Le téléphone vous demandera « Appareils à proximité » (Bluetooth) et les notifications. Les anciens téléphones demandent la localisation : elle sert uniquement à trouver des téléphones à proximité, jamais à savoir où vous êtes.</string>
+    <string name="mesh_intro_later">Pas maintenant</string>
+    <string name="mesh_intro_qr">Vous pouvez toujours utiliser aussi les QR, sans le réseau entre téléphones.</string>
+    <string name="mesh_perm_denied">Sans l’autorisation « Appareils à proximité », le réseau entre téléphones ne peut pas fonctionner. Vous pouvez l’accorder dans les réglages de l’appli.</string>
+    <string name="mesh_open_app_settings">Ouvrir les réglages de l’appli</string>
+    <string name="mesh_open_bt_settings">Activer le Bluetooth</string>
+
+    <string name="mesh_battery_title">Pour que le téléphone ne la ferme pas</string>
+    <string name="mesh_battery_intro">Beaucoup de téléphones ferment les applis en arrière-plan pour économiser la batterie. Faites ceci une fois pour que le réseau entre téléphones continue de fonctionner dans votre poche.</string>
+    <string name="mesh_battery_detected">Votre téléphone : %1$s</string>
+    <string name="mesh_battery_samsung">Réglages → Applications → OffArk → Batterie → Sans restriction. De plus : Réglages → Batterie → Limites d’utilisation en arrière-plan → qu’OffArk ne soit PAS dans « Applis en veille ».</string>
+    <string name="mesh_battery_xiaomi">Réglages → Applications → OffArk → Économie de batterie → Sans restriction. Et dans Sécurité → Autorisations → Démarrage automatique : activez-le pour OffArk.</string>
+    <string name="mesh_battery_huawei">Réglages → Batterie → Lancement des applications → OffArk → Gérer manuellement, et activez les 3 options.</string>
+    <string name="mesh_battery_oppo">Réglages → Batterie → OffArk → Autoriser l’activité en arrière-plan.</string>
+    <string name="mesh_battery_other">Réglages → Applications → OffArk → Batterie → Sans restriction.</string>
+    <string name="mesh_battery_request">Autoriser le fonctionnement en arrière-plan</string>
+    <string name="mesh_battery_ok">Fait : l’économie de batterie ne restreint pas OffArk.</string>
+    <string name="mesh_battery_brand">Ouvrir le démarrage automatique du téléphone</string>
+    <string name="mesh_battery_app">Ouvrir OffArk dans les Réglages</string>
+    <string name="mesh_battery_more">Guides pour chaque marque : dontkillmyapp.com (quand vous aurez internet).</string>
+    <string name="mesh_done">Fait</string>
+
+    <string name="mesh_switch">Réseau entre téléphones</string>
+    <string name="mesh_switch_text">Transmettre les messages aux téléphones proches par Bluetooth, sans réseau.</string>
+    <string name="mesh_state_off">Éteint</string>
+    <string name="mesh_state_searching">Actif · recherche de téléphones à proximité</string>
+    <string name="mesh_state_bt_off">Le Bluetooth est éteint</string>
+    <string name="mesh_state_no_perm">L’autorisation « Appareils à proximité » manque</string>
+    <string name="mesh_state_unsupported">Ce téléphone n’a pas le Bluetooth LE</string>
+    <string name="mesh_state_error">Le Bluetooth ne répond pas ; il va réessayer</string>
+    <string name="mesh_state_starting">Démarrage…</string>
+    <string name="mesh_central_only">Ce téléphone peut trouver les autres, mais ne peut pas être trouvé (son Bluetooth ne sait pas s’annoncer). Les messages passent quand même quand un autre téléphone s’approche.</string>
+    <string name="mesh_last_contact">Dernier contact il y a %1$s</string>
+    <string name="mesh_no_contact">N’a encore croisé personne</string>
+    <string name="mesh_passed">Messages transmis : %1$d reçus, %2$d remis à d’autres</string>
+    <string name="mesh_mode">Mode</string>
+    <string name="mesh_mode_normal">Normal (recommandé)</string>
+    <string name="mesh_mode_normal_text">Toujours un peu à l’écoute. Trouve des téléphones en quelques secondes, même dans la poche.</string>
+    <string name="mesh_mode_saver">Économie</string>
+    <string name="mesh_mode_saver_text">Écoute 10 secondes toutes les 5 minutes. Consomme moins de batterie ; les messages mettent plus de temps.</string>
+    <string name="mesh_receipts">Accusés de réception</string>
+    <string name="mesh_receipts_text">Demande un accusé pour vos messages et le renvoie pour ceux que vous recevez. Désactivé : personne ne sait quand vous avez reçu un message.</string>
+    <string name="mesh_counter">Compter les copies</string>
+    <string name="mesh_counter_text">Une marque anonyme permet à l’expéditeur de voir à peu près sur combien de téléphones se trouve un message. Elle ne dit jamais lesquels ni où.</string>
+    <string name="mesh_test_mode">Mode test du réseau</string>
+    <string name="mesh_test_mode_text">Affiche « Tester le réseau entre téléphones », le diagnostic et les messages de test. Uniquement pour des essais avec la famille ou des amis.</string>
+    <string name="mesh_battery_link">Batterie : pour que le téléphone ne la ferme pas</string>
+    <string name="mesh_settings">Réglages du réseau entre téléphones</string>
+
+    <string name="mesh_p_created">En attente qu’un téléphone le prenne</string>
+    <string name="mesh_p_handed">porté par %1$d</string>
+    <string name="mesh_p_copies">sur environ %1$d téléphones</string>
+    <string name="mesh_p_delivered">remis</string>
+    <string name="mesh_p_expired">expiré</string>
+
+    <string name="mesh_send">Envoyer de téléphone en téléphone</string>
+    <string name="mesh_send_qr">Par QR (sans le réseau)</string>
+    <string name="mesh_sent_note">Envoyé. Il voyagera tout seul quand un téléphone avec OffArk s’approchera. Suivez-le dans Envoyés.</string>
+    <string name="mesh_off_hint">Quand le réseau entre téléphones est activé, vos messages voyagent tout seuls.</string>
+
+    <string name="mesh_diag_title">Diagnostic du réseau</string>
+    <string name="mesh_diag_phones">Téléphones vus</string>
+    <string name="mesh_diag_phones_note">Chaque téléphone affiche un nouveau code toutes les 15 minutes, donc un même téléphone peut apparaître plusieurs fois.</string>
+    <string name="mesh_diag_peer">%1$s · %2$d dBm · ~%3$s m · il y a %4$s</string>
+    <string name="mesh_diag_sessions">Rencontres : %1$d (%2$d complètes) · messages transmis : %3$d</string>
+    <string name="mesh_diag_kills">Fois où le téléphone a fermé le réseau : %1$d</string>
+    <string name="mesh_diag_battery">Batterie : %1$s → %2$s</string>
+    <string name="mesh_diag_events">Derniers événements</string>
+    <string name="mesh_diag_send50">Envoyer 50 messages de test</string>
+    <string name="mesh_diag_sent50">50 messages de test prêts : ils iront au prochain téléphone que vous croiserez.</string>
+    <string name="mesh_diag_save">Enregistrer le rapport</string>
+    <string name="mesh_diag_share">Partager le rapport</string>
+    <string name="mesh_diag_saved_kit">Enregistré dans Packs : %1$s</string>
+    <string name="mesh_diag_saved">Rapport enregistré</string>
+    <string name="mesh_diag_save_failed">Impossible d’enregistrer</string>
+    <string name="mesh_diag_clear">Effacer le diagnostic</string>
+    <string name="mesh_diag_empty">Rien pour l’instant.</string>
+    <string name="mesh_diag_speed">Meilleure vitesse : %1$s/s</string>
+    <string name="mesh_diag_tests">Messages de test reçus</string>
+    <string name="mesh_diag_this_phone">Ce téléphone dans les tests : %1$s</string>
+    <string name="mesh_diag_version">OffArk %1$s · %2$s</string>
+
+    <string name="mesh_test_button">Tester le réseau entre téléphones</string>
+    <string name="mesh_test_intro">Faites-le sur les deux téléphones et laissez-les ensemble (dans la même maison) aussi longtemps que possible : 10 minutes, un après-midi ou une journée. Utilisez-les normalement. L’appli fait le test toute seule et note tout.</string>
+    <string name="mesh_test_step1">1 · Autorisations</string>
+    <string name="mesh_test_step2">2 · Batterie</string>
+    <string name="mesh_test_step3">3 · Test automatique</string>
+    <string name="mesh_test_give">Accorder les autorisations</string>
+    <string name="mesh_test_ready">Prêt</string>
+    <string name="mesh_test_start">Commencer le test</string>
+    <string name="mesh_test_stop">Arrêter le test</string>
+    <string name="mesh_test_running">Test en cours. Vous pouvez verrouiller le téléphone et l’utiliser normalement.</string>
+    <string name="mesh_test_waiting">Recherche de l’autre téléphone…</string>
+    <string name="mesh_test_found">Autre téléphone trouvé en %1$s s</string>
+    <string name="mesh_test_first">Premier échange fait en %1$s s</string>
+    <string name="mesh_test_distance">Distance d’après le signal : environ %1$s m (%2$d dBm)</string>
+    <string name="mesh_test_from">Messages de test de %1$s : %2$d</string>
+    <string name="mesh_test_batch">50 messages de %1$s en %2$s s</string>
+    <string name="mesh_test_end">À la fin : « Enregistrer le rapport » et apportez-le-moi.</string>
+    <!-- Home v4: tile next to the map -->
+    <string name="mesh_tile_title">Messages</string>
+    <string name="mesh_tile_sub">Réseau entre téléphones, sans internet</string>
+    <string name="mesh_tile_activate">Activer</string>
+    <!-- Reticulum over Wi-Fi (21 nov 2026) -->
+    <string name="rns_title">À proximité par wifi</string>
+    <string name="rns_sub">Parlez avec Sideband, MeshChat et d’autres applis Reticulum sur le même wifi ou point d’accès, sans internet.</string>
+    <string name="rns_needs_mesh">Il démarre quand le réseau entre téléphones est activé.</string>
+    <string name="rns_no_wifi">Connectez-vous à un wifi (sans besoin d’internet) ou créez un point d’accès.</string>
+    <string name="rns_starting">Démarrage…</string>
+    <string name="rns_searching">Recherche d’applis à proximité…</string>
+    <string name="rns_no_name">Sans nom</string>
+    <string name="rns_hops">à %1$d sauts</string>
+</resources>

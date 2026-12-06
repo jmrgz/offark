@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mesh_channel_status">Réseau entre téléphones actif</string>
+    <string name="mesh_channel_news">Messages du réseau entre téléphones</string>
+    <string name="mesh_notif_title">OffArk : réseau entre téléphones activé</string>
+    <plurals name="mesh_notif_nearby">
+        <item quantity="one">%1$d téléphone à proximité · %2$s</item>
+        <item quantity="many">%1$d téléphones à proximité · %2$s</item>
+        <item quantity="other">%1$d téléphones à proximité · %2$s</item>
+    </plurals>
+    <string name="mesh_notif_searching">Recherche de téléphones à proximité · %1$s</string>
+    <string name="mesh_notif_bt_off">Le Bluetooth est désactivé : activez-le pour que le réseau entre téléphones continue</string>
+    <string name="mesh_notif_no_permission">L’autorisation « Appareils à proximité » manque : ouvrez OffArk pour la donner</string>
+    <string name="mesh_notif_unsupported">Ce téléphone n’a pas de Bluetooth LE : le réseau entre téléphones ne peut pas fonctionner ici</string>
+    <string name="mesh_notif_error">Le Bluetooth ne répond pas. Il réessaiera tout seul</string>
+    <string name="mesh_notif_starting">Démarrage…</string>
+    <string name="mesh_notif_turn_off">Désactiver</string>
+    <string name="mesh_mode_normal">Normal</string>
+    <string name="mesh_mode_saver">Économie</string>
+    <string name="mesh_mode_test">Test</string>
+    <string name="mesh_notif_msg_from">Nouveau message de %1$s</string>
+    <string name="mesh_notif_sos_from">SOS de %1$s</string>
+    <string name="mesh_notif_msg_text">Il est arrivé par le réseau entre téléphones. Touchez pour le lire.</string>
+    <string name="mesh_notif_handed_title">🤝 Votre message est en route</string>
+    <string name="mesh_notif_handed">Un autre téléphone transporte maintenant votre message pour %1$s.</string>
+    <string name="mesh_notif_delivered_title">✅ Message remis</string>
+    <string name="mesh_notif_delivered">Votre message est arrivé à %1$s.</string>
+    <string name="mesh_notif_board_urgent">Annonce urgente sur le tableau</string>
+    <string name="mesh_notif_board_watched">Quelqu’un que vous cherchez, sur le tableau</string>
+    <plurals name="mesh_notif_board_quiet">
+        <item quantity="one">%d nouvelle annonce sur le tableau</item>
+        <item quantity="other">%d nouvelles annonces sur le tableau</item>
+    </plurals>
+    <string name="mesh_channel_board_quiet">Tableau (annonces silencieuses)</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_siete">Sept et demi</string>
+    <string name="game_siete_sub">Approchez 7 et demi sans dépasser</string>
+    <string name="game_siete_help">Chaque carte vaut son chiffre ; valet, cavalier et roi valent un demi. Il faut approcher 7 et demi sans dépasser. La banque tourne : chacun tient la banque le même nombre de mains. À chaque main, chacun reçoit une carte face cachée. À son tour, chaque joueur mise de 1 à 3 jetons et demande des cartes (face visible) jusqu’à s’arrêter ; dépasser 7 et demi fait perdre la mise. Puis la banque joue : si elle dépasse, elle paie tous ceux encore en jeu ; sinon elle paie ceux qui ont plus qu’elle et encaisse les autres (la banque gagne les égalités). Un 7 et demi en deux cartes est payé double. Chacun commence avec 20 jetons ; le plus de jetons à la fin gagne.</string>
+    <string name="game_siete_hand">Main %1$d sur %2$d</string>
+    <string name="game_siete_bank">Banque</string>
+    <string name="game_siete_bet_n">Mise %1$d</string>
+    <string name="game_siete_bust">A dépassé 7 et demi</string>
+    <string name="game_siete_stood">Reste</string>
+    <string name="game_siete_bet_q">Combien de jetons misez-vous ?</string>
+    <string name="game_siete_you_have">Vous avez %1$s</string>
+    <string name="game_siete_hit">Une carte</string>
+    <string name="game_siete_stand">Je reste</string>
+    <string name="game_siete_last">Main précédente</string>
+    <string name="game_siete_bank_is">La banque : %1$s</string>
+    <string name="game_siete_bank_you">Vous tenez la banque</string>
+    <string name="game_siete_bank_role">joue en dernier, contre tous</string>
+    <string name="game_siete_bet_is">Mise : %1$d</string>
+    <string name="game_siete_no_bet">Pas encore de mise</string>
+    <string name="game_siete_points">Points : %1$s</string>
+    <string name="game_siete_points_hidden">Visible %1$s + 1 face cachée</string>
+    <string name="game_siete_hidden_only">1 carte face cachée</string>
+    <string name="game_siete_bust_you">Vous avez dépassé 7 et demi</string>
+    <string name="game_siete_stood_you">Vous restez</string>
+    <string name="game_siete_playing">Joue maintenant</string>
+    <string name="game_siete_playing_you">À vous</string>
+    <string name="game_siete_waiting">En attente</string>
+    <string name="game_siete_delta">Jetons : %1$s</string>
+</resources>

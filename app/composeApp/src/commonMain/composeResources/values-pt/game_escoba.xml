@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_escoba">Escova</string>
+    <string name="game_escoba_sub">Some 15 e limpe a mesa</string>
+    <string name="game_escoba_help">A cada rodada, 4 cartas vão para a mesa e cada um recebe 3; quando todos ficam sem cartas, distribuem-se mais 3. Na sua vez jogue uma carta: se com ela e uma ou mais cartas da mesa a soma der 15, você as leva (se pode levar, é obrigatório). Valores: do ás ao 7 o seu número, valete 8, cavalo 9, rei 10. Deixar a mesa vazia é uma escova; se as 4 cartas postas na mesa somam 15 (ou 30), quem dá as cartas leva-as e conta uma escova (ou duas). Quando o monte acaba, o que sobra na mesa vai para o último que levou. Pontos por rodada: 1 por escova, 1 por mais cartas, 1 por mais ouros, 1 pelo 7 de ouros e 1 por mais setes; empate não dá ponto a ninguém. Vence quem chegar a 21 à frente dos outros. Aqui: toque numa carta da sua mão e escolha o que levar, ou deixe-a na mesa.</string>
+    <string name="game_escoba_deck">Monte</string>
+    <string name="game_escoba_round">Rodada %1$d · até %2$d pontos</string>
+    <string name="game_escoba_pile">%1$s: %2$d cartas · %3$d escovas</string>
+    <string name="game_escoba_left">%1$s deixa na mesa: %2$s</string>
+    <string name="game_escoba_took">%1$s leva %2$d cartas com: %3$s</string>
+    <string name="game_escoba_escoba">Escova!</string>
+    <string name="game_escoba_empty">A mesa está vazia</string>
+    <string name="game_escoba_tap">Toque numa carta da sua mão</string>
+    <string name="game_escoba_choose">Escolha o que levar (ou toque de novo na carta)</string>
+    <string name="game_escoba_leave">Deixar na mesa: %1$s</string>
+    <string name="game_escoba_take">Levar estas (%1$d cartas)</string>
+    <string name="game_escoba_prev_round">Rodada anterior</string>
+    <string name="game_escoba_last_round">Última rodada</string>
+    <string name="game_escoba_col_escobas">Esc.</string>
+    <string name="game_escoba_col_cards">Cartas</string>
+    <string name="game_escoba_col_oros">Ouros</string>
+    <string name="game_escoba_col_7oros">7 ouros</string>
+    <string name="game_escoba_col_sietes">Setes</string>
+    <string name="game_escoba_col_points">Pts</string>
+    <string name="game_escoba_left_you">Você deixou na mesa: %1$s</string>
+    <string name="game_escoba_took_you">Você leva %1$d cartas com: %2$s</string>
+</resources>

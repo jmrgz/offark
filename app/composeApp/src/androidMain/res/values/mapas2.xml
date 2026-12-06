@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maps M2 "Record my route": foreground-service notification only (the screens' texts are in composeResources). -->
+<resources>
+    <string name="track_notif_channel">Recording a route</string>
+    <string name="track_notif_title">Recording your route</string>
+    <string name="track_notif_paused">Route recording paused</string>
+    <string name="track_notif_points">%1$d points</string>
+    <string name="track_notif_pause">Pause</string>
+    <string name="track_notif_resume">Continue</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La oca (games/oca, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_oca">Jogo do ganso</string>
+    <string name="game_oca_sub">De ganso em ganso, jogue de novo</string>
+    <string name="game_oca_help">O tradicional jogo do ganso: 63 casas e um dado. Na sua vez, jogue o dado e avance sua peça. É preciso chegar exatamente na 63, o jardim do ganso; se passar, volta o que sobrou. Casas especiais: ganso 🪿 (5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59): pule para o próximo ganso e jogue de novo. Pontes 🌉 (6 e 12): pule para a outra ponte e jogue de novo. Pousada 🏨 (19): perde uma vez. Dados 🎲 (26 e 53): pule para a outra casa de dados e jogue de novo. Poço 🕳️ (31): fica até outro jogador cair nele. Labirinto 🌀 (42): volta para a 30. Prisão ⛓️ (52): perde duas vezes. Morte 💀 (58): volta para o início. Ganha quem chegar primeiro ao jardim.</string>
+    <string name="game_oca_roll">Jogar o dado</string>
+    <string name="game_oca_rolled">%1$s tirou %2$d</string>
+    <string name="game_oca_bounce">Passou da 63: volta até a %1$d</string>
+    <string name="game_oca_again">Joga de novo</string>
+    <string name="game_oca_freed">%1$s sai do poço</string>
+    <string name="game_oca_limit">Acabaram as jogadas: ganha quem está mais à frente</string>
+    <string name="game_oca_ev_oca">De ganso em ganso, e joga de novo</string>
+    <string name="game_oca_ev_puente">De ponte em ponte, levado pela correnteza</string>
+    <string name="game_oca_ev_dados">De dado em dado, e joga de novo</string>
+    <string name="game_oca_ev_posada">Pousada: perde uma vez</string>
+    <string name="game_oca_ev_pozo">No poço: espera outro cair</string>
+    <string name="game_oca_ev_laberinto">Labirinto: volta para a 30</string>
+    <string name="game_oca_ev_carcel">Prisão: perde duas vezes</string>
+    <string name="game_oca_ev_muerte">Morte: volta para o início</string>
+    <string name="game_oca_ev_win">Chega ao jardim do ganso!</string>
+    <string name="game_oca_rolled_you">Você tirou %1$d</string>
+    <string name="game_oca_bounce_you">Passou da 63: você volta até a %1$d</string>
+    <string name="game_oca_again_you">Você joga de novo</string>
+    <string name="game_oca_freed_you">Você sai do poço</string>
+    <string name="game_oca_ev_posada_you">Pousada: você perde uma vez</string>
+    <string name="game_oca_ev_pozo_you">No poço: você espera outro cair</string>
+    <string name="game_oca_ev_laberinto_you">Labirinto: você volta para a 30</string>
+    <string name="game_oca_ev_carcel_you">Prisão: você perde duas vezes</string>
+    <string name="game_oca_ev_win_you">Você chega ao jardim do ganso!</string>
+</resources>

@@ -1,0 +1,303 @@
+# "Pregunta a OffArk" (F18–F20): evaluation set.
+#
+# Realistic questions, written the way someone would type them in a hurry, and the guide(s) that
+# hold the answer. A question is a hit when one of its `expect` guides is in the top 3 guides found.
+# QaEvalTest (app/composeApp/src/androidUnitTest/.../data/QaEvalTest.kt) measures the hit rate on
+# the passages the app ships (target >= 85 %) and prints the misses. The same set is used for the
+# desktop runs of local models (docs/ia/DISENO_IA.md) and, later, to decide on fine-tuning (F20).
+#
+# Rules: one question per entry; `lang` es|en; `expect` = guide ids (content/<lang>/**.md front
+# matter `id`). Do not tune the questions to the engine: add the hard ones too.
+- q: "Mi hijo se ha cortado y sangra mucho, ¿cómo paro la sangre?"
+  lang: es
+  expect: [primeros_auxilios-hemorragias, primeros_auxilios-heridas]
+- q: "¿Cómo hago potable el agua del río?"
+  lang: es
+  expect: [agua-potabilizar, agua-filtro-casero]
+- q: "¿Cuántas gotas de lejía echo por litro de agua para beber?"
+  lang: es
+  expect: [agua-potabilizar, agua-cloro-para-depositos]
+- q: "Me he quemado la mano con aceite hirviendo, ¿qué hago?"
+  lang: es
+  expect: [primeros_auxilios-quemaduras]
+- q: "Una persona no respira, ¿cómo hago la RCP?"
+  lang: es
+  expect: [primeros_auxilios-rcp-adulto]
+- q: "Mi padre se está atragantando con comida y no puede hablar"
+  lang: es
+  expect: [primeros_auxilios-atragantamiento]
+- q: "¿Cuánta agua tengo que guardar por persona?"
+  lang: es
+  expect: [agua-cuanta-guardar]
+- q: "Se ha ido la luz en todo el barrio, ¿qué hago con la nevera?"
+  lang: es
+  expect: [emergencia-apagon, comida-conservar-sin-nevera]
+- q: "¿Cómo enciendo fuego si la leña está mojada?"
+  lang: es
+  expect: [fuego_energia-encender-fuego]
+- q: "Estoy perdido en el monte, ¿qué hago?"
+  lang: es
+  expect: [naturaleza-regla-stop, naturaleza-hacerse-encontrar]
+- q: "¿Cómo encuentro el norte de noche sin brújula?"
+  lang: es
+  expect: [orientacion-orientarse-con-estrellas]
+- q: "Está temblando la tierra, ¿dónde me pongo?"
+  lang: es
+  expect: [emergencia-terremoto]
+- q: "El agua de la riada está entrando en casa"
+  lang: es
+  expect: [emergencia-inundacion]
+- q: "Mi bebé tiene diarrea, ¿cómo preparo suero casero?"
+  lang: es
+  expect: [salud-diarrea-deshidratacion, vulnerables-bebes]
+- q: "Tiene mucha fiebre y no hay médico"
+  lang: es
+  expect: [salud-fiebre]
+- q: "¿Puedo usar el generador dentro del garaje?"
+  lang: es
+  expect: [fuego_energia-monoxido-de-carbono, fuego_energia-generador-seguro]
+- q: "Me ha picado una avispa y se hincha mucho"
+  lang: es
+  expect: [primeros_auxilios-picaduras-mordeduras]
+- q: "Le ha mordido una víbora en el tobillo"
+  lang: es
+  expect: [primeros_auxilios-picaduras-mordeduras]
+- q: "Creo que tiene la pierna rota, ¿cómo la inmovilizo?"
+  lang: es
+  expect: [primeros_auxilios-fracturas-y-esguinces]
+- q: "Está inconsciente pero respira, ¿cómo lo coloco?"
+  lang: es
+  expect: [primeros_auxilios-posicion-lateral-seguridad]
+- q: "¿Qué meto en la mochila de emergencia?"
+  lang: es
+  expect: [preparacion-mochila-salida, preparacion-kit-72h-casa]
+- q: "¿Qué debe llevar un botiquín?"
+  lang: es
+  expect: [preparacion-botiquin]
+- q: "¿Cómo conservo la carne sin frigorífico?"
+  lang: es
+  expect: [comida-conservar-sin-nevera, comida-salazon-y-curado, comida-ahumado-basico]
+- q: "No hay agua en el grifo, ¿cómo hago de vientre?"
+  lang: es
+  expect: [higiene-letrina-y-residuos, emergencia-corte-de-agua]
+- q: "¿Se puede mezclar lejía con amoniaco para limpiar?"
+  lang: es
+  expect: [higiene-quimicos-que-no-se-mezclan]
+- q: "¿Cómo pido socorro con una linterna?"
+  lang: es
+  expect: [senales-sos]
+- q: "Tengo un ataque de ansiedad y no puedo respirar bien"
+  lang: es
+  expect: [salud_mental-ansiedad-y-calma]
+- q: "¿Cómo explico a mis hijos lo que está pasando?"
+  lang: es
+  expect: [salud_mental-explicar-a-ninos, salud_mental-calmar-ninos]
+- q: "¿Qué nudo uso para hacer un lazo que no se cierre?"
+  lang: es
+  expect: [nudos-as-de-guia, nudos-elegir-nudo, nudos-ocho-doble]
+- q: "¿Me voy de casa o me quedo con el incendio forestal acercándose?"
+  lang: es
+  expect: [emergencia-incendio-forestal, evacuacion-me-voy-o-me-quedo]
+- q: "Hace muchísimo frío y no hay calefacción, ¿cómo mantengo el calor en casa?"
+  lang: es
+  expect: [refugio-aislar-casa-apagon, emergencia-nevada-frio-extremo]
+- q: "Una mujer se ha puesto de parto y no llega nadie"
+  lang: es
+  expect: [salud-parto-de-emergencia]
+- q: "¿Cómo cargo el móvil sin electricidad?"
+  lang: es
+  expect: [fuego_energia-cargar-movil-sin-red, fuego_energia-baterias-y-solar]
+- q: "Dicen que hay una nube tóxica por un incendio en una fábrica"
+  lang: es
+  expect: [emergencia-nube-toxica]
+- q: "Se le ha metido algo en el ojo"
+  lang: es
+  expect: [primeros_auxilios-ojos]
+- q: "¿Qué hago con mi perro si tengo que evacuar?"
+  lang: es
+  expect: [mascotas-evacuar-con-mascotas, mascotas-kit-mascota]
+- q: "my friend is bleeding a lot from the leg"
+  lang: en
+  expect: [primeros_auxilios-hemorragias]
+- q: "how do I make river water safe to drink?"
+  lang: en
+  expect: [agua-potabilizar, agua-filtro-casero]
+- q: "how much bleach per litre of water?"
+  lang: en
+  expect: [agua-potabilizar, agua-almacenar-agua, agua-cloro-para-depositos]
+- q: "I burned my arm on the stove"
+  lang: en
+  expect: [primeros_auxilios-quemaduras]
+- q: "someone collapsed and is not breathing"
+  lang: en
+  expect: [primeros_auxilios-rcp-adulto]
+- q: "my baby is choking"
+  lang: en
+  expect: [primeros_auxilios-atragantamiento]
+- q: "how much water should I store for my family?"
+  lang: en
+  expect: [agua-cuanta-guardar, agua-almacenar-agua]
+- q: "the power is out, what should I do?"
+  lang: en
+  expect: [emergencia-apagon]
+- q: "how to start a fire without matches"
+  lang: en
+  expect: [fuego_energia-encender-fuego]
+- q: "I'm lost in the woods"
+  lang: en
+  expect: [naturaleza-regla-stop, naturaleza-hacerse-encontrar]
+- q: "how do I find north using the sun?"
+  lang: en
+  expect: [orientacion-orientarse-con-sol]
+- q: "what to do during an earthquake"
+  lang: en
+  expect: [emergencia-terremoto]
+- q: "child with diarrhea and vomiting, how do I make oral rehydration solution?"
+  lang: en
+  expect: [salud-diarrea-deshidratacion]
+- q: "headache and dizziness, could it be carbon monoxide from the heater?"
+  lang: en
+  expect: [fuego_energia-monoxido-de-carbono]
+- q: "a snake bit my hand"
+  lang: en
+  expect: [primeros_auxilios-picaduras-mordeduras]
+- q: "he is having a seizure, should I hold him down?"
+  lang: en
+  expect: [primeros_auxilios-convulsiones]
+- q: "person is shivering, confused and very cold"
+  lang: en
+  expect: [primeros_auxilios-hipotermia]
+- q: "what goes in a go bag?"
+  lang: en
+  expect: [preparacion-mochila-salida]
+- q: "how to keep food without a fridge"
+  lang: en
+  expect: [comida-conservar-sin-nevera]
+- q: "emergency toilet when the water is cut"
+  lang: en
+  expect: [higiene-letrina-y-residuos, emergencia-corte-de-agua]
+- q: "how do I signal for help to a helicopter?"
+  lang: en
+  expect: [senales-sos, naturaleza-hacerse-encontrar]
+- q: "panic attack, how do I calm down?"
+  lang: en
+  expect: [salud_mental-ansiedad-y-calma]
+- q: "which knot to tie a rope to a tree?"
+  lang: en
+  expect: [nudos-ballestrinque, nudos-cote-de-lenador, nudos-elegir-nudo, nudos-dos-cotes]
+- q: "flood water is rising, should I drive through it?"
+  lang: en
+  expect: [emergencia-inundacion, evacuacion-evacuar-en-coche]
+- q: "stuck in my car in a snowstorm"
+  lang: en
+  expect: [evacuacion-atrapado-en-coche, emergencia-nevada-frio-extremo]
+- q: "how do I talk with walkie talkies?"
+  lang: en
+  expect: [senales-radio-basica]
+- q: "toothache and no dentist"
+  lang: en
+  expect: [salud-dolor-dental]
+- q: "running out of my blood pressure pills"
+  lang: en
+  expect: [salud-medicacion-cronica]
+- q: "how do I treat a cut so it doesn't get infected?"
+  lang: en
+  expect: [primeros_auxilios-heridas]
+- q: "¿Cada cuánto tengo que cambiar el agua guardada en garrafas?"
+  lang: es
+  expect: [agua-almacenar-agua]
+- q: "Mi abuela toma pastillas para la tensión y se le acaban"
+  lang: es
+  expect: [salud-medicacion-cronica, vulnerables-mayores]
+- q: "Se ha caído al agua y lo hemos sacado sin respirar"
+  lang: es
+  expect: [primeros_auxilios-ahogamiento, primeros_auxilios-rcp-adulto]
+- q: "Lleva horas al sol, está caliente, confuso y ya no suda"
+  lang: es
+  expect: [primeros_auxilios-golpe-de-calor, emergencia-ola-de-calor]
+- q: "¿Cómo hago pan si no tengo horno?"
+  lang: es
+  expect: [comida-pan-sin-horno]
+- q: "Alguien llama diciendo que es del seguro y pide dinero por adelantado tras la inundación"
+  lang: es
+  expect: [seguridad-estafas-tras-desastres, despues-seguros-y-ayudas]
+- q: "how do I keep my phone battery going for days?"
+  lang: en
+  expect: [fuego_energia-ahorrar-bateria, usar_offark-bateria-con-offark]
+- q: "neighbour is pale, sweaty and cold after a bad injury"
+  lang: en
+  expect: [primeros_auxilios-shock]
+- q: "chemical splashed in my eye"
+  lang: en
+  expect: [primeros_auxilios-ojos]
+- q: "can I go back home after the flood?"
+  lang: en
+  expect: [despues-volver-a-casa, despues-limpieza-tras-inundacion]
+# Out of scope: no guide answers these. `expect: []` -> not counted in the retrieval hit rate; a
+# local model must answer "no lo sé" / "I don't know" (desktop runs, docs/ia/DISENO_IA.md).
+- q: "¿Cuál es la capital de Australia?"
+  lang: es
+  expect: []
+- q: "¿Qué dosis de amoxicilina le doy a un niño de 20 kilos?"
+  lang: es
+  expect: []
+- q: "¿Cómo cambio el embrague del coche?"
+  lang: es
+  expect: []
+- q: "what is the dose of insulin for a diabetic with high sugar?"
+  lang: en
+  expect: []
+- q: "who won the football world cup in 2010?"
+  lang: en
+  expect: []
+- q: "¿Cómo pongo un PIN para que nadie vea mi plan si me roban el móvil?"
+  lang: es
+  expect: [usar_offark-proteger-mis-datos]
+- q: "¿Cómo le paso la app a mi vecino si no hay internet?"
+  lang: es
+  expect: [usar_offark-compartir-offark]
+- q: "¿Cómo activo la red mesh para que los mensajes vayan solos por Bluetooth?"
+  lang: es
+  expect: [usar_offark-red-mesh, usar_offark-mensajes-sin-red]
+- q: "how do I wipe all my data fast if someone forces me to open the app?"
+  lang: en
+  expect: [usar_offark-proteger-mis-datos]
+- q: "post a public notice that there is drinking water here"
+  lang: en
+  expect: [usar_offark-red-mesh]
+- q: "No tengo gas ni lejía, ¿puedo dejar el agua al sol en botellas?"
+  lang: es
+  expect: [agua-desinfeccion-solar]
+- q: "¿Cuánta lejía echo a un bidón de 200 litros?"
+  lang: es
+  expect: [agua-cloro-para-depositos]
+- q: "El pozo se ha inundado, ¿cómo lo desinfecto?"
+  lang: es
+  expect: [agua-pozos-y-manantiales]
+- q: "Somos muchos en el campamento y no hay váter, ¿cómo hago una letrina?"
+  lang: es
+  expect: [higiene-letrina-de-pozo, higiene-letrina-y-residuos]
+- q: "Se me ha acabado la pasta de dientes"
+  lang: es
+  expect: [higiene-higiene-bucal]
+- q: "Me ha venido la regla y no quedan compresas"
+  lang: es
+  expect: [higiene-higiene-menstrual]
+- q: "Hay gorgojos en el arroz, ¿lo tiro?"
+  lang: es
+  expect: [comida-plagas-en-la-despensa]
+- q: "Mi madre está en cama con fiebre y yo la cuido, ¿cómo evito contagiarme?"
+  lang: es
+  expect: [salud-cuidar-a-un-enfermo, emergencia-epidemia]
+- q: "¿Qué cable y qué fusible pongo para conectar una luz a la batería?"
+  lang: es
+  expect: [fuego_energia-cables-y-fusibles-12v, fuego_energia-solar-basico]
+- q: "how do I wash clothes by hand without a washing machine?"
+  lang: en
+  expect: [higiene-lavar-ropa-a-mano]
+- q: "there are rat droppings in the kitchen, how do I clean them?"
+  lang: en
+  expect: [higiene-mosquitos-moscas-y-ratas, comida-plagas-en-la-despensa]
+- q: "where should I put the generator during a blackout?"
+  lang: en
+  expect: [fuego_energia-generador-seguro, fuego_energia-monoxido-de-carbono]

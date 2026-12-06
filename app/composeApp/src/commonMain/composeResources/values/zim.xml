@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "En tus bibliotecas" (F44): article titles from the ZIM libraries of Mi kit, and the article viewer. -->
+<resources>
+    <string name="zim_section">In your libraries</string>
+    <string name="zim_section_note">Articles from the libraries in Packs. General information: in an emergency, follow the guides.</string>
+    <string name="zim_in_library">in %1$s</string>
+    <string name="zim_not_available">This library is not available now. Connect the drive with your packs and try again.</string>
+    <string name="zim_browser_only">Libraries open in the Android app.</string>
+    <string name="zim_not_found_page">This article is not in the library.</string>
+    <string name="zim_pdf_no_text">This document only has images of its pages, with no text to show here.</string>
+    <string name="zim_home_intro">%1$s books and documents in this collection. Tap one to read its text.</string>
+    <string name="zim_home_other_format">This format cannot be shown in OffArk.</string>
+    <string name="zim_external_link">External link: not available offline</string>
+    <string name="zim_wikipedia_footer">Text from Wikipedia: “%1$s”, by Wikipedia contributors. Licence CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).</string>
+    <string name="zim_library_footer">Library: %1$s (%2$s)</string>
+    <string name="zim_source_footer">Source: %1$s</string>
+    <string name="zim_license_footer">Licence: %1$s</string>
+    <!-- A PDF seen as pictures of its pages (scanned books have no text) -->
+    <string name="zim_pdf_view_pages">View the pages</string>
+    <string name="zim_pdf_view_text">View the text</string>
+    <string name="zim_pdf_page">Page %1$d of %2$d</string>
+    <string name="zim_pdf_cannot_open">This PDF could not be opened.</string>
+    <!-- Search inside the text (F44, phase C) -->
+    <string name="zim_text_results">Inside the articles</string>
+    <string name="zim_text_note">Parts of articles in your libraries about what you asked. Always shown after the guides.</string>
+    <string name="zim_text_open">Open article</string>
+    <string name="zim_text_where">%1$s · in %2$s</string>
+    <string name="zim_text_offer">Also search inside the text of “%1$s”. It needs preparing once.</string>
+    <string name="zim_text_prepare">Prepare</string>
+    <string name="zim_text_dialog_title">Search inside the text</string>
+    <string name="zim_text_dialog_text">OffArk will read all of “%1$s” once and keep about %2$s of search data. Then it can find answers inside its articles, without internet.
+
+It takes about %3$d minutes and uses roughly %4$d % of the battery. You can keep using your phone. If it stops, it carries on later where it left off.</string>
+    <string name="zim_text_dialog_space">Note: there may not be enough space on the phone (about %1$s is needed while preparing).</string>
+    <string name="zim_text_only_charging">Only while the phone is charging</string>
+    <string name="zim_text_not_now">Not now</string>
+    <string name="zim_text_ready">Search inside the text: ready</string>
+    <string name="zim_text_none">Search inside the text: not prepared</string>
+    <string name="zim_text_running">Preparing search inside the text… %1$d %</string>
+    <string name="zim_text_queued">Waiting to start…</string>
+    <string name="zim_text_waiting_charger">It will carry on by itself when you plug in the charger (%1$d %)</string>
+    <string name="zim_text_partial">Half-way prepared (%1$d %)</string>
+    <string name="zim_text_failed">Search inside the text could not be prepared.</string>
+    <string name="zim_text_no_space">Not enough space on the phone to prepare the search.</string>
+    <string name="zim_text_stale">The saved search data is for another version of this library: it needs preparing again.</string>
+    <string name="zim_text_damaged">The saved search data is damaged: it needs preparing again.</string>
+    <string name="zim_text_pause">Pause</string>
+    <string name="zim_text_continue">Continue</string>
+    <string name="zim_text_again">Prepare again</string>
+    <string name="zim_text_waiting_battery">Low battery: it will carry on by itself when the phone is charging (%1$d %)</string>
+    <string name="zim_text_waiting_drive">It will carry on by itself when you plug in the USB drive (%1$d %)</string>
+    <string name="zim_text_waiting_later">Android stopped it for a while: it will carry on by itself later (%1$d %)</string>
+    <string name="zim_text_paused">Paused (%1$d %). It only carries on if you tap Continue.</string>
+    <string name="zim_text_auto_note">If the app closes or the phone turns off, it will carry on by itself later.</string>
+    <string name="zim_text_dialog_auto">If it is interrupted (app closed, phone off, charger or USB drive unplugged), it carries on by itself when it can. “Pause” stops it until you tap Continue.</string>
+</resources>

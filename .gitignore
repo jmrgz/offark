@@ -1,0 +1,38 @@
+# Contenido pesado: nunca va al repo, se descarga con el builder
+*.zim
+*.gguf
+*.apk
+*.obf
+*.mbtiles
+*.pmtiles
+# ...except the small world overview bundled in the app (5 MB, tools/maps/make-world-lite.py)
+!app/composeApp/src/androidMain/assets/maps/world.pmtiles
+*.iso
+# Índices de texto de las bibliotecas (se generan junto al ZIM) y modelos de traducción
+*.offark-idx
+*.intgemm.alphas.bin
+
+# Nada personal: rutas, contactos, documentos, planes familiares reales
+personal/
+*_PRIVADO*
+*.hc
+*.vc
+
+# Builds y entornos
+build/
+dist/
+.gradle/
+local.properties
+*.keystore
+*.jks
+.env
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+.venv/
+.idea/
+.vscode/
+
+# Paquetes imprimibles generados (tools/print/build-pdfs.mjs)
+print-out/

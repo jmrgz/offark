@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Frases de error sencillas por tipo (org.offark.app.ui.UserErrors); el detalle técnico va en «Más información». -->
+    <string name="err_kind_no_space">No queda espacio. Libera sitio o usa un pendrive o tarjeta más grande.</string>
+    <string name="err_kind_too_big">El archivo pasa de 4 GB y este pendrive no lo admite (FAT32). Formatéalo en exFAT.</string>
+    <string name="err_kind_drive_removed">No se encuentra el pendrive o la tarjeta. Comprueba que sigue conectado.</string>
+    <string name="err_kind_cant_write">No se puede guardar en esa carpeta. Vuelve a elegirla o prueba otra.</string>
+    <string name="err_kind_damaged">El archivo está dañado o incompleto: no ha pasado la comprobación.</string>
+    <string name="err_kind_no_connection">Sin conexión a internet, o se ha cortado. Conéctate a una wifi y vuelve a intentarlo.</string>
+    <string name="err_kind_server">El servidor de descarga no está disponible ahora. Prueba más tarde.</string>
+    <string name="err_kind_other">Algo ha fallado.</string>
+    <string name="err_more_info">Más información</string>
+    <string name="err_less_info">Menos información</string>
+    <string name="err_try_again">Vuelve a intentarlo.</string>
+</resources>

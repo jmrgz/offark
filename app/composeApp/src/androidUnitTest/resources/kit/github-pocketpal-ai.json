@@ -1,0 +1,98 @@
+[
+ {
+  "tag_name": "v1.24.0",
+  "draft": false,
+  "prerelease": false,
+  "name": "Release v1.24.0",
+  "published_at": "2026-11-17T10:55:51Z",
+  "assets": [
+   {
+    "name": "app-prod-release.apk",
+    "size": 295190260,
+    "digest": "sha256:027cbc808b1c0fa85ba954426ca06119bf2f8adb12a76b52d4f882517c58ed9c",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/a-ghorbani/pocketpal-ai/releases/download/v1.24.0/app-prod-release.apk"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.23.0",
+  "draft": false,
+  "prerelease": false,
+  "name": "Release v1.23.0",
+  "published_at": "2026-11-10T11:46:02Z",
+  "assets": [
+   {
+    "name": "app-prod-release.apk",
+    "size": 276050667,
+    "digest": "sha256:9bd195285c9e36f2d218b5eee7151e16917d53a741a6e6f5000d05ea23f7ec76",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/a-ghorbani/pocketpal-ai/releases/download/v1.23.0/app-prod-release.apk"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.22.1",
+  "draft": false,
+  "prerelease": false,
+  "name": "Release v1.22.1",
+  "published_at": "2026-11-05T13:43:57Z",
+  "assets": [
+   {
+    "name": "app-prod-release.apk",
+    "size": 275960507,
+    "digest": "sha256:0c608581d360957cee3087553508295dbcd666e0d9fcda5df454ced3f9ff00b9",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/a-ghorbani/pocketpal-ai/releases/download/v1.22.1/app-prod-release.apk"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.22.0",
+  "draft": false,
+  "prerelease": false,
+  "name": "Release v1.22.0",
+  "published_at": "2026-10-30T22:13:25Z",
+  "assets": [
+   {
+    "name": "app-prod-release.apk",
+    "size": 275953055,
+    "digest": "sha256:e26933e5a94434d94929f65fcc019f1e10b734a5864dcb0b7995ace569b37f6b",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/a-ghorbani/pocketpal-ai/releases/download/v1.22.0/app-prod-release.apk"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.21.4",
+  "draft": false,
+  "prerelease": false,
+  "name": "Release v1.21.4",
+  "published_at": "2026-10-28T15:18:05Z",
+  "assets": [
+   {
+    "name": "app-prod-release.apk",
+    "size": 266926991,
+    "digest": "sha256:d290decae884d376ae159cc74166086a1de1d944a5f06e64e0e6582105dd8b90",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/a-ghorbani/pocketpal-ai/releases/download/v1.21.4/app-prod-release.apk"
+   }
+  ]
+ },
+ {
+  "tag_name": "v1.21.2",
+  "draft": false,
+  "prerelease": false,
+  "name": "Release v1.21.2",
+  "published_at": "2026-10-26T11:48:45Z",
+  "assets": [
+   {
+    "name": "app-prod-release.apk",
+    "size": 266916019,
+    "digest": "sha256:e7a714c0e623922589c2c9a295d1fab7e64c4d82b27284cea8902cf70ffd1cd1",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/a-ghorbani/pocketpal-ai/releases/download/v1.21.2/app-prod-release.apk"
+   }
+  ]
+ }
+]

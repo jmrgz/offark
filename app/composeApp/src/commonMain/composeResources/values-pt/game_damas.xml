@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game "damas" (games/damas, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_damas">Damas</string>
+    <string name="game_damas_sub">Damas espanholas: capture todas as peças</string>
+    <string name="game_damas_help">Joga-se nas casas escuras; as peças claras começam. Toque numa peça sua e depois na casa de destino. As peças andam uma casa na diagonal, só para a frente, e capturam pulando por cima de uma peça adversária que esteja à sua frente na diagonal, se a casa de trás estiver livre; depois de capturar, continuam pulando no mesmo lance se puderem. Capturar é obrigatório, e é preciso jogar o lance que captura mais peças; em caso de empate, o que captura mais damas. A peça que chega à última fileira vira dama (♛): anda e captura na diagonal, para a frente ou para trás, a qualquer distância. Vence quem deixa o outro sem peças ou sem lance possível. Depois de 40 lances de cada um sem captura, é empate.</string>
+    <string name="game_damas_must_capture">Captura obrigatória: jogue um lance que capture %1$d peças</string>
+    <string name="game_damas_must_capture_one">Captura obrigatória: escolha uma peça que possa capturar</string>
+    <string name="game_damas_quiet_draw">Empate: 40 lances de cada um sem captura</string>
+    <string name="game_damas_quiet_warn">Se ninguém capturar nos próximos %1$d lances, é empate</string>
+</resources>

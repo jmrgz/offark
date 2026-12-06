@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La oca (games/oca, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_oca">Jeu de l’oie</string>
+    <string name="game_oca_sub">D’oie en oie, on rejoue</string>
+    <string name="game_oca_help">Le jeu de l’oie traditionnel : 63 cases et un dé. À tour de rôle, lancez et avancez votre pion. Il faut arriver pile sur la 63, le jardin de l’oie ; si vous dépassez, vous reculez du surplus. Cases spéciales : oie 🪿 (5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59) : sautez à l’oie suivante et rejouez. Ponts 🌉 (6 et 12) : sautez à l’autre pont et rejouez. Auberge 🏨 (19) : passez un tour. Dés 🎲 (26 et 53) : sautez à l’autre case dés et rejouez. Puits 🕳️ (31) : restez-y jusqu’à ce qu’un autre joueur y tombe. Labyrinthe 🌀 (42) : retour à la 30. Prison ⛓️ (52) : passez deux tours. Mort 💀 (58) : retour au départ. Le premier au jardin gagne.</string>
+    <string name="game_oca_roll">Lancer le dé</string>
+    <string name="game_oca_rolled">%1$s fait %2$d</string>
+    <string name="game_oca_bounce">Dépasse la 63 : recule jusqu’à la %1$d</string>
+    <string name="game_oca_again">Rejoue</string>
+    <string name="game_oca_freed">%1$s sort du puits</string>
+    <string name="game_oca_limit">Plus de lancers : le plus avancé gagne</string>
+    <string name="game_oca_ev_oca">D’oie en oie, et on rejoue</string>
+    <string name="game_oca_ev_puente">De pont en pont, emporté par le courant</string>
+    <string name="game_oca_ev_dados">De dés en dés, et on rejoue</string>
+    <string name="game_oca_ev_posada">Auberge : passe un tour</string>
+    <string name="game_oca_ev_pozo">Au puits : attend qu’un autre y tombe</string>
+    <string name="game_oca_ev_laberinto">Labyrinthe : retour à la 30</string>
+    <string name="game_oca_ev_carcel">Prison : passe deux tours</string>
+    <string name="game_oca_ev_muerte">Mort : retour au départ</string>
+    <string name="game_oca_ev_win">Arrive au jardin de l’oie !</string>
+    <string name="game_oca_rolled_you">Vous faites %1$d</string>
+    <string name="game_oca_bounce_you">Vous dépassez la 63 : vous reculez jusqu’à la %1$d</string>
+    <string name="game_oca_again_you">Vous rejouez</string>
+    <string name="game_oca_freed_you">Vous sortez du puits</string>
+    <string name="game_oca_ev_posada_you">Auberge : vous passez un tour</string>
+    <string name="game_oca_ev_pozo_you">Au puits : vous attendez qu’un autre y tombe</string>
+    <string name="game_oca_ev_laberinto_you">Labyrinthe : vous retournez à la 30</string>
+    <string name="game_oca_ev_carcel_you">Prison : vous passez deux tours</string>
+    <string name="game_oca_ev_win_you">Vous arrivez au jardin de l’oie !</string>
+</resources>

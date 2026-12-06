@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cinco dados (games/cincodados, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_dados">Five dice</string>
+    <string name="game_dados_sub">Three rolls and a box to fill</string>
+    <string name="game_dados_help">Played with 5 dice and a score sheet of 13 boxes. On your turn you roll up to 3 times: after each roll keep any dice you like (tap them) and roll the rest. Then write the result in one free box (0 if it doesn’t fit). Boxes: ones to sixes (the sum of the dice showing that number; 63 or more over those six gives a bonus of 35), three of a kind (sum of all dice), four of a kind (sum of all dice), full house (three and two: 25), short run (four in a row: 30), long run (five in a row: 40), five alike (50) and free sum (sum of all dice). After 13 rounds the highest total wins. Alone: try to beat your best.</string>
+    <string name="game_dados_round">Round %1$d of %2$d</string>
+    <string name="game_dados_solo">Playing alone: try to beat your best</string>
+    <string name="game_dados_last">%1$s scored %2$s: %3$d points</string>
+    <string name="game_dados_first">Roll the dice to start your turn</string>
+    <string name="game_dados_keep_hint">Tap the dice to keep and roll again, or score in a box of the sheet</string>
+    <string name="game_dados_score_hint">No rolls left: tap a free box to score</string>
+    <string name="game_dados_roll">Roll (%1$d left)</string>
+    <string name="game_dados_bonus">Bonus (%1$d+)</string>
+    <string name="game_dados_total">Total</string>
+    <string name="game_dados_c0">Ones</string>
+    <string name="game_dados_c1">Twos</string>
+    <string name="game_dados_c2">Threes</string>
+    <string name="game_dados_c3">Fours</string>
+    <string name="game_dados_c4">Fives</string>
+    <string name="game_dados_c5">Sixes</string>
+    <string name="game_dados_c6">Three of a kind</string>
+    <string name="game_dados_c7">Four of a kind</string>
+    <string name="game_dados_c8">Full house</string>
+    <string name="game_dados_c9">Short run</string>
+    <string name="game_dados_c10">Long run</string>
+    <string name="game_dados_c11">Five alike</string>
+    <string name="game_dados_c12">Free sum</string>
+    <string name="game_dados_last_you">You scored %1$s: %2$d points</string>
+</resources>

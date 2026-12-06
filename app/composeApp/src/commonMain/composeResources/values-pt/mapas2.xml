@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mapa M2: mis puntos (y sitios con provisiones, F5b) y mis rutas (GPX, F3). Todo cifrado en el móvil. -->
+<resources>
+    <string name="my_type_home">Casa / abrigo</string>
+    <string name="my_type_meet">Ponto de encontro</string>
+    <string name="my_type_water">Água</string>
+    <string name="my_type_food">Comida</string>
+    <string name="my_type_fuel">Combustível</string>
+    <string name="my_type_meds">Remédios / kit de primeiros socorros</string>
+    <string name="my_type_power">Carga elétrica</string>
+    <string name="my_type_cache">Esconderijo / provisões</string>
+    <string name="my_type_danger">Perigo</string>
+    <string name="my_type_other">Outro</string>
+    <string name="my_stock_label">Sobrou alguma coisa?</string>
+    <string name="my_stock_line">Provisões: %1$s</string>
+    <string name="my_stock_yes">Tem</string>
+    <string name="my_stock_empty">Esgotado</string>
+    <string name="my_stock_unknown">Não se sabe</string>
+
+    <string name="my_layers_title">Camadas</string>
+    <string name="my_layer_points">Meus pontos (%1$d)</string>
+    <string name="my_layer_routes">Minhas rotas (%1$d)</string>
+    <string name="my_layer_plan">Pontos do Meu plano (%1$d)</string>
+    <string name="my_list_open">Meus pontos e rotas</string>
+
+    <string name="my_add_title">Adicionar ponto</string>
+    <string name="my_add_here">Onde estou</string>
+    <string name="my_add_here_gps">Onde estou (com o GPS)</string>
+    <string name="my_add_center">No centro do mapa</string>
+    <string name="my_add_typed">Digitar coordenadas</string>
+    <string name="my_add_typed_short">Novo ponto</string>
+    <string name="my_add_longpress">Você também pode manter o mapa pressionado em qualquer lugar.</string>
+    <string name="my_save_as_point">Salvar nos meus pontos</string>
+
+    <string name="my_new_point">Novo ponto</string>
+    <string name="my_edit_point">Editar ponto</string>
+    <string name="my_name">Nome</string>
+    <string name="my_type">Tipo</string>
+    <string name="my_place">Onde fica</string>
+    <string name="my_coords">Coordenadas</string>
+    <string name="my_coords_help">Vale em decimal (40.4168, -3.7038), em graus (40°25'00"N 3°42'13"O) ou em UTM (30T 440291 4474254).</string>
+    <string name="my_use_position">Usar minha posição</string>
+    <string name="my_gps_nofix">Sem sinal de GPS. Tente ao ar livre ou digite as coordenadas.</string>
+    <string name="my_note">Nota</string>
+    <string name="my_note_hint">Como chegar, o que há lá, quem sabe…</string>
+    <string name="my_confirmed_on">Verificado em %1$s</string>
+    <string name="my_confirmed_never">Não verificado</string>
+    <string name="my_confirm_today">Verificado agora</string>
+    <string name="my_created_on">Criado em %1$s</string>
+    <string name="my_save">Salvar</string>
+    <string name="my_encrypted_note">É salvo criptografado neste celular e não sai dele, a menos que você o compartilhe ou exporte. “Apagar meus dados” o apaga.</string>
+
+    <string name="my_from_plan">Do Meu plano</string>
+    <string name="my_from_here">Daqui: %1$s</string>
+    <string name="my_navigate">Ir até lá</string>
+    <string name="my_edit">Editar</string>
+    <string name="my_move">Mover</string>
+    <string name="my_move_hint">Mova o mapa até a cruz ficar no novo lugar.</string>
+    <string name="my_move_here">Colocar aqui</string>
+    <string name="my_delete_point_title">Apagar o ponto?</string>
+    <string name="my_delete_point_text">“%1$s” será apagado deste celular. Não é possível desfazer.</string>
+
+    <string name="my_nav_need_gps">Aguardando sua posição…</string>
+    <string name="my_nav_straight">Em linha reta: o caminho real pode ser mais longo</string>
+    <string name="my_nav_stop">Parar de ir</string>
+
+    <string name="my_list_title">Meus pontos e rotas</string>
+    <string name="my_tab_points">Pontos (%1$d)</string>
+    <string name="my_tab_routes">Rotas (%1$d)</string>
+    <string name="my_filter_all">Todos</string>
+    <string name="my_distances_from">Distâncias a partir da sua última posição (%1$s).</string>
+    <string name="my_distances_none">Abra o mapa com “Minha posição” para ver as distâncias.</string>
+    <string name="my_points_empty">Você ainda não tem pontos. Salve sua casa, os pontos de encontro, onde há água ou suas provisões: mantenha o mapa pressionado ou use “Adicionar ponto”.</string>
+    <string name="my_routes_empty">Você ainda não tem rotas. Importe um GPX (dos seus pacotes ou de outro app) ou grave sua rota enquanto caminha.</string>
+    <string name="my_go_to">Ver no mapa</string>
+    <string name="my_export_all">Exportar tudo (GPX)</string>
+    <string name="my_export_gpx">Exportar GPX</string>
+    <string name="my_export_done">Salvo. Atenção: o arquivo GPX não é criptografado; guarde-o em um lugar seguro.</string>
+    <string name="my_export_failed">Não foi possível salvar o arquivo.</string>
+
+    <string name="my_route_points">%1$d pts.</string>
+    <string name="my_route_recorded">gravada</string>
+    <string name="my_route_imported">importada</string>
+    <string name="my_route_whole">Ver inteira</string>
+    <string name="my_route_edit">Editar rota</string>
+    <string name="my_route_plan_check">É uma rota do Meu plano (até a casa da família, rota alternativa…)</string>
+    <string name="my_route_plan_badge">Rota do Meu plano</string>
+    <string name="my_delete_route_title">Apagar a rota?</string>
+    <string name="my_delete_route_text">“%1$s” será apagada deste celular. Não é possível desfazer.</string>
+
+    <string name="my_gpx_import_button">Importar GPX</string>
+    <string name="my_gpx_title">Importar GPX</string>
+    <string name="my_gpx_summary">Rotas: %1$d · pontos de passagem: %2$d</string>
+    <string name="my_here_now">Você está aqui</string>
+    <string name="my_gpx_waypoints_as_points">Adicionar os pontos de passagem aos meus pontos</string>
+    <string name="my_gpx_import">Importar</string>
+    <string name="my_gpx_imported">Importado. Rotas: %1$d · pontos: %2$d</string>
+    <string name="my_gpx_bad">Esse arquivo não parece um GPX com rotas nem pontos.</string>
+    <string name="my_gpx_unreadable">Não foi possível ler o arquivo (ou ele é grande demais, mais de 30 MB).</string>
+
+    <string name="my_rec_start">Gravar minha rota</string>
+    <string name="my_rec_ask_text">O caminho que você fizer será desenhado no mapa, mesmo com a tela bloqueada. No alto você verá a distância e o tempo, com botões para pausar e terminar. Ao terminar, você dá um nome e ela fica em “Meus pontos e rotas”.</string>
+    <string name="my_rec_ask_go">Começar a gravar</string>
+    <string name="my_rec_on">Gravando sua rota</string>
+    <string name="my_rec_paused">Gravação em pausa</string>
+    <string name="my_rec_pause">Pausar</string>
+    <string name="my_rec_resume">Continuar</string>
+    <string name="my_rec_finish">Terminar</string>
+    <string name="my_rec_interrupted">O celular fechou o app: toque em “Continuar” para prosseguir.</string>
+    <string name="my_rec_waiting_gps">Aguardando bom sinal de GPS… Tire o celular do bolso ou afaste-se dos prédios.</string>
+    <string name="my_rec_finish_title">Salvar a rota</string>
+    <string name="my_rec_default_name">Rota de %1$s</string>
+    <string name="my_rec_too_short">Ainda não há trajeto para salvar. Caminhe um pouco mais ou descarte a gravação.</string>
+    <string name="my_rec_keep">Continuar gravando</string>
+    <string name="my_rec_discard">Descartar a gravação</string>
+    <string name="my_rec_discard_title">Descartar o que foi gravado?</string>
+
+    <string name="my_plan_meet_near">Encontro perto de casa</string>
+    <string name="my_plan_meet_far">Encontro fora do bairro</string>
+    <string name="my_plan_meet_out">Encontro fora da cidade</string>
+    <string name="my_plan_dest">Destino de evacuação %1$d</string>
+</resources>

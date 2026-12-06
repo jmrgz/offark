@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only (AGP ignores src/androidDebug/AndroidManifest.xml in this KMP set-up, so it lives here): a bare harness to drive the kit engine from adb (org.offark.app.kit.KitDebugActivity). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name="org.offark.app.kit.KitDebugActivity"
+            android:label="OffArk kit (debug)"
+            android:exported="true" />
+        <!-- Opens a screen from adb (tool:… / guide:… links) for the phone smoke test, tools/device/smoke.sh (org.offark.app.DebugRouteActivity). -->
+        <activity
+            android:name="org.offark.app.DebugRouteActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:exported="true" />
+    </application>
+</manifest>

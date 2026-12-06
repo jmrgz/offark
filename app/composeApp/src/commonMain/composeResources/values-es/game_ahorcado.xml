@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/ahorcado (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_ahorcado">El ahorcado</string>
+    <string name="game_ahorcado_sub">Adivina la palabra letra a letra</string>
+    <string name="game_ahorcado_help">Hay una palabra oculta de la naturaleza o la supervivencia; arriba se ve su categoría como pista. Toca letras del teclado: si están en la palabra aparecen en su sitio (las vocales con tilde cuentan como sin tilde; la ñ es una letra aparte). Cada fallo dibuja una parte del ahorcado: con 7 fallos se pierde. Entre varios jugadores os turnáis: una letra acertada da un punto por cada vez que aparece y sigues jugando; si fallas, pasa el turno. Quien completa la palabra gana 3 puntos más. Al final gana quien tenga más puntos. Las palabras salen en el idioma del móvil que crea la partida.</string>
+    <string name="game_ahorcado_lang">es</string>
+    <string name="game_ahorcado_hint">Pista: %1$s</string>
+    <string name="game_ahorcado_wrong">Fallos: %1$d de %2$d</string>
+    <string name="game_ahorcado_tip">Letra acertada: un punto por cada vez que aparece y sigues. Completar la palabra: +%1$d.</string>
+    <string name="game_ahorcado_cat_0">Animales</string>
+    <string name="game_ahorcado_cat_1">Plantas</string>
+    <string name="game_ahorcado_cat_2">Equipo</string>
+    <string name="game_ahorcado_cat_3">Tiempo y cielo</string>
+    <string name="game_ahorcado_cat_4">Paisaje</string>
+    <string name="game_ahorcado_cat_5">Cuerpo y primeros auxilios</string>
+    <string name="game_ahorcado_cat_6">Comida y agua</string>
+</resources>

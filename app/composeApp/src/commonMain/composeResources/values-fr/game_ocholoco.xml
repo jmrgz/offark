@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/ocholoco (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_ocholoco">Huit américain</string>
+    <string name="game_ocholoco_sub">Même couleur ou même valeur ; le 8 change tout</string>
+    <string name="game_ocholoco_help">De 2 à 5 joueurs, jeu français. 7 cartes chacun à 2 joueurs, 5 à plus ; on retourne une carte pour commencer le talon. À tour de rôle, posez une carte de la même couleur ou de la même valeur que celle du dessus. Un 8 se pose sur n’importe quoi et celui qui le joue choisit la couleur que le suivant doit suivre. Si vous ne pouvez pas jouer, piochez une carte à la fois jusqu’à pouvoir (quand la pioche est vide, on mélange le talon sauf la carte du dessus pour en refaire une). S’il n’y a plus rien à piocher, passez. Le premier à se débarrasser de toutes ses cartes gagne. Si tout le monde passe à la suite, la partie s’arrête et celui qui a le moins de cartes gagne. Touchez une carte pour la jouer ; avec un 8, touchez ensuite la couleur.</string>
+    <string name="game_ocholoco_played_eight">%1$s a joué un 8 : maintenant %2$s</string>
+    <string name="game_ocholoco_played">%1$s a joué : %2$s</string>
+    <string name="game_ocholoco_drew">%1$s a pioché</string>
+    <string name="game_ocholoco_passed">%1$s a passé</string>
+    <string name="game_ocholoco_cards">%1$s : %2$d cartes</string>
+    <string name="game_ocholoco_choose_suit">Choisissez la couleur</string>
+    <string name="game_ocholoco_tap">Touchez une carte pour la jouer</string>
+    <string name="game_ocholoco_draw">Rien ne va : piochez</string>
+    <string name="game_ocholoco_pass">Plus rien à piocher : passez</string>
+    <string name="game_ocholoco_played_eight_you">Vous avez joué un 8 : maintenant %1$s</string>
+    <string name="game_ocholoco_played_you">Vous avez joué : %1$s</string>
+    <string name="game_ocholoco_drew_you">Vous avez pioché</string>
+    <string name="game_ocholoco_passed_you">Vous avez passé</string>
+</resources>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OffArk</title>
+  <style>html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #F7F5F0; }
+  @media (prefers-color-scheme: dark) { html, body { background: #0E1518; } }</style>
+  <script>
+    // Lets the app override the UI language (Compose resources read navigator.languages).
+    (function () {
+      var orig = Object.getOwnPropertyDescriptor(Navigator.prototype, "languages");
+      Object.defineProperty(Navigator.prototype, "languages", Object.assign({}, orig, {
+        get: function () { return window.__customLocale ? [window.__customLocale] : orig.get.apply(this); }
+      }));
+    })();
+  </script>
+  <script type="application/javascript" src="offark.js"></script>
+</head>
+<body></body>
+</html>

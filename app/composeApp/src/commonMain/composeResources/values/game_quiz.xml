@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/quiz (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_quiz">Survival quiz</string>
+    <string name="game_quiz_sub">How much do you know? Questions from the guides</string>
+    <string name="game_quiz_help">Ten questions taken from the OffArk guides: water, first aid, fire, knots, navigation, emergencies… Each has four answers and only one is right. Everyone answers the same question at once; on a single phone, in turns, and nobody sees what the others chose. Once everyone has answered, you see the right answer, who got it and why, with a link to the guide. Each right answer is worth one point and the highest score wins. Alone, you pass with 6 out of 10. Play alone, against the machine, passing the phone or between several phones (each phone shows the questions in its own language).</string>
+    <string name="game_quiz_progress">Question %1$d of %2$d</string>
+    <string name="game_quiz_choose">%1$s, choose your answer</string>
+    <string name="game_quiz_right">Correct!</string>
+    <string name="game_quiz_wrong">Wrong</string>
+    <string name="game_quiz_answer_was">The answer was: %1$s</string>
+    <string name="game_quiz_read_guide">Read the guide</string>
+    <string name="game_quiz_next">Next</string>
+    <string name="game_quiz_finish">See the result</string>
+    <string name="game_quiz_result">%1$s: %2$d/%3$d right</string>
+</resources>

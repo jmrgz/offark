@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Frases de error sencillas por tipo (org.offark.app.ui.UserErrors); el detalle técnico va en «Más información». -->
+    <string name="err_kind_no_space">Il n’y a plus de place. Libérez de l’espace ou utilisez une clé USB ou une carte plus grande.</string>
+    <string name="err_kind_too_big">Le fichier dépasse 4 Go et cette clé USB ne l’accepte pas (FAT32). Formatez-la en exFAT.</string>
+    <string name="err_kind_drive_removed">La clé USB ou la carte est introuvable. Vérifiez qu’elle est toujours branchée.</string>
+    <string name="err_kind_cant_write">Impossible d’enregistrer dans ce dossier. Choisissez-le à nouveau ou essayez-en un autre.</string>
+    <string name="err_kind_damaged">Le fichier est endommagé ou incomplet : la vérification a échoué.</string>
+    <string name="err_kind_no_connection">Pas de connexion internet, ou elle a été coupée. Connectez-vous à un wifi et réessayez.</string>
+    <string name="err_kind_server">Le serveur de téléchargement n’est pas disponible pour le moment. Réessayez plus tard.</string>
+    <string name="err_kind_other">Quelque chose n’a pas fonctionné.</string>
+    <string name="err_more_info">Plus d’informations</string>
+    <string name="err_less_info">Moins d’informations</string>
+    <string name="err_try_again">Réessayez.</string>
+</resources>

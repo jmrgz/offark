@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Herramientas > Traducir (F22, docs/DISENO_TRADUCCION.md) -->
+<resources>
+    <string name="tool_translate">Traduire</string>
+    <string name="tool_translate_sub">N’importe quel texte, sans internet</string>
+    <string name="tr_from">De</string>
+    <string name="tr_to">Vers</string>
+    <string name="tr_swap">Inverser les langues</string>
+    <string name="tr_input_label">Texte à traduire</string>
+    <string name="tr_input_hint">Écrivez ou collez ici</string>
+    <string name="tr_translate">Traduire</string>
+    <string name="tr_working">Traduction en cours…</string>
+    <string name="tr_clear">Effacer</string>
+    <string name="tr_copy">Copier</string>
+    <string name="tr_copied">Copié</string>
+    <string name="tr_speak">Lire à voix haute</string>
+    <string name="tr_stop">Arrêter</string>
+    <string name="tr_show">Montrer à l’autre personne</string>
+    <string name="tr_rotate">Tourner pour l’autre personne</string>
+    <string name="tr_close">Fermer</string>
+    <string name="tr_via_english">Traduit en passant par l’anglais (deux étapes) : du sens peut se perdre.</string>
+    <string name="tr_too_long">Seuls les %1$d premiers caractères sont traduits.</string>
+    <string name="tr_warning">Traduction automatique : elle peut se tromper. Pour la santé et les urgences, utilisez les Phrases d’urgence, qui sont révisées.</string>
+    <string name="tr_to_phrases">Ouvrir les Phrases d’urgence</string>
+    <string name="tr_none_title">Aucune langue sur ce téléphone pour l’instant</string>
+    <string name="tr_none_text">Le traducteur a besoin d’un pack de langue (environ 45 Mo chacun). Ajoutez-le dans Packs puis installez-le ici.</string>
+    <string name="tr_not_installed">%1$s → %2$s n’est pas sur ce téléphone. Ajoutez-le dans Packs.</string>
+    <string name="tr_open_kit">Ajoutez-le dans Packs</string>
+    <string name="tr_kit_title">Packs de langue dans Packs</string>
+    <string name="tr_kit_text">Installez-les sur le téléphone pour qu’ils fonctionnent sans la clé USB.</string>
+    <string name="tr_install">Installer sur le téléphone (%1$s)</string>
+    <string name="tr_installing">Installation… %1$s</string>
+    <string name="tr_installed_title">Sur ce téléphone</string>
+    <string name="tr_remove">Retirer du téléphone</string>
+    <string name="tr_remove_confirm">Retirer %1$s du téléphone ? Vous pourrez le réinstaller depuis Packs.</string>
+    <string name="tr_cancel">Annuler</string>
+    <string name="tr_no_space">Pas assez de place sur le téléphone : il faut %1$s.</string>
+    <string name="tr_copy_failed">Impossible de copier depuis Packs. Vérifiez la clé USB et réessayez.</string>
+    <string name="tr_unsupported">Ce téléphone ne peut pas utiliser le traducteur (il faut Android 9 ou plus récent sur un téléphone ARM 64 bits, comme presque tous ceux fabriqués depuis 2018). Les Phrases d’urgence et les Pictogrammes fonctionnent sur tous.</string>
+    <string name="tr_web_note">Le traducteur ne fonctionne que sur le téléphone.</string>
+    <string name="tr_failed">La traduction a échoué.</string>
+    <string name="tr_time">%1$s s</string>
+    <string name="tr_pair">%1$s ↔ %2$s</string>
+    <string name="phr_to_translate">Traduire un texte de vous</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="cards_oros">oros</string>
+    <string name="cards_copas">copas</string>
+    <string name="cards_espadas">espadas</string>
+    <string name="cards_bastos">bastos</string>
+    <string name="cards_as">as</string>
+    <string name="cards_sota">sota</string>
+    <string name="cards_caballo">caballo</string>
+    <string name="cards_rey">rey</string>
+    <string name="cards_name">%1$s de %2$s</string>
+    <string name="cards_back">carta boca abajo</string>
+</resources>

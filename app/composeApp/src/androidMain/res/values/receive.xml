@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Recibir de otro móvil" (org.offark.app.kit.receive.ReceiveService): notifications only. The screen's own texts belong to the UI. -->
+<resources>
+    <string name="receive_notif_channel">Receive from another phone</string>
+    <string name="receive_notif_title">Receiving from %1$s</string>
+    <string name="receive_notif_title_plain">Receiving from another phone</string>
+    <string name="receive_notif_progress">File %1$d of %2$d · %3$s of %4$s</string>
+    <string name="receive_notif_stop">Stop</string>
+    <string name="receive_notif_done_title">Everything has arrived</string>
+    <string name="receive_notif_done_text">%1$d of %2$d files received. Open OffArk to see where they are.</string>
+    <string name="receive_notif_failed_title">Some files did not arrive</string>
+    <string name="receive_notif_failed_text">Received: %1$d. Not received: %2$d. Open OffArk and tap Download to try again: it carries on where it was.</string>
+    <string name="receive_notif_paused_title">Receiving paused</string>
+    <string name="receive_notif_paused_text">Android only allows a few hours a day in the background. Open OffArk and tap Download to carry on where it was.</string>
+</resources>

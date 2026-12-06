@@ -1,0 +1,22 @@
+OffArk — licencia del contenido / content license
+
+Las guías, consejos, frases, datos y esquemas de este repositorio
+(content/, data/, i18n/ y los SVG de content/_assets/) se publican bajo
+Creative Commons Attribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0).
+
+The guides, tips, phrases, data and diagrams in this repository
+(content/, data/, i18n/ and the SVGs in content/_assets/) are licensed under
+the Creative Commons Attribution-ShareAlike 4.0 International License
+(CC BY-SA 4.0).
+
+  Texto legal / legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Atribución sugerida / suggested attribution:
+  "OffArk (https://github.com/jmrgz/offark), CC BY-SA 4.0"
+
+El código (app/, tools/, builder/ y demás) está bajo Apache-2.0: ver LICENSE.
+The code (app/, tools/, builder/ and the rest) is under Apache-2.0: see LICENSE.
+
+El contenido extendido del pendrive (ZIM, mapas, APK, modelos de IA) no forma
+parte de este repositorio: cada elemento conserva su propia licencia
+(ver catalog/manifest.yaml).

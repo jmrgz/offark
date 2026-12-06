@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Map relief (F5): hill shading and contour lines, made on the phone from the relief of a zone. -->
+<resources>
+    <string name="relief_attrib">Relief: Mapterhorn · Copernicus GLO-30 · IGN</string>
+    <string name="relief_title">Relief</string>
+    <string name="relief_contours">Contour lines</string>
+    <string name="relief_shade">Hill shading</string>
+    <string name="relief_hint">A line every 10 to 100 m depending on the zoom; the thick ones show the height in metres. Zoom in to see them.</string>
+    <string name="relief_none">To see hills and contour lines, add the relief of your area. It needs internet once, or packs that have it.</string>
+    <string name="relief_add">Add relief</string>
+    <string name="map_zone_relief">Relief: hills and contour lines</string>
+    <string name="map_zone_add_relief">Add relief (about %1$s)</string>
+    <string name="mapdl_relief">Also the relief: hills and contour lines</string>
+    <string name="mapdl_relief_sub">About %1$s more. Useful in the countryside and in the mountains.</string>
+    <string name="kitui_relief">Relief of the areas: hills and contour lines</string>
+    <string name="kitui_relief_sub">About %1$s more for the areas you chose. It shows slopes and heights, useful in the countryside.</string>
+    <string name="kitui_relief_of">%1$s (relief)</string>
+</resources>

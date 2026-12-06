@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 175" font-family="sans-serif" font-size="12">
+  <!-- Textos traducibles: data-i18n apunta a la clave del idioma -->
+  <style>
+    .fig{stroke:#1f4e79;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .head{fill:#1f4e79}
+    .tbl{fill:#8d6e63}
+    .floor{stroke:#999;stroke-width:2}
+    .sep{stroke:#ddd;stroke-width:1}
+    text{fill:#111;text-anchor:middle}
+    .t{font-size:15px;font-weight:bold}
+  </style>
+  <line class="sep" x1="120" y1="10" x2="120" y2="165"/>
+  <line class="sep" x1="240" y1="10" x2="240" y2="165"/>
+
+  <!-- 1 Agáchate -->
+  <text class="t" x="60" y="26" data-i18n="drop">1 Agáchate</text>
+  <line class="floor" x1="10" y1="132" x2="110" y2="132"/>
+  <circle class="head" cx="33" cy="94" r="9"/>
+  <path class="fig" d="M44 99 H84 M48 100 V129 M84 100 L82 129 H102"/>
+  <text x="60" y="155" data-i18n="drop_s">a cuatro patas</text>
+
+  <!-- 2 Cúbrete -->
+  <text class="t" x="180" y="26" data-i18n="cover">2 Cúbrete</text>
+  <line class="floor" x1="130" y1="132" x2="230" y2="132"/>
+  <rect class="tbl" x="132" y="62" width="96" height="8" rx="2"/>
+  <rect class="tbl" x="137" y="70" width="5" height="62"/>
+  <rect class="tbl" x="218" y="70" width="5" height="62"/>
+  <circle class="head" cx="163" cy="100" r="9"/>
+  <path class="fig" d="M171 105 L198 110 L197 129 H211 M176 106 L160 87 L150 96"/>
+  <text x="180" y="155" data-i18n="cover_s">cabeza y cuello</text>
+
+  <!-- 3 Agárrate -->
+  <text class="t" x="300" y="26" data-i18n="hold">3 Agárrate</text>
+  <line class="floor" x1="250" y1="132" x2="350" y2="132"/>
+  <rect class="tbl" x="252" y="62" width="96" height="8" rx="2"/>
+  <rect class="tbl" x="257" y="70" width="5" height="62"/>
+  <rect class="tbl" x="338" y="70" width="5" height="62"/>
+  <circle class="head" cx="290" cy="100" r="9"/>
+  <path class="fig" d="M298 105 L325 110 L324 129 H333 M303 106 L287 87 L278 96 M300 113 L264 121"/>
+  <text x="300" y="155" data-i18n="hold_s">hasta que pare</text>
+</svg>

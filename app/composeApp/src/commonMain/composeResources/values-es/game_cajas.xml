@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/cajas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cajas">Puntos y cajas</string>
+    <string name="game_cajas_sub">Cierra cuadrados y quédatelos</string>
+    <string name="game_cajas_help">Hay una cuadrícula de puntos (5×5 cajas). Por turnos, cada jugador traza una línea entre dos puntos vecinos, en horizontal o vertical: toca cerca del hueco entre los dos puntos. Si con tu línea cierras el cuarto lado de una caja, la caja es tuya (se pinta de tu color) y vuelves a jugar. Si no, pasa el turno. Cuidado con trazar el tercer lado de una caja: se la regalas al siguiente. Cuando no quedan líneas, gana quien tenga más cajas.</string>
+    <string name="game_cajas_tip">Toca entre dos puntos para trazar una línea. La última línea se ve resaltada.</string>
+</resources>

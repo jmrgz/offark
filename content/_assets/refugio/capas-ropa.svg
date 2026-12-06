@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170" font-family="sans-serif" font-size="12">
+  <!-- Tres capas de ropa alrededor del cuerpo (corte esquemático). Textos traducibles con data-i18n -->
+  <style>
+    .b{font-weight:bold;font-size:13px}
+    .s{fill:#444;font-size:11px}
+    .lead{stroke:#666;stroke-width:1;fill:none}
+  </style>
+  <circle cx="75" cy="85" r="66" fill="#1f4e79"/>
+  <circle cx="75" cy="85" r="52" fill="#ef8f3a"/>
+  <circle cx="75" cy="85" r="40" fill="#9ecae1"/>
+  <circle cx="75" cy="85" r="30" fill="#f5d0b5"/>
+  <text x="75" y="89" text-anchor="middle" fill="#5d4037" data-i18n="body">cuerpo</text>
+
+  <path class="lead" d="M104 65L158 34"/>
+  <text class="b" x="160" y="30" fill="#2b7bb9" data-i18n="l1">1 · Interior</text>
+  <text class="s" x="160" y="45" data-i18n="l1d">lana o sintético (no algodón)</text>
+
+  <path class="lead" d="M124 85L158 84"/>
+  <text class="b" x="160" y="80" fill="#d9731f" data-i18n="l2">2 · Intermedia</text>
+  <text class="s" x="160" y="95" data-i18n="l2d">forro polar, lana o plumón</text>
+
+  <path class="lead" d="M130 110L158 134"/>
+  <text class="b" x="160" y="130" fill="#1f4e79" data-i18n="l3">3 · Exterior</text>
+  <text class="s" x="160" y="145" data-i18n="l3d">cortavientos o impermeable</text>
+</svg>

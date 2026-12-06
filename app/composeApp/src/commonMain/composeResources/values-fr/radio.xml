@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F42: radio de emergencia por país (Herramientas > Comunicar) -->
+<resources>
+    <string name="tool_radio">Radio d’urgence</string>
+    <string name="tool_radio_sub">Quelle station écouter, par pays</string>
+    <string name="radio_intro">Sans électricité, sans internet et sans réseau, la radio continue de fonctionner. Voici la station à chercher.</string>
+    <string name="radio_change">Changer de pays</string>
+    <string name="radio_pick">Choisissez votre pays</string>
+    <string name="radio_from_chosen">Choisi par vous</string>
+    <string name="radio_from_gps">D’après votre dernière position GPS</string>
+    <string name="radio_from_settings">Votre pays dans l’app</string>
+    <string name="radio_from_map">D’après ce que vous avez regardé en dernier sur la carte</string>
+    <string name="radio_no_country">Choisissez un pays pour voir sa radio d’urgence. Si le vôtre n’y est pas, cherchez la station publique ou n’importe quelle station locale d’informations.</string>
+    <string name="radio_auto">Détecter à nouveau</string>
+    <string name="radio_station">Station</string>
+    <string name="radio_role">En cas d’urgence</string>
+    <string name="radio_freqs">Où l’écouter</string>
+    <string name="radio_no_freqs">Aucune fréquence confirmée. Parcourez le cadran à la recherche de la station publique.</string>
+    <string name="radio_fm">FM</string>
+    <string name="radio_mw">AM / ondes moyennes</string>
+    <string name="radio_lw">Grandes ondes</string>
+    <string name="radio_sw">Ondes courtes</string>
+    <string name="radio_other">En plus</string>
+    <string name="radio_fm_hint">La bande habituelle. Portée d’environ 50 à 100 km. Le numéro change d’une zone à l’autre.</string>
+    <string name="radio_mw_hint">Porte plus loin que la FM, et bien plus loin la nuit. Beaucoup de pays l’arrêtent.</string>
+    <string name="radio_lw_hint">Couvre un pays entier ou plus. Il en reste très peu. Il faut une radio avec grandes ondes (LW).</string>
+    <string name="radio_sw_hint">Atteint d’autres pays et continents. Il faut une radio avec ondes courtes (SW). Mieux la nuit.</string>
+    <string name="radio_notes">Bon à savoir</string>
+    <string name="radio_unverified">Non vérifié</string>
+    <string name="radio_unverified_text">Certaines données de ce pays n’ont pas pu être confirmées auprès d’une source officielle (marquées « Non vérifié »). Vérifiez-les dès que possible et notez ce que vous entendez.</string>
+    <string name="radio_source">Source : %1$s</string>
+    <string name="radio_checked">Vérifié : %1$s</string>
+    <string name="radio_guide">Lire le guide : Écouter la radio en cas d’urgence</string>
+    <string name="radio_help_bands">FM, ondes moyennes, grandes ondes, ondes courtes ?</string>
+    <string name="radio_help_bands_1">FM : s’entend bien, stations de la région. La fréquence (par exemple 88,2 MHz) change d’une zone à l’autre.</string>
+    <string name="radio_help_bands_2">AM ou ondes moyennes (OM, kHz) : s’entend moins bien mais porte plus loin ; la nuit, à des centaines de km.</string>
+    <string name="radio_help_bands_3">Grandes ondes (GO) : un seul émetteur peut couvrir un pays entier. Presque toutes ont fermé.</string>
+    <string name="radio_help_bands_4">Ondes courtes (OC) : rebondissent dans le ciel et traversent les océans. Utile si tout le local tombe.</string>
+    <string name="radio_help_bands_5">DAB+ est la radio numérique (Europe). Dans certains pays, la station publique n’est que là, et une radio FM ne la capte pas.</string>
+    <string name="radio_help_radio">De quelle radio ai-je besoin ?</string>
+    <string name="radio_help_radio_1">Une radio à piles (piles AA ordinaires) avec FM et AM. Mieux si elle a aussi une manivelle ou un panneau solaire.</string>
+    <string name="radio_help_radio_2">Si votre pays affiche des grandes ondes ou des ondes courtes, il vous faut une radio avec ces bandes (LW, SW). En Europe, aussi DAB+.</string>
+    <string name="radio_help_radio_3">Pas de radio ? Celle de la voiture convient : démarrez le moteur de temps en temps, jamais dans un garage fermé.</string>
+    <string name="radio_help_when">Quand écouter</string>
+    <string name="radio_help_when_1">À l’heure pile (et à la demie) : ils donnent des bulletins. Ensuite, éteignez pour économiser les piles.</string>
+    <string name="radio_help_when_2">La nuit, les ondes moyennes et courtes portent bien plus loin : essayez des stations lointaines si les proches se taisent.</string>
+    <string name="radio_help_when_3">Notez l’heure et ce qui est dit. Fiez-vous à ce qui se répète dans plusieurs bulletins.</string>
+    <string name="radio_help_signal">Mieux entendre</string>
+    <string name="radio_help_signal_1">FM : tirez l’antenne à fond et placez-vous près d’une fenêtre ou en hauteur. Dans les caves et les voitures, on entend moins bien.</string>
+    <string name="radio_help_signal_2">AM : l’antenne est à l’intérieur. Tournez la radio lentement jusqu’à ce qu’on entende mieux. Éloignez-la des chargeurs et des lampes LED.</string>
+    <string name="radio_help_signal_3">Ondes courtes : un fil de plusieurs mètres accroché à l’antenne et tendu en hauteur aide beaucoup.</string>
+</resources>

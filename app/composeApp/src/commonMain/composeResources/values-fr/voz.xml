@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Poser une question à voix haute" (F21): microphone in Demandez à OffArk and Rechercher, and listening to the answer. -->
+<resources>
+    <string name="voz_mic">Poser la question à voix haute</string>
+    <string name="voz_mic_stop">Arrêter d’écouter</string>
+    <string name="voz_listening">Je vous écoute… parlez maintenant</string>
+    <string name="voz_listening_stopping">Un instant…</string>
+    <string name="voz_listening_note">Touchez Arrêter quand vous avez fini.</string>
+    <string name="voz_stop">Arrêter</string>
+    <string name="voz_cancel">Annuler</string>
+    <string name="voz_close">Fermer</string>
+    <string name="voz_try_again">Réessayer</string>
+    <string name="voz_explain_title">Utiliser le microphone</string>
+    <string name="voz_explain_text">Pour écouter votre question, OffArk doit utiliser le microphone. Android va maintenant vous demander l’autorisation.\n\nC’est le téléphone lui-même qui transforme votre voix en texte. OffArk n’enregistre pas, ne conserve pas et n’envoie pas ce que vous dites.</string>
+    <string name="voz_explain_ok">Continuer</string>
+    <string name="voz_explain_no">Pas maintenant</string>
+    <string name="voz_err_denied">Sans autorisation pour le microphone, OffArk ne peut pas vous écouter. Vous pouvez écrire la question, ou toucher à nouveau le microphone et choisir Autoriser.</string>
+    <string name="voz_err_blocked">Le microphone est bloqué pour OffArk. Pour poser la question à voix haute, activez-le dans Réglages → Autorisations → Microphone → Autoriser. En attendant, vous pouvez écrire.</string>
+    <string name="voz_err_no_recognizer">Ce téléphone n’a pas de dictée vocale. Vous pouvez écrire la question. Si vous voulez utiliser la voix, activez un service de dictée dans les réglages du téléphone.</string>
+    <string name="voz_err_no_pack">Ce téléphone n’a pas la voix en %1$s téléchargée pour l’utiliser sans internet. Vous pouvez écrire la question.</string>
+    <string name="voz_err_no_pack_how">Pour la télécharger (internet nécessaire une seule fois) : Réglages du téléphone → Système → Langues (ou "Langue et saisie") → Dictée vocale ou Reconnaissance vocale → Reconnaissance hors connexion → téléchargez %1$s. Ensuite, elle fonctionne sans internet.</string>
+    <string name="voz_err_not_heard">Je ne vous ai pas entendu. Approchez le téléphone et parlez après avoir touché le microphone.</string>
+    <string name="voz_err_not_understood">Je n’ai pas compris la question. Réessayez, plus lentement, ou écrivez-la.</string>
+    <string name="voz_err_busy">Le microphone est utilisé par autre chose. Attendez un instant et réessayez.</string>
+    <string name="voz_err_other">Impossible d’écouter. Réessayez ou écrivez la question.</string>
+    <string name="voz_open_voice_settings">Ouvrir les réglages vocaux</string>
+    <string name="voz_open_app_settings">Ouvrir les réglages d’OffArk</string>
+    <string name="voz_read_aloud">Écouter</string>
+    <string name="voz_read_stop">Arrêter</string>
+    <string name="voz_read_desc">Lire à voix haute : %1$s</string>
+</resources>

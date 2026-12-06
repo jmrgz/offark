@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/codigo (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_codigo">Code secret</string>
+    <string name="game_codigo_sub">Devine la combinaison de couleurs</string>
+    <string name="game_codigo_help">Il faut trouver un code de 4 couleurs, choisies parmi 6 (on peut les répéter), en 10 essais au plus. Touche des couleurs pour remplir les 4 cases (touche une case pour la vider), puis « Essayer ». Après chaque essai, tu as des indices : ● (noir) pour chaque couleur juste et bien placée, ○ (blanc) pour chaque couleur présente dans le code mais ailleurs. On ne dit pas lesquelles. À 1 joueur, le téléphone invente le code. À 2, chacun crée d’abord un code pour l’autre (sans qu’il le voie), puis vous jouez à tour de rôle pour casser le vôtre : celui qui y arrive en moins d’essais gagne ; à nombre égal d’essais, ou si personne n’y arrive, match nul. Contre la machine, elle crée votre code et vous commencez à deviner tout de suite ; pendant ce temps, elle casse un code tiré au sort pour elle.</string>
+    <string name="game_codigo_make">Crée un code secret pour %1$s</string>
+    <string name="game_codigo_save">Enregistrer le code</string>
+    <string name="game_codigo_wait">On attend que l’autre joueur crée son code…</string>
+    <string name="game_codigo_secret">Le code était</string>
+    <string name="game_codigo_legend">● bonne couleur, bien placée   ○ bonne couleur, mal placée</string>
+    <string name="game_codigo_yours">Tes essais</string>
+    <string name="game_codigo_try">Essayer</string>
+    <string name="game_codigo_your_code">Ton code pour l’adversaire</string>
+    <string name="game_codigo_clear">Effacer</string>
+</resources>

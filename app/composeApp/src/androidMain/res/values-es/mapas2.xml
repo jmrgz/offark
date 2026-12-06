@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mapas M2 "Grabar mi ruta": solo la notificación del servicio (los textos de pantalla están en composeResources). -->
+<resources>
+    <string name="track_notif_channel">Grabación de ruta</string>
+    <string name="track_notif_title">Grabando tu ruta</string>
+    <string name="track_notif_paused">Grabación de ruta en pausa</string>
+    <string name="track_notif_points">%1$d puntos</string>
+    <string name="track_notif_pause">Pausar</string>
+    <string name="track_notif_resume">Seguir</string>
+</resources>

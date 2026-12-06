@@ -1,0 +1,10 @@
+# Textos del esquema dado-plantilla.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+es:
+  note: "Opuestas suman 7 · gris = pestaña"
+en:
+  note: "Opposite faces add up to 7 · grey = glue tab"
+fr:
+  note: "Faces opposées : total 7 · gris = languette"
+pt:
+  note: "Faces opostas somam 7 · cinza = aba"

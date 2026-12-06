@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 190" font-family="sans-serif" font-size="12">
+  <!-- Izquierda: pespunte visto desde el derecho. Derecha: botón con pie, de perfil. Textos traducibles con data-i18n (pespunte-boton.i18n.yaml) -->
+  <style>
+    .b{font-weight:bold}
+    .s{fill:#444;font-size:11px}
+    .c{text-anchor:middle}
+    .st{stroke:#c62828;stroke-width:3;stroke-linecap:round}
+  </style>
+  <defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4e79"/></marker></defs>
+  <!-- PESPUNTE -->
+  <text class="b" x="10" y="20" data-i18n="bs">Pespunte</text>
+  <rect x="10" y="40" width="175" height="70" fill="#e3f2fd" stroke="#90caf9"/>
+  <path class="st" d="M25 75 H55 M55 75 H85 M85 75 H115"/>
+  <circle cx="25" cy="75" r="1.5" fill="#fff"/><circle cx="55" cy="75" r="1.5" fill="#fff"/><circle cx="85" cy="75" r="1.5" fill="#fff"/><circle cx="115" cy="75" r="1.5" fill="#fff"/>
+  <path d="M145 75 v-1" stroke="#c62828" stroke-width="3"/>
+  <circle cx="145" cy="75" r="4" fill="none" stroke="#1f4e79" stroke-width="2"/>
+  <text class="b c" x="145" y="62" fill="#1f4e79">1</text>
+  <path d="M140 92 Q128 104 118 84" stroke="#1f4e79" stroke-width="2" fill="none" marker-end="url(#m)"/>
+  <text class="b c" x="118" y="102" fill="#1f4e79">2</text>
+  <text class="s" x="10" y="130" data-i18n="bs1">1 · saca la aguja delante</text>
+  <text class="s" x="10" y="145" data-i18n="bs2">2 · entra al final de la anterior</text>
+  <text class="s" x="10" y="160" data-i18n="bs3">3 · sale otra vez 2–3 mm delante</text>
+  <text class="s" x="10" y="178" data-i18n="bs4">línea seguida, como de máquina</text>
+  <!-- BOTÓN CON PIE -->
+  <text class="b" x="230" y="20" data-i18n="btn">Botón con pie</text>
+  <rect x="200" y="120" width="175" height="14" fill="#e3f2fd" stroke="#90caf9"/>
+  <rect x="255" y="70" width="80" height="10" rx="3" fill="#8d6e63"/>
+  <path d="M283 80 V120 M307 80 V120" stroke="#c62828" stroke-width="2"/>
+  <path d="M280 90 h30 M280 98 h30 M280 106 h30" stroke="#c62828" stroke-width="2"/>
+  <path d="M262 100 L279 98" stroke="#666" stroke-width="1"/>
+  <text class="s" x="258" y="90" text-anchor="end" data-i18n="shank">pie:</text>
+  <text class="s" x="258" y="104" text-anchor="end" data-i18n="shank1">hilo</text>
+  <text class="s" x="258" y="118" text-anchor="end" data-i18n="shank2">enrollado</text>
+  <text class="s" x="230" y="155" data-i18n="btn1">deja hueco para el grosor</text>
+  <text class="s" x="230" y="170" data-i18n="btn2">del ojal (alfiler debajo</text>
+  <text class="s" x="230" y="185" data-i18n="btn3">al coser, luego quítalo)</text>
+  <text class="s" x="295" y="62" text-anchor="middle" data-i18n="fabric0">botón</text>
+</svg>

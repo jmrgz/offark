@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/picas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_picas">Pique</string>
+    <string name="game_picas_sub">En équipes : annoncez vos plis, pique est atout</string>
+    <string name="game_picas_help">4 joueurs en deux équipes, partenaires face à face. Jeu français : 13 cartes chacun. D’abord chacun annonce combien de plis il pense faire ; les annonces de l’équipe s’additionnent et forment son contrat. Annoncer « Nul » (0), c’est promettre de ne faire aucun pli. Puis le joueur après le donneur entame. Il faut fournir à la couleur demandée si on peut ; sinon on joue n’importe quelle carte. Pique est toujours atout : le plus fort pique remporte le pli, sinon la plus forte carte de la couleur demandée (l’as est la plus forte). On ne peut pas entamer à pique tant qu’aucun pique n’a été joué, sauf si on n’a que des piques. Points par équipe : réussir le contrat rapporte 10 points par pli annoncé plus 1 par pli en trop (un « sac ») ; tous les 10 sacs coûtent 100 points. Chuter coûte 10 par pli annoncé. Un Nul réussi vaut +100, un Nul raté −100. La partie s’arrête quand une équipe atteint 300 points ou après 10 donnes : le plus haut score gagne.</string>
+    <string name="game_picas_nil">Nul</string>
+    <string name="game_picas_hand">Donne %1$d sur %2$d au plus · partie en %3$d</string>
+    <string name="game_picas_partner">Votre partenaire : %1$s</string>
+    <string name="game_picas_bidding">Annonces : chacun dit combien de plis il pense faire</string>
+    <string name="game_picas_last">Dernier pli : %1$s</string>
+    <string name="game_picas_lead">Rien sur la table</string>
+    <string name="game_picas_broken">On peut entamer à pique</string>
+    <string name="game_picas_bid_q">Combien de plis ferez-vous ?</string>
+    <string name="game_picas_tap">Touchez une carte pour la jouer</string>
+    <string name="game_picas_team">%1$s et %2$s : %3$d points</string>
+    <string name="game_picas_team_yours">Votre équipe</string>
+    <string name="game_picas_bags">Sacs (plis en trop) : %1$d — tous les 10 coûtent 100</string>
+    <string name="game_picas_seat">%1$s — annonce : %2$s · plis faits : %3$d</string>
+    <string name="game_picas_seat_nobid">%1$s — pas encore d’annonce</string>
+    <string name="game_picas_team_last">Dernière donne : %1$s points</string>
+    <string name="game_picas_last_you">Le dernier pli est pour vous</string>
+</resources>

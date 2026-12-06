@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Perguntar falando" (F21): microphone in Pergunte ao OffArk and Buscar, and listening to the answer. -->
+<resources>
+    <string name="voz_mic">Perguntar falando</string>
+    <string name="voz_mic_stop">Parar de ouvir</string>
+    <string name="voz_listening">Estou ouvindo… fale agora</string>
+    <string name="voz_listening_stopping">Um momento…</string>
+    <string name="voz_listening_note">Toque em Parar quando terminar.</string>
+    <string name="voz_stop">Parar</string>
+    <string name="voz_cancel">Cancelar</string>
+    <string name="voz_close">Fechar</string>
+    <string name="voz_try_again">Tentar de novo</string>
+    <string name="voz_explain_title">Usar o microfone</string>
+    <string name="voz_explain_text">Para ouvir sua pergunta, o OffArk precisa usar o microfone. Agora o Android vai pedir permissão.\n\nÉ o próprio celular que transforma sua voz em texto. O OffArk não grava, não guarda e não envia o que você diz.</string>
+    <string name="voz_explain_ok">Continuar</string>
+    <string name="voz_explain_no">Agora não</string>
+    <string name="voz_err_denied">Sem permissão para o microfone, o OffArk não consegue ouvir você. Você pode escrever a pergunta, ou tocar no microfone de novo e escolher Permitir.</string>
+    <string name="voz_err_blocked">O microfone está bloqueado para o OffArk. Para perguntar falando, ative-o em Ajustes → Permissões → Microfone → Permitir. Enquanto isso, você pode escrever.</string>
+    <string name="voz_err_no_recognizer">Este celular não tem ditado por voz. Você pode escrever a pergunta. Se quiser usar a voz, ative um serviço de ditado nos ajustes do celular.</string>
+    <string name="voz_err_no_pack">Este celular não tem a voz em %1$s baixada para usar sem internet. Você pode escrever a pergunta.</string>
+    <string name="voz_err_no_pack_how">Para baixá-la (precisa de internet uma única vez): Ajustes do celular → Sistema → Idiomas (ou "Idioma e entrada") → Ditado por voz ou Reconhecimento de fala → Reconhecimento offline → baixe %1$s. Depois funciona sem internet.</string>
+    <string name="voz_err_not_heard">Não ouvi você. Aproxime o celular e fale depois de tocar no microfone.</string>
+    <string name="voz_err_not_understood">Não entendi a pergunta. Tente de novo, mais devagar, ou escreva-a.</string>
+    <string name="voz_err_busy">O microfone está sendo usado por outra coisa. Espere um momento e tente de novo.</string>
+    <string name="voz_err_other">Não foi possível ouvir. Tente de novo ou escreva a pergunta.</string>
+    <string name="voz_open_voice_settings">Abrir ajustes de voz</string>
+    <string name="voz_open_app_settings">Abrir ajustes do OffArk</string>
+    <string name="voz_read_aloud">Ouvir</string>
+    <string name="voz_read_stop">Parar</string>
+    <string name="voz_read_desc">Ler em voz alta: %1$s</string>
+</resources>

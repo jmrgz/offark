@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/cajas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cajas">Pontinhos</string>
+    <string name="game_cajas_sub">Feche quadrados e fique com eles</string>
+    <string name="game_cajas_help">Há uma grade de pontos (5×5 quadrados). Por turnos, cada jogador traça uma linha entre dois pontos vizinhos, na horizontal ou na vertical: toque perto do espaço entre os dois pontos. Se sua linha fechar o quarto lado de um quadrado, ele é seu (fica com sua cor) e você joga de novo. Se não, passa a vez. Cuidado ao traçar o terceiro lado de um quadrado: você o entrega ao próximo jogador. Quando não restarem linhas, ganha quem tiver mais quadrados.</string>
+    <string name="game_cajas_tip">Toque entre dois pontos para traçar uma linha. A última linha aparece destacada.</string>
+</resources>

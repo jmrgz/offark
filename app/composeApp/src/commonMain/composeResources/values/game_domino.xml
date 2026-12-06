@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dominó (games/domino, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_domino">Dominoes</string>
+    <string name="game_domino_sub">Match the ends, empty your hand</string>
+    <string name="game_domino_help">Double-six dominoes: 28 tiles. Each player takes 7. With 2 or 3 players the rest stay face down to draw from; with 4 you play in pairs (partner opposite) and nobody draws. In the first hand the player with the double six (or the highest double) opens with it; after that the winner of the last hand opens with any tile. In turn, play a tile that matches one of the two ends of the line. If you can’t, draw until you can (2 or 3 players) or pass. A hand ends when someone plays all their tiles (domino) or nobody can play (blocked): then the lowest pip count wins (in pairs, the pair with fewer). The winner scores the pips left in the others’ hands. First to 100 wins. Tap a glowing tile to play it; if it fits both ends, choose one.</string>
+    <string name="game_domino_round">Hand %1$d · to %2$d points</string>
+    <string name="game_domino_partner">Your partner: %1$s</string>
+    <string name="game_domino_last_win">Last hand: %1$s went out and scored %2$d</string>
+    <string name="game_domino_last_blocked">Last hand blocked: %1$s had the fewest pips and scored %2$d</string>
+    <string name="game_domino_last_tie">Last hand blocked with a tie: nobody scores</string>
+    <string name="game_domino_count">%1$s: %2$d tiles</string>
+    <string name="game_domino_boneyard">To draw: %1$d</string>
+    <string name="game_domino_ends">Ends: %1$d and %2$d</string>
+    <string name="game_domino_empty">The table is empty</string>
+    <string name="game_domino_opening">You open: play the %1$d-%2$d</string>
+    <string name="game_domino_tap">Tap a glowing tile to play it</string>
+    <string name="game_domino_must_draw">No tile fits: draw one</string>
+    <string name="game_domino_must_pass">No tile fits: pass</string>
+    <string name="game_domino_which">Which end?</string>
+    <string name="game_domino_end">On the %1$d</string>
+    <string name="game_domino_draw">Draw</string>
+    <string name="game_domino_pass">Pass</string>
+    <string name="game_domino_did_play">%1$s: %2$d|%3$d</string>
+    <string name="game_domino_did_draw_play">%1$s: %2$d from the boneyard · %3$d|%4$d</string>
+    <string name="game_domino_did_draw">%1$s: %2$d from the boneyard</string>
+    <string name="game_domino_did_draw_pass">%1$s: %2$d from the boneyard · pass</string>
+    <string name="game_domino_did_pass">%1$s: pass</string>
+    <string name="game_domino_last_win_you">Last hand: you went out and scored %1$d</string>
+    <string name="game_domino_last_blocked_you">Last hand blocked: you had the fewest pips and scored %1$d</string>
+</resources>

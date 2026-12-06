@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_siete">Seven and a half</string>
+    <string name="game_siete_sub">Get close to 7½ without going over</string>
+    <string name="game_siete_help">Each card is worth its number; jack, knight and king are worth a half. Get as close to 7½ as you can without going over. The bank goes round: everyone is the bank for the same number of hands. Each hand, everyone gets one card face down. In turn, each player bets 1 to 3 chips and asks for cards (face up) until standing; going over 7½ loses the bet. Then the bank plays: if it goes over, it pays everyone still in; if not, it pays whoever has more and collects from the rest (the bank wins ties). A 7½ with two cards is paid double. Everyone starts with 20 chips; most chips at the end wins.</string>
+    <string name="game_siete_hand">Hand %1$d of %2$d</string>
+    <string name="game_siete_bank">Bank</string>
+    <string name="game_siete_bet_n">Bet %1$d</string>
+    <string name="game_siete_bust">Went over 7½</string>
+    <string name="game_siete_stood">Stands</string>
+    <string name="game_siete_bet_q">How many chips do you bet?</string>
+    <string name="game_siete_you_have">You have %1$s</string>
+    <string name="game_siete_hit">Another card</string>
+    <string name="game_siete_stand">Stand</string>
+    <string name="game_siete_last">Last hand</string>
+    <string name="game_siete_bank_is">The bank: %1$s</string>
+    <string name="game_siete_bank_you">You are the bank</string>
+    <string name="game_siete_bank_role">plays last, against everyone</string>
+    <string name="game_siete_bet_is">Bet: %1$d</string>
+    <string name="game_siete_no_bet">No bet yet</string>
+    <string name="game_siete_points">Points: %1$s</string>
+    <string name="game_siete_points_hidden">Showing %1$s + 1 face down</string>
+    <string name="game_siete_hidden_only">1 card face down</string>
+    <string name="game_siete_bust_you">You went over 7½</string>
+    <string name="game_siete_stood_you">You stand</string>
+    <string name="game_siete_playing">Playing now</string>
+    <string name="game_siete_playing_you">Your turn</string>
+    <string name="game_siete_waiting">Waiting</string>
+    <string name="game_siete_delta">Chips: %1$s</string>
+</resources>

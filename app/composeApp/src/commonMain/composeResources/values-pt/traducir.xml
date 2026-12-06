@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Herramientas > Traducir (F22, docs/DISENO_TRADUCCION.md) -->
+<resources>
+    <string name="tool_translate">Traduzir</string>
+    <string name="tool_translate_sub">Qualquer texto, sem internet</string>
+    <string name="tr_from">De</string>
+    <string name="tr_to">Para</string>
+    <string name="tr_swap">Trocar os idiomas</string>
+    <string name="tr_input_label">Texto que você quer traduzir</string>
+    <string name="tr_input_hint">Escreva ou cole aqui</string>
+    <string name="tr_translate">Traduzir</string>
+    <string name="tr_working">Traduzindo…</string>
+    <string name="tr_clear">Apagar</string>
+    <string name="tr_copy">Copiar</string>
+    <string name="tr_copied">Copiado</string>
+    <string name="tr_speak">Ler em voz alta</string>
+    <string name="tr_stop">Parar</string>
+    <string name="tr_show">Mostrar à outra pessoa</string>
+    <string name="tr_rotate">Girar para a outra pessoa</string>
+    <string name="tr_close">Fechar</string>
+    <string name="tr_via_english">Traduzido passando pelo inglês (dois passos): pode perder um pouco do sentido.</string>
+    <string name="tr_too_long">Só os primeiros %1$d caracteres são traduzidos.</string>
+    <string name="tr_warning">Tradução automática: pode errar. Para saúde e emergências, use as Frases de emergência, que são revisadas.</string>
+    <string name="tr_to_phrases">Abrir Frases de emergência</string>
+    <string name="tr_none_title">Ainda não há idiomas neste celular</string>
+    <string name="tr_none_text">O tradutor precisa de um pacote de idioma (cerca de 45 MB cada). Adicione-o nos Pacotes e depois instale-o aqui.</string>
+    <string name="tr_not_installed">%1$s → %2$s não está neste celular. Adicione-o nos Pacotes.</string>
+    <string name="tr_open_kit">Adicione-o nos Pacotes</string>
+    <string name="tr_kit_title">Pacotes de idioma nos Pacotes</string>
+    <string name="tr_kit_text">Instale-os no celular para que funcionem sem o pen drive.</string>
+    <string name="tr_install">Instalar no celular (%1$s)</string>
+    <string name="tr_installing">Instalando… %1$s</string>
+    <string name="tr_installed_title">Neste celular</string>
+    <string name="tr_remove">Remover do celular</string>
+    <string name="tr_remove_confirm">Remover %1$s do celular? Você pode instalá-lo de novo pelos Pacotes.</string>
+    <string name="tr_cancel">Cancelar</string>
+    <string name="tr_no_space">Não há espaço no celular: são necessários %1$s.</string>
+    <string name="tr_copy_failed">Não foi possível copiar dos Pacotes. Confira o pen drive e tente de novo.</string>
+    <string name="tr_unsupported">Este celular não pode usar o tradutor (precisa de Android 9 ou mais novo em um celular ARM de 64 bits, como quase todos os fabricados desde 2018). As Frases de emergência e os Pictogramas funcionam em todos.</string>
+    <string name="tr_web_note">O tradutor só funciona no celular.</string>
+    <string name="tr_failed">A tradução falhou.</string>
+    <string name="tr_time">%1$s s</string>
+    <string name="tr_pair">%1$s ↔ %2$s</string>
+    <string name="phr_to_translate">Traduzir um texto seu</string>
+</resources>

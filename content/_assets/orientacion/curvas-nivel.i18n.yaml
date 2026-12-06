@@ -1,0 +1,27 @@
+# Textos del esquema curvas-nivel.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+# Las cifras 0–40 son alturas de ejemplo en metros y no se traducen.
+es:
+  profile: "Perfil (de lado)"
+  map: "Mapa (desde arriba)"
+  top: "cima"
+  steep: "Juntas = empinado"
+  gentle: "Separadas = suave"
+en:
+  profile: "Profile (side view)"
+  map: "Map (from above)"
+  top: "summit"
+  steep: "Close together = steep"
+  gentle: "Far apart = gentle"
+fr:
+  profile: "Profil (de côté)"
+  map: "Carte (vue du dessus)"
+  top: "sommet"
+  steep: "Serrées = raide"
+  gentle: "Espacées = doux"
+pt:
+  profile: "Perfil (de lado)"
+  map: "Mapa (visto de cima)"
+  top: "topo"
+  steep: "Juntas = íngreme"
+  gentle: "Afastadas = suave"

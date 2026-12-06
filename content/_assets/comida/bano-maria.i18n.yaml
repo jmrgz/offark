@@ -1,0 +1,38 @@
+# Textos del esquema bano-maria.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+es:
+  water: "Agua ≥ 2,5 cm"
+  water2: "por encima de las tapas"
+  head: "Espacio libre"
+  head2: "el que diga la receta"
+  rack: "Rejilla"
+  rack2: "el tarro no toca el fondo"
+  boil: "Hervor fuerte"
+  boil2: "el tiempo cuenta desde ahí"
+en:
+  water: "Water ≥ 2.5 cm"
+  water2: "above the lids"
+  head: "Headspace"
+  head2: "as the recipe says"
+  rack: "Rack"
+  rack2: "jars off the bottom"
+  boil: "Full rolling boil"
+  boil2: "start timing from there"
+fr:
+  water: "Eau ≥ 2,5 cm"
+  water2: "au-dessus des couvercles"
+  head: "Espace libre"
+  head2: "selon la recette"
+  rack: "Grille"
+  rack2: "le bocal ne touche pas le fond"
+  boil: "Forte ébullition"
+  boil2: "le temps compte à partir de là"
+pt:
+  water: "Água ≥ 2,5 cm"
+  water2: "acima das tampas"
+  head: "Espaço livre"
+  head2: "o que a receita indicar"
+  rack: "Grade"
+  rack2: "o pote não toca o fundo"
+  boil: "Fervura forte"
+  boil2: "o tempo conta a partir daí"

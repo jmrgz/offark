@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  OffArk is offline by design. The ONE exception (decision of 18 nov 2026, docs/ARQUITECTURA.md):
+  "Preparar Mi kit" (org.offark.app.kit) downloads the kit's content when the user asks for it.
+  INTERNET + ACCESS_NETWORK_STATE (install-time, no dialog) are used only by org.offark.app.kit.KitHttp
+  (checked by KitNetworkIsolationTest); MapLibre keeps its HTTP module replaced by one that never
+  connects. FOREGROUND_SERVICE + FOREGROUND_SERVICE_DATA_SYNC + WAKE_LOCK (install-time): the download
+  service (KitService) while a kit is being prepared. POST_NOTIFICATIONS: runtime on Android 13+,
+  asked by the kit screen before starting (KitEngine.notificationPermissionNeeded()); only for the
+  progress notification. No analytics, ads or background connections.
+  VIBRATE: install-time ("normal") permission, no dialog; CPR metronome and timer alarms.
+  ACCESS_FINE/COARSE_LOCATION: runtime; requested ONLY when the user opens Tools > GPS (or taps My position on the map)
+  (GPS_PROVIDER, no Play Services; Android 12+ requires COARSE to be declared with FINE).
+  The flashlight uses CameraManager.setTorchMode, which needs no CAMERA permission.
+  USB drive (phase 2, docs/DISENO_PENDRIVE.md): NO storage permission. The user picks the OffArk
+  folder with the system picker (SAF) and the app keeps a persistable read grant. No
+  REQUEST_INSTALL_PACKAGES: APKs on the drive are installed by the user from the Files app.
+  <queries> only makes the listed apps visible (Android 11+ package visibility); it is not a permission.
+  The FileProvider shares copies made in files/drive/ with Kiwix/OsmAnd (read-only grants).
+  Text-to-speech (Escuchar, Frases): NO permission. The <queries> TTS_SERVICE intent only lets the app
+  bind the installed TTS engine (Android 11+ package visibility); only on-device voices are used.
+  Ficha médica: a static launcher shortcut (res/xml/shortcuts.xml) opens MedicalCardActivity; it is
+  shown over the lock screen only if the user enables it in Settings (setShowWhenLocked, default off).
+  Messages (F6-F7): NO new permission. QR codes are read from a photo taken by the system camera app
+  (ACTION_IMAGE_CAPTURE + EXTRA_OUTPUT to cache/qr/ through the FileProvider; works only because CAMERA
+  is NOT declared) or picked with the photo picker; lxm:// and lxma:// links open MainActivity.
+  Map (F1): MapLibre Native's library manifest asks for INTERNET, ACCESS_NETWORK_STATE and
+  ACCESS_WIFI_STATE (plus location, which we already declare). ACCESS_WIFI_STATE is REMOVED below; the
+  other two are now declared for the kit engine only: tiles, style, glyphs and sprites are local files,
+  and the app replaces MapLibre's HTTP module with one that never connects.
+  Map M2 "Grabar mi ruta": FOREGROUND_SERVICE_LOCATION (install-time) for TrackService, a foreground
+  service of type "location" that exists only while the user records a track, started from the map
+  screen with an ongoing notification. It uses the same "while in use" location permission as the
+  map: NO ACCESS_BACKGROUND_LOCATION. My points and routes are encrypted like Mi plan; GPX files are
+  read/written only through the system pickers (SAF), no storage permission.
+  "Compartir OffArk" (F36): the APK goes through the share sheet (FileProvider, cache/share/) or the system
+  "save as" picker: no permission. The local Wi-Fi download page (org.offark.app.kit.share) only LISTENS on
+  the local network with the INTERNET permission above (never connects out; KitNetworkIsolationTest), and
+  only while that screen is open. "Crear una red wifi" uses WifiManager.startLocalOnlyHotspot:
+  CHANGE_WIFI_STATE (install-time) + NEARBY_WIFI_DEVICES (runtime, Android 13+, neverForLocation) or the
+  location permission already declared (Android 8-12), asked only when the user taps that button.
+  "Recibir de otro móvil" (F36): ReceiveService (org.offark.app.kit.receive), a dataSync foreground service
+  with the same install-time permissions as KitService (FOREGROUND_SERVICE_DATA_SYNC, WAKE_LOCK; the Wi-Fi
+  lock needs only WAKE_LOCK) that exists only while files are being received, so it keeps going with the
+  screen off; POST_NOTIFICATIONS asked before the first download (it works the same if denied).
+  Library text search (F44 phase C): ZimTextService is a dataSync foreground service with the same install-time
+  permissions as KitService (FOREGROUND_SERVICE_DATA_SYNC, WAKE_LOCK), only while an index build the user asked
+  for runs (POST_NOTIFICATIONS asked in its consent dialog, like Mi kit). "Continues by itself": RECEIVE_BOOT_COMPLETED (declared below for the mesh) lets ZimTextBootReceiver
+  continue a half-done build after a reboot/update, and keeps the persisted JobScheduler job ZimTextJobService
+  (BIND_JOB_SERVICE: only the system can bind it; constraint "charging" or "battery not low") that continues it
+  while the app is closed (Android 12+ forbids starting the service from the background; Android 15 forbids dataSync
+  from BOOT_COMPLETED and caps it at 6 h a day). The receiver also listens to MEDIA_MOUNTED (no permission) to
+  notice the USB drive coming back. Nothing runs unless the user started a build; Pausar forgets it.
+  "Proteger mis datos" (F38): USE_BIOMETRIC (install-time, no dialog) for the optional fingerprint/face
+  unlock with the framework BiometricPrompt (Android 11+); no new library.
+  Mesh (F8, docs/DISENO_MESH.md, app/README.md "Mesh"): Bluetooth LE between OffArk phones, no network.
+  Runtime, asked ONLY when the user switches the mesh on (Messages > Activar la red mesh):
+  BLUETOOTH_SCAN (neverForLocation: we never derive location from scans), BLUETOOTH_ADVERTISE,
+  BLUETOOTH_CONNECT = the "Nearby devices" dialog on Android 12+; on Android 8-11 the old install-time
+  BLUETOOTH/BLUETOOTH_ADMIN plus ACCESS_FINE_LOCATION (already declared, needed there to scan).
+  POST_NOTIFICATIONS (same dialog flow) for "OffArk mesh activa" and new-message notices.
+  Install-time: FOREGROUND_SERVICE_CONNECTED_DEVICE (MeshService, type connectedDevice, only while the
+  mesh is on), RECEIVE_BOOT_COMPLETED (MeshBootReceiver restarts it after a reboot/update only if the
+  user had it on; also ZimTextBootReceiver and the persisted ZimTextJobService job, F44 above), REQUEST_IGNORE_BATTERY_OPTIMIZATIONS (the battery guide offers the system dialog;
+  allowed for APK/F-Droid, to be reviewed before Google Play).
+  Tools pack (F30, F31d, F31f, F31h): barometer, light sensor and accelerometer need NO permission.
+  ACTIVITY_RECOGNITION: runtime on Android 10+; requested ONLY when the user taps "Usar el sensor de
+  pasos" in Tools > Podometro (the manual step counter works without it). The loud alarm raises the
+  alarm volume with AudioManager (no permission). There is no sound meter.
+  "Preguntar hablando" (F21): RECORD_AUDIO, runtime; requested ONLY the first time the user taps the microphone
+  in Pregunta a OffArk or Buscar, after a note explaining why (typing keeps working if denied). The phone's own
+  speech recognizer (android.speech.SpeechRecognizer, a system service) listens; OffArk asks it to work offline
+  (on-device recognizer on Android 13+, EXTRA_PREFER_OFFLINE otherwise) and only reads back the text: it never
+  records, stores or sends audio. The <queries> RecognitionService intent only makes that service visible
+  (Android 11+ package visibility). Reading answers aloud uses the TTS engine above (no permission).
+  Check with: aapt dump permissions <apk>.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- "Preparar Mi kit" only (org.offark.app.kit) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Reticulum over Wi-Fi (org.offark.app.rns, 21 nov 2026): receive the link-local multicast that
+         Sideband / MeshChat use to find each other. Install-time, no dialog; only while the mesh runs. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" tools:node="remove" />
+    <uses-feature android:name="android.hardware.wifi" tools:node="remove" />
+    <!-- "Compartir OffArk" (F36): local-only hotspot for the Wi-Fi download page, only when the user starts it -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" />
+    <!-- "Proteger mis datos" (F38): optional fingerprint/face unlock -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Map M2: recording my track (TrackService), only while recording, with a notification -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <!-- Mesh (MeshService, BleTransport): see the comment above -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" tools:targetApi="s" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <!-- Tools > Podometro: step counter sensor, asked only when the user turns it on -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <!-- F21 "Preguntar hablando": microphone for the system speech recognizer, asked only on the first tap of the mic -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.barometer" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.light" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+    <!-- None of the hardware is required: tools that need it say so when it is missing. -->
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+
+    <queries>
+        <!-- Kiwix: only to tell if a Kiwix APK listed on an older drive is installed (UsbScreen). The library
+             reader never opens Kiwix: ZIM files and their PDFs are read inside OffArk. -->
+        <package android:name="org.kiwix.kiwixmobile.standalone" />
+        <package android:name="org.kiwix.kiwixmobile" />
+        <package android:name="net.osmand.plus" />
+        <package android:name="net.osmand" />
+        <package android:name="app.organicmaps" />
+        <package android:name="org.briarproject.briar.android" />
+        <package android:name="com.google.android.documentsui" />
+        <package android:name="com.android.documentsui" />
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.OffArk">
+        <activity
+            android:name=".MainActivity"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|locale|layoutDirection|uiMode"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+            <!-- Messages: LXMF paper messages (lxm://), parts of long ones (lxmpart://, F6b) and contacts (lxma://), e.g. from the camera's QR reader -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="lxm" />
+                <data android:scheme="lxma" />
+                <data android:scheme="lxmpart" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".MedicalCardActivity"
+            android:label="@string/shortcut_ficha_short"
+            android:taskAffinity="org.offark.app.ficha"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|locale|layoutDirection|uiMode"
+            android:exported="false" />
+        <!-- "Preparar Mi kit": runs only while the user prepares a kit (org.offark.app.kit.KitService) -->
+        <service
+            android:name=".kit.KitService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <!-- "Recibir de otro móvil" (F36): runs only while files are being received (org.offark.app.kit.receive.ReceiveService) -->
+        <service
+            android:name=".kit.receive.ReceiveService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <!-- Full-text search in the libraries (F44 phase C): runs only while a library index the user asked for is built (org.offark.app.zim.ZimTextService) -->
+        <service
+            android:name=".zim.ZimTextService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <!-- F44: continues a half-done library index build while the app is closed (system job, see the comment above) -->
+        <service
+            android:name=".zim.ZimTextJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver
+            android:name=".zim.ZimTextBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_MOUNTED" />
+                <data android:scheme="file" />
+            </intent-filter>
+        </receiver>
+        <!-- "Grabar mi ruta" (maps M2): runs only while a track is being recorded (org.offark.app.maps.mine.TrackService) -->
+        <service
+            android:name=".maps.mine.TrackService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+        <!-- Mesh: runs only while the user has the mesh switched on (org.offark.app.mesh.MeshService) -->
+        <service
+            android:name=".mesh.MeshService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+        <receiver
+            android:name=".mesh.MeshBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

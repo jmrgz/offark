@@ -1,0 +1,30 @@
+# Textos del esquema terremoto-agachate.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+es:
+  drop: "1 Agáchate"
+  drop_s: "a cuatro patas"
+  cover: "2 Cúbrete"
+  cover_s: "cabeza y cuello"
+  hold: "3 Agárrate"
+  hold_s: "hasta que pare"
+en:
+  drop: "1 Drop"
+  drop_s: "hands and knees"
+  cover: "2 Cover"
+  cover_s: "head and neck"
+  hold: "3 Hold on"
+  hold_s: "until it stops"
+fr:
+  drop: "1 Baissez-vous"
+  drop_s: "à quatre pattes"
+  cover: "2 Protégez-vous"
+  cover_s: "tête et nuque"
+  hold: "3 Tenez-vous"
+  hold_s: "jusqu'à l'arrêt"
+pt:
+  drop: "1 Abaixe-se"
+  drop_s: "de quatro"
+  cover: "2 Proteja-se"
+  cover_s: "cabeça e pescoço"
+  hold: "3 Segure-se"
+  hold_s: "até parar"

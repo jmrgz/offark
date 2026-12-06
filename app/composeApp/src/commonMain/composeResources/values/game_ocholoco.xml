@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/ocholoco (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_ocholoco">Crazy Eights</string>
+    <string name="game_ocholoco_sub">Match suit or rank; eights are wild</string>
+    <string name="game_ocholoco_help">2 to 5 players, French deck. 7 cards each with 2 players, 5 each with more; one card is turned up to start the pile. In turn, play a card of the same suit or the same rank as the top of the pile. An 8 can be played on anything and whoever plays it chooses the suit the next player must follow. If you cannot play, draw one card at a time until you can (when the stock runs out, the pile under the top card is shuffled to make a new one). If nothing is left to draw, pass. The first to get rid of all their cards wins. If everyone passes in a row, the game stops and whoever has the fewest cards wins. Tap a card to play it; with an 8, then tap the suit.</string>
+    <string name="game_ocholoco_played_eight">%1$s played an 8: now %2$s</string>
+    <string name="game_ocholoco_played">%1$s played the %2$s</string>
+    <string name="game_ocholoco_drew">%1$s drew</string>
+    <string name="game_ocholoco_passed">%1$s passed</string>
+    <string name="game_ocholoco_cards">%1$s: %2$d cards</string>
+    <string name="game_ocholoco_choose_suit">Choose the suit</string>
+    <string name="game_ocholoco_tap">Tap a card to play it</string>
+    <string name="game_ocholoco_draw">Nothing fits: draw a card</string>
+    <string name="game_ocholoco_pass">Nothing to draw: pass</string>
+    <string name="game_ocholoco_played_eight_you">You played an 8: now %1$s</string>
+    <string name="game_ocholoco_played_you">You played the %1$s</string>
+    <string name="game_ocholoco_drew_you">You drew</string>
+    <string name="game_ocholoco_passed_you">You passed</string>
+</resources>

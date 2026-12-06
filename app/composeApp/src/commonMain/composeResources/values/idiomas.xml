@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F22/F24/F39: pictograms, phrase search and favourites, text size -->
+<resources>
+    <string name="tool_pictos">Pictograms</string>
+    <string name="tool_pictos_sub">No common language: point and show</string>
+    <string name="home_tool_pictos">Pictograms</string>
+    <string name="picto_build">Make a sentence</string>
+    <string name="picto_intro">Tap a picture to show it big. Words are in their language, yours below.</string>
+    <string name="picto_intro_build">Sentence mode: each picture you tap is added to the bar above. Then tap Show.</string>
+    <string name="picto_review_note">The words in %1$s are a machine translation, not yet reviewed. The picture is what counts.</string>
+    <string name="picto_to_phrases">Full phrases in 12 languages</string>
+    <string name="picto_credit">Pictograms: OpenMoji (openmoji.org), CC BY-SA 4.0.</string>
+    <string name="picto_sentence_empty">Tap pictures to build a short sentence (up to 8).</string>
+    <string name="picto_show">Show</string>
+    <string name="picto_delete_last">Delete the last picture</string>
+    <string name="picto_clear">Clear the sentence</string>
+    <string name="picto_add">Add to sentence</string>
+    <string name="phr_search">Search phrases (water, doctor…)</string>
+    <string name="phr_search_clear">Clear search</string>
+    <string name="phr_search_none">No phrase found. Try another word, or use the pictograms.</string>
+    <plurals name="phr_search_count">
+        <item quantity="one">%1$d phrase</item>
+        <item quantity="other">%1$d phrases</item>
+    </plurals>
+    <string name="phr_favourites">My phrases</string>
+    <string name="phr_fav_add">Add to My phrases</string>
+    <string name="phr_fav_remove">Remove from My phrases</string>
+    <string name="phr_to_pictos">No common language? Use pictograms</string>
+    <string name="settings_text_size">Text size in guides</string>
+    <string name="text_size_normal">Normal</string>
+    <string name="text_size_large">Large</string>
+    <string name="text_size_xlarge">Extra large</string>
+    <string name="text_size_sample">Boil water for 1 minute before drinking it.</string>
+    <string name="text_size_note">Applies to guides and My plan forms, on top of your phone's font size.</string>
+</resources>

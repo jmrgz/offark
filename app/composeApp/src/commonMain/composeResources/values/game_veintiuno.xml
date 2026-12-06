@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/veintiuno (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_veintiuno">Twenty-One</string>
+    <string name="game_veintiuno_sub">Get close to 21 against the dealer, chips only</string>
+    <string name="game_veintiuno_help">1 to 5 players against the dealer, played by the phone. No money: only chips. Everyone starts with 100 chips and the game lasts 8 rounds. Each round, bet 10, 20 or 30, then you get two cards face up and the dealer one face up and one face down. Cards count their number, jack, queen and king 10, and an ace 1 or 11. On your turn, ask for cards to get as close to 21 as you can without going over (over 21 loses at once), and stand when you like. With your first two cards you can double: twice the bet and exactly one more card. Then the dealer turns its card over and must draw until it has 17 or more. Beat the dealer (or have it go over) to win your bet; a tie gets your bet back. 21 with your first two cards is a “twenty-one” and pays 3 to 2. No splitting pairs. A player with fewer than 10 chips sits out. Most chips at the end wins; playing alone, you win if you finish with more than 100.</string>
+    <string name="game_veintiuno_dealer">Dealer</string>
+    <string name="game_veintiuno_round">Round %1$d of %2$d</string>
+    <string name="game_veintiuno_out">%1$s: out of chips</string>
+    <string name="game_veintiuno_bet_n">Bet %1$d</string>
+    <string name="game_veintiuno_bust">over 21</string>
+    <string name="game_veintiuno_natural">twenty-one!</string>
+    <string name="game_veintiuno_bet_q">How much do you bet?</string>
+    <string name="game_veintiuno_you_have">You have %1$d</string>
+    <string name="game_veintiuno_hit">Card</string>
+    <string name="game_veintiuno_stand">Stand</string>
+    <string name="game_veintiuno_double">Double</string>
+    <string name="game_veintiuno_last">Last round</string>
+    <string name="game_veintiuno_bust_you">you went over</string>
+    <string name="game_veintiuno_points">%1$d points</string>
+    <string name="game_veintiuno_dealer_hidden">%1$d showing + 1 face down</string>
+    <string name="game_veintiuno_bet_is">Bet: %1$d</string>
+    <string name="game_veintiuno_delta">Chips: %1$s</string>
+</resources>

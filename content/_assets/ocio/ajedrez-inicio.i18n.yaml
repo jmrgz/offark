@@ -1,0 +1,34 @@
+# Textos del esquema ajedrez-inicio.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+es:
+  k: "R"
+  q: "D"
+  r: "T"
+  b: "A"
+  n: "C"
+  p: "P"
+  note: "Casilla clara a la derecha · la dama en su color"
+en:
+  k: "K"
+  q: "Q"
+  r: "R"
+  b: "B"
+  n: "N"
+  p: "P"
+  note: "Light square on the right · queen on her colour"
+fr:
+  k: "R"
+  q: "D"
+  r: "T"
+  b: "F"
+  n: "C"
+  p: "P"
+  note: "Case claire à droite · la dame sur sa couleur"
+pt:
+  k: "R"
+  q: "D"
+  r: "T"
+  b: "B"
+  n: "C"
+  p: "P"
+  note: "Casa clara à direita · a dama na sua cor"

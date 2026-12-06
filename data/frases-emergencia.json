@@ -1,0 +1,1789 @@
+{
+  "version": 1,
+  "generated": "2026-11-17",
+  "note_es": "Frases muy simples para comunicarse en una emergencia sin idioma común. ES y EN revisadas; el resto son traducciones automáticas/propias pendientes de revisión por hablantes nativos (campo review). En pt se usa la variante de Brasil cuando difieren (banheiro); hi y ar en registro neutro.",
+  "note_en": "Very simple phrases to communicate in an emergency without a shared language. ES and EN reviewed; other languages are unreviewed translations pending native-speaker review (see the review field). Portuguese uses Brazilian wording where variants differ (banheiro); Hindi and Arabic use a neutral register.",
+  "languages": [
+    {
+      "code": "es",
+      "name": "Español",
+      "dir": "ltr"
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "dir": "ltr"
+    },
+    {
+      "code": "fr",
+      "name": "Français",
+      "dir": "ltr"
+    },
+    {
+      "code": "pt",
+      "name": "Português",
+      "dir": "ltr"
+    },
+    {
+      "code": "de",
+      "name": "Deutsch",
+      "dir": "ltr"
+    },
+    {
+      "code": "it",
+      "name": "Italiano",
+      "dir": "ltr"
+    },
+    {
+      "code": "ar",
+      "name": "العربية",
+      "dir": "rtl"
+    },
+    {
+      "code": "uk",
+      "name": "Українська",
+      "dir": "ltr"
+    },
+    {
+      "code": "ru",
+      "name": "Русский",
+      "dir": "ltr"
+    },
+    {
+      "code": "zh",
+      "name": "中文（简体）",
+      "dir": "ltr"
+    },
+    {
+      "code": "hi",
+      "name": "हिन्दी",
+      "dir": "ltr"
+    },
+    {
+      "code": "sw",
+      "name": "Kiswahili",
+      "dir": "ltr"
+    }
+  ],
+  "categories": {
+    "basic": {
+      "es": "Básico",
+      "en": "Basics"
+    },
+    "health": {
+      "es": "Salud",
+      "en": "Health"
+    },
+    "needs": {
+      "es": "Necesidades",
+      "en": "Needs"
+    },
+    "places": {
+      "es": "Lugares",
+      "en": "Places"
+    },
+    "safety": {
+      "es": "Seguridad",
+      "en": "Safety"
+    },
+    "family": {
+      "es": "Familia",
+      "en": "Family"
+    },
+    "body": {
+      "es": "Cuerpo (señalar)",
+      "en": "Body (point)"
+    },
+    "numbers": {
+      "es": "Números",
+      "en": "Numbers"
+    }
+  },
+  "phrases": [
+    {
+      "id": "help",
+      "category": "basic",
+      "pictogram": "help",
+      "text": {
+        "es": "¡Ayuda!",
+        "en": "Help!",
+        "fr": "Au secours !",
+        "pt": "Socorro!",
+        "de": "Hilfe!",
+        "it": "Aiuto!",
+        "ar": "النجدة!",
+        "uk": "Допоможіть!",
+        "ru": "Помогите!",
+        "zh": "救命！",
+        "hi": "मदद कीजिए!",
+        "sw": "Msaada!"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "yes",
+      "category": "basic",
+      "pictogram": "yes",
+      "text": {
+        "es": "Sí",
+        "en": "Yes",
+        "fr": "Oui",
+        "pt": "Sim",
+        "de": "Ja",
+        "it": "Sì",
+        "ar": "نعم",
+        "uk": "Так",
+        "ru": "Да",
+        "zh": "是",
+        "hi": "हाँ",
+        "sw": "Ndiyo"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "no",
+      "category": "basic",
+      "pictogram": "no",
+      "text": {
+        "es": "No",
+        "en": "No",
+        "fr": "Non",
+        "pt": "Não",
+        "de": "Nein",
+        "it": "No",
+        "ar": "لا",
+        "uk": "Ні",
+        "ru": "Нет",
+        "zh": "不",
+        "hi": "नहीं",
+        "sw": "Hapana"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "thanks",
+      "category": "basic",
+      "pictogram": "thanks",
+      "text": {
+        "es": "Gracias",
+        "en": "Thank you",
+        "fr": "Merci",
+        "pt": "Obrigado / Obrigada",
+        "de": "Danke",
+        "it": "Grazie",
+        "ar": "شكرًا",
+        "uk": "Дякую",
+        "ru": "Спасибо",
+        "zh": "谢谢",
+        "hi": "धन्यवाद",
+        "sw": "Asante"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "please",
+      "category": "basic",
+      "pictogram": "please",
+      "text": {
+        "es": "Por favor",
+        "en": "Please",
+        "fr": "S'il vous plaît",
+        "pt": "Por favor",
+        "de": "Bitte",
+        "it": "Per favore",
+        "ar": "من فضلك",
+        "uk": "Будь ласка",
+        "ru": "Пожалуйста",
+        "zh": "请",
+        "hi": "कृपया",
+        "sw": "Tafadhali"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "no_language",
+      "category": "basic",
+      "pictogram": "speak-no",
+      "text": {
+        "es": "No hablo su idioma",
+        "en": "I don't speak your language",
+        "fr": "Je ne parle pas votre langue",
+        "pt": "Não falo a sua língua",
+        "de": "Ich spreche Ihre Sprache nicht",
+        "it": "Non parlo la sua lingua",
+        "ar": "لا أتكلم لغتك",
+        "uk": "Я не розмовляю вашою мовою",
+        "ru": "Я не говорю на вашем языке",
+        "zh": "我不会说你的语言",
+        "hi": "मुझे आपकी भाषा नहीं आती",
+        "sw": "Sizungumzi lugha yako"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "not_understand",
+      "category": "basic",
+      "pictogram": "understand-no",
+      "text": {
+        "es": "No entiendo",
+        "en": "I don't understand",
+        "fr": "Je ne comprends pas",
+        "pt": "Não entendo",
+        "de": "Ich verstehe nicht",
+        "it": "Non capisco",
+        "ar": "لا أفهم",
+        "uk": "Я не розумію",
+        "ru": "Я не понимаю",
+        "zh": "我不明白",
+        "hi": "मुझे समझ नहीं आया",
+        "sw": "Sielewi"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "point",
+      "category": "basic",
+      "pictogram": "point",
+      "text": {
+        "es": "Señálelo, por favor",
+        "en": "Please point to it",
+        "fr": "Montrez du doigt, s'il vous plaît",
+        "pt": "Aponte, por favor",
+        "de": "Bitte zeigen Sie darauf",
+        "it": "Lo indichi, per favore",
+        "ar": "أشر إليه من فضلك",
+        "uk": "Покажіть, будь ласка",
+        "ru": "Покажите, пожалуйста",
+        "zh": "请指给我看",
+        "hi": "कृपया उंगली से दिखाइए",
+        "sw": "Tafadhali onyesha kwa kidole"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "pain_here",
+      "category": "health",
+      "pictogram": "pain",
+      "text": {
+        "es": "Me duele aquí",
+        "en": "It hurts here",
+        "fr": "J'ai mal ici",
+        "pt": "Dói aqui",
+        "de": "Hier tut es weh",
+        "it": "Mi fa male qui",
+        "ar": "يؤلمني هنا",
+        "uk": "Тут болить",
+        "ru": "Здесь болит",
+        "zh": "这里疼",
+        "hi": "यहाँ दर्द है",
+        "sw": "Inauma hapa"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "need_doctor",
+      "category": "health",
+      "pictogram": "doctor",
+      "text": {
+        "es": "Necesito un médico",
+        "en": "I need a doctor",
+        "fr": "J'ai besoin d'un médecin",
+        "pt": "Preciso de um médico",
+        "de": "Ich brauche einen Arzt",
+        "it": "Ho bisogno di un medico",
+        "ar": "أحتاج إلى طبيب",
+        "uk": "Мені потрібен лікар",
+        "ru": "Мне нужен врач",
+        "zh": "我需要医生",
+        "hi": "मुझे डॉक्टर चाहिए",
+        "sw": "Nahitaji daktari"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "need_medicine",
+      "category": "health",
+      "pictogram": "medicine",
+      "text": {
+        "es": "Necesito medicinas",
+        "en": "I need medicine",
+        "fr": "J'ai besoin de médicaments",
+        "pt": "Preciso de medicamentos",
+        "de": "Ich brauche Medikamente",
+        "it": "Ho bisogno di medicine",
+        "ar": "أحتاج إلى دواء",
+        "uk": "Мені потрібні ліки",
+        "ru": "Мне нужны лекарства",
+        "zh": "我需要药",
+        "hi": "मुझे दवा चाहिए",
+        "sw": "Nahitaji dawa"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "allergy",
+      "category": "health",
+      "pictogram": "allergy",
+      "text": {
+        "es": "Tengo alergia",
+        "en": "I have an allergy",
+        "fr": "J'ai une allergie",
+        "pt": "Tenho alergia",
+        "de": "Ich habe eine Allergie",
+        "it": "Ho un'allergia",
+        "ar": "عندي حساسية",
+        "uk": "У мене алергія",
+        "ru": "У меня аллергия",
+        "zh": "我过敏",
+        "hi": "मुझे एलर्जी है",
+        "sw": "Nina mzio"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "allergy_medicine",
+      "category": "health",
+      "pictogram": "allergy-medicine",
+      "text": {
+        "es": "Tengo alergia a un medicamento",
+        "en": "I am allergic to a medicine",
+        "fr": "J'ai une allergie à un médicament",
+        "pt": "Tenho alergia a um medicamento",
+        "de": "Ich bin allergisch gegen ein Medikament",
+        "it": "Ho un'allergia a un farmaco",
+        "ar": "عندي حساسية من دواء",
+        "uk": "У мене алергія на ліки",
+        "ru": "У меня аллергия на лекарство",
+        "zh": "我对一种药过敏",
+        "hi": "मुझे एक दवा से एलर्जी है",
+        "sw": "Nina mzio wa dawa"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "diabetes",
+      "category": "health",
+      "pictogram": "diabetes",
+      "text": {
+        "es": "Tengo diabetes",
+        "en": "I have diabetes",
+        "fr": "J'ai du diabète",
+        "pt": "Tenho diabetes",
+        "de": "Ich habe Diabetes",
+        "it": "Ho il diabete",
+        "ar": "عندي مرض السكري",
+        "uk": "У мене діабет",
+        "ru": "У меня диабет",
+        "zh": "我有糖尿病",
+        "hi": "मुझे मधुमेह है",
+        "sw": "Nina kisukari"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "need_insulin",
+      "category": "health",
+      "pictogram": "insulin",
+      "text": {
+        "es": "Necesito insulina",
+        "en": "I need insulin",
+        "fr": "J'ai besoin d'insuline",
+        "pt": "Preciso de insulina",
+        "de": "Ich brauche Insulin",
+        "it": "Ho bisogno di insulina",
+        "ar": "أحتاج إلى إنسولين",
+        "uk": "Мені потрібен інсулін",
+        "ru": "Мне нужен инсулин",
+        "zh": "我需要胰岛素",
+        "hi": "मुझे इंसुलिन चाहिए",
+        "sw": "Nahitaji insulini"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "pregnant",
+      "category": "health",
+      "pictogram": "pregnant",
+      "text": {
+        "es": "Estoy embarazada",
+        "en": "I am pregnant",
+        "fr": "Je suis enceinte",
+        "pt": "Estou grávida",
+        "de": "Ich bin schwanger",
+        "it": "Sono incinta",
+        "ar": "أنا حامل",
+        "uk": "Я вагітна",
+        "ru": "Я беременна",
+        "zh": "我怀孕了",
+        "hi": "मैं गर्भवती हूँ",
+        "sw": "Mimi ni mjamzito"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "heart",
+      "category": "health",
+      "pictogram": "heart",
+      "text": {
+        "es": "Tengo un problema de corazón",
+        "en": "I have a heart condition",
+        "fr": "J'ai un problème cardiaque",
+        "pt": "Tenho um problema de coração",
+        "de": "Ich habe ein Herzproblem",
+        "it": "Ho un problema al cuore",
+        "ar": "عندي مشكلة في القلب",
+        "uk": "У мене хворе серце",
+        "ru": "У меня больное сердце",
+        "zh": "我有心脏病",
+        "hi": "मुझे दिल की बीमारी है",
+        "sw": "Nina ugonjwa wa moyo"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "asthma",
+      "category": "health",
+      "pictogram": "asthma",
+      "text": {
+        "es": "Tengo asma",
+        "en": "I have asthma",
+        "fr": "J'ai de l'asthme",
+        "pt": "Tenho asma",
+        "de": "Ich habe Asthma",
+        "it": "Ho l'asma",
+        "ar": "عندي ربو",
+        "uk": "У мене астма",
+        "ru": "У меня астма",
+        "zh": "我有哮喘",
+        "hi": "मुझे दमा है",
+        "sw": "Nina pumu"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "cant_breathe",
+      "category": "health",
+      "pictogram": "breathe-no",
+      "text": {
+        "es": "No puedo respirar",
+        "en": "I can't breathe",
+        "fr": "Je n'arrive pas à respirer",
+        "pt": "Não consigo respirar",
+        "de": "Ich kann nicht atmen",
+        "it": "Non riesco a respirare",
+        "ar": "لا أستطيع التنفس",
+        "uk": "Я не можу дихати",
+        "ru": "Я не могу дышать",
+        "zh": "我无法呼吸",
+        "hi": "मुझे साँस नहीं आ रही",
+        "sw": "Siwezi kupumua"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "bleeding",
+      "category": "health",
+      "pictogram": "bleeding",
+      "text": {
+        "es": "Sangra mucho",
+        "en": "There is heavy bleeding",
+        "fr": "Ça saigne beaucoup",
+        "pt": "Está sangrando muito",
+        "de": "Es blutet stark",
+        "it": "Sanguina molto",
+        "ar": "يوجد نزيف شديد",
+        "uk": "Сильна кровотеча",
+        "ru": "Сильное кровотечение",
+        "zh": "流了很多血",
+        "hi": "बहुत खून बह रहा है",
+        "sw": "Kuna damu nyingi"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "injured",
+      "category": "health",
+      "pictogram": "injured",
+      "text": {
+        "es": "Hay una persona herida",
+        "en": "Someone is injured",
+        "fr": "Il y a un blessé",
+        "pt": "Há uma pessoa ferida",
+        "de": "Hier ist jemand verletzt",
+        "it": "C'è una persona ferita",
+        "ar": "يوجد شخص مصاب",
+        "uk": "Тут є поранена людина",
+        "ru": "Здесь есть раненый",
+        "zh": "有人受伤了",
+        "hi": "कोई घायल है",
+        "sw": "Kuna mtu ameumia"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "need_water",
+      "category": "needs",
+      "pictogram": "water",
+      "text": {
+        "es": "Necesito agua",
+        "en": "I need water",
+        "fr": "J'ai besoin d'eau",
+        "pt": "Preciso de água",
+        "de": "Ich brauche Wasser",
+        "it": "Ho bisogno di acqua",
+        "ar": "أحتاج إلى ماء",
+        "uk": "Мені потрібна вода",
+        "ru": "Мне нужна вода",
+        "zh": "我需要水",
+        "hi": "मुझे पानी चाहिए",
+        "sw": "Nahitaji maji"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "need_food",
+      "category": "needs",
+      "pictogram": "food",
+      "text": {
+        "es": "Necesito comida",
+        "en": "I need food",
+        "fr": "J'ai besoin de nourriture",
+        "pt": "Preciso de comida",
+        "de": "Ich brauche Essen",
+        "it": "Ho bisogno di cibo",
+        "ar": "أحتاج إلى طعام",
+        "uk": "Мені потрібна їжа",
+        "ru": "Мне нужна еда",
+        "zh": "我需要食物",
+        "hi": "मुझे खाना चाहिए",
+        "sw": "Nahitaji chakula"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "cold",
+      "category": "needs",
+      "pictogram": "cold",
+      "text": {
+        "es": "Tengo frío",
+        "en": "I am cold",
+        "fr": "J'ai froid",
+        "pt": "Estou com frio",
+        "de": "Mir ist kalt",
+        "it": "Ho freddo",
+        "ar": "أشعر بالبرد",
+        "uk": "Мені холодно",
+        "ru": "Мне холодно",
+        "zh": "我很冷",
+        "hi": "मुझे ठंड लग रही है",
+        "sw": "Ninahisi baridi"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "where_shelter",
+      "category": "places",
+      "pictogram": "shelter",
+      "text": {
+        "es": "¿Dónde está el refugio?",
+        "en": "Where is the shelter?",
+        "fr": "Où est l'abri ?",
+        "pt": "Onde fica o abrigo?",
+        "de": "Wo ist die Notunterkunft?",
+        "it": "Dov'è il rifugio?",
+        "ar": "أين الملجأ؟",
+        "uk": "Де укриття?",
+        "ru": "Где убежище?",
+        "zh": "避难所在哪里？",
+        "hi": "आश्रय कहाँ है?",
+        "sw": "Makazi ya dharura yako wapi?"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "where_hospital",
+      "category": "places",
+      "pictogram": "hospital",
+      "text": {
+        "es": "¿Dónde está el hospital?",
+        "en": "Where is the hospital?",
+        "fr": "Où est l'hôpital ?",
+        "pt": "Onde fica o hospital?",
+        "de": "Wo ist das Krankenhaus?",
+        "it": "Dov'è l'ospedale?",
+        "ar": "أين المستشفى؟",
+        "uk": "Де лікарня?",
+        "ru": "Где больница?",
+        "zh": "医院在哪里？",
+        "hi": "अस्पताल कहाँ है?",
+        "sw": "Hospitali iko wapi?"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "where_water",
+      "category": "places",
+      "pictogram": "water-tap",
+      "text": {
+        "es": "¿Dónde hay agua?",
+        "en": "Where is there water?",
+        "fr": "Où y a-t-il de l'eau ?",
+        "pt": "Onde há água?",
+        "de": "Wo gibt es Wasser?",
+        "it": "Dove c'è acqua?",
+        "ar": "أين يوجد ماء؟",
+        "uk": "Де є вода?",
+        "ru": "Где есть вода?",
+        "zh": "哪里有水？",
+        "hi": "पानी कहाँ मिलेगा?",
+        "sw": "Maji yanapatikana wapi?"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "where_toilet",
+      "category": "places",
+      "pictogram": "toilet",
+      "text": {
+        "es": "¿Dónde está el baño?",
+        "en": "Where is the toilet?",
+        "fr": "Où sont les toilettes ?",
+        "pt": "Onde fica o banheiro?",
+        "de": "Wo ist die Toilette?",
+        "it": "Dov'è il bagno?",
+        "ar": "أين الحمام؟",
+        "uk": "Де туалет?",
+        "ru": "Где туалет?",
+        "zh": "厕所在哪里？",
+        "hi": "शौचालय कहाँ है?",
+        "sw": "Choo kiko wapi?"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "is_safe",
+      "category": "safety",
+      "pictogram": "safe",
+      "text": {
+        "es": "¿Aquí es seguro?",
+        "en": "Is it safe here?",
+        "fr": "C'est sûr ici ?",
+        "pt": "Aqui é seguro?",
+        "de": "Ist es hier sicher?",
+        "it": "Qui è sicuro?",
+        "ar": "هل المكان آمن هنا؟",
+        "uk": "Тут безпечно?",
+        "ru": "Здесь безопасно?",
+        "zh": "这里安全吗？",
+        "hi": "क्या यहाँ सुरक्षित है?",
+        "sw": "Je, hapa ni salama?"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "danger",
+      "category": "safety",
+      "pictogram": "danger",
+      "text": {
+        "es": "¡Peligro!",
+        "en": "Danger!",
+        "fr": "Danger !",
+        "pt": "Perigo!",
+        "de": "Gefahr!",
+        "it": "Pericolo!",
+        "ar": "خطر!",
+        "uk": "Небезпека!",
+        "ru": "Опасно!",
+        "zh": "危险！",
+        "hi": "ख़तरा!",
+        "sw": "Hatari!"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "fire",
+      "category": "safety",
+      "pictogram": "fire",
+      "text": {
+        "es": "¡Fuego!",
+        "en": "Fire!",
+        "fr": "Au feu !",
+        "pt": "Fogo!",
+        "de": "Feuer!",
+        "it": "Al fuoco!",
+        "ar": "حريق!",
+        "uk": "Пожежа!",
+        "ru": "Пожар!",
+        "zh": "着火了！",
+        "hi": "आग!",
+        "sw": "Moto!"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "wait_here",
+      "category": "safety",
+      "pictogram": "wait",
+      "text": {
+        "es": "Espere aquí",
+        "en": "Wait here",
+        "fr": "Attendez ici",
+        "pt": "Espere aqui",
+        "de": "Warten Sie hier",
+        "it": "Aspetti qui",
+        "ar": "انتظر هنا",
+        "uk": "Зачекайте тут",
+        "ru": "Подождите здесь",
+        "zh": "请在这里等",
+        "hi": "यहाँ रुकिए",
+        "sw": "Subiri hapa"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "come_with_me",
+      "category": "safety",
+      "pictogram": "follow",
+      "text": {
+        "es": "Venga conmigo",
+        "en": "Come with me",
+        "fr": "Venez avec moi",
+        "pt": "Venha comigo",
+        "de": "Kommen Sie mit mir",
+        "it": "Venga con me",
+        "ar": "تعال معي",
+        "uk": "Ходіть зі мною",
+        "ru": "Идите со мной",
+        "zh": "跟我来",
+        "hi": "मेरे साथ आइए",
+        "sw": "Njoo nami"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "looking_child",
+      "category": "family",
+      "pictogram": "child-search",
+      "text": {
+        "es": "Busco a mi hijo",
+        "en": "I am looking for my child",
+        "fr": "Je cherche mon enfant",
+        "pt": "Procuro o meu filho",
+        "de": "Ich suche mein Kind",
+        "it": "Cerco il mio bambino",
+        "ar": "أبحث عن طفلي",
+        "uk": "Я шукаю свою дитину",
+        "ru": "Я ищу своего ребёнка",
+        "zh": "我在找我的孩子",
+        "hi": "मेरा बच्चा खो गया है",
+        "sw": "Ninamtafuta mtoto wangu"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "looking_family",
+      "category": "family",
+      "pictogram": "family-search",
+      "text": {
+        "es": "Busco a mi familia",
+        "en": "I am looking for my family",
+        "fr": "Je cherche ma famille",
+        "pt": "Procuro a minha família",
+        "de": "Ich suche meine Familie",
+        "it": "Cerco la mia famiglia",
+        "ar": "أبحث عن عائلتي",
+        "uk": "Я шукаю свою родину",
+        "ru": "Я ищу свою семью",
+        "zh": "我在找我的家人",
+        "hi": "मुझे अपने परिवार की तलाश है",
+        "sw": "Ninatafuta familia yangu"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "body_head",
+      "category": "body",
+      "pictogram": "body-head",
+      "text": {
+        "es": "Cabeza",
+        "en": "Head",
+        "fr": "Tête",
+        "pt": "Cabeça",
+        "de": "Kopf",
+        "it": "Testa",
+        "ar": "رأس",
+        "uk": "Голова",
+        "ru": "Голова",
+        "zh": "头",
+        "hi": "सिर",
+        "sw": "Kichwa"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "body_eye",
+      "category": "body",
+      "pictogram": "body-eye",
+      "text": {
+        "es": "Ojo",
+        "en": "Eye",
+        "fr": "Œil",
+        "pt": "Olho",
+        "de": "Auge",
+        "it": "Occhio",
+        "ar": "عين",
+        "uk": "Око",
+        "ru": "Глаз",
+        "zh": "眼睛",
+        "hi": "आँख",
+        "sw": "Jicho"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "body_tooth",
+      "category": "body",
+      "pictogram": "body-tooth",
+      "text": {
+        "es": "Diente",
+        "en": "Tooth",
+        "fr": "Dent",
+        "pt": "Dente",
+        "de": "Zahn",
+        "it": "Dente",
+        "ar": "سن",
+        "uk": "Зуб",
+        "ru": "Зуб",
+        "zh": "牙",
+        "hi": "दाँत",
+        "sw": "Jino"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "body_chest",
+      "category": "body",
+      "pictogram": "body-chest",
+      "text": {
+        "es": "Pecho",
+        "en": "Chest",
+        "fr": "Poitrine",
+        "pt": "Peito",
+        "de": "Brust",
+        "it": "Petto",
+        "ar": "صدر",
+        "uk": "Груди",
+        "ru": "Грудь",
+        "zh": "胸口",
+        "hi": "छाती",
+        "sw": "Kifua"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "body_belly",
+      "category": "body",
+      "pictogram": "body-belly",
+      "text": {
+        "es": "Barriga",
+        "en": "Belly",
+        "fr": "Ventre",
+        "pt": "Barriga",
+        "de": "Bauch",
+        "it": "Pancia",
+        "ar": "بطن",
+        "uk": "Живіт",
+        "ru": "Живот",
+        "zh": "肚子",
+        "hi": "पेट",
+        "sw": "Tumbo"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "body_back",
+      "category": "body",
+      "pictogram": "body-back",
+      "text": {
+        "es": "Espalda",
+        "en": "Back",
+        "fr": "Dos",
+        "pt": "Costas",
+        "de": "Rücken",
+        "it": "Schiena",
+        "ar": "ظهر",
+        "uk": "Спина",
+        "ru": "Спина",
+        "zh": "背",
+        "hi": "पीठ",
+        "sw": "Mgongo"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "body_arm",
+      "category": "body",
+      "pictogram": "body-arm",
+      "text": {
+        "es": "Brazo",
+        "en": "Arm",
+        "fr": "Bras",
+        "pt": "Braço",
+        "de": "Arm",
+        "it": "Braccio",
+        "ar": "ذراع",
+        "uk": "Рука",
+        "ru": "Рука",
+        "zh": "胳膊",
+        "hi": "बाँह",
+        "sw": "Mkono"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "body_leg",
+      "category": "body",
+      "pictogram": "body-leg",
+      "text": {
+        "es": "Pierna",
+        "en": "Leg",
+        "fr": "Jambe",
+        "pt": "Perna",
+        "de": "Bein",
+        "it": "Gamba",
+        "ar": "ساق",
+        "uk": "Нога",
+        "ru": "Нога",
+        "zh": "腿",
+        "hi": "टाँग",
+        "sw": "Mguu"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "num_0",
+      "category": "numbers",
+      "pictogram": "number-0",
+      "digit": "0",
+      "text": {
+        "es": "cero",
+        "en": "zero",
+        "fr": "zéro",
+        "pt": "zero",
+        "de": "null",
+        "it": "zero",
+        "ar": "صفر",
+        "uk": "нуль",
+        "ru": "ноль",
+        "zh": "零",
+        "hi": "शून्य",
+        "sw": "sifuri"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "num_1",
+      "category": "numbers",
+      "pictogram": "number-1",
+      "digit": "1",
+      "text": {
+        "es": "uno",
+        "en": "one",
+        "fr": "un",
+        "pt": "um",
+        "de": "eins",
+        "it": "uno",
+        "ar": "واحد",
+        "uk": "один",
+        "ru": "один",
+        "zh": "一",
+        "hi": "एक",
+        "sw": "moja"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "num_2",
+      "category": "numbers",
+      "pictogram": "number-2",
+      "digit": "2",
+      "text": {
+        "es": "dos",
+        "en": "two",
+        "fr": "deux",
+        "pt": "dois",
+        "de": "zwei",
+        "it": "due",
+        "ar": "اثنان",
+        "uk": "два",
+        "ru": "два",
+        "zh": "二",
+        "hi": "दो",
+        "sw": "mbili"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "num_3",
+      "category": "numbers",
+      "pictogram": "number-3",
+      "digit": "3",
+      "text": {
+        "es": "tres",
+        "en": "three",
+        "fr": "trois",
+        "pt": "três",
+        "de": "drei",
+        "it": "tre",
+        "ar": "ثلاثة",
+        "uk": "три",
+        "ru": "три",
+        "zh": "三",
+        "hi": "तीन",
+        "sw": "tatu"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "num_4",
+      "category": "numbers",
+      "pictogram": "number-4",
+      "digit": "4",
+      "text": {
+        "es": "cuatro",
+        "en": "four",
+        "fr": "quatre",
+        "pt": "quatro",
+        "de": "vier",
+        "it": "quattro",
+        "ar": "أربعة",
+        "uk": "чотири",
+        "ru": "четыре",
+        "zh": "四",
+        "hi": "चार",
+        "sw": "nne"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "num_5",
+      "category": "numbers",
+      "pictogram": "number-5",
+      "digit": "5",
+      "text": {
+        "es": "cinco",
+        "en": "five",
+        "fr": "cinq",
+        "pt": "cinco",
+        "de": "fünf",
+        "it": "cinque",
+        "ar": "خمسة",
+        "uk": "п'ять",
+        "ru": "пять",
+        "zh": "五",
+        "hi": "पाँच",
+        "sw": "tano"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "num_6",
+      "category": "numbers",
+      "pictogram": "number-6",
+      "digit": "6",
+      "text": {
+        "es": "seis",
+        "en": "six",
+        "fr": "six",
+        "pt": "seis",
+        "de": "sechs",
+        "it": "sei",
+        "ar": "ستة",
+        "uk": "шість",
+        "ru": "шесть",
+        "zh": "六",
+        "hi": "छह",
+        "sw": "sita"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "num_7",
+      "category": "numbers",
+      "pictogram": "number-7",
+      "digit": "7",
+      "text": {
+        "es": "siete",
+        "en": "seven",
+        "fr": "sept",
+        "pt": "sete",
+        "de": "sieben",
+        "it": "sette",
+        "ar": "سبعة",
+        "uk": "сім",
+        "ru": "семь",
+        "zh": "七",
+        "hi": "सात",
+        "sw": "saba"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "num_8",
+      "category": "numbers",
+      "pictogram": "number-8",
+      "digit": "8",
+      "text": {
+        "es": "ocho",
+        "en": "eight",
+        "fr": "huit",
+        "pt": "oito",
+        "de": "acht",
+        "it": "otto",
+        "ar": "ثمانية",
+        "uk": "вісім",
+        "ru": "восемь",
+        "zh": "八",
+        "hi": "आठ",
+        "sw": "nane"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "num_9",
+      "category": "numbers",
+      "pictogram": "number-9",
+      "digit": "9",
+      "text": {
+        "es": "nueve",
+        "en": "nine",
+        "fr": "neuf",
+        "pt": "nove",
+        "de": "neun",
+        "it": "nove",
+        "ar": "تسعة",
+        "uk": "дев'ять",
+        "ru": "девять",
+        "zh": "九",
+        "hi": "नौ",
+        "sw": "tisa"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    },
+    {
+      "id": "num_10",
+      "category": "numbers",
+      "pictogram": "number-10",
+      "digit": "10",
+      "text": {
+        "es": "diez",
+        "en": "ten",
+        "fr": "dix",
+        "pt": "dez",
+        "de": "zehn",
+        "it": "dieci",
+        "ar": "عشرة",
+        "uk": "десять",
+        "ru": "десять",
+        "zh": "十",
+        "hi": "दस",
+        "sw": "kumi"
+      },
+      "review": {
+        "fr": "machine — needs native speaker review",
+        "pt": "machine — needs native speaker review",
+        "de": "machine — needs native speaker review",
+        "it": "machine — needs native speaker review",
+        "ar": "machine — needs native speaker review",
+        "uk": "machine — needs native speaker review",
+        "ru": "machine — needs native speaker review",
+        "zh": "machine — needs native speaker review",
+        "hi": "machine — needs native speaker review",
+        "sw": "machine — needs native speaker review"
+      }
+    }
+  ]
+}

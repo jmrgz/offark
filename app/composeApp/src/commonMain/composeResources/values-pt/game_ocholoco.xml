@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/ocholoco (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_ocholoco">Oito maluco</string>
+    <string name="game_ocholoco_sub">Mesmo naipe ou mesmo número; o 8 serve para tudo</string>
+    <string name="game_ocholoco_help">De 2 a 5 jogadores, baralho francês. 7 cartas para cada um se forem 2, 5 se forem mais; vira-se uma carta para começar o monte. À vez, jogue uma carta do mesmo naipe ou do mesmo número que a de cima do monte. Um 8 pode ser jogado sobre qualquer carta e quem o joga escolhe o naipe que o seguinte tem de seguir. Se não puder jogar, compre uma carta de cada vez até poder (quando o baralho acaba, baralha-se o monte, menos a carta de cima, e faz-se um novo). Se não houver nada para comprar, passa. Ganha o primeiro a ficar sem cartas. Se todos passarem seguidos, a partida para e ganha quem tiver menos cartas. Toque numa carta para a jogar; com um 8, toque depois no naipe.</string>
+    <string name="game_ocholoco_played_eight">%1$s jogou um 8: agora %2$s</string>
+    <string name="game_ocholoco_played">%1$s jogou: %2$s</string>
+    <string name="game_ocholoco_drew">%1$s comprou</string>
+    <string name="game_ocholoco_passed">%1$s passou</string>
+    <string name="game_ocholoco_cards">%1$s: %2$d cartas</string>
+    <string name="game_ocholoco_choose_suit">Escolha o naipe</string>
+    <string name="game_ocholoco_tap">Toque numa carta para a jogar</string>
+    <string name="game_ocholoco_draw">Nada serve: compre uma carta</string>
+    <string name="game_ocholoco_pass">Nada para comprar: passe</string>
+    <string name="game_ocholoco_played_eight_you">Você jogou um 8: agora %1$s</string>
+    <string name="game_ocholoco_played_you">Você jogou: %1$s</string>
+    <string name="game_ocholoco_drew_you">Você comprou</string>
+    <string name="game_ocholoco_passed_you">Você passou</string>
+</resources>

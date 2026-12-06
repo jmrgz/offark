@@ -1,0 +1,184 @@
+# Micro-conseils (1–2 phrases). Même id dans toutes les langues.
+# category : slug de i18n/categories.es.yaml
+# Sources principales : Ready.gov/FEMA, CDC, USFA, EPA, OMS, ERC, FTC, Commission européenne.
+tips:
+  - id: tip-001
+    category: emergencia
+    text: "Séisme : baissez-vous, mettez-vous à l'abri et tenez-vous. Ne sortez pas en courant pendant que ça tremble."
+  - id: tip-002
+    category: emergencia
+    text: "Incendie avec fumée : sortez en rampant, sous la fumée. Touchez la porte avec le dos de la main avant d'ouvrir : si elle est chaude, prenez une autre sortie."
+  - id: tip-003
+    category: emergencia
+    text: "15 cm d'eau en mouvement peuvent vous faire tomber et 30 cm peuvent emporter une voiture."
+  - id: tip-004
+    category: emergencia
+    text: "En cas de panne de courant, débranchez les appareils et laissez une seule lampe allumée pour savoir quand le courant revient."
+  - id: tip-005
+    category: emergencia
+    text: "Avec le réfrigérateur fermé, la nourriture reste froide environ 4 heures ; un congélateur plein, environ 48."
+  - id: tip-006
+    category: emergencia
+    text: "Canicule : buvez de l'eau même sans soif et passez les heures centrales de la journée dans l'endroit le plus frais que vous ayez."
+  - id: tip-007
+    category: emergencia
+    text: "Nuage toxique : rentrez, fermez portes et fenêtres et éteignez la ventilation et la climatisation."
+  - id: tip-008
+    category: evacuacion
+    text: "Si on vous ordonne d'évacuer, partez tout de suite et suivez les itinéraires indiqués : les raccourcis peuvent être coupés."
+  - id: tip-009
+    category: evacuacion
+    text: "Ne traversez jamais à pied ni en voiture une rue inondée : faites demi-tour."
+  - id: tip-010
+    category: evacuacion
+    text: "Avant de partir, coupez l'eau, l'électricité ou le gaz seulement si les autorités vous le disent. Si vous coupez le gaz, seul un technicien doit le rouvrir."
+  - id: tip-011
+    category: naturaleza
+    text: "Si vous êtes perdu, appliquez STOP : arrêtez-vous, réfléchissez, observez et planifiez. Rester immobile aide les secours à vous trouver."
+  - id: tip-012
+    category: naturaleza
+    text: "Trois signaux à la suite (coups de sifflet, éclats lumineux ou feux) demandent du secours. Un sifflet s'entend plus loin que votre voix et fatigue moins."
+  - id: tip-013
+    category: naturaleza
+    text: "Avant de partir en montagne ou en forêt, dites à quelqu'un où vous allez et à quelle heure vous rentrez."
+  - id: tip-014
+    category: primeros_auxilios
+    text: "Si quelqu'un ne répond pas et ne respire pas normalement, commencez tout de suite des compressions fortes et rapides au centre de la poitrine."
+  - id: tip-015
+    category: primeros_auxilios
+    text: "Hémorragie : appuyez fort et directement sur la plaie, sans soulever pour regarder."
+  - id: tip-016
+    category: primeros_auxilios
+    text: "Brûlure : eau courante froide (pas glacée) pendant 20 minutes. Pas de glace, de dentifrice ni d'huile."
+  - id: tip-017
+    category: primeros_auxilios
+    text: "Adulte qui s'étouffe et ne peut pas tousser : 5 claques fortes entre les omoplates puis 5 compressions abdominales."
+  - id: tip-018
+    category: salud
+    text: "En cas de diarrhée, buvez souvent de petites gorgées. Les sels de réhydratation orale remplacent l'eau et les sels perdus."
+  - id: tip-019
+    category: salud
+    text: "Demandez à votre pharmacien combien de temps tiennent hors du réfrigérateur les médicaments qui ont besoin de froid."
+  - id: tip-020
+    category: salud
+    text: "Demandez à votre médecin une ordonnance de réserve pour que votre traitement chronique ne vienne pas à manquer en cas d'urgence."
+  - id: tip-021
+    category: vulnerables
+    text: "Si quelqu'un dépend d'un appareil médical électrique, ayez des batteries de secours et un plan en cas de coupure de courant."
+  - id: tip-022
+    category: vulnerables
+    text: "Si vous donnez le biberon, gardez du lait infantile liquide prêt à boire : il n'a pas besoin d'eau potable."
+  - id: tip-023
+    category: vulnerables
+    text: "Notez quels voisins âgés vivent seuls et frappez à leur porte après toute urgence."
+  - id: tip-024
+    category: salud_mental
+    text: "Limitez les informations à deux fois par jour environ et seulement de sources officielles : l'excès augmente l'angoisse."
+  - id: tip-025
+    category: salud_mental
+    text: "Si vous êtes submergé, posez bien les pieds au sol et soufflez plus lentement que vous n'inspirez."
+  - id: tip-026
+    category: salud_mental
+    text: "Les enfants se sentent en sécurité avec une routine et une tâche simple, comme s'occuper de la lampe torche."
+  - id: tip-027
+    category: agua
+    text: "Gardez au moins 4 litres d'eau par personne et par jour (boire et hygiène de base), pour un minimum de 3 jours."
+  - id: tip-028
+    category: agua
+    text: "Pour rendre l'eau potable en la faisant bouillir : 1 minute d'ébullition forte, ou 3 minutes au-dessus de 2 000 m."
+  - id: tip-029
+    category: agua
+    text: "L'eau que vous mettez vous-même en bouteille se change tous les 6 mois ; celle du commerce, selon sa date."
+  - id: tip-030
+    category: agua
+    text: "En cas de coupure d'eau, le chauffe-eau et les glaçons sont une réserve d'urgence."
+  - id: tip-031
+    category: agua
+    text: "Si vous rendez l'eau potable avec de l'eau de Javel, qu'elle soit sans parfum ni additifs, et attendez 30 minutes avant de boire."
+  - id: tip-032
+    category: comida
+    text: "Gardez des aliments que vous mangez déjà et faites-les tourner : le premier entré est le premier consommé."
+  - id: tip-033
+    category: comida
+    text: "Si vous doutez qu'un aliment du réfrigérateur soit encore bon, jetez-le. Ne le goûtez jamais pour vérifier."
+  - id: tip-034
+    category: comida
+    text: "Ayez un ouvre-boîte manuel avec vos provisions : l'électrique ne sert à rien sans courant."
+  - id: tip-035
+    category: fuego_energia
+    text: "N'utilisez jamais un générateur, un barbecue ou un poêle d'extérieur dans la maison ou au garage : le monoxyde de carbone tue sans odeur."
+  - id: tip-036
+    category: fuego_energia
+    text: "Si vous utilisez du gaz, du bois ou un générateur, installez un détecteur de monoxyde de carbone à piles."
+  - id: tip-037
+    category: fuego_energia
+    text: "Pour que la batterie dure : mode économie, luminosité basse et coupez les données quand vous n'en avez pas besoin."
+  - id: tip-038
+    category: fuego_energia
+    text: "En cas de panne de courant, utilisez des lampes torches, pas des bougies : les bougies causent beaucoup d'incendies domestiques."
+  - id: tip-039
+    category: refugio
+    text: "Panne de courant par temps froid : réunissez-vous dans une seule pièce, fermez les autres et bouchez le bas des portes avec des serviettes."
+  - id: tip-040
+    category: refugio
+    text: "Plusieurs couches de vêtements tiennent plus chaud qu'un seul gros vêtement, et vous permettent d'en retirer une si vous transpirez."
+  - id: tip-041
+    category: higiene
+    text: "Lavez-vous les mains à l'eau et au savon au moins 20 secondes, surtout avant de manger et après les toilettes."
+  - id: tip-042
+    category: higiene
+    text: "S'il n'y a ni eau ni savon, utilisez un gel avec au moins 60 % d'alcool."
+  - id: tip-043
+    category: higiene
+    text: "Ne mélangez jamais l'eau de Javel avec de l'ammoniaque ni avec d'autres produits d'entretien : les gaz sont toxiques."
+  - id: tip-044
+    category: orientacion
+    text: "Le soleil se lève à peu près à l'est et se couche à peu près à l'ouest."
+  - id: tip-045
+    category: orientacion
+    text: "Ayez une carte papier de votre secteur avec les points de rendez-vous marqués : elle n'a besoin ni de batterie ni de réseau."
+  - id: tip-046
+    category: nudos
+    text: "Le nœud de chaise fait une boucle qui ne se resserre pas quand on tire. Entraînez-vous avant d'en avoir besoin."
+  - id: tip-047
+    category: senales
+    text: "Quand les appels ne passent pas, essayez de courts SMS : ils arrivent souvent."
+  - id: tip-048
+    category: senales
+    text: "Choisissez un contact qui vit loin : il est souvent plus facile d'appeler hors de la zone touchée qu'à l'intérieur."
+  - id: tip-049
+    category: senales
+    text: "SOS en morse : trois courts, trois longs, trois courts. Ça marche avec une lampe torche, un sifflet ou des coups."
+  - id: tip-050
+    category: reparaciones
+    text: "Apprenez dès aujourd'hui où se trouve le robinet d'arrêt de l'eau et comment le fermer : lors d'une fuite, chaque minute compte."
+  - id: tip-051
+    category: huerto_animales
+    text: "Gardez les graines dans un endroit frais, sec et sombre, dans des enveloppes en papier ou des bocaux fermés."
+  - id: tip-052
+    category: mascotas
+    text: "Si vous évacuez, emmenez vos animaux. Ayez une caisse de transport, une laisse et une photo de vous avec eux."
+  - id: tip-053
+    category: mascotas
+    text: "Une puce électronique avec vos coordonnées à jour aide à retrouver un animal perdu."
+  - id: tip-054
+    category: seguridad
+    text: "Personne travaillant pour une administration ne vous fera payer le traitement d'une aide : celui qui le demande vous escroque."
+  - id: tip-055
+    category: seguridad
+    text: "Demandez une pièce d'identité officielle avec photo : un gilet ou un T-shirt ne prouvent rien."
+  - id: tip-056
+    category: comunidad
+    text: "Faites avec vos voisins une liste de ceux qui peuvent avoir besoin d'aide et de qui sait faire quoi."
+  - id: tip-057
+    category: despues
+    text: "Photographiez tous les dégâts avant de nettoyer ou de jeter quoi que ce soit et gardez les reçus."
+  - id: tip-058
+    category: despues
+    text: "Après une inondation, nettoyez et séchez en 24–48 heures pour freiner la moisissure."
+  - id: tip-059
+    category: preparacion
+    text: "Vérifiez les kits deux fois par an, par exemple au changement d'heure."
+  - id: tip-060
+    category: mi_plan
+    text: "Remplissez le plan familial avec tous ceux de la maison et gardez une copie sur papier : le téléphone peut tomber à court de batterie."

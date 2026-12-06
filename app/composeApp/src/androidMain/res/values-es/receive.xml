@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="receive_notif_channel">Recibir de otro móvil</string>
+    <string name="receive_notif_title">Recibiendo de %1$s</string>
+    <string name="receive_notif_title_plain">Recibiendo de otro móvil</string>
+    <string name="receive_notif_progress">Archivo %1$d de %2$d · %3$s de %4$s</string>
+    <string name="receive_notif_stop">Parar</string>
+    <string name="receive_notif_done_title">Ha llegado todo</string>
+    <string name="receive_notif_done_text">Recibidos %1$d de %2$d archivos. Abre OffArk para ver dónde están.</string>
+    <string name="receive_notif_failed_title">Algunos archivos no han llegado</string>
+    <string name="receive_notif_failed_text">Recibidos: %1$d. Sin recibir: %2$d. Abre OffArk y toca «Descargar» para intentarlo otra vez: sigue por donde iba.</string>
+    <string name="receive_notif_paused_title">Recepción en pausa</string>
+    <string name="receive_notif_paused_text">Android solo deja unas horas al día en segundo plano. Abre OffArk y toca «Descargar» para seguir por donde iba.</string>
+</resources>

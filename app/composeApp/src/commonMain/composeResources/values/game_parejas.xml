@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/parejas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_parejas">Pairs</string>
+    <string name="game_parejas_sub">Memory with survival gear</string>
+    <string name="game_parejas_help">The tiles are face down and each picture appears twice. On your turn, turn over two tiles. If they match, you keep the pair and go again. If not, they stay in view until the next player taps a tile, and the turn passes. Watch carefully and remember where each one is. When no tiles are left, whoever has the most pairs wins. Play alone, against the machine, passing the phone or between several phones.</string>
+</resources>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F42: emergency radio per country (Tools > Communicate) -->
+<resources>
+    <string name="tool_radio">Emergency radio</string>
+    <string name="tool_radio_sub">Which station to tune in, by country</string>
+    <string name="radio_intro">With no power, internet or mobile network, radio keeps working. This is the station to look for.</string>
+    <string name="radio_change">Change country</string>
+    <string name="radio_pick">Choose your country</string>
+    <string name="radio_from_chosen">Chosen by you</string>
+    <string name="radio_from_gps">Where your last GPS fix was</string>
+    <string name="radio_from_settings">Your country in the app</string>
+    <string name="radio_from_map">Where you last looked on the map</string>
+    <string name="radio_no_country">Choose a country to see its emergency radio. If yours is not on the list, tune in your public broadcaster or any local news station.</string>
+    <string name="radio_auto">Detect again</string>
+    <string name="radio_station">Station</string>
+    <string name="radio_role">In an emergency</string>
+    <string name="radio_freqs">Where to tune in</string>
+    <string name="radio_no_freqs">No frequency confirmed. Scan the dial for the public broadcaster.</string>
+    <string name="radio_fm">FM</string>
+    <string name="radio_mw">AM / medium wave</string>
+    <string name="radio_lw">Long wave</string>
+    <string name="radio_sw">Shortwave</string>
+    <string name="radio_other">Also</string>
+    <string name="radio_fm_hint">The usual band. Range: about 50–100 km. The number changes from one area to another.</string>
+    <string name="radio_mw_hint">Reaches further than FM, and much further at night. Many countries are closing it.</string>
+    <string name="radio_lw_hint">Covers a whole country or more. Very few stations left. Needs a radio with LW.</string>
+    <string name="radio_sw_hint">Reaches other countries and continents. Needs a radio with SW. Best at night.</string>
+    <string name="radio_notes">Good to know</string>
+    <string name="radio_unverified">Not verified</string>
+    <string name="radio_unverified_text">Some data for this country could not be confirmed on an official source (marked “Not verified”). Check it when you can and write down what you hear.</string>
+    <string name="radio_source">Source: %1$s</string>
+    <string name="radio_checked">Checked: %1$s</string>
+    <string name="radio_guide">Read the guide: Listening to the radio in an emergency</string>
+    <string name="radio_help_bands">FM, medium wave, long wave, shortwave?</string>
+    <string name="radio_help_bands_1">FM: clear sound, local stations. The frequency (e.g. 88.2 MHz) changes from one area to another.</string>
+    <string name="radio_help_bands_2">AM or medium wave (MW, kHz): worse sound but it reaches further, hundreds of km at night.</string>
+    <string name="radio_help_bands_3">Long wave (LW): a single transmitter can cover a whole country. Almost all have closed.</string>
+    <string name="radio_help_bands_4">Shortwave (SW): bounces off the sky and crosses oceans. Useful if everything local is down.</string>
+    <string name="radio_help_bands_5">DAB+ is digital radio (Europe). In some countries the public broadcaster is only there, and an FM radio will not pick it up.</string>
+    <string name="radio_help_radio">What radio do I need?</string>
+    <string name="radio_help_radio_1">A battery radio (normal AA batteries) with FM and AM. Better if it also has a hand crank or a solar panel.</string>
+    <string name="radio_help_radio_2">If your country shows long wave or shortwave, you need a radio with those bands (LW, SW). In Europe, also DAB+.</string>
+    <string name="radio_help_radio_3">No radio? The car radio works: start the engine now and then, never in a closed garage.</string>
+    <string name="radio_help_when">When to listen</string>
+    <string name="radio_help_when_1">On the hour (and half past): news bulletins. Then switch off to save batteries.</string>
+    <string name="radio_help_when_2">At night, medium wave and shortwave reach much further: try distant stations if the near ones are silent.</string>
+    <string name="radio_help_when_3">Write down the time and what they say. Trust what is repeated in several bulletins.</string>
+    <string name="radio_help_signal">Better reception</string>
+    <string name="radio_help_signal_1">FM: pull the antenna out fully and stand by a window or up high. Basements and cars hear worse.</string>
+    <string name="radio_help_signal_2">AM: the antenna is inside. Turn the radio slowly until it sounds best. Keep it away from chargers and LED lights.</string>
+    <string name="radio_help_signal_3">Shortwave: a wire several metres long hooked to the antenna, stretched up high, helps a lot.</string>
+</resources>

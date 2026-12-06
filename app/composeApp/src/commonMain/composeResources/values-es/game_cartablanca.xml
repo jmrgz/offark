@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/cartablanca (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cartablanca">Carta blanca</string>
+    <string name="game_cartablanca_sub">Solitario con todas las cartas a la vista</string>
+    <string name="game_cartablanca_help">Solitario para uno, con baraja francesa. Las 52 cartas se reparten boca arriba en 8 columnas. Súbelas todas a las cuatro bases de arriba a la derecha, una por palo, del as al rey. En las columnas, una carta va sobre otra de un número más y de color contrario (un 6 rojo sobre un 7 negro); en una columna vacía puede ir cualquier carta. Las cuatro casillas libres de arriba a la izquierda guardan una carta cada una. Puedes mover varias cartas en orden a la vez si hay sitio para hacerlo de una en una: (casillas libres + 1), y el doble por cada columna vacía. Para mover: toca una carta (se lleva las que tiene debajo en orden) y luego adónde va. Toca dos veces una carta, o «A la base», para subirla. Se pierde cuando no queda ningún movimiento o si te rindes (dos toques).</string>
+    <string name="game_cartablanca_to_found">A la base</string>
+    <string name="game_cartablanca_to_cell">A una casilla</string>
+    <string name="game_cartablanca_give_up">Rendirse</string>
+    <string name="game_cartablanca_give_up_sure">Toca otra vez para rendirte</string>
+    <string name="game_cartablanca_can_move">Cartas que puedes mover de una vez: %1$d</string>
+</resources>

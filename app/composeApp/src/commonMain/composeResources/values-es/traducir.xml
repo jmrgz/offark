@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Herramientas > Traducir (F22, docs/DISENO_TRADUCCION.md) -->
+<resources>
+    <string name="tool_translate">Traducir</string>
+    <string name="tool_translate_sub">Cualquier texto, sin internet</string>
+    <string name="tr_from">De</string>
+    <string name="tr_to">A</string>
+    <string name="tr_swap">Cambiar los idiomas</string>
+    <string name="tr_input_label">Texto que quieres traducir</string>
+    <string name="tr_input_hint">Escribe o pega aquí</string>
+    <string name="tr_translate">Traducir</string>
+    <string name="tr_working">Traduciendo…</string>
+    <string name="tr_clear">Borrar</string>
+    <string name="tr_copy">Copiar</string>
+    <string name="tr_copied">Copiado</string>
+    <string name="tr_speak">Leer en voz alta</string>
+    <string name="tr_stop">Parar</string>
+    <string name="tr_show">Enseñar a la otra persona</string>
+    <string name="tr_rotate">Girar para la otra persona</string>
+    <string name="tr_close">Cerrar</string>
+    <string name="tr_via_english">Traducido pasando por inglés (dos pasos): puede perder algo de sentido.</string>
+    <string name="tr_too_long">Solo se traducen los primeros %1$d caracteres.</string>
+    <string name="tr_warning">Traducción automática: puede equivocarse. Para salud y emergencias, usa las Frases de emergencia, que están revisadas.</string>
+    <string name="tr_to_phrases">Abrir Frases de emergencia</string>
+    <string name="tr_none_title">Todavía no hay idiomas en este móvil</string>
+    <string name="tr_none_text">El traductor necesita un paquete de idioma (unos 45 MB cada uno). Añádelo en Packs y luego instálalo aquí.</string>
+    <string name="tr_not_installed">%1$s → %2$s no está en este móvil. Añádelo en Packs.</string>
+    <string name="tr_open_kit">Añádelo en Packs</string>
+    <string name="tr_kit_title">Paquetes de idioma en Packs</string>
+    <string name="tr_kit_text">Instálalos en el móvil para que funcionen sin el pendrive.</string>
+    <string name="tr_install">Instalar en el móvil (%1$s)</string>
+    <string name="tr_installing">Instalando… %1$s</string>
+    <string name="tr_installed_title">En este móvil</string>
+    <string name="tr_remove">Quitar del móvil</string>
+    <string name="tr_remove_confirm">¿Quitar %1$s del móvil? Puedes volver a instalarlo desde Packs.</string>
+    <string name="tr_cancel">Cancelar</string>
+    <string name="tr_no_space">No hay sitio en el móvil: hacen falta %1$s.</string>
+    <string name="tr_copy_failed">No se pudo copiar desde Packs. Revisa el pendrive y vuelve a probar.</string>
+    <string name="tr_unsupported">Este móvil no puede usar el traductor (necesita Android 9 o más nuevo en un móvil ARM de 64 bits, como casi todos los fabricados desde 2018). Las Frases de emergencia y los Pictogramas funcionan en todos.</string>
+    <string name="tr_web_note">El traductor solo funciona en el móvil.</string>
+    <string name="tr_failed">La traducción ha fallado.</string>
+    <string name="tr_time">%1$s s</string>
+    <string name="tr_pair">%1$s ↔ %2$s</string>
+    <string name="phr_to_translate">Traducir un texto tuyo</string>
+</resources>

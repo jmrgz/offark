@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game "cuatroenlinea" (games/cuatroenlinea, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cuatro">Quatre alignés</string>
+    <string name="game_cuatro_sub">Faites tomber des jetons, alignez-en quatre</string>
+    <string name="game_cuatro_help">Chacun son tour, touchez une colonne pour y lâcher votre jeton : il tombe dans la case libre la plus basse. Le premier qui aligne quatre de ses jetons, en ligne, en colonne ou en diagonale, gagne. Si la grille se remplit sans alignement, égalité.</string>
+</resources>

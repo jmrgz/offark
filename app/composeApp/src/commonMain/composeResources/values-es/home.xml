@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home v2 (H1) + Home v3 (H2). English in values/home.xml. -->
+<resources>
+    <string name="tab_map">Mapa</string>
+    <string name="home_night_on">Modo noche (rojo, ahorra batería)</string>
+    <string name="home_night_off">Salir del modo noche</string>
+    <string name="home_search">Buscar en las guías…</string>
+    <string name="home_tools">Herramientas</string>
+    <string name="home_tools_more">Más</string>
+    <string name="home_guides">Guías</string>
+    <!-- Etiquetas cortas de la fila de herramientas -->
+    <string name="home_tool_flashlight">Linterna</string>
+    <string name="home_tool_sos">SOS</string>
+    <string name="home_tool_cpr">RCP</string>
+    <string name="home_tool_compass">Brújula</string>
+    <string name="home_tool_gps">GPS</string>
+    <string name="home_tool_whistle">Silbato</string>
+    <string name="home_tool_whiteboard">Pizarra</string>
+    <string name="home_tool_timer">Temporizador</string>
+    <string name="home_tool_phrases">Frases</string>
+    <!-- Los 7 bloques de guías (data/GuideBlocks.kt) -->
+    <string name="block_emergencias">Emergencias y moverse</string>
+    <string name="block_salud">Salud</string>
+    <string name="block_agua_comida">Agua y comida</string>
+    <string name="block_refugio">Refugio, fuego y energía</string>
+    <string name="block_comunicar">Comunicar y comunidad</string>
+    <string name="block_largo_plazo">Vivir a largo plazo</string>
+    <string name="block_prepararse">Prepararse</string>
+    <!-- Estado de Mi kit (carpeta OffArk en pendrive, tarjeta o memoria del móvil) -->
+    <string name="kit_ready">Packs listos · %1$s · %2$s</string>
+    <string name="kit_checked_recent">revisado este mes</string>
+    <plurals name="kit_checked_months">
+        <item quantity="one">revisado hace %1$d mes</item>
+        <item quantity="other">revisado hace %1$d meses</item>
+    </plurals>
+    <string name="kit_review">Revisa tus packs</string>
+    <string name="kit_works_without">Sin los packs ya funcionan las guías, las herramientas, Mi plan y el mapa básico del mundo. Los packs añaden bibliotecas, mapas detallados, IA local y apps extra. Pueden estar en un pendrive, una tarjeta o la memoria del móvil.</string>
+    <string name="kit_badge">Packs sin preparar</string>
+    <!-- Home v3 (H2): tarjeta "Tu preparación" -->
+    <string name="ready_title">Tu preparación</string>
+    <string name="ready_count_desc">%1$d de %2$d pasos hechos</string>
+    <string name="ready_hint_start">Empieza por el que quieras: cada paso cuenta.</string>
+    <plurals name="ready_hint_left">
+        <item quantity="one">Vas bien. Te queda %1$d paso.</item>
+        <item quantity="other">Vas bien. Te quedan %1$d pasos.</item>
+    </plurals>
+    <string name="ready_done_title">¡Preparado!</string>
+    <string name="ready_done_text">Lo tienes todo. Revísalo cada 6 meses.</string>
+    <string name="ready_kit">Packs</string>
+    <string name="ready_medical">Ficha médica</string>
+    <string name="ready_plan">Mi plan</string>
+    <string name="ready_contacts">Contactos</string>
+    <string name="ready_map">Mapa de tu zona</string>
+    <string name="ready_item_done">%1$s: hecho</string>
+    <string name="ready_item_todo">%1$s: pendiente. Toca para completarlo</string>
+    <!-- Home v3: otras tarjetas -->
+    <string name="home_continue">Seguir leyendo</string>
+    <string name="home_map_title">Tu zona</string>
+    <string name="home_map_last">Última vista del mapa</string>
+    <string name="home_map_none">Añade el mapa de tu zona</string>
+    <string name="home_map_open">Abrir el mapa</string>
+    <string name="home_map_desc">Vista previa del mapa de tu zona. Abre el mapa.</string>
+    <string name="home_tip_title">Consejo del día</string>
+    <string name="home_logo_desc">Logo de OffArk</string>
+    <string name="home_theme_cycle">Cambiar tema: claro, oscuro o noche roja</string>
+    <string name="home_night_info_title">Modo noche roja</string>
+    <string name="home_night_info_text">Sirve para usar el móvil a oscuras sin perder la visión nocturna: tus ojos tardan 20–30 minutos en acostumbrarse a la oscuridad y una pantalla blanca lo estropea en segundos. Además se te ve menos de lejos, no despiertas a nadie y en muchas pantallas gasta menos batería. Vuelve a pulsar la luna para cambiar de tema.</string>
+    <string name="home_night_info_ok">Entendido</string>
+    <!-- Home v4: Packs (21 nov 2026) -->
+    <string name="packs_title">Packs</string>
+    <string name="packs_sub">Amplía lo que sabe OffArk. Funciona sin ellos.</string>
+    <string name="packs_knowledge">Conocimiento</string>
+    <string name="packs_knowledge_off">Wikipedia médica, libros, manuales y cursos</string>
+    <plurals name="packs_knowledge_on">
+        <item quantity="one">%1$d biblioteca</item>
+        <item quantity="other">%1$d bibliotecas</item>
+    </plurals>
+    <string name="packs_maps">Mapas y relieve</string>
+    <string name="packs_maps_off">Mapa detallado de tu zona, montes y curvas de nivel</string>
+    <string name="packs_maps_on">Mapa de tu zona</string>
+    <string name="packs_maps_relief">Mapa de tu zona y relieve</string>
+    <string name="packs_ai">Asistente IA</string>
+    <string name="packs_ai_off">Responde con tus guías y te dice de dónde lo saca</string>
+    <string name="packs_ai_on">Listo para preguntar</string>
+    <string name="packs_translate">Traductor</string>
+    <string name="packs_translate_off">Traduce texto sin internet</string>
+    <plurals name="packs_translate_on">
+        <item quantity="one">%1$d par de idiomas</item>
+        <item quantity="other">%1$d pares de idiomas</item>
+    </plurals>
+    <string name="packs_installed">Instalado</string>
+    <string name="packs_add">Añadir</string>
+    <string name="ready_show_steps">Mostrar los pasos</string>
+    <string name="ready_hide_steps">Ocultar los pasos</string>
+    <string name="home_outages_title">¿Sin luz, agua, internet o pagos?</string>
+    <string name="home_outages_sub">Qué hacer ahora, o antes si te han avisado de un corte</string>
+</resources>

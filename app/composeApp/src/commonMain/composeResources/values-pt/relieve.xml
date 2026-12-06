@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Relevo do mapa (F5): sombras das montanhas e curvas de nível, calculadas no celular. -->
+<resources>
+    <string name="relief_attrib">Relevo: Mapterhorn · Copernicus GLO-30 · IGN</string>
+    <string name="relief_title">Relevo</string>
+    <string name="relief_contours">Curvas de nível</string>
+    <string name="relief_shade">Sombras das montanhas</string>
+    <string name="relief_hint">Uma linha a cada 10 a 100 m conforme o zoom; as grossas mostram a altitude em metros. Aproxime o mapa para vê-las.</string>
+    <string name="relief_none">Para ver montanhas e curvas de nível, adicione o relevo da sua zona. É preciso internet uma vez, ou pacotes que o incluam.</string>
+    <string name="relief_add">Adicionar relevo</string>
+    <string name="map_zone_relief">Relevo: montanhas e curvas de nível</string>
+    <string name="map_zone_add_relief">Adicionar relevo (cerca de %1$s)</string>
+    <string name="mapdl_relief">Também o relevo: montanhas e curvas de nível</string>
+    <string name="mapdl_relief_sub">Cerca de %1$s a mais. Útil no campo e na montanha.</string>
+    <string name="kitui_relief">Relevo das zonas: montanhas e curvas de nível</string>
+    <string name="kitui_relief_sub">Cerca de %1$s a mais para as zonas escolhidas. Mostra declives e altitudes, útil no campo.</string>
+    <string name="kitui_relief_of">%1$s (relevo)</string>
+</resources>

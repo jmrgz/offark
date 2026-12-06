@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/puzle15 (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_puzle15">Taquin</string>
+    <string name="game_puzle15_sub">Remettez les pièces dans l’ordre</string>
+    <string name="game_puzle15_help">Il y a 15 pièces numérotées et un trou sur un plateau de 4×4. Touchez une pièce de la même ligne ou colonne que le trou et elle y glisse (avec celles qui sont entre les deux). Rangez-les de 1 à 15, de gauche à droite et de haut en bas, le trou à la fin. Les pièces déjà à leur place changent de couleur. Le compteur en haut indique vos coups. Il a toujours une solution.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cinquillo">Cinquillo</string>
+    <string name="game_cinquillo_sub">Build the suits from the fives</string>
+    <string name="game_cinquillo_help">All the cards are dealt. Whoever has the 5 of coins starts by playing it. Then, in turn, each player puts down a 5 of another suit, or the next card of a suit already open, downwards (4, 3, 2, ace) or upwards (6, 7, jack, knight, king). If you cannot play, you pass (you may only pass when you have no play). The first to run out of cards wins. The cards you can play are highlighted.</string>
+    <string name="game_cinquillo_passed">%1$s passed</string>
+    <string name="game_cinquillo_played">%1$s played %2$s</string>
+    <string name="game_cinquillo_first">You have the 5 of coins: play it to start</string>
+    <string name="game_cinquillo_tap">Tap a highlighted card</string>
+    <string name="game_cinquillo_pass">I can’t play: pass</string>
+    <string name="game_cinquillo_passed_you">You passed</string>
+    <string name="game_cinquillo_played_you">You played %1$s</string>
+</resources>

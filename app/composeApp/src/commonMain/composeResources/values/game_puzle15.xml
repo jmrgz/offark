@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/puzle15 (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_puzle15">15 puzzle</string>
+    <string name="game_puzle15_sub">Slide the tiles into order</string>
+    <string name="game_puzle15_help">There are 15 numbered tiles and one gap on a 4×4 board. Tap a tile in the same row or column as the gap and it slides into it (along with any tiles in between). Put them in order from 1 to 15, left to right and top to bottom, with the gap last. Tiles already in place change colour. The count at the top shows your moves. It can always be solved.</string>
+</resources>

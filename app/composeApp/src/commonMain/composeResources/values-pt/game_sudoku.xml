@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/sudoku (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_sudoku">Sudoku</string>
+    <string name="game_sudoku_sub">De 1 a 9 sem repetir</string>
+    <string name="game_sudoku_help">Preencha a grade de 9×9 para que cada linha, cada coluna e cada quadrado de 3×3 tenha os números de 1 a 9 sem repetir. Primeiro escolha a dificuldade. Toque numa casa vazia e depois num número do teclado; ⌫ apaga (ou toque de novo no mesmo número). Os números iniciais ficam em negrito e não podem ser mudados. Um número que se repete na linha, coluna ou quadrado fica vermelho. Cada sudoku tem uma única solução.</string>
+    <string name="game_sudoku_pick">Escolha a dificuldade</string>
+    <string name="game_sudoku_easy">Fácil</string>
+    <string name="game_sudoku_medium">Médio</string>
+    <string name="game_sudoku_hard">Difícil</string>
+    <string name="game_sudoku_conflict">Há números repetidos (em vermelho).</string>
+</resources>

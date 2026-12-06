@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kit_notif_channel">Baixar pacotes</string>
+    <string name="kit_notif_title">Baixando pacotes</string>
+    <string name="kit_notif_resolving">Buscando versões e tamanhos…</string>
+    <string name="kit_notif_pause">Pausar</string>
+    <string name="kit_notif_cancel">Cancelar</string>
+</resources>

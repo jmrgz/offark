@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mesh_channel_status">Rede entre celulares ativa</string>
+    <string name="mesh_channel_news">Mensagens da rede entre celulares</string>
+    <string name="mesh_notif_title">OffArk: rede entre celulares ligada</string>
+    <plurals name="mesh_notif_nearby">
+        <item quantity="one">%1$d celular por perto · %2$s</item>
+        <item quantity="other">%1$d celulares por perto · %2$s</item>
+    </plurals>
+    <string name="mesh_notif_searching">Procurando celulares por perto · %1$s</string>
+    <string name="mesh_notif_bt_off">O Bluetooth está desligado: ligue-o para a rede entre celulares continuar</string>
+    <string name="mesh_notif_no_permission">Falta a permissão “Dispositivos próximos”: abra o OffArk para concedê-la</string>
+    <string name="mesh_notif_unsupported">Este celular não tem Bluetooth LE: a rede entre celulares não funciona aqui</string>
+    <string name="mesh_notif_error">O Bluetooth não está respondendo. Ele tentará de novo sozinho</string>
+    <string name="mesh_notif_starting">Iniciando…</string>
+    <string name="mesh_notif_turn_off">Desligar</string>
+    <string name="mesh_mode_normal">Normal</string>
+    <string name="mesh_mode_saver">Economia</string>
+    <string name="mesh_mode_test">Teste</string>
+    <string name="mesh_notif_msg_from">Nova mensagem de %1$s</string>
+    <string name="mesh_notif_sos_from">SOS de %1$s</string>
+    <string name="mesh_notif_msg_text">Chegou pela rede entre celulares. Toque para ler.</string>
+    <string name="mesh_notif_handed_title">🤝 Sua mensagem está a caminho</string>
+    <string name="mesh_notif_handed">Outro celular agora está levando sua mensagem para %1$s.</string>
+    <string name="mesh_notif_delivered_title">✅ Mensagem entregue</string>
+    <string name="mesh_notif_delivered">Sua mensagem chegou a %1$s.</string>
+    <string name="mesh_notif_board_urgent">Aviso urgente no mural</string>
+    <string name="mesh_notif_board_watched">Alguém que você procura, no mural</string>
+    <plurals name="mesh_notif_board_quiet">
+        <item quantity="one">%d aviso novo no mural</item>
+        <item quantity="other">%d avisos novos no mural</item>
+    </plurals>
+    <string name="mesh_channel_board_quiet">Mural (avisos sem som)</string>
+</resources>

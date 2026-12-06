@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game "cuatroenlinea" (games/cuatroenlinea, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cuatro">Four in a row</string>
+    <string name="game_cuatro_sub">Drop discs and line up four</string>
+    <string name="game_cuatro_help">Take turns tapping a column to drop your disc: it falls to the lowest free space. The first to get four of their discs in a line, across, up and down or diagonally, wins. If the board fills up and nobody has four, it’s a draw.</string>
+</resources>

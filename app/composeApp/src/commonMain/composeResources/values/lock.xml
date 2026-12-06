@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F38: PIN for personal data, panic PIN and emergency wipe. Own file so it merges cleanly with strings.xml. -->
+<resources>
+    <string name="lock_section">Privacy</string>
+    <string name="lock_title">Protect my data</string>
+    <string name="lock_state_on">On: a PIN protects your personal data</string>
+    <string name="lock_state_off">Off</string>
+    <string name="lock_intro">Ask for a PIN before opening your personal data: My plan (including the health form), the medical card inside the app, your map points and routes, and messages. Guides, tools and maps stay open.</string>
+    <string name="lock_ice_note">The emergency medical card opened from the home-screen shortcut or the lock screen is always visible without a PIN: it is for whoever helps you.</string>
+    <string name="lock_set_pin">Set a PIN</string>
+    <string name="lock_change_pin">Change PIN</string>
+    <string name="lock_remove_pin">Remove the PIN</string>
+    <string name="lock_now">Lock now</string>
+    <string name="lock_pin_field">PIN (4 to 8 digits)</string>
+    <string name="lock_pin_repeat">Repeat the PIN</string>
+    <string name="lock_pin_mismatch">The two PINs do not match.</string>
+    <string name="lock_pin_invalid">Use 4 to 8 digits.</string>
+    <string name="lock_save">Save</string>
+    <string name="lock_saved">Saved.</string>
+    <string name="lock_enter">Enter your PIN</string>
+    <string name="lock_enter_sub">This part of OffArk holds your personal data.</string>
+    <string name="lock_digits">%1$d digits typed</string>
+    <string name="lock_delete">Delete digit</string>
+    <string name="lock_ok">OK</string>
+    <string name="lock_wrong">Wrong PIN.</string>
+    <string name="lock_wrong_left">Wrong PIN. %1$d tries left before you have to wait.</string>
+    <string name="lock_wait">Too many tries. Wait %1$s.</string>
+    <string name="lock_use_pin">Use PIN</string>
+    <string name="lock_unlock_biometric">Use fingerprint or face</string>
+    <string name="lock_biometric_title">Unlock OffArk</string>
+    <string name="lock_biometric_switch">Also unlock with fingerprint or face</string>
+    <string name="lock_biometric_note">The PIN always works too. The panic PIN can only be typed.</string>
+    <string name="lock_forgot">Forgot your PIN?</string>
+    <string name="lock_forgot_text">It cannot be recovered: the PIN itself is never stored. You can delete your personal data and remove the PIN, then start again.</string>
+    <string name="lock_forgot_confirm">Delete and remove the PIN</string>
+    <string name="lock_auto_title">Lock again after leaving the app</string>
+    <string name="lock_auto_n">After %1$d min away from the app</string>
+    <string name="lock_panic_title">Panic PIN</string>
+    <string name="lock_panic_text">A second PIN. If someone forces you to open OffArk, type it instead of yours: your personal data is deleted without any message and the app opens empty, with no PIN.</string>
+    <string name="lock_panic_set">Set a panic PIN</string>
+    <string name="lock_panic_change">Change panic PIN</string>
+    <string name="lock_panic_remove">Remove panic PIN</string>
+    <string name="lock_panic_on">Panic PIN is on.</string>
+    <string name="lock_panic_same">The panic PIN must be different from your PIN.</string>
+    <string name="wipe_title">Emergency wipe</string>
+    <string name="wipe_text">Hold the button for 5 seconds to delete your personal data right away. You will be asked once more.</string>
+    <string name="wipe_what">Deleted: My plan and the medical card, checklist ticks, tool logs, saved positions, map points and routes, saved whiteboards, messages, contacts and the messaging key.\nKept: guides, tools, installed map zones, Packs and settings.</string>
+    <string name="wipe_hold">Hold to delete</string>
+    <string name="wipe_holding">Keep holding… %1$d</string>
+    <string name="wipe_confirm_title">Delete your personal data now?</string>
+    <string name="wipe_confirm">Delete now</string>
+    <string name="wipe_done">Personal data deleted.</string>
+</resources>

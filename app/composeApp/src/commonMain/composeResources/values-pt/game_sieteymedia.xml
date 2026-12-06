@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_siete">Sete e meio</string>
+    <string name="game_siete_sub">Chegue perto de 7 e meio sem passar</string>
+    <string name="game_siete_help">Cada carta vale o seu número; valete, cavalo e rei valem meio ponto. O objetivo é chegar perto de 7 e meio sem passar. A banca vai rodando: cada jogador é a banca o mesmo número de mãos. Em cada mão todos recebem uma carta virada para baixo. Na sua vez, cada jogador aposta de 1 a 3 fichas e pede cartas (viradas para cima) até parar; quem passa de 7 e meio perde a aposta. Depois joga a banca: se passar, paga a todos que continuam no jogo; se não, paga a quem tiver mais que ela e cobra dos outros (empates são da banca). Um 7 e meio com duas cartas recebe em dobro. Todos começam com 20 fichas; no fim vence quem tiver mais.</string>
+    <string name="game_siete_hand">Mão %1$d de %2$d</string>
+    <string name="game_siete_bank">Banca</string>
+    <string name="game_siete_bet_n">Aposta %1$d</string>
+    <string name="game_siete_bust">Passou de 7 e meio</string>
+    <string name="game_siete_stood">Parou</string>
+    <string name="game_siete_bet_q">Quantas fichas você aposta?</string>
+    <string name="game_siete_you_have">Você tem %1$s</string>
+    <string name="game_siete_hit">Pedir carta</string>
+    <string name="game_siete_stand">Parar</string>
+    <string name="game_siete_last">Mão anterior</string>
+    <string name="game_siete_bank_is">A banca: %1$s</string>
+    <string name="game_siete_bank_you">Você é a banca</string>
+    <string name="game_siete_bank_role">joga por último, contra todos</string>
+    <string name="game_siete_bet_is">Aposta: %1$d</string>
+    <string name="game_siete_no_bet">Ainda sem aposta</string>
+    <string name="game_siete_points">Pontos: %1$s</string>
+    <string name="game_siete_points_hidden">À vista %1$s + 1 virada para baixo</string>
+    <string name="game_siete_hidden_only">1 carta virada para baixo</string>
+    <string name="game_siete_bust_you">Você passou de 7 e meio</string>
+    <string name="game_siete_stood_you">Você parou</string>
+    <string name="game_siete_playing">Joga agora</string>
+    <string name="game_siete_playing_you">Sua vez</string>
+    <string name="game_siete_waiting">Aguardando</string>
+    <string name="game_siete_delta">Fichas: %1$s</string>
+</resources>

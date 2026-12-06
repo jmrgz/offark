@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home v2 (H1) + Home v3 (H2). English in values/home.xml. -->
+<resources>
+    <string name="tab_map">Carte</string>
+    <string name="home_night_on">Mode nuit (rouge, économise la batterie)</string>
+    <string name="home_night_off">Quitter le mode nuit</string>
+    <string name="home_search">Chercher dans les guides…</string>
+    <string name="home_tools">Outils</string>
+    <string name="home_tools_more">Plus</string>
+    <string name="home_guides">Guides</string>
+    <!-- Etiquetas cortas de la fila de herramientas -->
+    <string name="home_tool_flashlight">Lampe torche</string>
+    <string name="home_tool_sos">SOS</string>
+    <string name="home_tool_cpr">RCP</string>
+    <string name="home_tool_compass">Boussole</string>
+    <string name="home_tool_gps">GPS</string>
+    <string name="home_tool_whistle">Sifflet</string>
+    <string name="home_tool_whiteboard">Tableau</string>
+    <string name="home_tool_timer">Minuteur</string>
+    <string name="home_tool_phrases">Phrases</string>
+    <!-- Los 7 bloques de guías (data/GuideBlocks.kt) -->
+    <string name="block_emergencias">Urgences et déplacements</string>
+    <string name="block_salud">Santé</string>
+    <string name="block_agua_comida">Eau et nourriture</string>
+    <string name="block_refugio">Abri, feu et énergie</string>
+    <string name="block_comunicar">Communiquer et communauté</string>
+    <string name="block_largo_plazo">Vivre à long terme</string>
+    <string name="block_prepararse">Se préparer</string>
+    <!-- Estado de Mi kit (carpeta OffArk en pendrive, tarjeta o memoria del móvil) -->
+    <string name="kit_ready">Packs prêts · %1$s · %2$s</string>
+    <string name="kit_checked_recent">vérifié ce mois-ci</string>
+    <plurals name="kit_checked_months">
+        <item quantity="one">vérifié il y a %1$d mois</item>
+        <item quantity="many">vérifié il y a %1$d mois</item>
+        <item quantity="other">vérifié il y a %1$d mois</item>
+    </plurals>
+    <string name="kit_review">Vérifiez vos packs</string>
+    <string name="kit_works_without">Sans les packs, les guides, les outils, Mon plan et la carte du monde basique fonctionnent déjà. Les packs ajoutent des bibliothèques, des cartes détaillées, une IA locale et des apps en plus. Ils peuvent être sur une clé USB, une carte ou la mémoire du téléphone.</string>
+    <string name="kit_badge">Packs non préparés</string>
+    <!-- Home v3 (H2): tarjeta "Tu preparación" -->
+    <string name="ready_title">Votre préparation</string>
+    <string name="ready_count_desc">%1$d étapes sur %2$d faites</string>
+    <string name="ready_hint_start">Commencez par celle que vous voulez : chaque étape compte.</string>
+    <plurals name="ready_hint_left">
+        <item quantity="one">Ça avance bien. Il vous reste %1$d étape.</item>
+        <item quantity="many">Ça avance bien. Il vous reste %1$d étapes.</item>
+        <item quantity="other">Ça avance bien. Il vous reste %1$d étapes.</item>
+    </plurals>
+    <string name="ready_done_title">Vous êtes prêt !</string>
+    <string name="ready_done_text">Vous avez tout. Vérifiez-le tous les 6 mois.</string>
+    <string name="ready_kit">Packs</string>
+    <string name="ready_medical">Fiche médicale</string>
+    <string name="ready_plan">Mon plan</string>
+    <string name="ready_contacts">Contacts</string>
+    <string name="ready_map">Carte de votre zone</string>
+    <string name="ready_item_done">%1$s : fait</string>
+    <string name="ready_item_todo">%1$s : à faire. Touchez pour le compléter</string>
+    <!-- Home v3: otras tarjetas -->
+    <string name="home_continue">Continuer la lecture</string>
+    <string name="home_map_title">Votre zone</string>
+    <string name="home_map_last">Dernière vue de la carte</string>
+    <string name="home_map_none">Ajoutez la carte de votre zone</string>
+    <string name="home_map_open">Ouvrir la carte</string>
+    <string name="home_map_desc">Aperçu de la carte de votre zone. Ouvrez la carte.</string>
+    <string name="home_tip_title">Conseil du jour</string>
+    <string name="home_logo_desc">Logo d’OffArk</string>
+    <string name="home_theme_cycle">Changer de thème : clair, sombre ou nuit rouge</string>
+    <string name="home_night_info_title">Mode nuit rouge</string>
+    <string name="home_night_info_text">Il sert à utiliser le téléphone dans le noir sans perdre la vision nocturne : vos yeux mettent 20 à 30 minutes à s’habituer à l’obscurité et un écran blanc l’annule en quelques secondes. De plus, on vous voit moins de loin, vous ne réveillez personne et sur beaucoup d’écrans il consomme moins de batterie. Appuyez de nouveau sur la lune pour changer de thème.</string>
+    <string name="home_night_info_ok">Compris</string>
+    <!-- Home v4: Packs (21 nov 2026) -->
+    <string name="packs_title">Packs</string>
+    <string name="packs_sub">Étendez ce que sait OffArk. Elle fonctionne sans eux.</string>
+    <string name="packs_knowledge">Connaissances</string>
+    <string name="packs_knowledge_off">Wikipédia médicale, livres, manuels et cours</string>
+    <plurals name="packs_knowledge_on">
+        <item quantity="one">%1$d bibliothèque</item>
+        <item quantity="other">%1$d bibliothèques</item>
+    </plurals>
+    <string name="packs_maps">Cartes et relief</string>
+    <string name="packs_maps_off">Carte détaillée de votre zone, reliefs et courbes de niveau</string>
+    <string name="packs_maps_on">Carte de votre zone</string>
+    <string name="packs_maps_relief">Carte de votre zone et relief</string>
+    <string name="packs_ai">Assistant IA</string>
+    <string name="packs_ai_off">Répond à partir de vos guides et cite sa source</string>
+    <string name="packs_ai_on">Prêt à répondre</string>
+    <string name="packs_translate">Traducteur</string>
+    <string name="packs_translate_off">Traduit du texte sans internet</string>
+    <plurals name="packs_translate_on">
+        <item quantity="one">%1$d paire de langues</item>
+        <item quantity="other">%1$d paires de langues</item>
+    </plurals>
+    <string name="packs_installed">Installé</string>
+    <string name="packs_add">Ajouter</string>
+    <string name="ready_show_steps">Afficher les étapes</string>
+    <string name="ready_hide_steps">Masquer les étapes</string>
+    <string name="home_outages_title">Sans électricité, eau, internet ou paiements ?</string>
+    <string name="home_outages_sub">Que faire maintenant, ou avant une coupure annoncée</string>
+</resources>

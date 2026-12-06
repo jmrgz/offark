@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" font-family="sans-serif" font-size="12">
+  <!-- Tejado → canalón → desviador de primer lavado → depósito. Textos traducibles con data-i18n (agua-lluvia-primer-lavado.i18n.yaml) -->
+  <style>
+    .b{font-weight:bold}
+    .s{fill:#444;font-size:11px}
+    .pipe{fill:#cfd8dc;stroke:#455a64;stroke-width:2}
+    .w{fill:#90caf9}
+    .lead{stroke:#666;stroke-width:1;fill:none}
+  </style>
+  <!-- lluvia -->
+  <g stroke="#64b5f6" stroke-width="2">
+    <path d="M30 8l-4 10M55 8l-4 10M80 8l-4 10M105 8l-4 10"/>
+  </g>
+  <!-- tejado -->
+  <path d="M10 70 L130 25 L130 35 L20 76 Z" fill="#b0503a"/>
+  <text class="b" x="20" y="45" data-i18n="roof">Tejado</text>
+  <!-- canalón -->
+  <path class="pipe" d="M8 72 h30 v10 h-30 z"/>
+  <!-- bajante -->
+  <rect class="pipe" x="20" y="82" width="12" height="40"/>
+  <!-- rejilla -->
+  <path d="M16 84 h20" stroke="#2e7d32" stroke-width="3" stroke-dasharray="3 2"/>
+  <path class="lead" d="M37 86 L60 96"/>
+  <text class="s" x="62" y="100" data-i18n="screen">rejilla contra hojas</text>
+  <!-- T: horizontal hacia depósito -->
+  <rect class="pipe" x="20" y="122" width="230" height="12"/>
+  <!-- cámara de primer lavado -->
+  <rect class="pipe" x="20" y="134" width="12" height="80"/>
+  <rect class="w" x="22" y="160" width="8" height="54"/>
+  <rect x="17" y="214" width="18" height="8" fill="#455a64"/>
+  <path d="M26 222 v8" stroke="#64b5f6" stroke-width="2" stroke-dasharray="2 2"/>
+  <path class="lead" d="M36 180 L60 170"/>
+  <text class="b" x="62" y="160" fill="#c62828" data-i18n="ff">Primer lavado</text>
+  <text class="s" x="62" y="175" data-i18n="ff1">se llena con el agua más sucia</text>
+  <text class="s" x="62" y="189" data-i18n="ff2">vaciar tras cada lluvia</text>
+  <text class="s" x="40" y="238" data-i18n="cap">tapón / goteo lento</text>
+  <!-- depósito -->
+  <rect x="250" y="110" width="140" height="120" rx="6" fill="#eceff1" stroke="#1f4e79" stroke-width="2"/>
+  <rect x="252" y="160" width="136" height="68" fill="#90caf9"/>
+  <rect x="252" y="221" width="136" height="7" fill="#8d6e63"/>
+  <path d="M250 120 h-6" stroke="#2e7d32" stroke-width="3" stroke-dasharray="2 1"/>
+  <text class="b" x="320" y="135" text-anchor="middle" fill="#1f4e79" data-i18n="tank">Depósito</text>
+  <text class="s" x="320" y="150" text-anchor="middle" data-i18n="tank1">opaco, tapado, con malla</text>
+  <!-- grifo -->
+  <path d="M390 205 h6 v8" stroke="#455a64" stroke-width="4" fill="none"/>
+  <text class="s" x="320" y="246" text-anchor="middle" data-i18n="tap">grifo sobre el lodo</text>
+  <text class="b" x="320" y="198" text-anchor="middle" fill="#0d3c61" style="font-size:10px" data-i18n="treat">desinfectar antes de beber</text>
+</svg>

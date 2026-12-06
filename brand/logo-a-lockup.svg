@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 56" width="200" height="56">
+  <title>OffArk lockup a (wordmark: Atkinson Hyperlegible, SIL OFL 1.1; outline text to paths before final release)</title>
+  <style>@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Manrope:wght@400;800&amp;display=swap');</style>
+  <g transform="translate(4 4)">
+  <path fill="#E8A33D" d="M24 5.5c3 4 7.5 7.4 7.5 12a7.5 7.5 0 0 1-15 0c0-4.6 4.5-8 7.5-12z"/>
+  <path fill="#0E5A66" d="M5 28h38l-4.4 10.3A4.4 4.4 0 0 1 34.5 41h-21a4.4 4.4 0 0 1-4.1-2.7z"/>
+  </g>
+  <text x="62" y="39" font-family="'Atkinson Hyperlegible', 'Atkinson Hyperlegible', sans-serif" font-size="31" letter-spacing="-0.3"><tspan fill="#14212B" font-weight="700">Off</tspan><tspan fill="#0E5A66" font-weight="700">Ark</tspan></text>
+</svg>

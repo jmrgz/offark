@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La oca (games/oca, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_oca">Game of the Goose</string>
+    <string name="game_oca_sub">From goose to goose, roll again</string>
+    <string name="game_oca_help">The traditional Game of the Goose: 63 squares and one die. In turn, roll and move your piece. You must land exactly on 63, the goose garden; if you go past, you move back the extra. Special squares: goose 🪿 (5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59): jump to the next goose and roll again. Bridges 🌉 (6 and 12): jump to the other bridge and roll again. Inn 🏨 (19): lose one turn. Dice 🎲 (26 and 53): jump to the other dice square and roll again. Well 🕳️ (31): stay until another player falls in. Maze 🌀 (42): back to 30. Jail ⛓️ (52): lose two turns. Death 💀 (58): back to the start. First to the garden wins.</string>
+    <string name="game_oca_roll">Roll the die</string>
+    <string name="game_oca_rolled">%1$s rolled %2$d</string>
+    <string name="game_oca_bounce">Past 63: bounces back to %1$d</string>
+    <string name="game_oca_again">Rolls again</string>
+    <string name="game_oca_freed">%1$s gets out of the well</string>
+    <string name="game_oca_limit">Out of rolls: the furthest ahead wins</string>
+    <string name="game_oca_ev_oca">From goose to goose, and roll again</string>
+    <string name="game_oca_ev_puente">From bridge to bridge, carried by the stream</string>
+    <string name="game_oca_ev_dados">From dice to dice, and roll again</string>
+    <string name="game_oca_ev_posada">Inn: loses one turn</string>
+    <string name="game_oca_ev_pozo">Into the well: waits for someone else to fall in</string>
+    <string name="game_oca_ev_laberinto">Maze: back to 30</string>
+    <string name="game_oca_ev_carcel">Jail: loses two turns</string>
+    <string name="game_oca_ev_muerte">Death: back to the start</string>
+    <string name="game_oca_ev_win">Reaches the goose garden!</string>
+    <string name="game_oca_rolled_you">You rolled %1$d</string>
+    <string name="game_oca_bounce_you">Past 63: you bounce back to %1$d</string>
+    <string name="game_oca_again_you">You roll again</string>
+    <string name="game_oca_freed_you">You get out of the well</string>
+    <string name="game_oca_ev_posada_you">Inn: you lose one turn</string>
+    <string name="game_oca_ev_pozo_you">Into the well: you wait for someone else to fall in</string>
+    <string name="game_oca_ev_laberinto_you">Maze: you go back to 30</string>
+    <string name="game_oca_ev_carcel_you">Jail: you lose two turns</string>
+    <string name="game_oca_ev_win_you">You reach the goose garden!</string>
+</resources>

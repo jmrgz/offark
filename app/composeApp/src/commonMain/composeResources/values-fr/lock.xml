@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F38: PIN para los datos personales, PIN de pánico y borrado de emergencia. En su propio fichero para fusionar limpio con strings.xml. -->
+<resources>
+    <string name="lock_section">Confidentialité</string>
+    <string name="lock_title">Protéger mes données</string>
+    <string name="lock_state_on">Activé : un code PIN protège vos données personnelles</string>
+    <string name="lock_state_off">Désactivé</string>
+    <string name="lock_intro">Un code PIN est demandé avant d’ouvrir vos données personnelles : Mon plan (aussi la fiche de santé), la fiche médicale dans l’app, vos points et itinéraires de la carte, et les messages. Les guides, les outils et les cartes restent ouverts.</string>
+    <string name="lock_ice_note">La fiche médicale d’urgence qui s’ouvre depuis le raccourci ou l’écran de verrouillage est toujours visible sans PIN : elle est pour la personne qui vous aide.</string>
+    <string name="lock_set_pin">Définir un PIN</string>
+    <string name="lock_change_pin">Changer le PIN</string>
+    <string name="lock_remove_pin">Supprimer le PIN</string>
+    <string name="lock_now">Verrouiller maintenant</string>
+    <string name="lock_pin_field">PIN (4 à 8 chiffres)</string>
+    <string name="lock_pin_repeat">Répétez le PIN</string>
+    <string name="lock_pin_mismatch">Les deux PIN ne correspondent pas.</string>
+    <string name="lock_pin_invalid">Utilisez 4 à 8 chiffres.</string>
+    <string name="lock_save">Enregistrer</string>
+    <string name="lock_saved">Enregistré.</string>
+    <string name="lock_enter">Saisissez votre PIN</string>
+    <string name="lock_enter_sub">Cette partie d’OffArk contient vos données personnelles.</string>
+    <string name="lock_digits">%1$d chiffres saisis</string>
+    <string name="lock_delete">Effacer un chiffre</string>
+    <string name="lock_ok">OK</string>
+    <string name="lock_wrong">PIN incorrect.</string>
+    <string name="lock_wrong_left">PIN incorrect. Il vous reste %1$d essais avant de devoir attendre.</string>
+    <string name="lock_wait">Trop d’essais. Attendez %1$s.</string>
+    <string name="lock_use_pin">Utiliser le PIN</string>
+    <string name="lock_unlock_biometric">Utiliser l’empreinte ou le visage</string>
+    <string name="lock_biometric_title">Déverrouiller OffArk</string>
+    <string name="lock_biometric_switch">Déverrouiller aussi avec l’empreinte ou le visage</string>
+    <string name="lock_biometric_note">Le PIN fonctionne toujours aussi. Le PIN de panique ne peut être que saisi.</string>
+    <string name="lock_forgot">PIN oublié ?</string>
+    <string name="lock_forgot_text">Impossible de le récupérer : le PIN n’est enregistré nulle part. Vous pouvez effacer vos données personnelles et supprimer le PIN, puis repartir de zéro.</string>
+    <string name="lock_forgot_confirm">Effacer et supprimer le PIN</string>
+    <string name="lock_auto_title">Reverrouiller en quittant l’app</string>
+    <string name="lock_auto_n">Après %1$d min hors de l’app</string>
+    <string name="lock_panic_title">PIN de panique</string>
+    <string name="lock_panic_text">Un second PIN. Si quelqu’un vous force à ouvrir OffArk, saisissez-le à la place du vôtre : vos données personnelles sont effacées sans aucun avertissement et l’app s’ouvre vide, sans PIN.</string>
+    <string name="lock_panic_set">Définir un PIN de panique</string>
+    <string name="lock_panic_change">Changer le PIN de panique</string>
+    <string name="lock_panic_remove">Supprimer le PIN de panique</string>
+    <string name="lock_panic_on">Le PIN de panique est activé.</string>
+    <string name="lock_panic_same">Le PIN de panique doit être différent de votre PIN.</string>
+    <string name="wipe_title">Effacement d’urgence</string>
+    <string name="wipe_text">Maintenez le bouton appuyé 5 secondes pour effacer immédiatement vos données personnelles. On vous demandera confirmation une dernière fois.</string>
+    <string name="wipe_what">Sont effacés : Mon plan et la fiche médicale, cases cochées, relevés des outils, positions enregistrées, points et itinéraires de la carte, tableaux blancs enregistrés, messages, contacts et la clé de messagerie.\nNe sont pas effacés : guides, outils, zones de carte installées, Packs ni les réglages.</string>
+    <string name="wipe_hold">Maintenez appuyé pour effacer</string>
+    <string name="wipe_holding">Continuez à appuyer… %1$d</string>
+    <string name="wipe_confirm_title">Effacer maintenant vos données personnelles ?</string>
+    <string name="wipe_confirm">Effacer maintenant</string>
+    <string name="wipe_done">Données personnelles effacées.</string>
+</resources>

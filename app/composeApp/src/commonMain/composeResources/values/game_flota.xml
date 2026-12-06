@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/flota (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_flota">Battleships</string>
+    <string name="game_flota_sub">The pencil-and-paper naval battle</string>
+    <string name="game_flota_help">Each player has a fleet hidden in a 10×10 sea: one ship of 4 squares, two of 3, three of 2 and four of 1. Ships are straight and never touch, not even at a corner. First place your fleet: tap “Shuffle again” until you like it, then “Ready”. Then, in turns, tap a square of the other sea to fire: “miss” if there is nothing, “hit” if you strike a ship and “sunk” once all its squares are hit. House rules: a hit or a sinking fires again, and when a ship sinks the water around it is marked for you, as no other ship can be there. The first to sink the whole enemy fleet wins. Below you see your own fleet and the shots it has taken.</string>
+    <string name="game_flota_place">Your fleet: place it as you like</string>
+    <string name="game_flota_shuffle">Shuffle again</string>
+    <string name="game_flota_ready">Ready</string>
+    <string name="game_flota_wait">Waiting for the other player to place their fleet…</string>
+    <string name="game_flota_enemy_sea">Enemy sea: tap to fire</string>
+    <string name="game_flota_my_fleet">Your fleet</string>
+    <string name="game_flota_legend">• miss   ✕ hit   red ✕: sunk   · water next to a sunk ship</string>
+    <string name="game_flota_water">miss</string>
+    <string name="game_flota_hit">hit!</string>
+    <string name="game_flota_sunk">sunk!</string>
+    <string name="game_flota_my_last">Your shot at %1$s: %2$s</string>
+    <string name="game_flota_their_last">The enemy fired at %1$s: %2$s</string>
+    <string name="game_flota_shots_of">Shots by %1$s</string>
+</resources>

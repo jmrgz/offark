@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/puzle15 (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_puzle15">Puzle 15</string>
+    <string name="game_puzle15_sub">Ordena las fichas deslizando</string>
+    <string name="game_puzle15_help">Hay 15 fichas numeradas y un hueco en un tablero de 4×4. Toca una ficha de la misma fila o columna que el hueco y se desliza hacia él (con las que haya en medio). Ordénalas del 1 al 15, de izquierda a derecha y de arriba abajo, con el hueco al final. Las fichas que ya están en su sitio cambian de color. Arriba ves cuántos movimientos llevas. Siempre tiene solución.</string>
+</resources>

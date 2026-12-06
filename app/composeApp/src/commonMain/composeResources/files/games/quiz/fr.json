@@ -1,0 +1,1022 @@
+{
+ "agua-01": {
+  "q": "Combien de temps faire bouillir l'eau pour la rendre potable sous 2.000 m d'altitude ?",
+  "o": [
+   "1 minute d'ébullition forte",
+   "10 secondes, dès qu'elle bout",
+   "15 minutes",
+   "1 heure"
+  ],
+  "why": "1 minute d'ébullition forte suffit ; à plus de 2.000 m d'altitude, 3 minutes. Laissez ensuite refroidir couverte."
+ },
+ "agua-02": {
+  "q": "Impossible de faire bouillir. Combien d'eau de Javel à 5–6 % par litre d'eau claire ?",
+  "o": [
+   "2 gouttes",
+   "1 cuillère à café",
+   "Un demi-verre",
+   "20 gouttes"
+  ],
+  "why": "Eau de Javel à 5–6 % : 2 gouttes par litre d'eau claire (4 si elle était trouble) ; remuez et attendez 30 minutes."
+ },
+ "agua-03": {
+  "q": "Tous les combien faut-il renouveler l'eau que vous avez stockée vous-même ?",
+  "o": [
+   "Tous les 6 mois",
+   "Toutes les semaines",
+   "Tous les 5 ans",
+   "Jamais, tant que c'est bien fermé"
+  ],
+  "why": "L'eau que vous avez conditionnée vous-même se renouvelle tous les 6 mois ; celle du commerce, selon sa date."
+ },
+ "agua-04": {
+  "q": "Quelle quantité d'eau stocker par personne et par jour pour une urgence ?",
+  "o": [
+   "4 litres",
+   "1 litre",
+   "Un demi-litre",
+   "25 litres"
+  ],
+  "why": "La règle : 4 litres par personne et par jour, pour boire et un minimum d'hygiène, pendant au moins 3 jours."
+ },
+ "agua-05": {
+  "q": "L'eau est coupée. Laquelle de ces sources de la maison pouvez-vous utiliser pour boire ?",
+  "o": [
+   "L'eau du chauffe-eau",
+   "Le circuit des radiateurs",
+   "L'eau de la piscine",
+   "La cuvette des WC"
+  ],
+  "why": "Le chauffe-eau contient de l'eau utilisable ; radiateurs, piscines et cuvette des WC ne servent jamais pour boire."
+ },
+ "agua-06": {
+  "q": "L'eau trouble est passée par un filtre maison sable et charbon et ressort claire. Que faites-vous avant de la boire ?",
+  "o": [
+   "La désinfecter : bouillir ou eau de Javel",
+   "Rien : si elle est claire, elle est potable",
+   "Y ajouter une pincée de sel",
+   "La repasser dans le même filtre"
+  ],
+  "why": "Un filtre maison ne fait que clarifier : il enlève la saleté, pas les germes. Ensuite, il faut toujours faire bouillir ou utiliser de l'eau de Javel."
+ },
+ "primeros_auxilios-01": {
+  "q": "Un bras saigne beaucoup et la pression ne suffit pas. Où placez-vous le garrot ?",
+  "o": [
+   "5–7 cm au-dessus de la plaie",
+   "Sur le coude, sur l'articulation",
+   "Directement sur la plaie",
+   "Sous la plaie, vers la main"
+  ],
+  "why": "Le garrot se place 5–7 cm au-dessus de la plaie, entre la plaie et le tronc, et jamais sur une articulation."
+ },
+ "primeros_auxilios-02": {
+  "q": "Vous avez posé un garrot et les secours mettront des heures à arriver. Qu'en faites-vous ?",
+  "o": [
+   "Le laisser en place sans le desserrer",
+   "Le desserrer toutes les 15 minutes",
+   "L'enlever au bout d'une heure",
+   "Le desserrer dès que ça ne saigne plus"
+  ],
+  "why": "Ne desserrez pas et ne retirez pas le garrot, même après des heures : seul un soignant formé peut le retirer."
+ },
+ "primeros_auxilios-03": {
+  "q": "Lors d'une RCP chez l'adulte, de combien la poitrine doit-elle s'enfoncer à chaque compression ?",
+  "o": [
+   "5–6 cm",
+   "1–2 cm",
+   "2–3 cm",
+   "10–12 cm"
+  ],
+  "why": "Chez l'adulte : centre de la poitrine, 5–6 cm de profondeur, à un rythme de 100–120 compressions par minute."
+ },
+ "primeros_auxilios-04": {
+  "q": "Si vous savez faire les insufflations, quelle séquence suivez-vous pour une RCP chez l'adulte ?",
+  "o": [
+   "30 compressions + 2 insufflations",
+   "15 compressions + 1 insufflation",
+   "5 compressions + 5 insufflations",
+   "2 compressions + 30 insufflations"
+  ],
+  "why": "On alterne 30 compressions et 2 insufflations ; si vous ne savez pas ou ne pouvez pas, seulement des compressions sans arrêt."
+ },
+ "primeros_auxilios-05": {
+  "q": "Un adulte s'étouffe et ne peut ni tousser ni parler. Que faites-vous ?",
+  "o": [
+   "5 claques dans le dos et 5 compressions abdominales",
+   "Lui donner de l'eau à avaler",
+   "Mettre un doigt à l'aveugle pour le retirer",
+   "Attendre que ça passe tout seul"
+  ],
+  "why": "Alternez jusqu'à 5 claques sèches entre les omoplates et 5 compressions abdominales jusqu'à ce que ça sorte ou qu'elle ne réponde plus."
+ },
+ "primeros_auxilios-06": {
+  "q": "Un bébé de 6 mois s'étouffe et ne peut pas tousser. Après 5 claques dans le dos, quelles compressions faites-vous ?",
+  "o": [
+   "5 thoraciques, avec les deux pouces",
+   "5 abdominales, vers l'intérieur et le haut",
+   "5 sur le ventre avec le poing fermé",
+   "Aucune : seulement d'autres claques"
+  ],
+  "why": "Chez le bébé : 5 claques à plat ventre et 5 compressions thoraciques avec les deux pouces. Jamais de compressions abdominales."
+ },
+ "primeros_auxilios-07": {
+  "q": "Quelqu'un vient de se brûler la main. Comment refroidir la brûlure ?",
+  "o": [
+   "Eau courante fraîche pendant 20 minutes",
+   "De la glace directement sur la peau",
+   "De l'eau glacée pendant 2 minutes",
+   "Du dentifrice, puis laisser à l'air"
+  ],
+  "why": "Eau courante fraîche pendant 20 minutes, au plus vite ; pas de glace, d'eau glacée, de crèmes ni de remèdes maison."
+ },
+ "primeros_auxilios-08": {
+  "q": "Pour réchauffer une personne en hypothermie, où placez-vous les bouillottes ?",
+  "o": [
+   "Aisselles, poitrine et dos, avec un tissu",
+   "Directement sur les mains et les pieds",
+   "D'abord sur les bras et les jambes",
+   "Nulle part : mieux vaut la frotter fort"
+  ],
+  "why": "La chaleur va sur le tronc (aisselles, poitrine et dos), toujours avec un tissu entre les deux ; jamais d'abord bras et jambes, et sans frotter."
+ },
+ "primeros_auxilios-09": {
+  "q": "Après des heures au soleil, quelqu'un est confus et agité, la peau très chaude. Comment le refroidir au mieux ?",
+  "o": [
+   "Le plonger dans l'eau froide jusqu'au cou",
+   "Lui faire boire beaucoup d'eau",
+   "Le couvrir pour qu'il transpire",
+   "L'emmener chez un médecin avant"
+  ],
+  "why": "C'est un coup de chaleur : refroidissez tout de suite, avant le transport. L'idéal est l'eau froide jusqu'au cou, en le tenant, tête hors de l'eau."
+ },
+ "primeros_auxilios-10": {
+  "q": "Une personne en état de choc, pâle et en sueur, a très soif et demande de l'eau. Que faites-vous ?",
+  "o": [
+   "Seulement lui humecter les lèvres",
+   "Lui donner de l'eau à petites gorgées",
+   "Lui donner une boisson sucrée",
+   "Lui donner quelque chose de salé"
+  ],
+  "why": "En état de choc, ni manger ni boire, même s'il a très soif ; s'il a soif, humectez-lui seulement les lèvres avec de l'eau."
+ },
+ "primeros_auxilios-11": {
+  "q": "Dans quel cas mettez-vous quelqu'un en position latérale de sécurité ?",
+  "o": [
+   "Ne répond pas mais respire normalement",
+   "Ne respire pas normalement ou suffoque",
+   "Vient de faire une mauvaise chute",
+   "Est réveillé et parle normalement"
+  ],
+  "why": "La PLS est pour une personne qui ne répond pas mais respire normalement ; si elle ne respire pas normalement, c'est la RCP."
+ },
+ "primeros_auxilios-12": {
+  "q": "Vous sortez quelqu'un de l'eau et il ne respire pas normalement. Comment commencez-vous ?",
+  "o": [
+   "Par 5 insufflations",
+   "À plat ventre, pour faire sortir l'eau",
+   "Par des compressions abdominales",
+   "En cherchant le pouls pendant une minute"
+  ],
+  "why": "Dans la noyade, c'est l'air qui manque : 5 insufflations puis RCP 30 + 2. N'essayez pas de faire sortir l'eau."
+ },
+ "primeros_auxilios-13": {
+  "q": "Quelqu'un fait une crise convulsive au sol. Quelle est la bonne chose à faire ?",
+  "o": [
+   "Écarter les objets, rien dans la bouche",
+   "La retenir fort pour arrêter les mouvements",
+   "Lui mettre quelque chose entre les dents",
+   "Lui donner de l'eau pour la calmer"
+  ],
+  "why": "Protégez-la en écartant ce qui pourrait la blesser ; ne la retenez pas et ne mettez rien dans sa bouche, pas même les doigts."
+ },
+ "primeros_auxilios-14": {
+  "q": "Quelqu'un a été mordu à la jambe par un serpent. Que devez-vous faire ?",
+  "o": [
+   "Immobiliser la jambe, retirer ce qui serre",
+   "Inciser la plaie et sucer le venin",
+   "Poser un garrot au-dessus",
+   "Mettre de la glace sur la morsure"
+  ],
+  "why": "Gardez-la immobile, immobilisez le membre et retirez bagues et vêtements serrés ; ni inciser, ni sucer, ni garrot, ni glace."
+ },
+ "primeros_auxilios-15": {
+  "q": "Après une chute, une jambe semble cassée et elle est tordue. Que faites-vous ?",
+  "o": [
+   "L'immobiliser dans la position trouvée",
+   "La redresser en tirant doucement",
+   "Lui demander de marcher pour essayer",
+   "La masser pour réduire le gonflement"
+  ],
+  "why": "N'essayez pas de redresser : immobilisez dans la position trouvée, en calant les vides avec des vêtements, et ne déplacez pas la personne sauf danger."
+ },
+ "primeros_auxilios-16": {
+  "q": "Un chien vous a mordu et la plaie est profonde. La refermez-vous avec des bandelettes adhésives ?",
+  "o": [
+   "Non : lavez, couvrez, laissez ouverte",
+   "Oui, le plus tôt possible",
+   "Oui, après y avoir mis de l'alcool",
+   "Oui, ou avec des points de fil maison"
+  ],
+  "why": "Les plaies sales, par perforation ou par morsure ne se referment pas (risque d'infection) : lavez-la, couvrez-la et cherchez de l'aide."
+ },
+ "primeros_auxilios-17": {
+  "q": "De l'eau de Javel a giclé dans l'œil de quelqu'un. Que faites-vous d'abord ?",
+  "o": [
+   "Rincer à l'eau au moins 20 minutes",
+   "Frotter l'œil avec un mouchoir propre",
+   "Rincer à l'eau chaude une minute",
+   "Le couvrir et attendre un médecin"
+  ],
+  "why": "Produit chimique dans l'œil : rincez tout de suite à l'eau propre, tiède ou fraîche, au moins 20 minutes, sans attendre personne. Ne frottez pas."
+ },
+ "salud-01": {
+  "q": "Sans sachets de pharmacie, comment préparer la SRO maison de l'OMS ?",
+  "o": [
+   "1 L d'eau, 6 c. à café de sucre, ½ de sel",
+   "1 L d'eau, 1 c. à café de sucre, 6 de sel",
+   "1 L d'eau et un verre entier de sucre",
+   "Du jus du commerce et une pincée de sel"
+  ],
+  "why": "1 litre d'eau potable, 6 cuillères à café rases de sucre et ½ cuillère à café rase de sel. N'ajoutez ni plus de sucre ni plus de sel."
+ },
+ "salud-02": {
+  "q": "Un bébé de 2 mois a 38 °C de fièvre. Que faites-vous ?",
+  "o": [
+   "Consulter tout de suite, sans rien lui donner",
+   "Lui donner de l'ibuprofène et attendre",
+   "Attendre 2–3 jours pour voir si ça baisse",
+   "Lui donner un bain froid"
+  ],
+  "why": "Chez un bébé de moins de 3 mois, 38 °C ou plus impose de consulter tout de suite, avant de lui donner quoi que ce soit."
+ },
+ "salud-03": {
+  "q": "Sans réfrigérateur, combien de temps l'insuline tient-elle en général à température ambiante (15–30 °C) ?",
+  "o": [
+   "Jusqu'à 28 jours",
+   "Quelques heures seulement",
+   "Jusqu'à 1 an",
+   "Indéfiniment, si elle est fermée"
+  ],
+  "why": "Flacons ou stylos, ouverts ou non, tiennent jusqu'à 28 jours à 15–30 °C (lisez la notice). Jamais congelée."
+ },
+ "salud-04": {
+  "q": "Un adulte perd une dent suite à un choc et vous ne pouvez pas la remettre. Où la gardez-vous ?",
+  "o": [
+   "Dans du lait",
+   "Dans un verre d'eau",
+   "Enveloppée au sec dans du papier",
+   "Dans de l'alcool pour la désinfecter"
+  ],
+  "why": "Prenez-la par la couronne et gardez-la dans du lait ou dans la bouche, contre la joue ; jamais dans l'eau ni à sec."
+ },
+ "salud-05": {
+  "q": "Lors d'un accouchement d'urgence, le bébé vient de naître et respire bien. Que faites-vous ?",
+  "o": [
+   "Le mettre peau à peau sur la mère et le sécher",
+   "Le laver à l'eau tiède",
+   "Couper le cordon tout de suite",
+   "Le tenir tête en bas et lui taper le dos"
+  ],
+  "why": "Sur la poitrine de la mère, peau à peau ; séchez-le et couvrez-le, la tête aussi. Ne le lavez pas, et pas d'urgence pour couper le cordon."
+ },
+ "fuego_energia-01": {
+  "q": "Quel diamètre doit avoir le cercle que vous dégagez de feuilles, d'herbe et de branches pour un feu ?",
+  "o": [
+   "3 m",
+   "1 m",
+   "50 cm",
+   "10 m"
+  ],
+  "why": "Le guide demande de dégager un cercle de 3 m de diamètre, sans feuilles, herbe ni branches, à 5 m ou plus des tentes et arbres."
+ },
+ "fuego_energia-02": {
+  "q": "Après avoir noyé et remué les braises, comment vérifiez-vous que le feu est bien éteint ?",
+  "o": [
+   "En approchant le dos de la main",
+   "En voyant qu'il n'y a plus de flamme",
+   "En attendant qu'il ne fume plus",
+   "En jetant un peu de terre dessus"
+  ],
+  "why": "La dernière étape est de toucher : approchez le dos de la main et, si cela brûle encore, ne partez pas."
+ },
+ "fuego_energia-03": {
+  "q": "Si vous utilisez un groupe électrogène pendant une coupure, où doit-il être ?",
+  "o": [
+   "Dehors, à 6 m ou plus des portes",
+   "Dehors, collé à une fenêtre ouverte",
+   "Dans le garage, porte ouverte",
+   "Dans la maison, fenêtres ouvertes"
+  ],
+  "why": "Le groupe électrogène s'utilise uniquement dehors, à 6 m ou plus des portes, fenêtres et grilles, jamais dedans même fenêtres ouvertes."
+ },
+ "fuego_energia-04": {
+  "q": "Les symptômes du monoxyde de carbone ressemblent à une grippe. Quel indice doit vous faire penser au CO ?",
+  "o": [
+   "Plusieurs personnes ou animaux vont mal à la fois",
+   "Vous sentez une odeur forte et étrange",
+   "Vous voyez une brume grise dans la pièce",
+   "Il ne touche que ceux qui sont éveillés"
+  ],
+  "why": "Le CO ne se sent pas et ne se voit pas ; si plusieurs personnes ou animaux se sentent mal en même temps, pensez au CO."
+ },
+ "fuego_energia-05": {
+  "q": "Vous allez chauffer une conserve sur le feu. Que faites-vous d'abord ?",
+  "o": [
+   "L'ouvrir et retirer l'étiquette en papier",
+   "La laisser bien fermée pour qu'elle ne coule pas",
+   "La secouer pour répartir la chaleur",
+   "Mouiller l'étiquette pour qu'elle ne brûle pas"
+  ],
+  "why": "Ouvrez-la avant de chauffer, car fermée elle peut éclater, et retirez l'étiquette en papier."
+ },
+ "fuego_energia-06": {
+  "q": "Sans couverture, pourquoi vaut-il mieux mettre le téléphone en mode avion ?",
+  "o": [
+   "Il consomme beaucoup à chercher du signal",
+   "Les SMS arrivent ainsi plus vite",
+   "Cela rend le GPS plus précis",
+   "Il se recharge ainsi plus vite"
+  ],
+  "why": "Sans couverture, le téléphone consomme beaucoup en cherchant du signal : mettez le mode avion et enlevez-le seulement par moments."
+ },
+ "fuego_energia-07": {
+  "q": "Quelle quantité d'eau un toit récupère-t-il avec 1 mm de pluie sur 1 m² ?",
+  "o": [
+   "1 litre",
+   "10 litres",
+   "100 ml",
+   "100 litres"
+  ],
+  "why": "La règle du guide est simple : 1 mm de pluie sur 1 m² = 1 litre, même si on en perd environ 20 %."
+ },
+ "fuego_energia-08": {
+  "q": "Pour désinfecter toute une citerne d'eau de pluie avec de l'eau de Javel à 12,5 % sans stabilisant, combien en mettez-vous ?",
+  "o": [
+   "40 ml pour 1.000 L",
+   "4 ml pour 1.000 L",
+   "400 ml pour 1.000 L",
+   "4 litres pour 1.000 L"
+  ],
+  "why": "Le guide indique 40 ml d'eau de Javel à 12,5 % pour chaque 1.000 L d'eau contenue ; mélangez et attendez au moins 2 heures."
+ },
+ "fuego_energia-09": {
+  "q": "Avec quoi isoler autour du feu dans un poêle à bois de type rocket ?",
+  "o": [
+   "Cendre de bois ou vermiculite",
+   "Sable",
+   "Terre",
+   "Boue"
+  ],
+  "why": "Il faut isoler avec un matériau léger et plein d'air, comme la cendre ou la vermiculite ; sable, terre ou boue sont lourds et n'isolent pas."
+ },
+ "fuego_energia-10": {
+  "q": "Vous allez charger le téléphone avec la voiture pendant une coupure. Où doit être la voiture ?",
+  "o": [
+   "Dans la rue, à l'air libre",
+   "Dans le garage, porte ouverte",
+   "Dans un garage fermé",
+   "Dans le garage collé à la maison"
+  ],
+  "why": "Sortez la voiture dans la rue : ne la laissez jamais en marche dans un garage, même porte ouverte, à cause du monoxyde de carbone."
+ },
+ "refugio-01": {
+  "q": "Sans chauffage pendant une coupure, que recommande le guide pour supporter le froid chez soi ?",
+  "o": [
+   "Chauffer une seule pièce et y vivre",
+   "Chauffer toute la maison de façon égale",
+   "Utiliser le four à gaz porte ouverte",
+   "Que chacun dorme dans sa chambre"
+  ],
+  "why": "N'essayez pas de chauffer toute la maison : chauffez une petite pièce avec peu de fenêtres et vivez-y tous ensemble."
+ },
+ "refugio-02": {
+  "q": "Pour un abri durable, quelle surface couverte faut-il au minimum par personne ?",
+  "o": [
+   "3,5 m²",
+   "1 m²",
+   "2 m²",
+   "10 m²"
+  ],
+  "why": "Le guide demande au moins 3,5 m² couverts par personne, un peu plus par temps froid car on passe plus de temps dedans."
+ },
+ "refugio-03": {
+  "q": "Pour monter un appentis avec une bâche, à quelle hauteur tendez-vous la corde entre les deux arbres ?",
+  "o": [
+   "À hauteur de ceinture",
+   "À hauteur de genou",
+   "Au-dessus de la tête",
+   "Au ras du sol"
+  ],
+  "why": "Pour l'appentis, la corde se tend à hauteur de ceinture, dos au vent ; la hauteur de genou est pour la tente en A."
+ },
+ "refugio-04": {
+  "q": "Vous marchez ou travaillez par temps froid. Selon la règle COLD, quand retirez-vous une couche ?",
+  "o": [
+   "Avant de commencer à transpirer",
+   "Quand vous êtes trempé de sueur",
+   "Seulement à l'arrêt pour vous reposer",
+   "Jamais : mieux vaut ne pas y toucher"
+  ],
+  "why": "Le O de COLD dit de retirer une couche avant de transpirer ; à l'arrêt, au contraire, remettez la couche chaude tout de suite."
+ },
+ "nudos-01": {
+  "q": "Quel nœud fait une boucle fixe qui ne se resserre pas et se défait facilement après une charge ?",
+  "o": [
+   "Nœud de chaise",
+   "Nœud de cabestan",
+   "Nœud plat",
+   "Nœud de bûcheron"
+  ],
+  "why": "Le nœud de chaise fait une boucle fixe qui ne se resserre pas quand on tire et se défait facilement même après une lourde charge."
+ },
+ "nudos-02": {
+  "q": "Quand un nœud de cabestan peut-il se défaire tout seul ?",
+  "o": [
+   "Si le poteau tourne ou la charge change de sens",
+   "Si les deux tours vont dans le même sens",
+   "Seulement avec une corde en fibre naturelle",
+   "Jamais, s'il est bien serré"
+  ],
+  "why": "Il se défait si le poteau tourne ou si la charge change de direction ; terminez-le avec une ou deux demi-clés autour du brin dormant."
+ },
+ "nudos-03": {
+  "q": "Dans un nœud de bûcheron en corde synthétique, combien de fois au minimum torsadez-vous le bout libre ?",
+  "o": [
+   "5 fois",
+   "1 fois",
+   "2 fois",
+   "3 fois"
+  ],
+  "why": "Il faut torsader au moins 3 fois, mais 5 avec une corde synthétique, car avec trop peu de tours ou une corde glissante il glisse."
+ },
+ "nudos-04": {
+  "q": "Si les deux demi-clés sont bien faites, quel nœud forment-elles ensemble autour du brin dormant ?",
+  "o": [
+   "Un nœud de cabestan",
+   "Un nœud de chaise",
+   "Un nœud plat",
+   "Un nœud d'écoute"
+  ],
+  "why": "Faites dans le même sens, les deux demi-clés forment ensemble un nœud de cabestan autour du brin dormant."
+ },
+ "nudos-05": {
+  "q": "Vous devez relier deux cordes qui vont supporter du poids. Quel nœud utilisez-vous ?",
+  "o": [
+   "Nœud d'écoute",
+   "Nœud plat",
+   "Nœud de cabestan",
+   "Nœud de bûcheron"
+  ],
+  "why": "Le nœud plat peut se défaire d'un coup sous charge ; pour relier des cordes, le guide indique le nœud d'écoute."
+ },
+ "nudos-06": {
+  "q": "Dans un nœud d'écoute bien fait, où se trouvent les deux bouts libres ?",
+  "o": [
+   "Du même côté du nœud",
+   "De côtés opposés du nœud",
+   "L'un dans le pli, l'autre dehors",
+   "Coupés au ras du nœud"
+  ],
+  "why": "Les deux bouts libres sont du même côté ; de côtés opposés, c'est la version gauchère, plus faible : refaites-le."
+ },
+ "nudos-07": {
+  "q": "Quel anneau de cordelette faut-il pour faire un nœud de Prusik sur la corde principale ?",
+  "o": [
+   "Plus fin que la corde principale",
+   "De même épaisseur que la corde",
+   "Plus épais que la corde",
+   "N'importe lequel : l'épaisseur importe peu"
+  ],
+  "why": "La cordelette doit être plus fine que la corde, par exemple 5 à 6 mm sur 10 à 11 mm ; de même épaisseur, elle ne bloque pas bien."
+ },
+ "nudos-08": {
+  "q": "Quelle boucle fixe est la plus recommandée quand la charge est critique, comme retenir une personne ?",
+  "o": [
+   "Nœud de huit double",
+   "Nœud plat",
+   "Nœud de cabestan",
+   "Nœud tendeur"
+  ],
+  "why": "Le nœud de huit double est une boucle fixe très sûre et facile à vérifier : le nœud d'encordement en escalade, indiqué pour les personnes."
+ },
+ "higiene-01": {
+  "q": "S'il n'y a pas d'eau pour vous laver les mains, quel gel hydroalcoolique convient ?",
+  "o": [
+   "Un gel avec au moins 60 % d'alcool",
+   "Un gel avec au moins 30 % d'alcool",
+   "Un gel maison à l'alcool à 70°",
+   "N'importe lequel : le % importe peu"
+  ],
+  "why": "Utilisez un gel avec au moins 60 % d'alcool (vérifiez l'étiquette) et ne fabriquez pas de gel maison : il peut être inefficace ou abîmer la peau."
+ },
+ "higiene-02": {
+  "q": "Avec des toilettes d'urgence à deux seaux, que faites-vous après chaque caca ?",
+  "o": [
+   "Verser un demi-verre de matière absorbante",
+   "Verser un seau d'eau pour le diluer",
+   "Rien : il suffit de fermer le couvercle",
+   "Verser dessus l'urine de l'autre seau"
+  ],
+  "why": "Après chaque caca, versez un demi-verre de sciure, litière, cendre froide ou autre matière absorbante pour le recouvrir ; pipi et caca restent séparés."
+ },
+ "higiene-03": {
+  "q": "Que se forme-t-il si vous mélangez de l'eau de Javel et du vinaigre ?",
+  "o": [
+   "Du chlore gazeux, toxique, il peut tuer",
+   "Des chloramines, juste une odeur forte",
+   "Rien : le vinaigre neutralise la Javel",
+   "Du monoxyde de carbone"
+  ],
+  "why": "L'eau de Javel avec des acides comme le vinaigre forme du chlore gazeux, toxique et qui peut tuer ; ne mélangez jamais deux produits d'entretien."
+ },
+ "orientacion-01": {
+  "q": "Déclinaison 10° E et cap sur la carte de 100°. Quel cap réglez-vous sur la boussole ?",
+  "o": [
+   "90°",
+   "110°",
+   "100°",
+   "280°"
+  ],
+  "why": "De la carte à la boussole avec une déclinaison Est, on retranche : 100° − 10° = 90°."
+ },
+ "orientacion-02": {
+  "q": "Méthode du bâton et de l'ombre : qu'indique la première marque au bout de l'ombre ?",
+  "o": [
+   "L'ouest",
+   "L'est",
+   "Le nord",
+   "Le sud"
+  ],
+  "why": "La 1re marque est l'ouest ; après 10–15 minutes, la 2e marque est l'est."
+ },
+ "orientacion-03": {
+  "q": "Pour trouver la Polaire depuis les deux pointeurs du Chariot, de combien prolongez-vous leur ligne ?",
+  "o": [
+   "D'environ 5 fois leur distance",
+   "D'environ 2 fois leur distance",
+   "D'environ 10 fois leur distance",
+   "D'une seule fois leur distance"
+  ],
+  "why": "En prolongeant d'environ 5 fois la distance entre les pointeurs, on arrive à la Polaire, entre le Chariot et Cassiopée."
+ },
+ "orientacion-04": {
+  "q": "Sur une carte topographique, que signifient des courbes de niveau serrées ?",
+  "o": [
+   "Une pente forte",
+   "Une pente douce ou un terrain plat",
+   "Un sommet",
+   "Un col"
+  ],
+  "why": "Chaque courbe relie des points à la même altitude ; serrées, elles indiquent une pente forte."
+ },
+ "orientacion-05": {
+  "q": "En coordonnées en degrés décimaux, que veut dire un nombre négatif ?",
+  "o": [
+   "Sud ou ouest",
+   "Nord ou est",
+   "Le GPS a une grande erreur",
+   "Altitude sous le niveau de la mer"
+  ],
+  "why": "On écrit d'abord la latitude, et un nombre négatif veut dire sud ou ouest (Madrid : 40,4168, −3,7038)."
+ },
+ "naturaleza-01": {
+  "q": "Vous êtes perdu et l'appel ne passe pas. Que conseille d'essayer le guide ?",
+  "o": [
+   "Un SMS court avec votre position",
+   "Rappeler sans arrêt jusqu'à ce que ça passe",
+   "Marcher jusqu'à trouver du réseau",
+   "Monter la luminosité de l'écran"
+  ],
+  "why": "Si l'appel ne passe pas, essayez un SMS court avec votre position : il demande moins de réseau."
+ },
+ "naturaleza-02": {
+  "q": "Pour passer la nuit dehors, pourquoi ne pas dormir dans un lit de rivière à sec ?",
+  "o": [
+   "Un orage lointain peut provoquer une crue",
+   "Il attire plus la foudre qu'un sommet",
+   "Le sable n'isole pas du tout",
+   "Les secours n'y cherchent jamais"
+  ],
+  "why": "Même à sec, un orage lointain peut provoquer une crue ; choisissez un endroit à l'abri du vent et loin des lits de rivière."
+ },
+ "naturaleza-03": {
+  "q": "Règle STOP : après avoir observé, vous ne savez toujours pas où vous êtes. Quel plan suivre ?",
+  "o": [
+   "Rester et vous faire retrouver",
+   "Descendre jusqu'à une rivière",
+   "Continuer à marcher pour voir si ça passe",
+   "Vous séparer pour chercher le chemin"
+  ],
+  "why": "Si vous ne savez pas où vous êtes, restez et faites-vous retrouver ; ne revenez que si vous voyez le chemin ou un repère clair."
+ },
+ "naturaleza-04": {
+  "q": "Vous comptez 9 secondes entre l'éclair et le tonnerre. À quelle distance est l'orage ?",
+  "o": [
+   "Environ 3 km",
+   "Environ 9 km",
+   "Environ 27 km",
+   "Environ 900 m"
+  ],
+  "why": "Divisez les secondes par 3 pour obtenir des kilomètres : 9 ÷ 3 = 3 km."
+ },
+ "senales-01": {
+  "q": "Dans les signaux sol-air, que signifie un grand X au sol ?",
+  "o": [
+   "J'ai besoin d'aide médicale",
+   "J'ai besoin d'aide",
+   "Non",
+   "Je me déplace dans cette direction"
+  ],
+  "why": "Le X signifie besoin d'aide médicale ; le V, besoin d'aide. Chaque trait doit mesurer au moins 2,5 m."
+ },
+ "senales-02": {
+  "q": "Au talkie-walkie, comment commencez-vous un appel urgent ?",
+  "o": [
+   "Dire « URGENCE » trois fois",
+   "Dire « À vous » trois fois",
+   "Appuyer sur le bouton sans parler",
+   "Dire SOS une seule fois"
+  ],
+  "why": "Dites « URGENCE » trois fois, puis qui, où et ce qui se passe."
+ },
+ "senales-03": {
+  "q": "Quand les ondes moyennes portent-elles le plus loin ?",
+  "o": [
+   "La nuit",
+   "À midi",
+   "Quand il pleut",
+   "À l'aube, par brouillard"
+  ],
+  "why": "La nuit, les ondes moyennes et courtes rebondissent dans l'atmosphère et portent à des centaines ou milliers de km."
+ },
+ "emergencia-01": {
+  "q": "Vous êtes chez vous quand un tremblement de terre commence. Que faites-vous ?",
+  "o": [
+   "Vous baisser, vous couvrir, vous agripper",
+   "Vous mettre sous un encadrement de porte",
+   "Courir dehors dans la rue",
+   "Descendre par l'ascenseur"
+  ],
+  "why": "Baissez-vous, couvrez tête et nuque sous une table solide et agrippez-vous ; l'encadrement de porte ne protège pas."
+ },
+ "emergencia-02": {
+  "q": "Inondation : vous êtes en voiture et l'eau commence à entrer. Que faites-vous ?",
+  "o": [
+   "Sortir sur le toit de la voiture",
+   "Rester dedans en fermant tout",
+   "Sortir et traverser l'eau à pied",
+   "Mettre la voiture dans un garage"
+  ],
+  "why": "Si l'eau court vite, restez dans la voiture ; mais si l'eau y entre, sortez sur le toit."
+ },
+ "emergencia-03": {
+  "q": "Vous fuyez un incendie à la maison et touchez une porte : elle est chaude. Que faites-vous ?",
+  "o": [
+   "Ne pas l'ouvrir et prendre une autre sortie",
+   "L'ouvrir vite et traverser en courant",
+   "L'ouvrir doucement pour regarder",
+   "La mouiller puis l'ouvrir"
+  ],
+  "why": "Touchez-la du dos de la main : si elle est chaude ou si de la fumée passe, n'ouvrez pas et prenez une autre sortie."
+ },
+ "emergencia-04": {
+  "q": "Lors d'un feu de forêt, pourquoi ne jamais fuir vers le haut d'une pente ?",
+  "o": [
+   "Le feu monte le versant plus vite que vous",
+   "La fumée descend toujours dans les vallées",
+   "Il n'y a pas de réseau en haut",
+   "Le vent frais d'en haut vous refroidit"
+  ],
+  "why": "Le feu monte le versant plus vite que vous ; éloignez-vous dans le sens opposé au feu et au vent, par des zones dégagées."
+ },
+ "emergencia-05": {
+  "q": "Pendant une coupure de courant, combien de temps un congélateur plein fermé reste-t-il froid ?",
+  "o": [
+   "Environ 48 heures",
+   "Environ 4 heures",
+   "Environ 12 heures",
+   "Environ une semaine"
+  ],
+  "why": "Fermé, un congélateur plein reste froid environ 48 heures et le réfrigérateur environ 4 heures : ne les ouvrez pas."
+ },
+ "emergencia-06": {
+  "q": "Par forte chaleur, quels signes indiquent un coup de chaleur plutôt qu'un épuisement ?",
+  "o": [
+   "Peau chaude et rouge, et confusion",
+   "Peau froide et pâle, beaucoup de sueur",
+   "Crampes et pouls faible",
+   "Vertiges et mal de tête"
+  ],
+  "why": "Le coup de chaleur donne une peau chaude et rouge, de la confusion et 39,4 °C ou plus : refroidissez tout de suite."
+ },
+ "emergencia-07": {
+  "q": "Grand froid : quelqu'un a la peau blanche, dure et insensible (gelure). Que faites-vous ?",
+  "o": [
+   "La réchauffer à l'eau tiède, sans frotter",
+   "La frotter avec de la neige",
+   "La masser vigoureusement",
+   "Y poser une couverture chauffante"
+  ],
+  "why": "En cas de gelure : endroit chaud et eau tiède. Ne frottez pas et ne massez pas la peau gelée."
+ },
+ "emergencia-08": {
+  "q": "Pendant un ouragan, le calme de l'« œil » arrive. Que faites-vous ?",
+  "o": [
+   "Rester dedans : le vent revient",
+   "Sortir constater les dégâts",
+   "Partir en voiture vers un autre abri",
+   "Ouvrir les fenêtres pour aérer"
+  ],
+  "why": "L'œil de l'ouragan apporte le calme, mais ne sortez pas : le vent revient."
+ },
+ "emergencia-09": {
+  "q": "Face à un tsunami, quel objectif de fuite donne le guide ?",
+  "o": [
+   "30 m de haut ou 1,6 km dans les terres",
+   "5 m de haut ou 200 m dans les terres",
+   "10 m de haut ou 500 m dans les terres",
+   "Le rez-de-chaussée d'un bâtiment solide"
+  ],
+  "why": "Montez le plus haut et le plus loin possible : 30 m au-dessus de la mer ou 1,6 km à l'intérieur des terres."
+ },
+ "emergencia-10": {
+  "q": "Vous vous confinez chez vous à cause d'un nuage toxique. Où vous abritez-vous ?",
+  "o": [
+   "Dans une pièce intérieure, pas au sous-sol",
+   "Au sous-sol, le plus bas possible",
+   "Près d'une fenêtre pour voir le nuage",
+   "Sur la terrasse, en plein air"
+  ],
+  "why": "Beaucoup de gaz chimiques sont plus lourds que l'air et s'accumulent en bas : pièce intérieure et fentes calfeutrées."
+ },
+ "emergencia-11": {
+  "q": "Accident nucléaire : vous êtes à l'intérieur d'un bâtiment. Combien de temps rester au minimum ?",
+  "o": [
+   "Au moins 24 heures",
+   "Environ 30 minutes",
+   "Deux ou trois heures",
+   "Jusqu'à ce qu'il arrête de pleuvoir"
+  ],
+  "why": "Restez au moins 24 heures, sauf si les autorités disent autre chose ou en cas de danger immédiat."
+ },
+ "emergencia-12": {
+  "q": "Épidémie : vous avez eu de la fièvre. Quand reprendre une vie normale ?",
+  "o": [
+   "Après 24 h sans fièvre, sans antipyrétiques",
+   "Dès qu'un antipyrétique fait baisser la fièvre",
+   "2 heures après la baisse de la fièvre",
+   "Après une nuit complète de sommeil"
+  ],
+  "why": "Attendez 24 h sans fièvre, sans antipyrétiques, et gardez des précautions quelques jours."
+ },
+ "emergencia-13": {
+  "q": "Vous avez rempli la baignoire à l'annonce de la coupure d'eau. À quoi sert cette eau ?",
+  "o": [
+   "Seulement au nettoyage et aux toilettes",
+   "À boire, telle quelle",
+   "À préparer les biberons",
+   "À faire des glaçons"
+  ],
+  "why": "L'eau de la baignoire sert seulement au nettoyage et aux toilettes. Pour boire : les bouteilles et casseroles remplies, ou de l'eau rendue potable."
+ },
+ "comida-01": {
+  "q": "Combien de calories par personne et par jour utilise-t-on en moyenne pour planifier la nourriture en urgence ?",
+  "o": [
+   "2 100 kcal",
+   "1 200 kcal",
+   "3 500 kcal",
+   "800 kcal"
+  ],
+  "why": "La norme Sphère des organisations humanitaires fixe une moyenne de 2 100 kcal par personne et par jour."
+ },
+ "comida-02": {
+  "q": "Quand vous rangez de la nourriture tout juste achetée, où la placez-vous ?",
+  "o": [
+   "Derrière l'ancienne",
+   "Devant l'ancienne",
+   "Par-dessus, pour mieux la voir",
+   "N'importe où, peu importe"
+  ],
+  "why": "Pour la rotation, le neuf va derrière et l'ancien devant : on consomme d'abord le plus ancien."
+ },
+ "comida-03": {
+  "q": "Pendant une coupure de courant, combien de temps un réfrigérateur fermé reste-t-il froid ?",
+  "o": [
+   "Environ 4 heures",
+   "Environ 30 minutes",
+   "Environ 48 heures",
+   "Une semaine"
+  ],
+  "why": "Fermé et sans courant, le réfrigérateur tient environ 4 heures ; ensuite, les denrées périssables vont en glacière."
+ },
+ "comida-04": {
+  "q": "Lequel de ces aliments peut être mis en conserve au bain-marie ?",
+  "o": [
+   "Confiture de fruits",
+   "Haricots verts",
+   "Viande de poulet",
+   "Champignons"
+  ],
+  "why": "Le bain-marie sert seulement aux aliments acides comme les fruits et confitures ; légumes, champignons et viande exigent l'autocuiseur."
+ },
+ "comida-05": {
+  "q": "Selon le guide, quels aliments peut-on sécher au soleil sans risque ?",
+  "o": [
+   "Uniquement les fruits",
+   "La viande en fines lanières",
+   "Le poisson ouvert",
+   "Les légumes blanchis"
+  ],
+  "why": "Au soleil, on ne sèche que des fruits, à pasteuriser ensuite ; jamais de viande, de poisson ni de légumes."
+ },
+ "comida-06": {
+  "q": "À quelle température faut-il garder la viande pendant toute la salaison ?",
+  "o": [
+   "Entre 0 et 4 °C",
+   "Entre 10 et 15 °C",
+   "Entre 18 et 22 °C",
+   "Entre 25 et 30 °C"
+  ],
+  "why": "On sale uniquement au froid, à 0–4 °C tout le temps : avec la chaleur, la viande pourrit avant que le sel ne pénètre."
+ },
+ "comida-07": {
+  "q": "Pour économiser du combustible, que faites-vous dès que la casserole bout ?",
+  "o": [
+   "Baisser le feu",
+   "Mettre le feu au maximum",
+   "Retirer le couvercle",
+   "Ajouter de l'eau"
+  ],
+  "why": "Feu doux dès que ça bout : bouillir plus fort ne cuit pas plus vite et gaspille du combustible."
+ },
+ "comida-08": {
+  "q": "Pour faire des graines germées, combien de temps les faites-vous tremper au début ?",
+  "o": [
+   "Entre 8 et 12 heures",
+   "Environ 10 minutes",
+   "Entre 3 et 4 jours",
+   "Une semaine"
+  ],
+  "why": "Les graines trempent 8–12 h ; ensuite on jette cette eau et on les rince 2–3 fois par jour."
+ },
+ "preparacion-01": {
+  "q": "Quel argent prévoir dans le kit de 72 heures ?",
+  "o": [
+   "De l'argent liquide en petites coupures",
+   "Seulement la carte bancaire",
+   "De grosses coupures, moins encombrantes",
+   "Aucun : l'argent ne sert à rien en urgence"
+  ],
+  "why": "Sans courant, les terminaux de paiement et les distributeurs peuvent tomber en panne : gardez du liquide en petites coupures."
+ },
+ "preparacion-02": {
+  "q": "À quoi sert le sérum physiologique en unidoses de la trousse de secours ?",
+  "o": [
+   "À laver les plaies et les yeux",
+   "À boire en cas de déshydratation",
+   "À faire baisser la fièvre",
+   "À désinfecter le thermomètre"
+  ],
+  "why": "La trousse contient du sérum physiologique en unidoses pour laver les plaies et les yeux."
+ },
+ "preparacion-03": {
+  "q": "Combien de sacs d'évacuation faut-il prévoir à la maison ?",
+  "o": [
+   "Un par personne",
+   "Un pour toute la famille",
+   "Un pour deux adultes",
+   "Un seul pour les enfants"
+  ],
+  "why": "Un par personne, près de la porte, et chacun doit pouvoir porter le sien."
+ },
+ "preparacion-04": {
+  "q": "Dans le kit d'hiver de la voiture, à quoi sert le sable ou la litière pour chats ?",
+  "o": [
+   "À donner de l'adhérence aux roues",
+   "À éteindre un feu de moteur",
+   "À absorber l'huile en cas de fuite",
+   "À lester le coffre"
+  ],
+  "why": "Le sable ou la litière pour chats se met sous les roues pour leur donner de l'adhérence."
+ },
+ "preparacion-05": {
+  "q": "Comment doit être la copie numérique de vos documents importants ?",
+  "o": [
+   "Chiffrée, sur clé USB à mot de passe ou cloud",
+   "Sur une clé USB ordinaire, sans aucun mot de passe",
+   "Envoyée à vous-même par e-mail, en clair",
+   "Juste des photos dans le téléphone"
+  ],
+  "why": "Le guide demande une copie numérique chiffrée : clé USB avec mot de passe et/ou cloud, jamais de données non chiffrées."
+ },
+ "preparacion-06": {
+  "q": "À quelle fréquence testez-vous les détecteurs de fumée avec le bouton de test ?",
+  "o": [
+   "Chaque mois",
+   "Chaque année",
+   "Tous les 5 ans",
+   "Seulement en changeant les piles"
+  ],
+  "why": "La vérification mensuelle comprend le test des détecteurs de fumée avec leur bouton."
+ },
+ "evacuacion-01": {
+  "q": "Bloqué en voiture par la neige, combien de temps faites-vous tourner moteur et chauffage ?",
+  "o": [
+   "Environ 10 minutes par heure",
+   "Sans arrêt, toute la nuit, pour ne pas avoir froid",
+   "Une heure sur deux",
+   "Jamais, pas une minute"
+  ],
+  "why": "Moteur et chauffage environ 10 minutes par heure, pot d'échappement dégagé et une vitre un peu ouverte."
+ },
+ "evacuacion-02": {
+  "q": "En évacuant à pied, quelle hauteur d'eau en mouvement suffit à vous faire tomber ?",
+  "o": [
+   "15 cm",
+   "1 mètre",
+   "60 cm",
+   "1,5 mètre"
+  ],
+  "why": "Le guide prévient : ne marchez pas dans l'eau en mouvement, 15 cm suffisent à vous faire tomber."
+ },
+ "evacuacion-03": {
+  "q": "Pour être prêt à évacuer en voiture, comment gardez-vous toujours le réservoir ?",
+  "o": [
+   "Au moins à moitié plein",
+   "Sur la réserve",
+   "Un quart suffit",
+   "Peu importe, on fera le plein en route"
+  ],
+  "why": "Gardez toujours le réservoir au moins à moitié plein, et faites le plein s'il est probable d'évacuer."
+ },
+ "evacuacion-04": {
+  "q": "Face à un nuage chimique ou radioactif, que fait-on en général ?",
+  "o": [
+   "Rester à l'intérieur",
+   "Partir en voiture au plus vite",
+   "Monter sur le toit",
+   "Aller à pied à l'abri le plus proche"
+  ],
+  "why": "Avec un nuage chimique ou radioactif, on reste en général à l'intérieur, on ferme, on calfeutre et on écoute la radio."
+ },
+ "evacuacion-05": {
+  "q": "Quels animaux sont toujours acceptés dans les abris officiels ?",
+  "o": [
+   "Les chiens d'assistance",
+   "Tout chien tenu en laisse",
+   "Les chats en caisse de transport",
+   "Les petits animaux"
+  ],
+  "why": "Les chiens d'assistance sont toujours acceptés ; beaucoup d'abris refusent les animaux, cherchez avant où les emmener."
+ },
+ "huerto_animales-01": {
+  "q": "À quel âge les poules commencent-elles en général à pondre ?",
+  "o": [
+   "Vers 18–22 semaines",
+   "Dès 4–6 semaines de vie",
+   "À un an et demi",
+   "À 2 ans"
+  ],
+  "why": "Les poules commencent à pondre vers 18–22 semaines de vie."
+ },
+ "huerto_animales-02": {
+  "q": "Pourquoi ne pas garder les graines de variétés hybrides (F1) ?",
+  "o": [
+   "Elles ne reproduisent pas la plante mère",
+   "Leurs graines n'arrivent jamais à germer",
+   "Elles sont toxiques",
+   "Elles pourrissent en un mois"
+  ],
+  "why": "Gardez seulement des variétés à pollinisation ouverte ou anciennes : les hybrides (F1) ne reproduisent pas la plante mère."
+ },
+ "mascotas-01": {
+  "q": "Pourquoi mettre une photo de vous avec votre animal dans son kit d'urgence ?",
+  "o": [
+   "Elle prouve qu'il est à vous s'il se perd",
+   "Elle le calme pendant le trajet",
+   "Le vétérinaire l'exige toujours pour le vacciner",
+   "Elle sert à calculer sa dose"
+  ],
+  "why": "Une photo de vous avec votre animal prouve qu'il est à vous s'il se perd."
+ },
+ "vulnerables-01": {
+  "q": "Si vous ne pouvez pas bien laver biberons et tétines à l'eau sûre et au savon, comment nourrir le bébé ?",
+  "o": [
+   "Dans un verre propre",
+   "Au biberon juste rincé à l'eau",
+   "Au biberon non lavé",
+   "En lui donnant seulement de l'eau"
+  ],
+  "why": "Si vous ne pouvez pas bien laver biberons et tétines, ne les utilisez pas : donnez-lui à boire dans un verre propre."
+ },
+ "vulnerables-02": {
+  "q": "Quelle réserve de traitement une personne âgée doit-elle avoir prête ?",
+  "o": [
+   "Au moins 2 semaines",
+   "1 jour",
+   "3 jours",
+   "Aucune réserve n'est utile"
+  ],
+  "why": "Le guide recommande d'avoir au moins 2 semaines de traitement prêtes."
+ }
+}

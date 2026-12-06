@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 250" font-family="sans-serif" font-size="12">
+  <!-- Método del reloj de agujas. Izquierda: hemisferio norte (aguja horaria al sol, la bisectriz con las 12 marca el sur). Derecha: hemisferio sur (las 12 al sol, la bisectriz marca el norte). Textos traducibles con data-i18n -->
+  <style>
+    .face{fill:#fff;stroke:#1f4e79;stroke-width:2.5}
+    .tick{stroke:#1f4e79;stroke-width:2}
+    .num{fill:#1f4e79;font-weight:bold;text-anchor:middle}
+    .hand{stroke:#111;stroke-width:5;stroke-linecap:round}
+    .bis{stroke:#c62828;stroke-width:2.5;stroke-dasharray:6 4}
+    .dir{fill:#c62828;font-size:15px;font-weight:bold;text-anchor:middle}
+    .dir2{fill:#666;font-size:13px;font-weight:bold;text-anchor:middle}
+    .title{fill:#111;font-size:13px;font-weight:bold;text-anchor:middle}
+  </style>
+  <text class="title" x="95" y="16" data-i18n="north_h">Hemisferio norte</text>
+  <circle class="face" cx="95" cy="130" r="60"/>
+  <line class="tick" x1="95.0" y1="70.0" x2="95.0" y2="82.0"/>
+  <line class="tick" x1="125.0" y1="78.0" x2="121.0" y2="85.0"/>
+  <line class="tick" x1="147.0" y1="100.0" x2="140.0" y2="104.0"/>
+  <line class="tick" x1="155.0" y1="130.0" x2="143.0" y2="130.0"/>
+  <line class="tick" x1="147.0" y1="160.0" x2="140.0" y2="156.0"/>
+  <line class="tick" x1="125.0" y1="182.0" x2="121.0" y2="175.0"/>
+  <line class="tick" x1="95.0" y1="190.0" x2="95.0" y2="178.0"/>
+  <line class="tick" x1="65.0" y1="182.0" x2="69.0" y2="175.0"/>
+  <line class="tick" x1="43.0" y1="160.0" x2="50.0" y2="156.0"/>
+  <line class="tick" x1="35.0" y1="130.0" x2="47.0" y2="130.0"/>
+  <line class="tick" x1="43.0" y1="100.0" x2="50.0" y2="104.0"/>
+  <line class="tick" x1="65.0" y1="78.0" x2="69.0" y2="85.0"/>
+  <text class="num" x="95.0" y="97.0">12</text>
+  <line class="bis" x1="27.5" y1="169.0" x2="162.5" y2="91.0"/>
+  <text class="dir" x="174.7" y="89.0" data-i18n="s1">S</text>
+  <text class="dir2" x="15.3" y="181.0" data-i18n="n1">N</text>
+  <line class="hand" x1="95" y1="130" x2="131.4" y2="151.0"/>
+  <circle cx="95" cy="130" r="4" fill="#111"/>
+  <circle cx="172.9" cy="175.0" r="9" fill="#f9a825"/>
+  <path d="M172.9 162.0L172.9 157.0M182.1 165.8L185.6 162.3M185.9 175.0L190.9 175.0M182.1 184.2L185.6 187.7M172.9 188.0L172.9 193.0M163.7 184.2L160.2 187.7M159.9 175.0L154.9 175.0M163.7 165.8L160.2 162.3" stroke="#f9a825" stroke-width="2"/>
+  <line x1="148.7" y1="161.0" x2="159.1" y2="167.0" stroke="#f9a825" stroke-width="2" stroke-dasharray="3 2"/>
+  <text class="title" x="285" y="16" data-i18n="south_h">Hemisferio sur</text>
+  <circle class="face" cx="285" cy="130" r="60"/>
+  <line class="tick" x1="285.0" y1="70.0" x2="285.0" y2="82.0"/>
+  <line class="tick" x1="315.0" y1="78.0" x2="311.0" y2="85.0"/>
+  <line class="tick" x1="337.0" y1="100.0" x2="330.0" y2="104.0"/>
+  <line class="tick" x1="345.0" y1="130.0" x2="333.0" y2="130.0"/>
+  <line class="tick" x1="337.0" y1="160.0" x2="330.0" y2="156.0"/>
+  <line class="tick" x1="315.0" y1="182.0" x2="311.0" y2="175.0"/>
+  <line class="tick" x1="285.0" y1="190.0" x2="285.0" y2="178.0"/>
+  <line class="tick" x1="255.0" y1="182.0" x2="259.0" y2="175.0"/>
+  <line class="tick" x1="233.0" y1="160.0" x2="240.0" y2="156.0"/>
+  <line class="tick" x1="225.0" y1="130.0" x2="237.0" y2="130.0"/>
+  <line class="tick" x1="233.0" y1="100.0" x2="240.0" y2="104.0"/>
+  <line class="tick" x1="255.0" y1="78.0" x2="259.0" y2="85.0"/>
+  <text class="num" x="285.0" y="97.0">12</text>
+  <line class="bis" x1="217.5" y1="169.0" x2="352.5" y2="91.0"/>
+  <text class="dir" x="364.7" y="89.0" data-i18n="n2">N</text>
+  <text class="dir2" x="205.3" y="181.0" data-i18n="s2">S</text>
+  <line class="hand" x1="285" y1="130" x2="321.4" y2="151.0"/>
+  <circle cx="285" cy="130" r="4" fill="#111"/>
+  <circle cx="285.0" cy="40.0" r="9" fill="#f9a825"/>
+  <path d="M285.0 27.0L285.0 22.0M294.2 30.8L297.7 27.3M298.0 40.0L303.0 40.0M294.2 49.2L297.7 52.7M285.0 53.0L285.0 58.0M275.8 49.2L272.3 52.7M272.0 40.0L267.0 40.0M275.8 30.8L272.3 27.3" stroke="#f9a825" stroke-width="2"/>
+  <line x1="285.0" y1="68.0" x2="285.0" y2="56.0" stroke="#f9a825" stroke-width="2" stroke-dasharray="3 2"/>
+</svg>

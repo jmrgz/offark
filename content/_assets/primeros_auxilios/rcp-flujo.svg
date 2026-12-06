@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" font-family="sans-serif" font-size="12">
+  <!-- Textos traducibles: data-i18n apunta a la clave del idioma (rcp-flujo.i18n.yaml) -->
+  <style>
+    .box{fill:#fff;stroke:#1f4e79;stroke-width:2}
+    .ok{fill:#e3f2e1;stroke:#2e7d32}
+    .warn{fill:#fdecea;stroke:#c62828}
+    .arrow{stroke:#1f4e79;stroke-width:2;fill:none;marker-end:url(#a)}
+    text{fill:#111;text-anchor:middle}
+    .b{font-weight:bold}
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4e79"/></marker></defs>
+
+  <rect class="box" x="70" y="10" width="220" height="40" rx="8"/>
+  <text x="180" y="35" data-i18n="safe">¿Zona segura? ¿Responde?</text>
+
+  <path class="arrow" d="M180 50 V78"/>
+  <text x="200" y="68" data-i18n="no">No</text>
+  <rect class="box warn" x="40" y="80" width="280" height="48" rx="8"/>
+  <text class="b" x="180" y="100" data-i18n="call1">Grita pidiendo ayuda</text>
+  <text x="180" y="118" data-i18n="call2">Pide que traigan un DEA</text>
+
+  <path class="arrow" d="M180 128 V156"/>
+  <rect class="box" x="40" y="158" width="280" height="48" rx="8"/>
+  <text x="180" y="178" data-i18n="breath1">¿Respira normal? (máx. 10 s)</text>
+  <text x="180" y="196" data-i18n="breath2">Boqueadas = NO respira normal</text>
+
+  <path class="arrow" d="M320 182 H345 V250"/>
+  <text x="338" y="174" data-i18n="yes">Sí</text>
+  <rect class="box ok" x="250" y="252" width="105" height="48" rx="8"/>
+  <text x="302" y="272" data-i18n="pls1">Posición lateral</text>
+  <text x="302" y="290" data-i18n="pls2">y vigila</text>
+
+  <path class="arrow" d="M130 206 V240"/>
+  <text x="115" y="228" data-i18n="no">No</text>
+  <rect class="box warn" x="10" y="242" width="230" height="74" rx="8"/>
+  <text class="b" x="125" y="262" data-i18n="cpr1">RCP: 30 compresiones</text>
+  <text x="125" y="280" data-i18n="cpr2">centro del pecho · 5–6 cm</text>
+  <text x="125" y="298" data-i18n="cpr3">100–120 por minuto</text>
+  <text x="125" y="312" font-size="11" data-i18n="cpr4">+ 2 ventilaciones si sabes</text>
+
+  <path class="arrow" d="M125 316 V344"/>
+  <rect class="box ok" x="10" y="346" width="340" height="64" rx="8"/>
+  <text class="b" x="180" y="368" data-i18n="aed1">Llega el DEA: enciéndelo y sigue su voz</text>
+  <text x="180" y="386" data-i18n="aed2">Nadie toca a la persona al analizar/descargar</text>
+  <text x="180" y="402" data-i18n="aed3">Después: vuelve a comprimir enseguida</text>
+</svg>

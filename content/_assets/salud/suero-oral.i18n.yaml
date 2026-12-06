@@ -1,0 +1,39 @@
+# Textos del esquema suero-oral.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+# Receta: OMS (folleto EMRO sobre cólera): 1 L de agua potable + 6 cucharaditas de azúcar + ½ cucharadita de sal.
+es:
+  title: "Suero oral casero (OMS)"
+  water: "agua potable"
+  sugar_n: "6 cucharaditas"
+  sugar: "de azúcar"
+  salt_n: "½ cucharadita"
+  salt: "de sal"
+  n1: "Remueve hasta disolver · usa en 24 h"
+  n2: "Mejor el sobre de SRO de farmacia si lo tienes"
+en:
+  title: "Home-made oral rehydration solution (WHO)"
+  water: "safe drinking water"
+  sugar_n: "6 teaspoons"
+  sugar: "of sugar"
+  salt_n: "½ teaspoon"
+  salt: "of salt"
+  n1: "Stir until dissolved · use within 24 h"
+  n2: "A pharmacy ORS sachet is better if you have one"
+fr:
+  title: "Sérum oral maison (OMS)"
+  water: "eau potable"
+  sugar_n: "6 cuillères à café"
+  sugar: "de sucre"
+  salt_n: "½ cuillère à café"
+  salt: "de sel"
+  n1: "Remuez jusqu'à dissolution · à utiliser sous 24 h"
+  n2: "Mieux vaut le sachet de SRO de pharmacie si vous en avez"
+pt:
+  title: "Soro caseiro (OMS)"
+  water: "água potável"
+  sugar_n: "6 colheres de chá"
+  sugar: "de açúcar"
+  salt_n: "½ colher de chá"
+  salt: "de sal"
+  n1: "Mexa até dissolver · use em 24 h"
+  n2: "Melhor o sachê de SRO da farmácia, se tiver"

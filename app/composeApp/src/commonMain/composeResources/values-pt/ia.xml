@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Pergunte ao OffArk" (F18): answers taken from the guides, without internet and without an AI model. -->
+<resources>
+    <string name="ia_title">Pergunte ao OffArk</string>
+    <string name="ia_mode_search">Buscar</string>
+    <string name="ia_mode_ask">Perguntar</string>
+    <string name="ia_home_ask">Perguntar</string>
+    <string name="ia_hint">Pergunte com suas palavras</string>
+    <string name="ia_intro">Escreva sua pergunta como você a diria. O OffArk procura os trechos dos seus guias que a respondem. Funciona sem internet.</string>
+    <string name="ia_examples">Por exemplo</string>
+    <string name="ia_example_1">Como deixo a água potável?</string>
+    <string name="ia_example_2">Alguém está sangrando muito</string>
+    <string name="ia_example_3">Acabou a luz, o que faço com a geladeira?</string>
+    <string name="ia_example_4">Como encontro o norte à noite?</string>
+    <string name="ia_from_guides">Resposta tirada dos seus guias</string>
+    <string name="ia_from_guides_note">São os trechos dos seus guias que mais combinam com a sua pergunta. Leia o guia inteiro antes de agir.</string>
+    <string name="ia_open_guide">Abrir guia</string>
+    <string name="ia_warning_label">Atenção</string>
+    <string name="ia_related_tools">Ferramentas relacionadas</string>
+    <string name="ia_nothing">Não há nada nos seus guias que combine. Tente com outras palavras ou use Buscar.</string>
+    <string name="ia_tool_title">Pergunte ao OffArk</string>
+    <string name="ia_tool_sub">Faça uma pergunta; a resposta sai dos seus guias</string>
+    <string name="ia_section_in">%1$s · %2$s</string>
+    <string name="ia_guides_unrelated">Os seus guias não falam disso.</string>
+    <string name="ia_show_similar">Ver os trechos mais parecidos</string>
+</resources>

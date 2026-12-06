@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dominó (games/domino, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_domino">Dominos</string>
+    <string name="game_domino_sub">Assemblez les bouts, videz votre main</string>
+    <string name="game_domino_help">Dominos double-six : 28 pièces. Chaque joueur en prend 7. À 2 ou 3 joueurs, le reste forme la pioche, face cachée ; à 4, on joue par équipes (le partenaire en face) et on ne pioche pas. À la première manche, celui qui a le double six (ou le double le plus fort) commence avec ; ensuite, le gagnant de la manche précédente commence avec la pièce de son choix. À tour de rôle, posez une pièce qui correspond à l’un des deux bouts de la ligne. Si vous ne pouvez pas, piochez jusqu’à pouvoir jouer (2 ou 3 joueurs) ou passez. La manche finit quand quelqu’un pose toutes ses pièces (domino) ou quand personne ne peut jouer (blocage) : le total de points le plus bas gagne alors (par équipes, l’équipe qui a le moins). Le gagnant marque les points restant dans les mains des autres. Le premier à 100 gagne. Touchez une pièce en surbrillance pour la jouer ; si elle va aux deux bouts, choisissez.</string>
+    <string name="game_domino_round">Manche %1$d · en %2$d points</string>
+    <string name="game_domino_partner">Votre partenaire : %1$s</string>
+    <string name="game_domino_last_win">Manche précédente : %1$s fait domino et marque %2$d</string>
+    <string name="game_domino_last_blocked">Manche précédente bloquée : %1$s avait le moins de points et marque %2$d</string>
+    <string name="game_domino_last_tie">Manche précédente bloquée à égalité : personne ne marque</string>
+    <string name="game_domino_count">%1$s : %2$d pièces</string>
+    <string name="game_domino_boneyard">Pioche : %1$d</string>
+    <string name="game_domino_ends">Bouts : %1$d et %2$d</string>
+    <string name="game_domino_empty">La table est vide</string>
+    <string name="game_domino_opening">Vous commencez : posez le %1$d-%2$d</string>
+    <string name="game_domino_tap">Touchez une pièce en surbrillance pour la jouer</string>
+    <string name="game_domino_must_draw">Aucune pièce ne va : piochez</string>
+    <string name="game_domino_must_pass">Aucune pièce ne va : passez</string>
+    <string name="game_domino_which">À quel bout ?</string>
+    <string name="game_domino_end">Sur le %1$d</string>
+    <string name="game_domino_draw">Piocher</string>
+    <string name="game_domino_pass">Passer</string>
+    <string name="game_domino_did_play">%1$s : %2$d|%3$d</string>
+    <string name="game_domino_did_draw_play">%1$s : %2$d de la pioche · %3$d|%4$d</string>
+    <string name="game_domino_did_draw">%1$s : %2$d de la pioche</string>
+    <string name="game_domino_did_draw_pass">%1$s : %2$d de la pioche · passe</string>
+    <string name="game_domino_did_pass">%1$s : passe</string>
+    <string name="game_domino_last_win_you">Manche précédente : vous faites domino et marquez %1$d</string>
+    <string name="game_domino_last_blocked_you">Manche précédente bloquée : vous aviez le moins de points et marquez %1$d</string>
+</resources>

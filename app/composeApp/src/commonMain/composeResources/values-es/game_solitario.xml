@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/solitario (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_solitario">Solitario</string>
+    <string name="game_solitario_sub">El clásico de cartas, de una en una</string>
+    <string name="game_solitario_help">Sube las 52 cartas a las cuatro bases de arriba, una por palo, del as al rey. En las siete columnas puedes poner una carta sobre otra de un número más y de color contrario (un 6 rojo sobre un 7 negro), y mover juntas las cartas boca arriba que ya están en orden. En una columna vacía solo puede ir un rey. Toca el mazo para sacar una carta; cuando se acaba, tócalo otra vez para darle la vuelta (como mucho tres pasadas). Para mover: toca una carta y luego el sitio adonde va. Toca dos veces una carta, o el botón «A la base», para subirla. Si se acaba el mazo y no queda ningún movimiento útil, la partida termina.</string>
+    <string name="game_solitario_ranks">A,2,3,4,5,6,7,8,9,10,J,Q,K</string>
+    <string name="game_solitario_to_found">A la base</string>
+    <string name="game_solitario_passes">Pasadas del mazo que quedan: %1$d</string>
+</resources>

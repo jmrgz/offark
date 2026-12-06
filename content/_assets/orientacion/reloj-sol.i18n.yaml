@@ -1,0 +1,31 @@
+# Textos del esquema reloj-sol.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+# N y S son iguales en ambos idiomas.
+es:
+  north_h: "Hemisferio norte"
+  south_h: "Hemisferio sur"
+  s1: "S"
+  n1: "N"
+  n2: "N"
+  s2: "S"
+en:
+  north_h: "Northern hemisphere"
+  south_h: "Southern hemisphere"
+  s1: "S"
+  n1: "N"
+  n2: "N"
+  s2: "S"
+fr:
+  north_h: "Hémisphère nord"
+  south_h: "Hémisphère sud"
+  s1: "S"
+  n1: "N"
+  n2: "N"
+  s2: "S"
+pt:
+  north_h: "Hemisfério norte"
+  south_h: "Hemisfério sul"
+  s1: "S"
+  n1: "N"
+  n2: "N"
+  s2: "S"

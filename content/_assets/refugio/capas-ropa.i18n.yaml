@@ -1,0 +1,34 @@
+# Textos del esquema capas-ropa.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+es:
+  body: "cuerpo"
+  l1: "1 · Interior"
+  l1d: "lana o sintético (no algodón)"
+  l2: "2 · Intermedia"
+  l2d: "forro polar, lana o plumón"
+  l3: "3 · Exterior"
+  l3d: "cortavientos o impermeable"
+en:
+  body: "body"
+  l1: "1 · Base layer"
+  l1d: "wool or synthetic (no cotton)"
+  l2: "2 · Mid layer"
+  l2d: "fleece, wool or down"
+  l3: "3 · Outer shell"
+  l3d: "windproof or waterproof"
+fr:
+  body: "corps"
+  l1: "1 · Intérieure"
+  l1d: "laine ou synthétique (pas de coton)"
+  l2: "2 · Intermédiaire"
+  l2d: "polaire, laine ou duvet"
+  l3: "3 · Extérieure"
+  l3d: "coupe-vent ou imperméable"
+pt:
+  body: "corpo"
+  l1: "1 · Interna"
+  l1d: "lã ou sintético (não algodão)"
+  l2: "2 · Intermediária"
+  l2d: "fleece, lã ou pluma"
+  l3: "3 · Externa"
+  l3d: "corta-vento ou impermeável"

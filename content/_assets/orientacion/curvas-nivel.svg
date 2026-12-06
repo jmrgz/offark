@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 285" font-family="sans-serif" font-size="12">
+  <!-- Curvas de nivel: arriba el perfil de un cerro visto de lado; abajo, el mismo cerro en el mapa.
+       Cada curva une puntos de la misma altura. Juntas = pendiente fuerte; separadas = suave.
+       Textos traducibles con data-i18n -->
+  <style>
+    .hill{fill:#e7dcc6;stroke:#6d4c2f;stroke-width:2}
+    .lvl{stroke:#8d6e63;stroke-width:1;stroke-dasharray:3 3}
+    .proj{stroke:#bbb;stroke-width:1;stroke-dasharray:2 3}
+    .c{fill:none;stroke:#8d6e63;stroke-width:1.8}
+    .t{fill:#111}
+    .s{fill:#555;font-size:11px}
+    .ttl{fill:#1f4e79;font-weight:bold}
+  </style>
+
+  <text class="ttl" x="8" y="16" data-i18n="profile">Perfil (de lado)</text>
+  <!-- Niveles -->
+  <path class="lvl" d="M20 90H345M20 70H345M20 50H345M20 30H345"/>
+  <text class="s" x="2" y="114">0</text>
+  <text class="s" x="2" y="94">10</text>
+  <text class="s" x="2" y="74">20</text>
+  <text class="s" x="2" y="54">30</text>
+  <text class="s" x="2" y="34">40</text>
+  <!-- Cerro -->
+  <polygon class="hill" points="20,110 78,110 90,90 103,70 116,50 128,30 149,22 170,30 215,50 265,70 320,90 345,110"/>
+
+  <!-- Proyecciones al mapa -->
+  <path class="proj" d="M90 90V200M103 70V200M116 50V200M128 30V200M170 30V200M215 50V200M265 70V200M320 90V200"/>
+
+  <text class="ttl" x="8" y="140" data-i18n="map">Mapa (desde arriba)</text>
+  <!-- Curvas de nivel (cortes horizontales del cerro) -->
+  <ellipse class="c" cx="205" cy="200" rx="115" ry="55"/>
+  <ellipse class="c" cx="184" cy="200" rx="81" ry="40"/>
+  <ellipse class="c" cx="165.5" cy="200" rx="49.5" ry="26"/>
+  <ellipse class="c" cx="149" cy="200" rx="21" ry="12"/>
+  <path d="M143 200h12M149 194v12" stroke="#6d4c2f" stroke-width="2"/>
+  <text class="t" x="149" y="224" text-anchor="middle" data-i18n="top">cima</text>
+
+  <text class="t" x="8" y="272" data-i18n="steep">Juntas = empinado</text>
+  <text class="t" x="352" y="272" text-anchor="end" data-i18n="gentle">Separadas = suave</text>
+</svg>

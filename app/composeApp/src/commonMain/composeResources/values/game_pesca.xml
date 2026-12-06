@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/pesca (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_pesca">Go Fish</string>
+    <string name="game_pesca_sub">Ask for cards, collect sets of four</string>
+    <string name="game_pesca_help">2 to 5 players, French deck. 7 cards each with 2 or 3 players, 5 each with more; the rest is the pond. In turn, pick a rank you hold (for example 7) and ask another player for it. If they have any 7s, they must give you all of them and you ask again. If not, “go fish”: draw a card from the pond; if it is the rank you asked for, you show it and ask again, otherwise the turn passes. When you have all four cards of a rank, it is a book and goes down at once. If you run out of cards, you draw one on your turn. When all 13 books are down, the player with the most books wins. Tap a card of the rank you want, then the player to ask.</string>
+    <string name="game_pesca_seat">%1$s: %2$d cards, %3$d books</string>
+    <string name="game_pesca_got">%1$s asked %2$s for %3$s and got %4$d</string>
+    <string name="game_pesca_lucky">%1$s asked %2$s for %3$s: went fishing and caught one!</string>
+    <string name="game_pesca_fish">%1$s asked %2$s for %3$s: go fish</string>
+    <string name="game_pesca_pick_rank">Tap a card: the rank you want</string>
+    <string name="game_pesca_pick_player">Who do you ask for %1$s?</string>
+    <string name="game_pesca_got_you">You asked %1$s for %2$s and got %3$d</string>
+    <string name="game_pesca_lucky_you">You asked %1$s for %2$s: went fishing and caught one!</string>
+    <string name="game_pesca_fish_you">You asked %1$s for %2$s: go fish</string>
+    <string name="game_pesca_got_from_you">%1$s asked you for %2$s and you gave %3$d</string>
+    <string name="game_pesca_lucky_from_you">%1$s asked you for %2$s: went fishing and caught one!</string>
+    <string name="game_pesca_fish_from_you">%1$s asked you for %2$s: go fish</string>
+</resources>

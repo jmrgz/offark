@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full-text search in the libraries (org.offark.app.zim, F44 phase C): foreground-service notification only. -->
+<resources>
+    <string name="zim_notif_channel">Preparing library search</string>
+    <string name="zim_notif_title">Preparing search in “%1$s”</string>
+    <string name="zim_notif_text">%1$d %% done. You can keep using your phone.</string>
+    <string name="zim_notif_pause">Pause</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_brisca">Brisca</string>
+    <string name="game_brisca_sub">Win tricks, count the points</string>
+    <string name="game_brisca_help">Spanish deck of 40 cards. Everyone gets 3 cards and the next one is laid face up under the deck: it is the trump (triunfo) and its suit beats the others. In turn, each plays one card (you need not follow suit). The highest trump wins the trick or, without trumps, the highest card of the suit led. Order: ace, three, king, knight, jack, 7, 6, 5, 4, 2. The trick winner draws first and leads next; the trump card is the last one drawn. Points: ace 11, three 10, king 4, knight 3, jack 2, the rest 0. There are 120 in all: more than 60 wins (60 each is a draw). With 4 players it is played in pairs, partners opposite. With 3, the 2 of coins is left out. Tap a card in your hand to play it.</string>
+    <string name="game_brisca_trump">Trump</string>
+    <string name="game_brisca_deck">Deck</string>
+    <string name="game_brisca_partner">Your partner: %1$s</string>
+    <string name="game_brisca_last">Last trick: %1$s (+%2$d)</string>
+    <string name="game_brisca_empty">Nothing on the table yet</string>
+    <string name="game_brisca_tap">Tap a card to play it</string>
+    <string name="game_brisca_last_you">Last trick: yours (+%1$d)</string>
+</resources>

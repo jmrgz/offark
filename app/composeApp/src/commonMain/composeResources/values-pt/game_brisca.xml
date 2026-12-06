@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_brisca">Brisca</string>
+    <string name="game_brisca_sub">Ganhe vazas e conte os pontos</string>
+    <string name="game_brisca_help">Baralho espanhol de 40 cartas. Cada um recebe 3 cartas e a seguinte fica virada para cima sob o monte: é o trunfo (triunfo) e seu naipe vence os outros. Na sua vez, cada um joga uma carta (não é preciso seguir o naipe). Ganha a vaza o trunfo mais alto ou, sem trunfos, a carta mais alta do naipe que saiu. Ordem: ás, três, rei, cavalo, valete, 7, 6, 5, 4, 2. Quem ganha a vaza compra primeiro e sai na seguinte; o trunfo é a última carta comprada. Pontos: ás 11, três 10, rei 4, cavalo 3, valete 2, o resto 0. São 120 no total: vence quem passar de 60 (60 a 60 é empate). Com 4 jogadores joga-se em duplas; cada dupla senta-se frente a frente. Com 3, tira-se o 2 de ouros. Toque numa carta da sua mão para jogá-la.</string>
+    <string name="game_brisca_trump">Trunfo</string>
+    <string name="game_brisca_deck">Monte</string>
+    <string name="game_brisca_partner">Sua dupla: %1$s</string>
+    <string name="game_brisca_last">Última vaza: %1$s (+%2$d)</string>
+    <string name="game_brisca_empty">A mesa está vazia</string>
+    <string name="game_brisca_tap">Toque numa carta para jogá-la</string>
+    <string name="game_brisca_last_you">Última vaza: sua (+%1$d)</string>
+</resources>

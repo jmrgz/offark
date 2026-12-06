@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F38: PIN para los datos personales, PIN de pánico y borrado de emergencia. En su propio fichero para fusionar limpio con strings.xml. -->
+<resources>
+    <string name="lock_section">Privacidade</string>
+    <string name="lock_title">Proteger meus dados</string>
+    <string name="lock_state_on">Ativado: um PIN protege seus dados pessoais</string>
+    <string name="lock_state_off">Desativado</string>
+    <string name="lock_intro">Exige um PIN antes de abrir seus dados pessoais: Meu plano (também a ficha de saúde), a ficha médica dentro do app, seus pontos e rotas do mapa, e as mensagens. Os guias, as ferramentas e os mapas continuam abertos.</string>
+    <string name="lock_ice_note">A ficha médica de emergência que abre pelo atalho ou pela tela de bloqueio sempre aparece sem PIN: é para quem ajudar você.</string>
+    <string name="lock_set_pin">Definir um PIN</string>
+    <string name="lock_change_pin">Mudar o PIN</string>
+    <string name="lock_remove_pin">Remover o PIN</string>
+    <string name="lock_now">Bloquear agora</string>
+    <string name="lock_pin_field">PIN (de 4 a 8 dígitos)</string>
+    <string name="lock_pin_repeat">Repita o PIN</string>
+    <string name="lock_pin_mismatch">Os dois PINs não são iguais.</string>
+    <string name="lock_pin_invalid">Use de 4 a 8 dígitos.</string>
+    <string name="lock_save">Salvar</string>
+    <string name="lock_saved">Salvo.</string>
+    <string name="lock_enter">Digite seu PIN</string>
+    <string name="lock_enter_sub">Esta parte do OffArk guarda seus dados pessoais.</string>
+    <string name="lock_digits">%1$d dígitos digitados</string>
+    <string name="lock_delete">Apagar dígito</string>
+    <string name="lock_ok">OK</string>
+    <string name="lock_wrong">PIN incorreto.</string>
+    <string name="lock_wrong_left">PIN incorreto. Restam %1$d tentativas antes de você ter que esperar.</string>
+    <string name="lock_wait">Tentativas demais. Espere %1$s.</string>
+    <string name="lock_use_pin">Usar o PIN</string>
+    <string name="lock_unlock_biometric">Usar digital ou rosto</string>
+    <string name="lock_biometric_title">Desbloquear o OffArk</string>
+    <string name="lock_biometric_switch">Desbloquear também com digital ou rosto</string>
+    <string name="lock_biometric_note">O PIN também sempre funciona. O PIN de pânico só pode ser digitado.</string>
+    <string name="lock_forgot">Esqueceu o PIN?</string>
+    <string name="lock_forgot_text">Não dá para recuperar: o PIN não é guardado em lugar nenhum. Você pode apagar seus dados pessoais e remover o PIN, e começar de novo.</string>
+    <string name="lock_forgot_confirm">Apagar e remover o PIN</string>
+    <string name="lock_auto_title">Bloquear de novo ao sair do app</string>
+    <string name="lock_auto_n">Após %1$d min fora do app</string>
+    <string name="lock_panic_title">PIN de pânico</string>
+    <string name="lock_panic_text">Um segundo PIN. Se alguém obrigar você a abrir o OffArk, digite-o no lugar do seu: seus dados pessoais são apagados sem nenhum aviso e o app abre vazio, sem PIN.</string>
+    <string name="lock_panic_set">Definir um PIN de pânico</string>
+    <string name="lock_panic_change">Mudar o PIN de pânico</string>
+    <string name="lock_panic_remove">Remover o PIN de pânico</string>
+    <string name="lock_panic_on">O PIN de pânico está ativado.</string>
+    <string name="lock_panic_same">O PIN de pânico precisa ser diferente do seu PIN.</string>
+    <string name="wipe_title">Apagamento de emergência</string>
+    <string name="wipe_text">Mantenha o botão pressionado por 5 segundos para apagar na hora seus dados pessoais. Será perguntado mais uma vez.</string>
+    <string name="wipe_what">São apagados: Meu plano e a ficha médica, caixas marcadas, registros das ferramentas, posições salvas, pontos e rotas do mapa, quadros salvos, mensagens, contatos e a chave de mensagens.\nNão são apagados: guias, ferramentas, áreas de mapa instaladas, Pacotes nem os ajustes.</string>
+    <string name="wipe_hold">Mantenha pressionado para apagar</string>
+    <string name="wipe_holding">Continue pressionando… %1$d</string>
+    <string name="wipe_confirm_title">Apagar agora seus dados pessoais?</string>
+    <string name="wipe_confirm">Apagar já</string>
+    <string name="wipe_done">Dados pessoais apagados.</string>
+</resources>

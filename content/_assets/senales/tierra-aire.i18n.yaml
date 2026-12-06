@@ -1,0 +1,30 @@
+# Textos del esquema tierra-aire.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+es:
+  title: "Señales tierra-aire (mín. 2,5 m)"
+  v: "Necesito ayuda"
+  x: "Ayuda médica"
+  arrow: "Voy hacia allí"
+  y: "Sí"
+  n: "No"
+en:
+  title: "Ground-to-air signals (min. 2.5 m)"
+  v: "Need assistance"
+  x: "Medical help"
+  arrow: "Going this way"
+  y: "Yes"
+  n: "No"
+fr:
+  title: "Signaux sol-air (min. 2,5 m)"
+  v: "J'ai besoin d'aide"
+  x: "Aide médicale"
+  arrow: "Je vais par là"
+  y: "Oui"
+  n: "Non"
+pt:
+  title: "Sinais solo-ar (mín. 2,5 m)"
+  v: "Preciso de ajuda"
+  x: "Ajuda médica"
+  arrow: "Vou para lá"
+  y: "Sim"
+  n: "Não"

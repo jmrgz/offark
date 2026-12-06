@@ -1,0 +1,1022 @@
+{
+ "agua-01": {
+  "q": "¿Cuánto tiempo debes hervir el agua para potabilizarla si estás a menos de 2.000 m de altitud?",
+  "o": [
+   "1 minuto de hervor fuerte",
+   "10 segundos, en cuanto burbujee",
+   "15 minutos",
+   "1 hora"
+  ],
+  "why": "Basta 1 minuto de hervor fuerte; si estás a más de 2.000 m de altitud, 3 minutos. Después deja enfriar tapada."
+ },
+ "agua-02": {
+  "q": "No puedes hervir. ¿Cuánta lejía al 5–6 % echas por cada litro de agua clara?",
+  "o": [
+   "2 gotas",
+   "1 cucharadita",
+   "Medio vaso",
+   "20 gotas"
+  ],
+  "why": "Con lejía al 5–6 %: 2 gotas por litro de agua clara (4 si estaba turbia); remueve y espera 30 minutos."
+ },
+ "agua-03": {
+  "q": "¿Cada cuánto debes cambiar el agua que has envasado tú mismo?",
+  "o": [
+   "Cada 6 meses",
+   "Cada semana",
+   "Cada 5 años",
+   "Nunca, si el envase sigue cerrado"
+  ],
+  "why": "El agua envasada por ti se cambia cada 6 meses; la comercial, según su fecha."
+ },
+ "agua-04": {
+  "q": "¿Cuánta agua conviene guardar por persona y día para una emergencia?",
+  "o": [
+   "4 litros",
+   "1 litro",
+   "Medio litro",
+   "25 litros"
+  ],
+  "why": "La regla es 4 litros por persona y día, para beber y un mínimo de higiene, durante al menos 3 días."
+ },
+ "agua-05": {
+  "q": "Hay un corte de agua. ¿Cuál de estas fuentes de casa puedes aprovechar para beber?",
+  "o": [
+   "El agua del termo o calentador",
+   "El circuito de los radiadores",
+   "El agua de la piscina",
+   "La taza del váter"
+  ],
+  "why": "El termo guarda agua aprovechable; radiadores, piscinas y la taza del váter no sirven nunca para beber."
+ },
+ "agua-06": {
+  "q": "Has pasado agua turbia por un filtro casero de arena y carbón y sale transparente. ¿Qué haces antes de beberla?",
+  "o": [
+   "Desinfectarla: hervirla o echar lejía",
+   "Nada: si sale transparente, es potable",
+   "Añadirle una pizca de sal",
+   "Pasarla otra vez por el mismo filtro"
+  ],
+  "why": "Un filtro casero solo clarifica: quita la suciedad, no los gérmenes. Después siempre hay que hervir o usar lejía."
+ },
+ "primeros_auxilios-01": {
+  "q": "Un brazo sangra mucho y no para apretando. ¿Dónde pones el torniquete?",
+  "o": [
+   "5–7 cm por encima de la herida",
+   "Sobre el codo, en la articulación",
+   "Justo encima de la herida, tocándola",
+   "Por debajo de la herida, hacia la mano"
+  ],
+  "why": "El torniquete va 5–7 cm por encima de la herida, entre la herida y el tronco, y nunca sobre una articulación."
+ },
+ "primeros_auxilios-02": {
+  "q": "Has puesto un torniquete y la ayuda tardará horas en llegar. ¿Qué haces con él?",
+  "o": [
+   "Dejarlo puesto, sin aflojarlo",
+   "Aflojarlo cada 15 minutos",
+   "Quitarlo pasada una hora",
+   "Aflojarlo en cuanto deje de sangrar"
+  ],
+  "why": "No aflojes ni quites el torniquete aunque pasen horas: retirarlo es cosa de un sanitario entrenado."
+ },
+ "primeros_auxilios-03": {
+  "q": "En la RCP de un adulto, ¿cuánto debe hundirse el pecho en cada compresión?",
+  "o": [
+   "5–6 cm",
+   "1–2 cm",
+   "2–3 cm",
+   "10–12 cm"
+  ],
+  "why": "En adultos: centro del pecho, 5–6 cm de profundidad, a un ritmo de 100–120 compresiones por minuto."
+ },
+ "primeros_auxilios-04": {
+  "q": "Si sabes dar ventilaciones, ¿qué secuencia sigues en la RCP de un adulto?",
+  "o": [
+   "30 compresiones + 2 ventilaciones",
+   "15 compresiones + 1 ventilación",
+   "5 compresiones + 5 ventilaciones",
+   "2 compresiones + 30 ventilaciones"
+  ],
+  "why": "Se alternan 30 compresiones y 2 ventilaciones; si no sabes o no puedes ventilar, solo compresiones sin parar."
+ },
+ "primeros_auxilios-05": {
+  "q": "Un adulto se atraganta y no puede toser ni hablar. ¿Qué haces?",
+  "o": [
+   "5 golpes en la espalda y 5 compresiones abdominales",
+   "Darle agua para que trague",
+   "Meterle el dedo para sacarlo a ciegas",
+   "Esperar a que se le pase solo"
+  ],
+  "why": "Alterna hasta 5 golpes secos entre los omóplatos y 5 compresiones abdominales hasta que salga o deje de responder."
+ },
+ "primeros_auxilios-06": {
+  "q": "Un bebé de 6 meses se atraganta y no puede toser. Tras 5 golpes en la espalda, ¿qué compresiones haces?",
+  "o": [
+   "5 en el pecho, con los dos pulgares",
+   "5 abdominales, hacia dentro y arriba",
+   "5 en la barriga con el puño cerrado",
+   "Ninguna: solo más golpes en la espalda"
+  ],
+  "why": "En bebés: 5 golpes boca abajo y 5 compresiones en el pecho con los dos pulgares. Nunca compresiones abdominales."
+ },
+ "primeros_auxilios-07": {
+  "q": "Alguien se acaba de quemar la mano. ¿Cómo enfrías la quemadura?",
+  "o": [
+   "Agua corriente fresca durante 20 minutos",
+   "Hielo directamente sobre la piel",
+   "Agua helada durante 2 minutos",
+   "Pasta de dientes y dejarla al aire"
+  ],
+  "why": "Agua corriente fresca durante 20 minutos, cuanto antes; nada de hielo, agua helada, cremas ni remedios caseros."
+ },
+ "primeros_auxilios-08": {
+  "q": "Para calentar a alguien con hipotermia, ¿dónde pones las bolsas de agua caliente?",
+  "o": [
+   "En axilas, pecho y espalda, con tela",
+   "Directamente sobre manos y pies",
+   "Primero en brazos y piernas",
+   "En ningún sitio: mejor frotarle fuerte"
+  ],
+  "why": "El calor va al tronco (axilas, pecho y espalda), siempre con tela entre medias; nunca primero en brazos y piernas, y sin frotar."
+ },
+ "primeros_auxilios-09": {
+  "q": "Tras horas al sol, alguien está confuso y agitado, con la piel muy caliente. ¿Cuál es la mejor forma de enfriarle?",
+  "o": [
+   "Meterle en agua fría hasta el cuello",
+   "Darle mucha agua de beber",
+   "Abrigarle para que sude",
+   "Llevarle a un médico antes de enfriar"
+  ],
+  "why": "Es golpe de calor: enfría ya, primero y antes de trasladar. Lo mejor es agua fría hasta el cuello, sin soltarle y con la cabeza fuera."
+ },
+ "primeros_auxilios-10": {
+  "q": "Una persona en shock, pálida y sudorosa, te pide agua porque tiene mucha sed. ¿Qué haces?",
+  "o": [
+   "Solo mojarle los labios con agua",
+   "Darle agua a sorbos pequeños",
+   "Darle un refresco con azúcar",
+   "Darle algo salado de comer"
+  ],
+  "why": "En shock, nada de comer ni beber aunque tenga mucha sed; si tiene sed, solo mójale los labios con agua."
+ },
+ "primeros_auxilios-11": {
+  "q": "¿En qué caso pones a alguien en posición lateral de seguridad?",
+  "o": [
+   "No responde pero respira normal",
+   "No respira normal o solo boquea",
+   "Acaba de sufrir una caída fuerte",
+   "Está despierto y habla con normalidad"
+  ],
+  "why": "La PLS es para quien no responde pero respira normal; si no respira normal o solo boquea, toca RCP."
+ },
+ "primeros_auxilios-12": {
+  "q": "Sacas a alguien del agua y no respira normal. ¿Cómo empiezas?",
+  "o": [
+   "Con 5 ventilaciones de rescate",
+   "Boca abajo, para que salga el agua",
+   "Con compresiones en el abdomen",
+   "Buscándole el pulso durante un minuto"
+  ],
+  "why": "En el ahogamiento falta aire: 5 ventilaciones de rescate y luego RCP 30 + 2. No intentes sacar el agua."
+ },
+ "primeros_auxilios-13": {
+  "q": "Alguien está convulsionando en el suelo. ¿Qué es correcto hacer?",
+  "o": [
+   "Apartar objetos y no meterle nada en la boca",
+   "Sujetarle fuerte para parar los movimientos",
+   "Ponerle algo entre los dientes",
+   "Darle agua para que se calme"
+  ],
+  "why": "Protégele apartando lo que pueda golpearle; no le sujetes ni le metas nada en la boca, ni siquiera los dedos."
+ },
+ "primeros_auxilios-14": {
+  "q": "A alguien le ha mordido una serpiente en la pierna. ¿Qué debes hacer?",
+  "o": [
+   "Inmovilizar la pierna y quitar lo que apriete",
+   "Cortar la herida y chupar el veneno",
+   "Poner un torniquete por encima",
+   "Poner hielo sobre la mordedura"
+  ],
+  "why": "Quieto, inmoviliza el miembro y quita anillos y ropa apretada; ni cortar, ni chupar, ni torniquete, ni hielo."
+ },
+ "primeros_auxilios-15": {
+  "q": "Tras una caída, una pierna parece rota y está torcida. ¿Qué haces?",
+  "o": [
+   "Inmovilizarla tal como está",
+   "Enderezarla tirando con suavidad",
+   "Pedirle que camine un poco para probar",
+   "Darle un masaje para bajar la hinchazón"
+  ],
+  "why": "No intentes enderezar un hueso torcido: inmoviliza tal como está, rellenando huecos con ropa, y no muevas a la persona salvo peligro."
+ },
+ "primeros_auxilios-16": {
+  "q": "Un perro te ha mordido y la herida es profunda. ¿La cierras con tiras adhesivas?",
+  "o": [
+   "No: lávala, cúbrela y déjala abierta",
+   "Sí, cuanto antes mejor",
+   "Sí, después de echarle alcohol",
+   "Sí, o con puntos caseros de hilo"
+  ],
+  "why": "Las heridas sucias, punzantes o de mordedura no se cierran por el riesgo de infección: lávala, cúbrela y busca atención."
+ },
+ "primeros_auxilios-17": {
+  "q": "A alguien le ha saltado lejía a un ojo. ¿Qué haces primero?",
+  "o": [
+   "Lavar con agua al menos 20 minutos",
+   "Frotar el ojo con un pañuelo limpio",
+   "Lavar con agua caliente un minuto",
+   "Taparlo y esperar a un médico"
+  ],
+  "why": "Químico en el ojo: lava ya con agua limpia, tibia o fresca, al menos 20 minutos, sin esperar a nadie. No frotes."
+ },
+ "salud-01": {
+  "q": "Sin sobres de farmacia, ¿cómo preparas el suero oral casero de la OMS?",
+  "o": [
+   "1 L de agua, 6 cucharaditas de azúcar y ½ de sal",
+   "1 L de agua, 1 cucharadita de azúcar y 6 de sal",
+   "1 L de agua y un vaso entero de azúcar",
+   "Zumo comercial con una pizca de sal"
+  ],
+  "why": "1 litro de agua potable, 6 cucharaditas rasas de azúcar y ½ cucharadita rasa de sal. No añadas más azúcar ni más sal."
+ },
+ "salud-02": {
+  "q": "Un bebé de 2 meses tiene 38 °C de fiebre. ¿Qué haces?",
+  "o": [
+   "Consultar enseguida, antes de darle nada",
+   "Darle ibuprofeno y esperar",
+   "Esperar 2–3 días a ver si baja",
+   "Darle un baño frío"
+  ],
+  "why": "En un bebé menor de 3 meses, 38 °C o más es motivo para consultar enseguida, antes de darle nada."
+ },
+ "salud-03": {
+  "q": "Sin nevera, ¿cuánto aguanta en general la insulina a temperatura ambiente (15–30 °C)?",
+  "o": [
+   "Hasta 28 días",
+   "Solo unas horas",
+   "Hasta 1 año",
+   "Indefinidamente, si está cerrada"
+  ],
+  "why": "Viales o plumas, abiertos o no, aguantan hasta 28 días a 15–30 °C (mira el prospecto). Nunca congelada."
+ },
+ "salud-04": {
+  "q": "A un adulto se le sale un diente de un golpe y no puedes volver a meterlo. ¿Dónde lo guardas?",
+  "o": [
+   "En leche",
+   "En un vaso de agua",
+   "Envuelto en papel, en seco",
+   "En alcohol para desinfectarlo"
+  ],
+  "why": "Cógelo por la corona y guárdalo en leche o dentro de la boca, junto a la mejilla; nunca en agua ni dejándolo secar."
+ },
+ "salud-05": {
+  "q": "En un parto de emergencia, el bebé acaba de nacer y respira bien. ¿Qué haces con él?",
+  "o": [
+   "Ponerlo piel con piel sobre la madre y secarlo",
+   "Lavarlo con agua templada",
+   "Cortar el cordón enseguida",
+   "Colgarlo boca abajo y darle palmadas"
+  ],
+  "why": "Sobre el pecho de la madre, piel con piel; sécalo y tápalo, también la cabeza. No lo laves y no hay prisa por cortar el cordón."
+ },
+ "fuego_energia-01": {
+  "q": "¿Qué diámetro debe tener el círculo que limpias de hojas, hierba y ramas para hacer una hoguera?",
+  "o": [
+   "3 m",
+   "1 m",
+   "50 cm",
+   "10 m"
+  ],
+  "why": "La guía pide limpiar un círculo de 3 m de diámetro, sin hojas, hierba ni ramas, y alejarse 5 m o más de tiendas y árboles."
+ },
+ "fuego_energia-02": {
+  "q": "Tras ahogar y remover las brasas, ¿cómo compruebas que la hoguera está bien apagada?",
+  "o": [
+   "Acercando el dorso de la mano",
+   "Viendo que ya no hay llama",
+   "Esperando a que deje de humear",
+   "Echando un poco de tierra encima"
+  ],
+  "why": "El último paso es tocar: acerca el dorso de la mano y, si todavía quema, no te vayas."
+ },
+ "fuego_energia-03": {
+  "q": "Si usas un generador durante un apagón, ¿dónde debe estar?",
+  "o": [
+   "Fuera, a 6 m o más de puertas y ventanas",
+   "Fuera, pegado a una ventana abierta",
+   "En el garaje con la puerta abierta",
+   "Dentro de casa, si abres las ventanas"
+  ],
+  "why": "El generador va solo fuera, a 6 m o más de puertas, ventanas y rejillas; nunca dentro aunque abras ventanas."
+ },
+ "fuego_energia-04": {
+  "q": "Los síntomas del monóxido de carbono parecen una gripe. ¿Qué pista debe hacerte pensar en CO?",
+  "o": [
+   "Varias personas o mascotas se encuentran mal a la vez",
+   "Notas un olor fuerte y extraño en casa",
+   "Ves una neblina gris en la habitación",
+   "Solo afecta a quien está despierto"
+  ],
+  "why": "El CO no huele ni se ve; si varias personas o mascotas se encuentran mal a la vez, piensa en CO."
+ },
+ "fuego_energia-05": {
+  "q": "Vas a calentar una lata de conserva al fuego. ¿Qué haces primero?",
+  "o": [
+   "Abrirla y quitarle la etiqueta de papel",
+   "Dejarla bien cerrada para que no se salga",
+   "Agitarla para repartir el calor",
+   "Mojar la etiqueta para que no arda"
+  ],
+  "why": "Ábrela antes de calentar, porque cerrada puede reventar, y quita la etiqueta de papel."
+ },
+ "fuego_energia-06": {
+  "q": "Sin cobertura, ¿por qué conviene poner el móvil en modo avión?",
+  "o": [
+   "Porque gasta mucho buscando señal",
+   "Porque así los SMS llegan antes",
+   "Porque mejora la precisión del GPS",
+   "Porque así se carga más rápido"
+  ],
+  "why": "Sin cobertura el móvil gasta mucho buscando señal: pon modo avión y quítalo solo a ratos para mirar mensajes."
+ },
+ "fuego_energia-07": {
+  "q": "¿Cuánta agua recoge un tejado con 1 mm de lluvia sobre 1 m²?",
+  "o": [
+   "1 litro",
+   "10 litros",
+   "100 ml",
+   "100 litros"
+  ],
+  "why": "La regla de la guía es sencilla: 1 mm de lluvia sobre 1 m² = 1 litro, aunque se pierde alrededor de un 20 %."
+ },
+ "fuego_energia-08": {
+  "q": "Para desinfectar todo un depósito de lluvia con lejía al 12,5 % sin estabilizante, ¿cuánta usas?",
+  "o": [
+   "40 ml por cada 1.000 L",
+   "4 ml por cada 1.000 L",
+   "400 ml por cada 1.000 L",
+   "4 litros por cada 1.000 L"
+  ],
+  "why": "La guía indica 40 ml de lejía al 12,5 % por cada 1.000 L de agua que haya dentro; mezcla y espera al menos 2 horas."
+ },
+ "fuego_energia-09": {
+  "q": "¿Con qué conviene aislar alrededor del fuego en una estufa de leña tipo rocket?",
+  "o": [
+   "Ceniza de madera o vermiculita",
+   "Arena",
+   "Tierra",
+   "Barro"
+  ],
+  "why": "Hay que aislar con material ligero y lleno de aire, como ceniza o vermiculita; arena, tierra o barro pesan, roban calor y no aíslan."
+ },
+ "fuego_energia-10": {
+  "q": "Vas a cargar el móvil con el coche durante un apagón. ¿Dónde debe estar el coche?",
+  "o": [
+   "En la calle, al aire libre",
+   "En el garaje con la puerta abierta",
+   "En un garaje cerrado",
+   "En el garaje pegado a la casa"
+  ],
+  "why": "Saca el coche a la calle: nunca lo dejes en marcha en un garaje, aunque la puerta esté abierta, por el monóxido de carbono."
+ },
+ "refugio-01": {
+  "q": "Sin calefacción en pleno apagón, ¿qué recomienda la guía para pasar el frío en casa?",
+  "o": [
+   "Calentar una sola habitación y vivir en ella",
+   "Calentar toda la casa por igual",
+   "Usar el horno de gas con la puerta abierta",
+   "Dormir cada uno en su habitación"
+  ],
+  "why": "No intentes calentar toda la casa: calienta una habitación pequeña, con pocas ventanas, y vivid todos en ella."
+ },
+ "refugio-02": {
+  "q": "Para un refugio duradero, ¿cuánta superficie cubierta necesitas por persona como mínimo?",
+  "o": [
+   "3,5 m²",
+   "1 m²",
+   "2 m²",
+   "10 m²"
+  ],
+  "why": "La guía pide al menos 3,5 m² cubiertos por persona, y algo más en clima frío porque se pasa más tiempo dentro."
+ },
+ "refugio-03": {
+  "q": "Para montar un cobertizo con lona, ¿a qué altura tensas la cuerda entre los dos árboles?",
+  "o": [
+   "A la altura de la cintura",
+   "A la altura de la rodilla",
+   "Por encima de la cabeza",
+   "A ras de suelo"
+  ],
+  "why": "En el cobertizo la cuerda va a la altura de la cintura, con la espalda hacia el viento; a la rodilla es para la tienda en A."
+ },
+ "refugio-04": {
+  "q": "Vas a caminar o trabajar con frío. Según la regla COLD, ¿cuándo te quitas una capa?",
+  "o": [
+   "Antes de empezar a sudar",
+   "Cuando ya estés empapado de sudor",
+   "Solo al parar a descansar",
+   "Nunca: es mejor no tocar la ropa"
+  ],
+  "why": "La O de COLD dice quitar una capa antes de sudar; al parar, en cambio, te pones la capa de abrigo enseguida."
+ },
+ "nudos-01": {
+  "q": "¿Qué nudo hace un lazo fijo que no se cierra al tirar y se deshace fácil tras cargarlo?",
+  "o": [
+   "As de guía",
+   "Ballestrinque",
+   "Nudo llano",
+   "Cote de leñador"
+  ],
+  "why": "El as de guía hace un lazo fijo que no se cierra al tirar y se deshace fácil aunque haya soportado mucha carga."
+ },
+ "nudos-02": {
+  "q": "¿Cuándo puede soltarse solo un ballestrinque?",
+  "o": [
+   "Si el poste gira o la carga cambia de dirección",
+   "Si las dos vueltas van en el mismo sentido",
+   "Solo si la cuerda es de fibra natural",
+   "Nunca, si está bien apretado"
+  ],
+  "why": "Se suelta solo si el poste gira o la carga cambia de dirección; remátalo con uno o dos cotes alrededor de la parte firme."
+ },
+ "nudos-03": {
+  "q": "En el cote de leñador con cuerda sintética, ¿cuántas veces retuerces como mínimo el chicote sobre su ramal?",
+  "o": [
+   "5 veces",
+   "1 vez",
+   "2 veces",
+   "3 veces"
+  ],
+  "why": "Hay que retorcerlo al menos 3 veces, pero con cuerda sintética 5, porque con pocas vueltas o cuerda resbaladiza se escurre."
+ },
+ "nudos-04": {
+  "q": "Si los dos cotes están bien hechos, ¿qué nudo forman juntos alrededor de la parte firme?",
+  "o": [
+   "Un ballestrinque",
+   "Un as de guía",
+   "Un nudo llano",
+   "Una vuelta de escota"
+  ],
+  "why": "Los dos cotes, hechos en el mismo sentido, forman juntos un ballestrinque alrededor de la parte firme."
+ },
+ "nudos-05": {
+  "q": "Necesitas unir dos cuerdas que van a soportar peso. ¿Qué nudo usas?",
+  "o": [
+   "Vuelta de escota",
+   "Nudo llano",
+   "Ballestrinque",
+   "Cote de leñador"
+  ],
+  "why": "El nudo llano puede deshacerse de golpe con carga; para unir cuerdas, la guía indica la vuelta de escota."
+ },
+ "nudos-06": {
+  "q": "En una vuelta de escota bien hecha, ¿cómo quedan los dos chicotes?",
+  "o": [
+   "Del mismo lado del nudo",
+   "En lados opuestos del nudo",
+   "Uno dentro del doblez y otro fuera",
+   "Cortados a ras del nudo"
+  ],
+  "why": "Los dos chicotes quedan del mismo lado; si salen en lados opuestos es la versión zurda, más débil, y hay que rehacerlo."
+ },
+ "nudos-07": {
+  "q": "¿Qué anillo de cordino necesitas para hacer un nudo prusik sobre la cuerda principal?",
+  "o": [
+   "Uno más fino que la cuerda principal",
+   "Uno del mismo grosor que la cuerda",
+   "Uno más grueso que la cuerda",
+   "Cualquiera: el grosor da igual"
+  ],
+  "why": "El cordino debe ser más fino que la cuerda, por ejemplo de 5–6 mm sobre 10–11 mm; si es del mismo grosor no bloquea bien."
+ },
+ "nudos-08": {
+  "q": "¿Qué lazo fijo es el más recomendable cuando la carga es crítica, como sostener a una persona?",
+  "o": [
+   "Ocho doble",
+   "Nudo llano",
+   "Ballestrinque",
+   "Nudo tensor"
+  ],
+  "why": "El ocho doble es un lazo fijo muy seguro y fácil de revisar: el nudo de encordamiento en escalada y el indicado con personas."
+ },
+ "higiene-01": {
+  "q": "Si no hay agua para lavarte las manos, ¿qué gel hidroalcohólico sirve?",
+  "o": [
+   "Uno con al menos 60 % de alcohol",
+   "Uno con al menos 30 % de alcohol",
+   "Uno casero hecho con alcohol de botiquín",
+   "Cualquiera: el porcentaje da igual"
+  ],
+  "why": "Usa gel con al menos 60 % de alcohol (mira la etiqueta) y no fabriques gel casero: puede no servir o dañar la piel."
+ },
+ "higiene-02": {
+  "q": "En el váter de emergencia de dos cubos, ¿qué haces después de cada caca?",
+  "o": [
+   "Echar medio vaso de material secante",
+   "Echar un cubo de agua para diluirla",
+   "Nada: basta con cerrar la tapa",
+   "Echar encima la orina del otro cubo"
+  ],
+  "why": "Tras cada caca echa medio vaso de serrín, arena de gato, ceniza fría u otro secante hasta cubrirla; pis y caca van separados."
+ },
+ "higiene-03": {
+  "q": "¿Qué se forma si mezclas lejía con vinagre?",
+  "o": [
+   "Cloro gas, tóxico y que puede matar",
+   "Cloraminas, solo con olor fuerte",
+   "Nada: el vinagre neutraliza la lejía",
+   "Monóxido de carbono"
+  ],
+  "why": "La lejía con ácidos como el vinagre forma cloro gas, tóxico y que puede matar; nunca mezcles dos productos de limpieza."
+ },
+ "orientacion-01": {
+  "q": "Declinación 10° E y rumbo en el mapa de 100°. ¿Qué rumbo pones en la brújula?",
+  "o": [
+   "90°",
+   "110°",
+   "100°",
+   "280°"
+  ],
+  "why": "Al pasar del mapa a la brújula con declinación Este se resta: 100° − 10° = 90°."
+ },
+ "orientacion-02": {
+  "q": "Método del palo y la sombra: ¿qué indica la primera marca en la punta de la sombra?",
+  "o": [
+   "El oeste",
+   "El este",
+   "El norte",
+   "El sur"
+  ],
+  "why": "La 1ª marca es el oeste; tras 10–15 minutos, la 2ª marca es el este."
+ },
+ "orientacion-03": {
+  "q": "Para llegar a la Estrella Polar desde los dos punteros del Carro, ¿cuánto prolongas la línea que los une?",
+  "o": [
+   "Unas 5 veces su distancia",
+   "Unas 2 veces su distancia",
+   "Unas 10 veces su distancia",
+   "Lo mismo que su distancia"
+  ],
+  "why": "Prolongando unas 5 veces la distancia entre los punteros llegas a la Polar, que queda entre el Carro y Casiopea."
+ },
+ "orientacion-04": {
+  "q": "En un mapa topográfico, ¿qué indican las curvas de nivel muy juntas?",
+  "o": [
+   "Pendiente fuerte",
+   "Pendiente suave o llano",
+   "Una cima",
+   "Un collado"
+  ],
+  "why": "Cada curva une puntos a la misma altura; cuando están juntas, indican una pendiente fuerte."
+ },
+ "orientacion-05": {
+  "q": "En coordenadas en grados decimales, ¿qué significa un número negativo?",
+  "o": [
+   "Sur u oeste",
+   "Norte o este",
+   "Que el GPS tiene mucho error",
+   "Altitud bajo el nivel del mar"
+  ],
+  "why": "Se escribe primero la latitud, y un número negativo indica sur u oeste (Madrid: 40.4168, −3.7038)."
+ },
+ "naturaleza-01": {
+  "q": "Estás perdido y la llamada no entra. ¿Qué te recomienda probar la guía?",
+  "o": [
+   "Un SMS corto con tu posición",
+   "Llamar sin parar hasta que entre",
+   "Caminar hasta encontrar cobertura",
+   "Subir el brillo de la pantalla"
+  ],
+  "why": "Si no entra la llamada, prueba un SMS corto con tu posición: necesita menos señal."
+ },
+ "naturaleza-02": {
+  "q": "Vas a pasar la noche fuera. ¿Por qué no debes dormir en un cauce seco?",
+  "o": [
+   "Una tormenta lejana puede traer una riada",
+   "Atrae más los rayos que una cima",
+   "El suelo de arena no aísla nada",
+   "Los equipos de rescate nunca miran allí"
+  ],
+  "why": "Aunque esté seco, una tormenta lejana puede traer una riada; elige un sitio fuera del viento y lejos de cauces."
+ },
+ "naturaleza-03": {
+  "q": "Regla STOP: tras observar, sigues sin saber dónde estás. ¿Qué plan indica la guía?",
+  "o": [
+   "Quedarte y hacerte encontrar",
+   "Bajar hasta encontrar un río",
+   "Seguir andando a ver si sale",
+   "Separaros para buscar el camino"
+  ],
+  "why": "Si no sabes dónde estás, quédate y hazte encontrar; vuelve solo si ves el camino o una referencia clara cerca."
+ },
+ "naturaleza-04": {
+  "q": "Cuentas 9 segundos entre el rayo y el trueno. ¿A qué distancia está la tormenta?",
+  "o": [
+   "Unos 3 km",
+   "Unos 9 km",
+   "Unos 27 km",
+   "Unos 900 m"
+  ],
+  "why": "Divide los segundos entre 3 para obtener kilómetros: 9 ÷ 3 = 3 km."
+ },
+ "senales-01": {
+  "q": "En las señales tierra-aire, ¿qué significa una X grande en el suelo?",
+  "o": [
+   "Necesito ayuda médica",
+   "Necesito ayuda",
+   "No",
+   "Me desplazo en esta dirección"
+  ],
+  "why": "La X significa necesito ayuda médica; la V, necesito ayuda. Cada trazo debe medir al menos 2,5 m."
+ },
+ "senales-02": {
+  "q": "Con un walkie-talkie, ¿cómo empiezas una llamada urgente?",
+  "o": [
+   "Diciendo \"EMERGENCIA\" tres veces",
+   "Diciendo \"Cambio\" tres veces",
+   "Pulsando el botón sin hablar",
+   "Diciendo SOS una sola vez"
+  ],
+  "why": "Di \"EMERGENCIA\" tres veces y luego quién, dónde y qué pasa."
+ },
+ "senales-03": {
+  "q": "¿Cuándo llegan más lejos las emisoras de onda media?",
+  "o": [
+   "De noche",
+   "Al mediodía",
+   "Cuando llueve",
+   "Al amanecer con niebla"
+  ],
+  "why": "De noche la onda media y la onda corta rebotan en la atmósfera y llegan a cientos o miles de km."
+ },
+ "emergencia-01": {
+  "q": "Estás dentro de casa y empieza un terremoto. ¿Qué haces?",
+  "o": [
+   "Agacharte, cubrirte y agarrarte",
+   "Ponerte bajo el marco de una puerta",
+   "Salir corriendo a la calle",
+   "Bajar en el ascensor"
+  ],
+  "why": "Agáchate, cubre cabeza y cuello bajo una mesa firme y agárrate hasta que pare; el marco de la puerta no protege."
+ },
+ "emergencia-02": {
+  "q": "Inundación: estás en el coche y el agua empieza a entrar dentro. ¿Qué haces?",
+  "o": [
+   "Salir al techo del coche",
+   "Quedarte dentro con todo cerrado",
+   "Salir y cruzar el agua andando",
+   "Meter el coche en un garaje"
+  ],
+  "why": "Si el agua corre rápido, quédate dentro del coche; pero si el agua entra en él, sal al techo."
+ },
+ "emergencia-03": {
+  "q": "Huyes de un incendio en casa y tocas una puerta: está caliente. ¿Qué haces?",
+  "o": [
+   "No abrirla y usar otra salida",
+   "Abrirla rápido y cruzar corriendo",
+   "Abrirla despacio para mirar",
+   "Mojarla y luego abrirla"
+  ],
+  "why": "Tócala con el dorso de la mano: si está caliente o sale humo, no abras y usa otra salida."
+ },
+ "emergencia-04": {
+  "q": "En un incendio forestal, ¿por qué no debes huir nunca cuesta arriba?",
+  "o": [
+   "El fuego sube la ladera más rápido que tú",
+   "El humo siempre baja a los valles",
+   "Arriba no hay cobertura",
+   "El viento fresco de arriba te enfría"
+  ],
+  "why": "El fuego sube por la ladera más rápido que tú; aléjate en sentido contrario al fuego y al viento, por zonas abiertas."
+ },
+ "emergencia-05": {
+  "q": "En un apagón, ¿cuánto aguanta el frío un congelador lleno si no lo abres?",
+  "o": [
+   "Unas 48 horas",
+   "Unas 4 horas",
+   "Unas 12 horas",
+   "Una semana"
+  ],
+  "why": "Cerrado, un congelador lleno aguanta el frío unas 48 horas y la nevera unas 4 horas: no los abras."
+ },
+ "emergencia-06": {
+  "q": "Con mucho calor, ¿qué señales apuntan a un golpe de calor y no a un agotamiento?",
+  "o": [
+   "Piel caliente y roja, y confusión",
+   "Piel fría y pálida, sudando mucho",
+   "Calambres y pulso débil",
+   "Mareo y dolor de cabeza"
+  ],
+  "why": "El golpe de calor da piel caliente y roja, confusión y 39,4 °C o más: hay que enfriar ya."
+ },
+ "emergencia-07": {
+  "q": "Frío extremo: alguien tiene la piel blanca, dura y sin sensibilidad (congelación). ¿Qué haces?",
+  "o": [
+   "Calentarla con agua tibia, sin frotar",
+   "Frotarla con nieve",
+   "Masajearla con fuerza",
+   "Ponerle una manta eléctrica encima"
+  ],
+  "why": "Ante la congelación: lugar cálido y agua tibia. No frotes ni masajees la piel congelada."
+ },
+ "emergencia-08": {
+  "q": "Durante un huracán llega la calma del \"ojo\". ¿Qué haces?",
+  "o": [
+   "Seguir dentro: el viento vuelve",
+   "Salir a revisar los daños",
+   "Ir en coche a otro refugio",
+   "Abrir las ventanas para ventilar"
+  ],
+  "why": "El ojo del huracán trae calma, pero no salgas: el viento vuelve."
+ },
+ "emergencia-09": {
+  "q": "Ante un tsunami, ¿qué objetivo de huida marca la guía?",
+  "o": [
+   "30 m de altura o 1,6 km tierra adentro",
+   "5 m de altura o 200 m tierra adentro",
+   "10 m de altura o 500 m tierra adentro",
+   "La planta baja de un edificio sólido"
+  ],
+  "why": "Sube lo más alto y tierra adentro posible: 30 m sobre el nivel del mar o 1,6 km; no esperes el aviso oficial."
+ },
+ "emergencia-10": {
+  "q": "Te confinas en casa por una nube tóxica. ¿Dónde te refugias?",
+  "o": [
+   "En una habitación interior, no en el sótano",
+   "En el sótano, lo más abajo posible",
+   "Junto a una ventana para ver la nube",
+   "En la terraza, al aire libre"
+  ],
+  "why": "Muchos gases químicos pesan más que el aire y se acumulan abajo: ve a una habitación interior y sella las rendijas."
+ },
+ "emergencia-11": {
+  "q": "Accidente nuclear: ya estás dentro de un edificio. ¿Cuánto tiempo debes quedarte como mínimo?",
+  "o": [
+   "Al menos 24 horas",
+   "Unos 30 minutos",
+   "Dos o tres horas",
+   "Hasta que deje de llover"
+  ],
+  "why": "Quédate al menos 24 horas, salvo que las autoridades digan otra cosa o haya un peligro inmediato."
+ },
+ "emergencia-12": {
+  "q": "Epidemia: has tenido fiebre. ¿Cuándo puedes volver a la vida normal?",
+  "o": [
+   "Tras 24 h sin fiebre y sin antitérmicos",
+   "En cuanto un antitérmico te baje la fiebre",
+   "A las 2 horas de que baje la fiebre",
+   "Tras dormir una noche entera"
+  ],
+  "why": "Espera 24 h sin fiebre sin tomar antitérmicos y sigue con precauciones unos días."
+ },
+ "emergencia-13": {
+  "q": "Has llenado la bañera al anunciar el corte de agua. ¿Para qué usas esa agua?",
+  "o": [
+   "Solo para limpiar y para el váter",
+   "Para beber, tal cual",
+   "Para preparar biberones",
+   "Para hacer cubitos de hielo"
+  ],
+  "why": "El agua de la bañera es solo para limpiar y para el váter. Para beber, las botellas y ollas llenas o agua potabilizada."
+ },
+ "comida-01": {
+  "q": "¿Cuántas calorías por persona y día se usan de media para planificar la comida en emergencias?",
+  "o": [
+   "2.100 kcal",
+   "1.200 kcal",
+   "3.500 kcal",
+   "800 kcal"
+  ],
+  "why": "La norma Esfera que usan las organizaciones humanitarias fija una media de 2.100 kcal por persona y día."
+ },
+ "comida-02": {
+  "q": "Al guardar comida recién comprada en la despensa, ¿dónde la colocas?",
+  "o": [
+   "Detrás de la que ya tenías",
+   "Delante de la que ya tenías",
+   "Encima, para verla mejor",
+   "En cualquier sitio, da igual"
+  ],
+  "why": "Para rotar la despensa, lo nuevo va detrás y lo viejo delante, así se gasta primero lo más antiguo."
+ },
+ "comida-03": {
+  "q": "En un apagón, ¿cuánto aguanta fría una nevera si no la abres?",
+  "o": [
+   "Unas 4 horas",
+   "Unos 30 minutos",
+   "Unas 48 horas",
+   "Una semana"
+  ],
+  "why": "Cerrada y sin luz, la nevera aguanta unas 4 horas; después, lo perecedero va a una nevera portátil con hielo."
+ },
+ "comida-04": {
+  "q": "¿Cuál de estos alimentos se puede hacer en conserva al baño maría?",
+  "o": [
+   "Mermelada de fruta",
+   "Judías verdes",
+   "Carne de pollo",
+   "Setas"
+  ],
+  "why": "El baño maría sirve solo para alimentos ácidos como frutas y mermeladas; verduras, setas y carne necesitan olla a presión."
+ },
+ "comida-05": {
+  "q": "¿Qué alimentos se pueden secar al sol sin riesgo, según la guía?",
+  "o": [
+   "Solo la fruta",
+   "Carne en tiras finas",
+   "Pescado abierto",
+   "Verduras escaldadas"
+  ],
+  "why": "Al sol solo se seca fruta, y luego se pasteuriza; carne, pescado y verdura nunca se secan al sol ni al aire."
+ },
+ "comida-06": {
+  "q": "¿A qué temperatura debe mantenerse la carne durante todo el curado con sal?",
+  "o": [
+   "Entre 0 y 4 °C",
+   "Entre 10 y 15 °C",
+   "Entre 18 y 22 °C",
+   "Entre 25 y 30 °C"
+  ],
+  "why": "Se cura solo con frío, a 0–4 °C todo el tiempo: con calor la carne se pudre antes de que entre la sal."
+ },
+ "comida-07": {
+  "q": "Para ahorrar combustible, ¿qué haces cuando la olla ya hierve?",
+  "o": [
+   "Bajar la llama",
+   "Subir el fuego al máximo",
+   "Quitar la tapa",
+   "Añadir más agua"
+  ],
+  "why": "Llama baja en cuanto hierva: hervir más fuerte no cocina más rápido y gasta combustible."
+ },
+ "comida-08": {
+  "q": "Para hacer germinados, ¿cuánto tiempo dejas las semillas en remojo al principio?",
+  "o": [
+   "Entre 8 y 12 horas",
+   "Unos 10 minutos",
+   "Entre 3 y 4 días",
+   "Una semana"
+  ],
+  "why": "Las semillas se remojan 8–12 h; luego se tira esa agua y se enjuagan 2–3 veces al día."
+ },
+ "preparacion-01": {
+  "q": "¿Qué dinero conviene llevar en el kit de 72 horas?",
+  "o": [
+   "Efectivo en billetes pequeños",
+   "Solo la tarjeta del banco",
+   "Billetes grandes, que abultan menos",
+   "Ninguno: en una emergencia no sirve"
+  ],
+  "why": "Sin luz, los datáfonos y los cajeros pueden fallar: lleva efectivo en billetes pequeños."
+ },
+ "preparacion-02": {
+  "q": "¿Para qué sirve el suero fisiológico en monodosis del botiquín?",
+  "o": [
+   "Para lavar heridas y ojos",
+   "Para beberlo si te deshidratas",
+   "Para bajar la fiebre",
+   "Para desinfectar el termómetro"
+  ],
+  "why": "El botiquín lleva suero fisiológico en monodosis para lavar heridas y ojos."
+ },
+ "preparacion-03": {
+  "q": "¿Cuántas mochilas de salida debe haber en casa?",
+  "o": [
+   "Una por persona",
+   "Una para toda la familia",
+   "Una por cada dos adultos",
+   "Solo una para los niños"
+  ],
+  "why": "Una por persona, junto a la puerta, y que cada uno pueda cargar con la suya."
+ },
+ "preparacion-04": {
+  "q": "En el kit de invierno del coche, ¿para qué sirve llevar arena o arena para gatos?",
+  "o": [
+   "Para dar tracción a las ruedas",
+   "Para apagar un fuego del motor",
+   "Para absorber el aceite si hay una fuga",
+   "Para hacer peso en el maletero"
+  ],
+  "why": "La arena o arena para gatos se echa bajo las ruedas para darles tracción en hielo o nieve."
+ },
+ "preparacion-05": {
+  "q": "¿Cómo debe ser la copia digital de tus documentos importantes?",
+  "o": [
+   "Cifrada, en pendrive con contraseña o nube",
+   "En un pendrive normal, sin ninguna contraseña",
+   "Enviada a tu propio correo sin cifrar",
+   "Solo fotos sueltas en el móvil"
+  ],
+  "why": "La guía pide una copia digital cifrada: pendrive con contraseña y/o nube; nunca DNI o datos bancarios sin cifrar."
+ },
+ "preparacion-06": {
+  "q": "¿Cada cuánto debes probar los detectores de humo con su botón de prueba?",
+  "o": [
+   "Cada mes",
+   "Cada año",
+   "Cada 5 años",
+   "Solo cuando cambias las pilas"
+  ],
+  "why": "La revisión mensual incluye probar los detectores de humo con el botón de prueba."
+ },
+ "evacuacion-01": {
+  "q": "Atrapado en el coche por la nieve, ¿cuánto tiempo pones el motor y la calefacción?",
+  "o": [
+   "Unos 10 minutos cada hora",
+   "Sin parar, toda la noche, para no enfriarte",
+   "Una hora sí y otra no",
+   "Nunca, ni un minuto"
+  ],
+  "why": "Motor y calefacción unos 10 minutos cada hora, con el escape limpio y una ventanilla un poco abierta."
+ },
+ "evacuacion-02": {
+  "q": "Evacuando a pie, ¿cuánta agua en movimiento basta para tirarte?",
+  "o": [
+   "15 cm",
+   "1 metro",
+   "60 cm",
+   "1,5 metros"
+  ],
+  "why": "La guía avisa: no camines por agua en movimiento, 15 cm bastan para tirarte."
+ },
+ "evacuacion-03": {
+  "q": "Para estar listo para evacuar en coche, ¿cómo llevas siempre el depósito?",
+  "o": [
+   "Al menos por la mitad",
+   "En la reserva",
+   "Con un cuarto basta",
+   "Da igual, se reposta en ruta"
+  ],
+  "why": "Lleva siempre el depósito al menos por la mitad, y lleno si es probable evacuar."
+ },
+ "evacuacion-04": {
+  "q": "Ante una nube química o radiactiva, ¿qué es lo normal?",
+  "o": [
+   "Quedarse dentro",
+   "Salir en coche cuanto antes",
+   "Subir a la azotea",
+   "Ir a pie al refugio más cercano"
+  ],
+  "why": "Con una nube química o radiactiva, lo normal es quedarse dentro, cerrar y sellar, y escuchar la radio."
+ },
+ "evacuacion-05": {
+  "q": "¿Qué animales se admiten siempre en los refugios oficiales?",
+  "o": [
+   "Los perros de asistencia",
+   "Cualquier perro con correa",
+   "Los gatos en transportín",
+   "Las mascotas pequeñas"
+  ],
+  "why": "Los perros de asistencia se admiten siempre; muchos refugios no admiten mascotas, así que busca antes dónde llevarlas."
+ },
+ "huerto_animales-01": {
+  "q": "¿A qué edad suelen empezar a poner huevos las gallinas?",
+  "o": [
+   "Hacia las 18–22 semanas",
+   "A las 4–6 semanas de vida",
+   "Al año y medio",
+   "A los 2 años"
+  ],
+  "why": "Las gallinas empiezan a poner hacia las 18–22 semanas de vida."
+ },
+ "huerto_animales-02": {
+  "q": "¿Por qué no conviene guardar semillas de variedades híbridas (F1)?",
+  "o": [
+   "No salen iguales a la planta madre",
+   "Sus semillas nunca llegan a germinar",
+   "Son venenosas",
+   "Se pudren en un mes"
+  ],
+  "why": "Guarda solo de variedades de polinización abierta o tradicionales: las híbridas (F1) no salen iguales a la madre."
+ },
+ "mascotas-01": {
+  "q": "¿Por qué conviene llevar en el kit de tu mascota una foto tuya con ella?",
+  "o": [
+   "Demuestra que es tuya si se pierde",
+   "La calma durante el viaje",
+   "La piden siempre en el veterinario para vacunarla",
+   "Sirve para calcular su dosis"
+  ],
+  "why": "Una foto tuya con tu mascota demuestra que es tuya si se pierde."
+ },
+ "vulnerables-01": {
+  "q": "Si no puedes lavar bien biberones y tetinas con agua segura y jabón, ¿cómo das la leche al bebé?",
+  "o": [
+   "Con un vaso limpio",
+   "Con el biberón aclarado con agua",
+   "Con el biberón sin lavar",
+   "Le das solo agua"
+  ],
+  "why": "Si no puedes lavar bien biberones y tetinas, no los uses: dale la leche con un vaso limpio."
+ },
+ "vulnerables-02": {
+  "q": "¿Cuánta medicación de reserva debe tener preparada una persona mayor?",
+  "o": [
+   "Al menos 2 semanas",
+   "La de 1 día",
+   "La de 3 días",
+   "No hace falta reserva"
+  ],
+  "why": "La guía recomienda tener al menos 2 semanas de medicación preparadas."
+ }
+}

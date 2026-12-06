@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Relief de la carte (F5) : ombres des montagnes et courbes de niveau, calculées sur le téléphone. -->
+<resources>
+    <string name="relief_attrib">Relief : Mapterhorn · Copernicus GLO-30 · IGN</string>
+    <string name="relief_title">Relief</string>
+    <string name="relief_contours">Courbes de niveau</string>
+    <string name="relief_shade">Ombres des montagnes</string>
+    <string name="relief_hint">Une ligne tous les 10 à 100 m selon le zoom ; les lignes épaisses indiquent l’altitude en mètres. Zoomez pour les voir.</string>
+    <string name="relief_none">Pour voir les montagnes et les courbes de niveau, ajoutez le relief de votre zone. Il faut internet une fois, ou des packs qui le contiennent.</string>
+    <string name="relief_add">Ajouter le relief</string>
+    <string name="map_zone_relief">Relief : montagnes et courbes de niveau</string>
+    <string name="map_zone_add_relief">Ajouter le relief (environ %1$s)</string>
+    <string name="mapdl_relief">Aussi le relief : montagnes et courbes de niveau</string>
+    <string name="mapdl_relief_sub">Environ %1$s de plus. Utile à la campagne et en montagne.</string>
+    <string name="kitui_relief">Relief des zones : montagnes et courbes de niveau</string>
+    <string name="kitui_relief_sub">Environ %1$s de plus pour les zones choisies. Montre les pentes et les altitudes, utile à la campagne.</string>
+    <string name="kitui_relief_of">%1$s (relief)</string>
+</resources>

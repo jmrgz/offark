@@ -1,0 +1,38 @@
+# Textos del esquema compost-capas.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+es:
+  base: "Base: ramas"
+  brown: "Marrón ×2–3"
+  brownd: "hojas secas, paja, cartón"
+  green: "Verde ×1"
+  greend: "restos de cocina, hierba"
+  top: "Tapa: marrón"
+  topd: "como esponja escurrida"
+  size: "≥ 1 m × 1 m × 1 m"
+en:
+  base: "Base: twigs"
+  brown: "Brown ×2–3"
+  brownd: "dry leaves, straw, cardboard"
+  green: "Green ×1"
+  greend: "kitchen scraps, grass"
+  top: "Cover: brown"
+  topd: "like a wrung-out sponge"
+  size: "≥ 1 m × 1 m × 1 m"
+fr:
+  base: "Base : branches"
+  brown: "Brun ×2–3"
+  brownd: "feuilles sèches, paille, carton"
+  green: "Vert ×1"
+  greend: "restes de cuisine, herbe"
+  top: "Couverture : brun"
+  topd: "comme une éponge essorée"
+  size: "≥ 1 m × 1 m × 1 m"
+pt:
+  base: "Base: galhos"
+  brown: "Marrom ×2–3"
+  brownd: "folhas secas, palha, papelão"
+  green: "Verde ×1"
+  greend: "restos de cozinha, grama"
+  top: "Tampa: marrom"
+  topd: "como esponja torcida"
+  size: "≥ 1 m × 1 m × 1 m"

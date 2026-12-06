@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/solitario (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_solitario">Patience</string>
+    <string name="game_solitario_sub">The classic card game, one card at a time</string>
+    <string name="game_solitario_help">Move all 52 cards up to the four foundations, one per suit, from ace to king. In the seven columns you can put a card on one a rank higher and of the other colour (a red 6 on a black 7), and move face-up cards that are already in order together. Only a king can go in an empty column. Tap the stock to draw a card; when it runs out, tap it again to turn the pile over (three passes at most). To move: tap a card, then where it goes. Tap a card twice, or the «To foundation» button, to move it up. When the stock is spent and no useful move is left, the game ends.</string>
+    <string name="game_solitario_ranks">A,2,3,4,5,6,7,8,9,10,J,Q,K</string>
+    <string name="game_solitario_to_found">To foundation</string>
+    <string name="game_solitario_passes">Passes through the stock left: %1$d</string>
+</resources>

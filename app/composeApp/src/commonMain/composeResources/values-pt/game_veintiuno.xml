@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/veintiuno (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_veintiuno">Vinte e um</string>
+    <string name="game_veintiuno_sub">Chegue perto de 21 contra a banca, só fichas</string>
+    <string name="game_veintiuno_help">De 1 a 5 jogadores contra a banca, que é o telemóvel. Sem dinheiro: só fichas. Todos começam com 100 fichas e a partida dura 8 rondas. Em cada ronda aposta 10, 20 ou 30, recebe duas cartas viradas para cima e a banca uma para cima e outra para baixo. As cartas valem o seu número, valete, dama e rei 10, e o ás 1 ou 11. Na sua vez, peça cartas para chegar o mais perto possível de 21 sem passar (acima de 21 perde logo) e pare quando quiser. Com as duas primeiras cartas pode dobrar: aposta o dobro e recebe só mais uma carta. Depois a banca vira a sua carta e tem de pedir até ter 17 ou mais. Se ganhar à banca (ou ela passar de 21) recebe a aposta; num empate recupera-a. 21 com as duas primeiras cartas é um «vinte e um» e paga 3 por 2. Não se separam pares. Quem tiver menos de 10 fichas deixa de jogar. No fim ganha quem tiver mais fichas; a jogar sozinho, ganha se acabar com mais de 100.</string>
+    <string name="game_veintiuno_dealer">Banca</string>
+    <string name="game_veintiuno_round">Ronda %1$d de %2$d</string>
+    <string name="game_veintiuno_out">%1$s: sem fichas</string>
+    <string name="game_veintiuno_bet_n">Aposta %1$d</string>
+    <string name="game_veintiuno_bust">passou</string>
+    <string name="game_veintiuno_natural">vinte e um!</string>
+    <string name="game_veintiuno_bet_q">Quanto aposta?</string>
+    <string name="game_veintiuno_you_have">Tem %1$d</string>
+    <string name="game_veintiuno_hit">Carta</string>
+    <string name="game_veintiuno_stand">Fico</string>
+    <string name="game_veintiuno_double">Dobrar</string>
+    <string name="game_veintiuno_last">Última ronda</string>
+    <string name="game_veintiuno_bust_you">você passou</string>
+    <string name="game_veintiuno_points">%1$d pontos</string>
+    <string name="game_veintiuno_dealer_hidden">%1$d à vista + 1 virada para baixo</string>
+    <string name="game_veintiuno_bet_is">Aposta: %1$d</string>
+    <string name="game_veintiuno_delta">Fichas: %1$s</string>
+</resources>

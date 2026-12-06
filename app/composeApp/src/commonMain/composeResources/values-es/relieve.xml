@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Relieve del mapa (F5): sombras de los montes y curvas de nivel, hechas en el móvil con el relieve de una zona. -->
+<resources>
+    <string name="relief_attrib">Relieve: Mapterhorn · Copernicus GLO-30 · IGN</string>
+    <string name="relief_title">Relieve</string>
+    <string name="relief_contours">Curvas de nivel</string>
+    <string name="relief_shade">Sombras de los montes</string>
+    <string name="relief_hint">Una línea cada 10 a 100 m según el zoom; las gruesas llevan la altura en metros. Acerca el mapa para verlas.</string>
+    <string name="relief_none">Para ver montes y curvas de nivel, añade el relieve de tu zona. Hace falta internet una vez, o unos packs que lo lleven.</string>
+    <string name="relief_add">Añadir relieve</string>
+    <string name="map_zone_relief">Relieve: montes y curvas de nivel</string>
+    <string name="map_zone_add_relief">Añadir relieve (unos %1$s)</string>
+    <string name="mapdl_relief">También el relieve: montes y curvas de nivel</string>
+    <string name="mapdl_relief_sub">Unos %1$s más. Útil en el campo y en la montaña.</string>
+    <string name="kitui_relief">Relieve de las zonas: montes y curvas de nivel</string>
+    <string name="kitui_relief_sub">Unos %1$s más para las zonas elegidas. Muestra pendientes y alturas, útil en el campo.</string>
+    <string name="kitui_relief_of">%1$s (relieve)</string>
+</resources>

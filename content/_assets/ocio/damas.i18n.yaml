@@ -1,0 +1,18 @@
+# Textos del esquema damas.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+es:
+  start: "Inicio: 12 por bando"
+  capture: "Captura saltando"
+  note: "Solo casillas oscuras · capturar es obligatorio"
+en:
+  start: "Start: 12 each"
+  capture: "Capture by jumping"
+  note: "Dark squares only · capturing is compulsory"
+fr:
+  start: "Départ : 12 par camp"
+  capture: "Prise en sautant"
+  note: "Cases foncées seulement · prendre est obligatoire"
+pt:
+  start: "Início: 12 por lado"
+  capture: "Captura saltando"
+  note: "Só casas escuras · capturar é obrigatório"

@@ -1,0 +1,38 @@
+MIT License
+
+Used in OffArk by:
+- Bouncy Castle Crypto APIs (bcprov) — Copyright (c) The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org)
+- Map sprites from protomaps/basemaps-assets, derived from tangrams/icons — Copyright tangrams/icons contributors
+- Translator: Marian NMT — Copyright (c) 2016 Marcin Junczys-Dowmunt, the University of Edinburgh, Adam Mickiewicz University
+- Translator: esaxx — Copyright (c) 2010 Daisuke Okanohara
+- Translator: yaml-cpp — Copyright (c) 2008-2015 Jesse Beder
+- Translator: spdlog — Copyright (c) 2016 Gabi Melman
+- Translator: faiss — Copyright (c) Facebook, Inc. and its affiliates
+- Translator: mio — Copyright (c) 2018 https://github.com/mandreyel/
+- Translator: phf — Copyright (c) 2014-2015 William Ahern
+- Translator: cnpy — Copyright (c) 2011 Carl Rogers
+- Translator: zstr — Copyright (c) 2015 Matei David, Ontario Institute for Cancer Research
+- Translator: sse2neon — Copyright (c) SSE2NEON contributors
+- Translator: half (half_float) — Copyright (c) Christian Rau
+- AI answer (OffArk + IA build only): llama.cpp and ggml — Copyright (c) 2023-2026 The ggml authors
+
+------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) the copyright holders listed above
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.

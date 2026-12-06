@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/picas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_picas">Espadas</string>
+    <string name="game_picas_sub">Em pares: aposte as suas vazas, espadas são trunfo</string>
+    <string name="game_picas_help">4 jogadores em duas duplas; cada dupla senta-se frente a frente. Baralho francês: 13 cartas para cada um. Primeiro cada um aposta quantas vazas acha que vai fazer; as apostas do par somam-se e são o seu contrato. Apostar «Nulo» (0) é prometer não fazer nenhuma vaza. Depois sai o jogador a seguir ao que dá as cartas. É obrigatório seguir o naipe que saiu, se puder; senão, joga-se qualquer carta. As espadas são sempre trunfo: leva a vaza a espada mais alta ou, se não houver, a carta mais alta do naipe que saiu (o ás é a mais alta). Não se pode sair com espadas até alguém ter jogado uma, a não ser que só tenha espadas. Pontos por par: cumprir o contrato dá 10 pontos por vaza apostada mais 1 por cada vaza a mais (uma «sobra»); cada 10 sobras tiram 100 pontos. Não chegar tira 10 por vaza apostada. Um Nulo cumprido dá +100 e um falhado −100. A partida acaba quando um par chega a 300 pontos ou ao fim de 10 mãos: ganha o que tiver mais.</string>
+    <string name="game_picas_nil">Nulo</string>
+    <string name="game_picas_hand">Mão %1$d de %2$d no máximo · partida a %3$d</string>
+    <string name="game_picas_partner">Sua dupla: %1$s</string>
+    <string name="game_picas_bidding">Apostas: cada um diz quantas vazas vai fazer</string>
+    <string name="game_picas_last">Última vaza: %1$s</string>
+    <string name="game_picas_lead">A mesa está vazia</string>
+    <string name="game_picas_broken">Já se pode sair com espadas</string>
+    <string name="game_picas_bid_q">Quantas vazas vai fazer?</string>
+    <string name="game_picas_tap">Toque numa carta para a jogar</string>
+    <string name="game_picas_team">%1$s e %2$s: %3$d pontos</string>
+    <string name="game_picas_team_yours">Sua dupla</string>
+    <string name="game_picas_bags">Sobras (vazas a mais): %1$d — cada 10 tiram 100</string>
+    <string name="game_picas_seat">%1$s — aposta: %2$s · vazas feitas: %3$d</string>
+    <string name="game_picas_seat_nobid">%1$s — ainda sem aposta</string>
+    <string name="game_picas_team_last">Última mão: %1$s pontos</string>
+    <string name="game_picas_last_you">A última vaza é sua</string>
+</resources>

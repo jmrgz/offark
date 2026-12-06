@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Parchís (games/parchis, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_parchis">Parchís (ludo)</string>
+    <string name="game_parchis_sub">Leve suas quatro peças para casa</string>
+    <string name="game_parchis_help">O parchís espanhol tradicional, de 2 a 4 jogadores com 4 peças cada. Na sua vez, jogue um dado. Com um 5 você tira uma peça da casa para a sua saída (a casa da sua cor; é obrigatório se puder). As peças dão uma volta no tabuleiro no sentido anti-horário e sobem pelo corredor da sua cor até a meta, no centro, onde é preciso chegar com a conta exata. Casas seguras (casas com círculo e saídas): ali não se captura, e cabem duas peças de cores diferentes. Se cair numa casa normal com uma peça de outra cor, você a captura: ela volta para a casa dela e você anda 20 com qualquer peça. A única exceção: se, ao tirar uma peça, houver duas peças na sua saída e alguma for de outra cor, você captura uma. Levar uma peça à meta dá mais 10. Um prêmio que nenhuma peça pode usar se perde. Duas peças da mesma cor numa casa formam uma barreira que ninguém passa, nem você. Se tirar um 6 e tiver uma barreira, você tem de abri-la (mover uma das peças dela) se puder. Com um 6 você joga de novo, e quando não tiver mais peças em casa o 6 vale 7. Três seis seguidos: a última peça que você moveu volta para casa, a não ser que já esteja no seu corredor ou na meta, e passa a vez. Ganha quem levar primeiro as 4 peças à meta. Depois de jogar, brilham as peças que podem mover: toque nelas no tabuleiro ou nos botões.</string>
+    <string name="game_parchis_c0">amarelo</string>
+    <string name="game_parchis_c1">azul</string>
+    <string name="game_parchis_c2">vermelho</string>
+    <string name="game_parchis_c3">verde</string>
+    <string name="game_parchis_roll">Jogar o dado</string>
+    <string name="game_parchis_rolled">%1$s tirou %2$d</string>
+    <string name="game_parchis_move">Ande %1$d: toque numa peça que brilha</string>
+    <string name="game_parchis_bonus">Prêmio: ande %1$d com uma peça</string>
+    <string name="game_parchis_piece">Peça %1$d</string>
+    <string name="game_parchis_no_move">Não pode mover</string>
+    <string name="game_parchis_again">Você tirou 6: jogue de novo</string>
+    <string name="game_parchis_capture">%1$s capturou uma peça de %2$s: anda 20</string>
+    <string name="game_parchis_home">%1$s levou uma peça à meta: anda 10</string>
+    <string name="game_parchis_out">%1$s tirou uma peça</string>
+    <string name="game_parchis_three">Três seis: a última peça movida volta para casa</string>
+    <string name="game_parchis_limit">Acabaram as jogadas: ganha quem está mais à frente</string>
+    <string name="game_parchis_rolled_you">Você tirou %1$d</string>
+    <string name="game_parchis_no_move_you">Você não pode mover</string>
+    <string name="game_parchis_capture_you">Você capturou uma peça de %1$s: anda 20</string>
+    <string name="game_parchis_captured_you">%1$s capturou uma peça sua: anda 20</string>
+    <string name="game_parchis_home_you">Você levou uma peça à meta: anda 10</string>
+    <string name="game_parchis_out_you">Você tirou uma peça</string>
+</resources>

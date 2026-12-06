@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tools explained for beginners (owner feedback, 18 Nov 2026). Spanish in values-es/uxtools.xml. -->
+<resources>
+    <!-- CPR: facts copied from content/en/primeros_auxilios/rcp-adulto.md (ERC 2025 · AHA 2025) -->
+    <string name="ux_cpr_what">It gives you the rhythm for chest compressions (heart massage). Use it if someone does not respond and is not breathing normally.</string>
+    <string name="ux_cpr_steps_title">What to do, step by step</string>
+    <string name="ux_cpr_s1_t">Check</string>
+    <string name="ux_cpr_s1">Make sure the area is safe. Speak loudly and shake their shoulders. Look for normal breathing (10 seconds at most). Gasping or snoring = NOT breathing normally.</string>
+    <string name="ux_cpr_s2_t">Get help</string>
+    <string name="ux_cpr_s2">Shout for someone to come. They should alert the emergency services, if there are any, and bring an AED (defibrillator).</string>
+    <string name="ux_cpr_s3_t">Hands in the centre of the chest</string>
+    <string name="ux_cpr_s3">On their back, on a firm surface. Heel of one hand in the centre of the chest, the other on top. Arms straight, shoulders right above your hands.</string>
+    <string name="ux_cpr_s4_t">Push hard</string>
+    <string name="ux_cpr_s4">Press the chest down 5–6 cm. Let it come all the way back up before the next push.</string>
+    <string name="ux_cpr_s5_t">Follow the beat</string>
+    <string name="ux_cpr_s5">Tap “Start” and push with every beep: 110 per minute (the right range is 100 to 120). Do not stop.</string>
+    <string name="ux_cpr_s6_t">Rescue breaths?</string>
+    <string name="ux_cpr_s6">Only if you know how: 30 compressions and 2 rescue breaths (mouth to mouth). If you do not know how or cannot: compressions only, without stopping.</string>
+    <string name="ux_cpr_mode_q">Do you know how to give rescue breaths (mouth to mouth)?</string>
+    <string name="ux_cpr_mode_no">No: compressions only</string>
+    <string name="ux_cpr_mode_yes">Yes: 30 + 2</string>
+    <string name="ux_cpr_cue_note">At 30 you hear a “ding-dong” and a long vibration: give 2 breaths (about one second each, just enough to make the chest rise) and go back to the beat.</string>
+    <string name="ux_cpr_of_30">of 30</string>
+    <string name="ux_cpr_now_push">Push with every beep: centre of the chest, arms straight, 5–6 cm</string>
+    <string name="ux_cpr_now_breaths">Give 2 breaths</string>
+    <string name="ux_cpr_elapsed">Time: %1$s</string>
+    <string name="ux_cpr_until_title">Do not stop until</string>
+    <string name="ux_cpr_until">help arrives and takes over, the person wakes up or breathes normally, or you physically cannot go on. If there are several of you, swap every 1–2 minutes.</string>
+    <string name="ux_cpr_diagram">See the CPR diagram</string>
+    <string name="ux_cpr_guide">Open the CPR and AED guide</string>
+
+    <!-- Compass -->
+    <string name="ux_north_q">Magnetic or true north? Which one do I use?</string>
+    <string name="ux_north_mag">Magnetic north: where the needle of a real compass points.</string>
+    <string name="ux_north_true">True (geographic) north: the North Pole. It is the one maps use.</string>
+    <string name="ux_north_diff">Here the two norths are %1$s apart, towards the %2$s. That difference is called declination.</string>
+    <string name="ux_north_diff_unknown">To know how far apart they are here, set your place below (the country is enough).</string>
+    <string name="ux_north_advice">To use with maps, choose true north. To compare with a real compass, choose magnetic.</string>
+    <string name="ux_east">east</string>
+    <string name="ux_west">west</string>
+    <string name="ux_compass_mark_dot">The yellow dot on the edge shows your point marked in the GPS (“Back to a point”).</string>
+
+    <!-- GPS -->
+    <string name="ux_gps_what_q">What are these numbers?</string>
+    <string name="ux_gps_what">They are your position. They all say the same thing, written in different ways:</string>
+    <string name="ux_fmt_decimal">Decimal degrees: the one phones and online maps use. The easiest to send in a message.</string>
+    <string name="ux_fmt_dms">Degrees, minutes and seconds: the one on many paper maps and in books.</string>
+    <string name="ux_fmt_dm">Degrees and minutes: the one on many handheld GPS units, boats and planes.</string>
+    <string name="ux_fmt_utm">UTM: a grid in metres (zone, metres east, metres north). It is printed on topographic maps and widely used in the mountains and by rescue teams.</string>
+    <string name="ux_gps_which">If someone asks for your position, give the format they ask for. If they do not know, decimal degrees (or tap “Share”).</string>
+    <string name="ux_arrow_legend">Yellow arrow: it points to your marked point, %1$s away. Hold the phone flat, top pointing ahead, and walk where it points.</string>
+    <string name="ux_conv_advanced">Advanced: convert coordinates</string>
+    <string name="ux_conv_purpose">For turning coordinates from one format into another: from a paper map, a message or a rescuer. Type them in any format and you will see the others.</string>
+
+    <!-- Timer -->
+    <string name="ux_timer_seconds">Seconds</string>
+    <string name="ux_timer_seconds_hint">0 to 59</string>
+    <string name="ux_timer_start_for">Start (%1$s)</string>
+
+    <!-- Barometer -->
+    <string name="ux_baro_units">hPa (hectopascals) is the air pressure unit of weather reports. At sea level it is usually around 1013.</string>
+</resources>

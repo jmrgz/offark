@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/quiz (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_quiz">Quiz de supervivencia</string>
+    <string name="game_quiz_sub">¿Cuánto sabes? Preguntas de las guías</string>
+    <string name="game_quiz_help">Diez preguntas sacadas de las guías de OffArk: agua, primeros auxilios, fuego, nudos, orientación, emergencias… Cada una tiene cuatro respuestas y solo una es buena. Todos contestan la misma pregunta a la vez; con un solo móvil, por turnos, y nadie ve lo que han elegido los demás. Cuando ya han contestado todos se ve la respuesta buena, quién ha acertado y por qué, con un enlace a la guía. Cada acierto vale un punto y gana quien más tenga. Solo, apruebas con 6 de 10. Se puede jugar solo, contra la máquina, pasando el móvil o entre varios móviles (cada móvil ve las preguntas en su idioma).</string>
+    <string name="game_quiz_progress">Pregunta %1$d de %2$d</string>
+    <string name="game_quiz_choose">%1$s, elige tu respuesta</string>
+    <string name="game_quiz_right">¡Correcto!</string>
+    <string name="game_quiz_wrong">Incorrecto</string>
+    <string name="game_quiz_answer_was">La respuesta era: %1$s</string>
+    <string name="game_quiz_read_guide">Leer la guía</string>
+    <string name="game_quiz_next">Siguiente</string>
+    <string name="game_quiz_finish">Ver resultado</string>
+    <string name="game_quiz_result">%1$s: %2$d/%3$d aciertos</string>
+</resources>

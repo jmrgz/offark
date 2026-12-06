@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mapa M2: mis puntos (y sitios con provisiones, F5b) y mis rutas (GPX, F3). Todo cifrado en el móvil. -->
+<resources>
+    <string name="my_type_home">Maison / abri</string>
+    <string name="my_type_meet">Point de rendez-vous</string>
+    <string name="my_type_water">Eau</string>
+    <string name="my_type_food">Nourriture</string>
+    <string name="my_type_fuel">Carburant</string>
+    <string name="my_type_meds">Médicaments / trousse de secours</string>
+    <string name="my_type_power">Recharge électrique</string>
+    <string name="my_type_cache">Cache / provisions</string>
+    <string name="my_type_danger">Danger</string>
+    <string name="my_type_other">Autre</string>
+    <string name="my_stock_label">Reste-t-il quelque chose ?</string>
+    <string name="my_stock_line">Provisions : %1$s</string>
+    <string name="my_stock_yes">Il y en a</string>
+    <string name="my_stock_empty">Épuisé</string>
+    <string name="my_stock_unknown">On ne sait pas</string>
+
+    <string name="my_layers_title">Calques</string>
+    <string name="my_layer_points">Mes points (%1$d)</string>
+    <string name="my_layer_routes">Mes itinéraires (%1$d)</string>
+    <string name="my_layer_plan">Points de Mon plan (%1$d)</string>
+    <string name="my_list_open">Mes points et itinéraires</string>
+
+    <string name="my_add_title">Ajouter un point</string>
+    <string name="my_add_here">Là où je suis</string>
+    <string name="my_add_here_gps">Là où je suis (avec le GPS)</string>
+    <string name="my_add_center">Au centre de la carte</string>
+    <string name="my_add_typed">Saisir des coordonnées</string>
+    <string name="my_add_typed_short">Nouveau point</string>
+    <string name="my_add_longpress">Vous pouvez aussi appuyer longuement sur la carte, n’importe où.</string>
+    <string name="my_save_as_point">Enregistrer dans mes points</string>
+
+    <string name="my_new_point">Nouveau point</string>
+    <string name="my_edit_point">Modifier le point</string>
+    <string name="my_name">Nom</string>
+    <string name="my_type">Type</string>
+    <string name="my_place">Où c’est</string>
+    <string name="my_coords">Coordonnées</string>
+    <string name="my_coords_help">Formats acceptés : décimal (40.4168, -3.7038), degrés (40°25'00"N 3°42'13"O) ou UTM (30T 440291 4474254).</string>
+    <string name="my_use_position">Utiliser ma position</string>
+    <string name="my_gps_nofix">Pas de signal GPS. Essayez en plein air ou saisissez les coordonnées.</string>
+    <string name="my_note">Note</string>
+    <string name="my_note_hint">Comment y aller, ce qu’il y a, qui le sait…</string>
+    <string name="my_confirmed_on">Vérifié le %1$s</string>
+    <string name="my_confirmed_never">Non vérifié</string>
+    <string name="my_confirm_today">Vérifié à l’instant</string>
+    <string name="my_created_on">Créé le %1$s</string>
+    <string name="my_save">Enregistrer</string>
+    <string name="my_encrypted_note">Il est enregistré chiffré sur ce téléphone et n’en sort pas, sauf si vous le partagez ou l’exportez. « Effacer mes données » le supprime.</string>
+
+    <string name="my_from_plan">De Mon plan</string>
+    <string name="my_from_here">D’ici : %1$s</string>
+    <string name="my_navigate">Y aller</string>
+    <string name="my_edit">Modifier</string>
+    <string name="my_move">Déplacer</string>
+    <string name="my_move_hint">Déplacez la carte jusqu’à ce que la croix soit au nouvel endroit.</string>
+    <string name="my_move_here">Le mettre ici</string>
+    <string name="my_delete_point_title">Supprimer le point ?</string>
+    <string name="my_delete_point_text">« %1$s » sera supprimé de ce téléphone. Cette action est irréversible.</string>
+
+    <string name="my_nav_need_gps">En attente de votre position…</string>
+    <string name="my_nav_straight">En ligne droite : le chemin réel peut être plus long</string>
+    <string name="my_nav_stop">Arrêter d’y aller</string>
+
+    <string name="my_list_title">Mes points et itinéraires</string>
+    <string name="my_tab_points">Points (%1$d)</string>
+    <string name="my_tab_routes">Itinéraires (%1$d)</string>
+    <string name="my_filter_all">Tous</string>
+    <string name="my_distances_from">Distances depuis votre dernière position (%1$s).</string>
+    <string name="my_distances_none">Ouvrez la carte avec « Ma position » pour voir les distances.</string>
+    <string name="my_points_empty">Vous n’avez pas encore de points. Enregistrez votre maison, les points de rendez-vous, où trouver de l’eau ou vos provisions : appuyez longuement sur la carte ou utilisez « Ajouter un point ».</string>
+    <string name="my_routes_empty">Vous n’avez pas encore d’itinéraires. Importez un GPX (de vos packs ou d’une autre app) ou enregistrez votre itinéraire en marchant.</string>
+    <string name="my_go_to">Voir sur la carte</string>
+    <string name="my_export_all">Tout exporter (GPX)</string>
+    <string name="my_export_gpx">Exporter en GPX</string>
+    <string name="my_export_done">Enregistré. Attention : le fichier GPX n’est pas chiffré ; gardez-le dans un endroit sûr.</string>
+    <string name="my_export_failed">Impossible d’enregistrer le fichier.</string>
+
+    <string name="my_route_points">%1$d pts.</string>
+    <string name="my_route_recorded">enregistré</string>
+    <string name="my_route_imported">importé</string>
+    <string name="my_route_whole">Voir en entier</string>
+    <string name="my_route_edit">Modifier l’itinéraire</string>
+    <string name="my_route_plan_check">C’est un itinéraire de Mon plan (vers la maison de la famille, itinéraire alternatif…)</string>
+    <string name="my_route_plan_badge">Itinéraire de Mon plan</string>
+    <string name="my_delete_route_title">Supprimer l’itinéraire ?</string>
+    <string name="my_delete_route_text">« %1$s » sera supprimé de ce téléphone. Cette action est irréversible.</string>
+
+    <string name="my_gpx_import_button">Importer un GPX</string>
+    <string name="my_gpx_title">Importer un GPX</string>
+    <string name="my_gpx_summary">Itinéraires : %1$d · points de passage : %2$d</string>
+    <string name="my_here_now">Vous êtes ici</string>
+    <string name="my_gpx_waypoints_as_points">Ajouter les points de passage à mes points</string>
+    <string name="my_gpx_import">Importer</string>
+    <string name="my_gpx_imported">Importé. Itinéraires : %1$d · points : %2$d</string>
+    <string name="my_gpx_bad">Ce fichier ne ressemble pas à un GPX avec des itinéraires ou des points.</string>
+    <string name="my_gpx_unreadable">Impossible de lire le fichier (ou il est trop gros, plus de 30 Mo).</string>
+
+    <string name="my_rec_start">Enregistrer mon itinéraire</string>
+    <string name="my_rec_ask_text">Le chemin que vous faites sera tracé sur la carte, même si vous verrouillez l’écran. En haut, vous verrez la distance et le temps, avec des boutons pour mettre en pause et terminer. À la fin, vous lui donnez un nom et il reste dans « Mes points et itinéraires ».</string>
+    <string name="my_rec_ask_go">Commencer l’enregistrement</string>
+    <string name="my_rec_on">Enregistrement de votre itinéraire</string>
+    <string name="my_rec_paused">Enregistrement en pause</string>
+    <string name="my_rec_pause">Pause</string>
+    <string name="my_rec_resume">Reprendre</string>
+    <string name="my_rec_finish">Terminer</string>
+    <string name="my_rec_interrupted">Le téléphone a fermé l’app : appuyez sur « Reprendre » pour continuer.</string>
+    <string name="my_rec_waiting_gps">En attente d’un bon signal GPS… Sortez le téléphone de la poche ou éloignez-vous des bâtiments.</string>
+    <string name="my_rec_finish_title">Enregistrer l’itinéraire</string>
+    <string name="my_rec_default_name">Itinéraire du %1$s</string>
+    <string name="my_rec_too_short">Il n’y a pas encore de parcours à enregistrer. Marchez encore un peu ou abandonnez-le.</string>
+    <string name="my_rec_keep">Continuer l’enregistrement</string>
+    <string name="my_rec_discard">Abandonner l’enregistrement</string>
+    <string name="my_rec_discard_title">Abandonner ce qui a été enregistré ?</string>
+
+    <string name="my_plan_meet_near">Rendez-vous près de la maison</string>
+    <string name="my_plan_meet_far">Rendez-vous hors du quartier</string>
+    <string name="my_plan_meet_out">Rendez-vous hors de la ville</string>
+    <string name="my_plan_dest">Destination d’évacuation %1$d</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/flota (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_flota">Hundir la flota</string>
+    <string name="game_flota_sub">Batalla naval de lápiz y papel</string>
+    <string name="game_flota_help">Cada jugador tiene una flota escondida en un mar de 10×10: un barco de 4 casillas, dos de 3, tres de 2 y cuatro de 1. Los barcos van en línea recta y nunca se tocan, ni siquiera en diagonal. Primero colocas tu flota: pulsa «Otra colocación» hasta que te guste y luego «Listo». Después, por turnos, toca una casilla del mar del rival para disparar: «agua» si no hay nada, «tocado» si das a un barco y «hundido» cuando le has dado en todas sus casillas. Reglas de la casa: si tocas o hundes, vuelves a disparar; y al hundir un barco, el agua de alrededor se marca sola, porque ahí no puede haber otro. Gana quien hunda antes toda la flota del rival. Debajo ves tu propia flota y los disparos que ha recibido.</string>
+    <string name="game_flota_place">Tu flota: colócala a tu gusto</string>
+    <string name="game_flota_shuffle">Otra colocación</string>
+    <string name="game_flota_ready">Listo</string>
+    <string name="game_flota_wait">Esperando a que el rival coloque su flota…</string>
+    <string name="game_flota_enemy_sea">Mar del rival: toca para disparar</string>
+    <string name="game_flota_my_fleet">Tu flota</string>
+    <string name="game_flota_legend">• agua   ✕ tocado   ✕ rojo: hundido   · agua junto a un hundido</string>
+    <string name="game_flota_water">agua</string>
+    <string name="game_flota_hit">¡tocado!</string>
+    <string name="game_flota_sunk">¡hundido!</string>
+    <string name="game_flota_my_last">Tu disparo a %1$s: %2$s</string>
+    <string name="game_flota_their_last">El rival disparó a %1$s: %2$s</string>
+    <string name="game_flota_shots_of">Disparos de %1$s</string>
+</resources>

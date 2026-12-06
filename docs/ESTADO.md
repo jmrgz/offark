@@ -1,0 +1,288 @@
+# Estado de OffArk — para retomar
+
+Última actualización: 29 nov 2026 (noche). Rama `main`. 691 pruebas automáticas, 0 fallos.
+
+## ▶ Retomar aquí (1 dic): feedback del probador hecho y probado en el móvil de pruebas; queda preparar la publicación
+
+| # | Feedback del probador (30 nov) | Resultado |
+|---|---|---|
+| 1 | «Mi zona» con el GPS apagado | No era un cierre: con el GPS apagado, «Mi zona» se centraba en una posición vieja o donde se dejó el Mapa, sin decirlo, y el usuario no veía nada al acercarse a su zona. **Arreglado** (`maps/ui/MyZoneWhere.kt`, en «Descargar mi zona» y en el paso Mapas del asistente): «Alrededor de Madrid, España · 40.417, -3.704» (`PlaceList.label`, sin internet), de dónde sale (GPS y fecha, o el Mapa) y, si la posición tiene más de 1 hora o no es del GPS, aviso + «Buscar mi posición ahora» (pide permiso; con la ubicación apagada lo dice y ofrece «Activar la ubicación»; 90 s sin señal → elegir la ciudad en la lista). Probado en el móvil de pruebas con la ubicación apagada y luego encendida: posición nueva en segundos |
+| 2 | «Mi zona» bajada no se ve hasta reiniciar | **Reproducido y arreglado**. Al sustituir una zona, el archivo nuevo se llamaba igual (`mi-zona.pmtiles`) y MapLibre seguía con lo leído del viejo: solo se veía el relieve. Ahora cada copia lleva su marca (`mi-zona.i<ms>.pmtiles`, `MapZone.fileFor`); `idFor`/`titleFor` la quitan, así compartir con otro móvil sigue igual. Probado: la ciudad con calles nada más bajar |
+| 3 | Juegos vuelve al último juego | **Arreglado**: la flecha de arriba vuelve primero a la lista (`GamesNav.goBack`) y salir de Juegos desde la preparación de un juego deja la lista. Una partida empezada sigue guardándose al salir por la barra de abajo. Probado |
+| 4 | «Descargar packs» parece que descarga ya | **Arreglado**: botón «Elegir qué descargar» / «Elegir qué actualizar o añadir» + «4 pasos cortos. No se descarga nada hasta que lo confirmes al final.» (4 idiomas). Probado |
+
+Los 3 fallos en francés, **arreglados y vistos en el móvil de pruebas**: «Monde (de base)» en «Dans vos packs», relieve de una
+zona propia sin «(relieve)» (la tarjeta ya dice que es relieve) y `'` → `’` en **132** textos de 4 idiomas
+(sobre todo las ayudas de los juegos: Compose no interpreta `'`). 692 pruebas, 0 fallos. Andorra (zona de
+prueba) borrada; «Mi zona» de 50 km vuelta a bajar; idioma en «Sistema».
+
+**Siguiente**: los 8 juegos, **versión release firmada probada en el móvil de pruebas**, descargas de APK del catálogo frente a
+las normas de Google Play, capturas y textos de la ficha.
+
+## Feedback de un probador (30 nov) y plan de publicación
+
+Feedback recibido el 30 nov:
+
+| # | Problema | Primera pista (sin comprobar) |
+|---|---|---|
+| 1 | Con el GPS desactivado, «Mi zona» **se cierra (crash)**. ¿Avisar y pedir permisos / activar ubicación? | `MapUi.kt` `DownloadMyZoneCard` → `MapDownloadUi.kt` `ChooseView` (`centerOf(lat, lon)`); reproducir en el móvil de pruebas con la ubicación apagada y leer logcat |
+| 2 | Tras bajar «Mi zona» no se ve hasta cerrar y abrir la app: parece que ha fallado | Al terminar `MapDownload` no se avisa a `MapZones` (subir `MapZones.version` / recargar estilo del mapa) |
+| 3 | Juegos: al salir de un juego con atrás y volver a «Juegos», vuelve a ese juego | `GamesNav.screen` es global a propósito; la flecha de la barra de arriba no pasa por `GamesNav.back()` (solo el gesto del sistema). Hacer como `ZimViewerBack` y volver al listado al salir de la herramienta (salvo partida en red en curso) |
+| 4 | «Descargar packs»: el botón inicial parece que descarga ya, pero abre el asistente | Cambiar el texto del botón (p. ej. «Elegir qué descargar») y quizá una línea debajo |
+
+Después: los 3 fallos en francés, los 8 juegos, **versión release firmada probada en el móvil de pruebas**, revisar
+descargas de APK del catálogo frente a las normas de Google Play, capturas y textos de la ficha. Publicación:
+Google Play primero; APK en GitHub Releases + IzzyOnDroid; F-Droid oficial después (necesita compilar llama.cpp y
+bergamot desde el código). Pendiente del dueño: cuenta de Play personal o de empresa (cuál), si ya existe, y
+dónde alojar la política de privacidad. Commits subidos a GitHub el 30 nov.
+
+## ▶ Retomar aquí (30 nov): IA simplificada (chat aparte + preguntar/resumir el texto abierto)
+
+Decidido por el dueño el 30 nov: fuera la «Respuesta con IA» de Pregunta a OffArk; dentro **Charlar con la IA**
+(pantalla aparte con aviso) y **Preguntar o resumir con IA** en guías (no las de salud) y artículos de bibliotecas.
+Media y Avanzada abren 4.096 tokens. Detalle en `docs/ia/DISENO_IA.md` §0. 692 pruebas, 0 fallos.
+Probado en el móvil de pruebas (Media, Qwen2.5 1.5B) el 30 nov: chat 19–27 s por respuesta, salud bloqueada; guía
+Potabilizar: resumen 61 s y «¿cuántas gotas de lejía por litro?» → «2 gotas clara, 4 turbia» (28 s), «¿cómo se
+hace un pozo?» → «no está en este texto»; Wikipedia Médica «Cólera», apartado Historia: resumen 91 s (cifras
+correctas, pero no respeta «3 a 6 puntos»). Arreglado en la prueba: teclado del chat, hoja que no crecía con
+artículos largos, apartados repetidos (se juntan) y lista de apartados → desplegable. Avanzada sin probar aquí
+(el móvil de pruebas tiene 6 GB); el modelo de 2,5 GB de prueba, borrado del móvil.
+«Quitar de mis packs» probado en la SD con «Prueba quitar»: confirmación con el espacio, fichero borrado,
+manifiesto 11 → 10 elementos y el resto intacto (solo cae el `open_with` antiguo de la Wikipedia y de la IA,
+que la versión actual ya no escribe: los abre OffArk). Zonas en francés (Carte → Calques → Zones): las del móvil bien, pero **3 fallos para mañana**: (1) en «Dans
+vos packs» la zona del catálogo sale «Mundo (básico)» (no usa `regionTitle` en esa tarjeta); (2) una zona
+propia descargada lleva el sufijo «(relieve)» en español; (3) en Calques → Relief se ve «l'altitude» (apóstrofo
+escapado a mano en el XML francés: buscar `'` en values-fr). La app quedó otra vez en «Sistema».
+**Mañana también:** los 8 juegos.
+
+## ▶ Retomar aquí (29 nov): decisiones del dueño hechas, pruebas en el móvil de pruebas a medias
+
+- **Decisiones del dueño (29 nov), hechas**: Total unido a Completo (los libros técnicos en inglés,
+  `gutenberg_en_tech`, son opcionales en «Avanzado»; un «total» antiguo se lee como completo); «Quitar de mis
+  packs» en la ficha de cada elemento (confirma, borra el fichero o el traductor entero y rehace el manifiesto);
+  bibliotecas fr/pt (Wikipedia medicina en esencial; Wikipedia entera, Vikidia, Wikilibros en completo;
+  Gutenberg en ocio; sin iFixit fr/pt, casi todo en inglés); fr/pt ya no añaden el inglés por defecto
+  (`LIBRARY_LANGUAGES`); nombres de zonas de mapa en 4 idiomas (`region_title`). 691 pruebas, 0 fallos.
+- **Probado en el móvil de pruebas (29 nov)**: «agua» → Potabilizar ✅; «Partidas cerca» siempre visible ✅; Brisca ✅.
+  - **IA directa desde la SD: NO funciona.** `MediaProvider: Permission … denied` al abrir `/proc/self/fd/<n>`
+    (FUSE vuelve a comprobar la ruta). El respaldo copia el modelo al móvil (1,1 GB, ~24 s) y va bien. Arreglarlo
+    exigiría que llama.cpp abra por descriptor (parche al cargador) o aceptar la copia.
+  - **Avanzada (Qwen3 4B) en 6 GB**: carga y no se cierra, pero 3 GB de PSS (quedan 0,47 GB libres), ~150 s con
+    guías y 56 s general. Con guías dijo **«5 ml de lejía por litro»** para beber (es la dosis de lavar garrafas;
+    lo correcto, 2 gotas). Decisión: **sigue en 8 GB**.
+  - Sin probar aún (móvil bloqueado): «Quitar de mis packs» con el fichero de prueba `OffArk/docs/prueba-quitar.txt`
+    ya metido en el manifiesto de la SD (copia del manifiesto original en `%USERPROFILE%\OffArk-prueba\backup-sd-29nov\`);
+    zonas en francés; 8 juegos (oca, escoba, cinquillo, siete y media, solitario, picas, puntos y cajas, código
+    secreto); alturas de las curvas; «Libre en este móvil» en la SD; pestaña Mapa al venir de rutas.
+  - En el móvil de pruebas queda el modelo Qwen3 4B (2,5 GB) en `files/drive/ai/` de la app: borrarlo al acabar.
+- **IA y dosis (pendiente de decidir)**: el control de cifras (`LlmCheck.unsupportedNumbers`) no lo pilló porque
+  «5 ml» y «30 segundos» sí están en un trozo (el de garrafas): la IA mezcla trozos. Además la búsqueda no trajo el
+  trozo de las gotas de Potabilizar. Ver opciones en el informe del 29 nov.
+- **Automatizar el móvil**: la guarda de primer plano paró el script dos veces (diálogo «Usar USB para» y pantalla
+  bloqueada). `svc power stayon usb` se pierde al reconectar el cable.
+
+## Retomar (24 nov): una sola app, sin apps de terceros, IA más útil
+
+- **Una sola APK** (`%USERPROFILE%\OffArk-prueba\offark.apk`): el motor de IA (llama.cpp, ~5 MB, arm64) va en todas las
+  versiones (`src/androidMain/jniLibs`); ya no existen los build types `ia`/`iaRelease` ni `offark-ia.apk`.
+- **Fuera apps de terceros**: PocketPal eliminado (manifiesto, constructor del PC, textos); Kiwix ya no se ofrece
+  para abrir bibliotecas («Abrir en Kiwix» quitado; los PDF escaneados de un ZIM se ven como páginas con
+  `PdfRenderer`). Quedan OsmAnd/Organic Maps solo para `.obf`/`.gpx`/`.kml` que el usuario ponga a mano.
+- **IA en Preguntar** (tarjeta «IA del móvil», arriba del todo):
+  - Si hay trozos de guías **sobre la pregunta** (≥ 50 % de sus términos, `LlmPromptBuilder.covers`) responde solo
+    con ellos; si no, responde **con lo que sabe** y lo dice («Respuesta general de la IA…»). Si con las guías dice
+    «no lo sé», ofrece «Responder con lo que sabe la IA».
+  - Salud: solo bloquea la **pregunta** (palabras de salud), no los trozos que salgan. Los trozos sin relación
+    («pasta» → guía de higiene) se pliegan bajo «Ver los trozos más parecidos».
+  - **Sin «Instalar en el móvil»**: el modelo se lee desde los packs (SD, pendrive o móvil) por
+    `/proc/self/fd/<n>` del fichero SAF (`LlmSources`, `drive:`). Si el motor no puede abrirlo así, lo copia
+    solo una vez («Preparando la IA en tu móvil…») y reintenta. **Sin probar en el móvil**: comprobar si la vía
+    directa funciona en la SD del móvil de pruebas (logcat `OffArkLlm: load failed (packs)` si no).
+  - **Memoria**: `avail_gb` ahora es solo contexto + búferes (los pesos van por mmap): Básica 0,35, Media 0,5,
+    Avanzada 0,9 GB. Antes exigía 1,7 GB libres para la Media y el móvil de pruebas (1,2 GB libres) daba «no hay memoria».
+- **Probado en el móvil de pruebas (24 nov)**: el modelo carga en < 5 s **desde la copia del móvil** (`files/drive/ai/`;
+  la vía SD sigue sin probar); sin error de memoria. Media: 26 s (pasta, general) y 38 s (agua, con guías).
+  Salud bloqueada bien. Arreglado tras probar: «pasta» casaba con «pastos» (misma raíz: `covers` exige ahora la
+  misma palabra en raíces cortas); «hiervo»/«beberla» no encontraban Potabilizar (`QaText.base`: verbos
+  irregulares y pronombres pegados al infinitivo); aviso de salud decía «guía de arriba».
+- **Calidad de la Media (Qwen2.5 1.5B)**: con la guía correcta delante aún cambia cifras («al menos 3 minutos»
+  en vez de 1) y de memoria inventa («pasta 4-5 min, compruébala con una colilla»). Decisión del dueño: basta con
+  avisarlo claro → `llm_note`/`llm_note_general` dicen que se equivoca a menudo en cifras, tiempos y cantidades.
+- **Backlog IA**: probar la **Avanzada (Qwen3 4B, 2,5 GB) en el móvil de pruebas de 6 GB** (la app solo la ofrece con 8 GB;
+  con mmap quizá quepa): calidad, velocidad y si aguanta sin cerrarse. Si va bien, bajar su `ram_gb` a 6.
+
+## IA local como pack aparte (23 nov 2026)
+
+- La IA sale de esencial/completo/total y es un **pack propio y opcional** con tres niveles (pseudo-perfil `ia`):
+  🟢 Básica Qwen2.5 0.5B (0,49 GB, móviles de 3 GB), 🟡 Media Qwen2.5 1.5B (1,12 GB, 4 GB),
+  🔴 Avanzada Qwen3 4B Instruct 2507 (2,50 GB, 8 GB **estimado**). Gemma, Llama y Phi-4 mini solo a mano.
+- Asistente: tarjeta «IA local (opcional)» tras Ocio; recomienda el nivel por la RAM; si no cabe ninguno no baja nada;
+  la **tarjeta SD cuenta como el móvil** (antes, como pendrive). PC: `--ia basica|media|avanzada|todas`.
+- **Completo y Total llevan todos los traductores** (es, fr, pt, uk, ar ↔ en, ~270 MB) sea cual sea el idioma.
+- Pendiente en el móvil: medir RAM y velocidad de la avanzada (¿basta con 8 GB? ¿va en 6 GB?) y comprobar que la SD
+  se reconoce como tarjeta (tabla de montajes) y un pendrive OTG como pendrive. Detalle en `docs/ia/DISENO_IA.md` §3.
+
+## ▶ Retomar aquí (23 nov): Juegos revisados en el móvil de pruebas, IA por niveles, 12 guías nuevas
+
+- (Superado el 24 nov: ya hay una sola APK, ver arriba.)
+- **Juegos (28)**: parchís rehecho (antihorario, casillas para 2 fichas, abrir barrera, dado encima del tablero),
+  oca en espiral, cartas españolas y francesas dibujadas con sus palos y figuras, 6 juegos de baraja francesa,
+  portada por grupos. Capturas en el móvil hechas de todos salvo: oca, brisca, escoba, cinquillo, siete y media,
+  solitario, picas, puntos y cajas y código secreto (tras los arreglos) → revisarlas.
+- **Automatizar el móvil por adb**: SOLO con guarda de primer plano (antes de cada toque, `mCurrentFocus` debe ser
+  `org.offark.app/`). Un script sin guarda abrió el Teléfono y marcó un número del historial (22 nov).
+- **Guías**: 176 por idioma (12 nuevas: SODIS, lejía en depósitos, pozos, letrinas, colada, higiene bucal y
+  menstrual, plagas, cuidar a un enfermo, generador, 12 V). Pendiente revisión experta (lista en el informe de esas
+  guías: dosis de pozos, letrinas, señales de alarma, tabla de cables) y nativa fr/pt.
+- **Guías limpias** de bibliotecas y apps quitadas; `build-content` falla si una guía enlaza una biblioteca que
+  ningún pack ofrece. Las bibliotecas se abren en el lector de OffArk. **«Abrir en Kiwix» quitado** (decidido el
+  24 nov 2026: nada de apps de terceros donde no hagan falta): los PDF escaneados se ven como páginas dentro de
+  OffArk (`PdfRenderer` del sistema, con zoom; los PDF con texto tienen «Ver páginas») y los formatos que no se
+  pueden mostrar (vídeo…) lo dicen sin mandar a otra app.
+- **Decisiones abiertas del propietario**: ¿fusionar Total con Completo?; ¿«Quitar de mis packs»?; ¿buscar contenido
+  libre en fr/pt?; traducir nombres de zonas de mapa (pendiente de hacer).
+
+## Retomar (21 nov, noche): Packs curados y Juegos
+
+- **Packs**: sin apps de terceros ni mapas OsmAnd (OffArk lo abre todo); idioma primero, solo el de la app
+  por defecto; clasificados por necesidad; pack aparte de **Ocio** (libros y novelas); una sola IA según
+  el móvil. Fuera: Wikiviajes, Ready.gov, Khan Academy.
+- **Juegos** (herramienta nueva, grupo Ocio; docs/JUEGOS.md): 22 juegos en 4 idiomas. Solo, contra la
+  máquina, pasando el móvil o entre móviles en la misma wifi/punto de acceso (IPv6 link-local).
+  Quiz de supervivencia (102 preguntas de las guías), ajedrez, damas, cuatro en línea, tres en raya,
+  brisca, escoba, cinquillo, siete y media, dominó, cinco dados, oca, parchís, hundir la flota, puntos y
+  cajas, código secreto, ahorcado, parejas, sudoku, buscaminas, solitario, puzle 15.
+- 651 pruebas en verde. APK: `%USERPROFILE%\OffArk-prueba\offark-juegos.apk` (sin instalar: móvil de pruebas desconectado).
+- Falta: ver los tableros en el móvil, probar juegos entre 2 móviles, guías nuevas (agua, reconstruir,
+  oficios), bibliotecas FR/PT y contenido práctico en español para «Total».
+
+## Sesión del 20 nov, noche
+
+Se empezó la prueba en el móvil de pruebas (Android 13, MIUI). Instalado el APK debug
+del 19 nov 14:47 (incluye todo lo de `main`).
+
+### Hecho
+
+| Qué | Resultado |
+|---|---|
+| Instalar APK debug | ✅ `adb install -r`, sin perder datos |
+| `smoke.cmd` | ✅ 15/19 pantallas, **0 cierres, 0 ANR**, ~190 MB PSS. Capturas en `%USERPROFILE%\OffArk-prueba\capturas\2026-11-20_23-08-53\` |
+| Pestañas de abajo | ✅ Funcionan (probado a mano). Capturas en `capturas\manual-pestanas\` |
+| Mapa | ✅ No sale en blanco: calles, lugares y marcadores a 20 m |
+| Primeros auxilios, Estrellas, Mensajes | ✅ Se ven bien |
+| 🔴 **Relieve (21 nov)** | ✅ Descargado a la **microSD nueva** (31 MB, < 30 s por wifi). Sombras ✅ y curvas ✅ en el móvil de pruebas. Mapas en la SD (prueba 1.5) ✅ |
+| microSD nueva | ✅ 64 GB, portátil. Fotos de la cámara (6,9 GB, MD5 comprobado) y caché de Spotify movidas a la SD; interna 85 % → 70 % |
+
+### Arreglado en `tools/device/smoke.sh` (sin commit)
+
+1. La instalación fallaba en Windows: `adb.exe` no entiende rutas `/c/...` → ahora usa `cygpath -w`.
+2. En MIUI `dumpsys package` no lista `DebugRouteActivity` → ahora se detecta con `cmd package resolve-activity`.
+
+### Encontrado (pendiente de arreglar)
+
+| | Qué | Gravedad |
+|---|---|---|
+| 1 | **Mi kit** muestra un aviso para programadores: «Esta carpeta no tiene catálogo OffArk… `offark-manifest.json`… builder/make-manifest.mjs». Debe ir en lenguaje sencillo («Esta carpeta no es un kit de OffArk. Elige otra o usa Preparar Mi kit») | 🟡 |
+| 2 | Preguntar «agua» da primero «Agua reutilizada» (huerto), no potabilizar | 🟡 |
+| 3 | `smoke.sh`: en «Pregunta a OffArk» el teclado se abre solo y tapa las pestañas → las capturas de Inicio/Mapa/Mi kit/Herramientas salen mal. Cerrar teclado (`input keyevent 4`) antes de tocar pestañas | 🟢 script |
+| 4 | `smoke.sh`: no encuentra Ajustes ni Licencias (pasos saltados) y el paso «buscar» | 🟢 script |
+| 6 | ✅ **Arreglado 21 nov**: grabar ruta con el móvil en el bolsillo/entre edificios dibujaba zigzags. `TrackFilter`: precisión máx. 30 m (1.º punto 20 m), moverse ≥ su error, sin saltos > 70 m/s, quita picos de ida y vuelta (en vivo y al guardar); aviso «Esperando buena señal GPS…». Test `trackSpikes`. Falta probarlo andando | ✅ |
+| 7 | ✅ **Arreglado 21 nov**: «Añadir relieve» en Zonas no descargaba nada (lanzaba en un `rememberCoroutineScope` de una pantalla que se cierra al pulsar → cancelado). Ahora `appScope` | ✅ |
+| 8 | Curvas de nivel: **no se ven las alturas** en las curvas gruesas (a 200 m de escala) | 🟡 |
+| 9 | Mapa con relieve: **522 MB PSS** (antes ~190 MB) y 11 % de fotogramas lentos al mover; vigilar en gama baja | 🟡 |
+| 10 | Descarga a la SD: dice «Libre en este móvil: 50 GB» cuando es la tarjeta | 🟢 |
+| 11 | Al abrir el mapa desde una ruta/zonas, la pestaña marcada abajo es «Inicio», no «Mapa» | 🟢 |
+| 5 | Nota: en PowerShell/Git Bash, `adb pull /storage/...` desde Bash lo convierte MSYS en ruta de Windows: usar PowerShell o `MSYS_NO_PATHCONV=1` | info |
+
+### Hecho 21 nov (tarde) — home v4 y tablón
+
+| Qué | Detalle |
+|---|---|
+| Home v4 | Orden: buscador → herramientas (una fila) → mapa + **Mensajes** (tablón: nº de avisos, peligros, último aviso; estado de la red o «Activar») → seguir leyendo → guías → **Packs** (Conocimiento, Mapas y relieve, Asistente IA, Traductor, con ✓/＋ reales) → «Tu preparación» en una línea (Mi plan / Ficha médica salen como acceso rápido solo si están rellenas) → consejo. `ui/HomeScreen.kt`, `ui/HomePacks.kt`, `MeshHomeTile` |
+| Mensajes | **Tablón primero** (✅ Estoy bien público · 🔎 Busco a…, 3 avisos con peligros delante, Publicar / Ver todo); privados, Estoy bien/SOS a contactos y QR debajo. Estado de la red en una línea (`MeshStatusLine`) |
+| Tablón | Categorías nuevas **Personas** (180 días) y **Refugio y encuentro** (90); aviso/ayuda/busco/ofrezco 60, agua/comida 30, peligro 14. Máx. 180 días (`Board.MAX_TTL_DAYS`, `Envelope.MAX_TTL_DAYS` 90→180). Cuota 1→4 MB, vivos por autor 10→20. Posición **exacta** por defecto. «Sigue vigente» (renovar), buscador por nombre/texto sin acentos, pantalla «Estoy bien» (`tool:tablon?v=ok`, recuerda el nombre). Cambia el formato (sin publicar aún: no rompe nada). Test `everyCategoryLivesItsDefault` |
+| Avisos del tablón | **Avisan** (antes no). El autor elige «🔔 Que suene al recibirlo» (por defecto en Peligro y Ayuda; firmado en el aviso, `"n": 1`). El receptor: urgentes y **nombres que busco** («Avisarme si aparece…» desde el buscador) suenan; el resto, una línea **silenciosa** agrupada (canal `board_quiet`). Modo del receptor (manda siempre): Todo / Solo urgentes y a quien busco / Nada (escondido). `messages/BoardAlerts.kt`, `MeshService.notifyNews`, test `BoardAlertsTest`. Falta probar la notificación real con 2 móviles |
+| Nota | La red mesh quedó **activada** en el móvil de pruebas durante las pruebas (probablemente un gesto del script cayó en «Activar»). Se apaga en Mensajes → ⚙️ |
+
+### Hecho 21 nov (tarde, sin el móvil) — Packs, arreglos y Reticulum por wifi
+
+| Qué | Detalle |
+|---|---|
+| Mi kit → **Packs** | En toda la app y las guías, 4 idiomas (PT «Pacotes»); concordancia revisada a mano |
+| Arreglos de la prueba | Aviso de carpeta sin packs en lenguaje sencillo; «agua»/«water» abren con las guías de Agua (eval 96,3 % igual); alturas en las curvas gruesas (copia suavizada para la etiqueta; **ver en el móvil**); smoke.sh (teclado, Buscar/Ajustes/Licencias, pestaña Packs) |
+| **Reticulum por wifi** | `org.offark.app.rns`: AutoInterface + anuncios + mensajes de un paquete + **links** (DIRECT). Habla con Sideband/MeshChat/NomadNet en la misma wifi o punto de acceso. Mensajes → «Cerca por wifi». Probado contra Python (RNS 1.6.1, LXMF 1.3.1). **Falta probarlo en el móvil con Sideband** y los mensajes grandes («Resource») |
+| APK | `%USERPROFILE%\OffArk-prueba\offark-21nov.apk` (todo lo de hoy) |
+| Tests | 558, 0 fallos (+ RnsInteropTest con `OFFARK_RNS_PYTHON`) |
+
+Encontrado 1–4 y 8: **arreglados** (falta verlos en el móvil).
+
+### Ideas del dueño (21 nov) — pendiente de decidir
+
+- Probar más adelante con la app **recién instalada, sin nada descargado**, para revisar bien cómo se descarga el contenido extra.
+- «Mi kit» confunde: la app ya es el kit. Lo que se descarga es **conocimiento / extras** (propuesta: «Packs de conocimiento»).
+- La **home** debe reflejar todo lo que la app ofrece y podrá ofrecer con los extras; «Tu preparación» ocupa demasiado.
+
+### Siguiente (en este orden)
+
+1. El dueño cambia la microSD (apagar → nueva → **almacenamiento portátil**, no interno) y enchufa el móvil de pruebas.
+2. Preguntar si se devuelven fotos/música a la tarjeta nueva o se quedan solo en el PC.
+3. 🔴 **Relieve**: descargar relieve «Mi zona» (8–15 MB, wifi) en Capas → Relieve y ver sombras + curvas.
+4. Prueba 1.5: mapas en la SD. Luego Ajustes/Licencias a mano.
+5. Pendrive: 1.6 (quitarlo a mitad de copia), 2.4 bibliotecas, 2.6 kit desde el PC (comprobar que es USB-C u OTG).
+6. Arreglar los puntos 1–4 de arriba y hacer commit (con `smoke.sh`).
+7. Resto de `docs/PRUEBA_MOVIL.md` e IA (`docs/ia/DISENO_IA.md` §6, instalar `offark-ia.apk` encima).
+
+Datos del móvil: adb (número de serie fuera del repositorio), memoria interna al 88 % (6 GB libres),
+una sola ranura microSD. adb en `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe`
+(no está en el PATH).
+
+## Para probar en el móvil (lo siguiente)
+
+| Qué | Dónde |
+|---|---|
+| APK normal (45,8 MB) | `%USERPROFILE%\OffArk-prueba\offark.apk` |
+| APK «OffArk + IA» (50,2 MB) | `%USERPROFILE%\OffArk-prueba\offark-ia.apk` (se instala encima, sin perder datos) |
+| Kit desde el PC (Windows) | `%USERPROFILE%\OffArk-prueba\OffArk-preparar-kit-windows-x64.zip` |
+| Script de prueba | `tools\device\smoke.cmd` (instala, abre 19 pantallas, capturas en `%USERPROFILE%\OffArk-prueba\capturas\`) |
+| Lista de comprobación | `docs\PRUEBA_MOVIL.md` (prioridad 1: primeros auxilios y mapas, ~70 min) |
+| Lista de la IA | `docs\ia\DISENO_IA.md` §6 |
+
+Móvil de pruebas: arm64 (su número de serie, fuera del repositorio). Nada de lo de abajo se ha
+probado aún en un móvil real.
+
+### Riesgos a mirar primero
+
+| Riesgo | Qué comprobar |
+|---|---|
+| 🔴 Relieve | Que MapLibre dibuje las sombras de los montes (raster-dem WebP desde PMTiles local) |
+| 🟡 Curvas | Que salgan bien y el mapa no vaya lento en gama baja |
+| 🟡 IA | Tiempo hasta la primera palabra, RAM, calor, batería; «Parar» corta; sin botón en preguntas de salud; decidir si Qwen 0.5B se queda (en PC respondió pobre) |
+| 🟡 Voz | Dictado sin conexión y «Escuchar» |
+| 🟡 Necesitan algo más | Otro móvil (QR largos, recibir con pantalla apagada, mesh), pendrive OTG (bibliotecas, kit), cielo de noche (estrellas) |
+
+## Hecho 19–20 nov
+
+| Tarea | Resumen |
+|---|---|
+| Plan de noche (6/6) | Voz (F21), bibliotecas PDF/portada/ZIM partidos, QR múltiples (F6b), pizarra compartible + «Mis pizarras» + 99 pictogramas, mapa de estrellas (F31), prueba en móvil de pruebas (script + lista, tests mesh estables) |
+| Francés y portugués | Pantallas, 164 guías (176 desde el 23 nov), 60 consejos, búsqueda, voz. FR de Francia, PT de Brasil. Revisión nativa pendiente en `docs/I18N_REVISION.md` (alta: 24 guías sanitarias por idioma) |
+| Curvas de nivel (F5) | Relieve por zona (Mapterhorn: Copernicus GLO-30 + IGN), sombras + curvas calculadas en el móvil, en Capas → Relieve. 8–15 MB «Mi zona», 147 MB España peninsular |
+| IA local (F19) | llama.cpp b12470 (MIT) en la variante «OffArk + IA» (build type `ia`, `assembleIa`). Responde solo desde las guías, nunca en salud. Pack aparte con tres niveles (Qwen2.5 0.5B / 1.5B, Qwen3 4B Instruct 2507, Apache-2.0); Gemma, Llama y Phi-4 mini opcionales |
+
+## Pendiente
+
+| Qué | Estado |
+|---|---|
+| Probar en el móvil de pruebas | En curso (ver «Retomar aquí» arriba) |
+| Dudas médicas | Que las revise un profesional: `docs/medico/CONTRASTE_PRIMEROS_AUXILIOS.md` |
+| Revisión nativa FR/PT | `docs/I18N_REVISION.md`; decidir si valen los documentos locales (carte Vitale, cartão do SUS…) |
+| Menores | Asistente del PC no pregunta por el relieve (solo `--add maps_relief`); búsqueda en ZIM sin raíces en FR/PT |
+| Más adelante (sin aprobar) | Mesh en móviles reales, F-Droid, Whisper para voz, estrellas «apuntar al cielo», pizarra por QR/mesh |
+| Opcional | Borrar la carpeta de compilación de bergamot (fuera del repositorio) (~0,7 GB) si hace falta espacio |
+
+## Reglas de trabajo
+
+- Gradle con `--max-workers=2`, nunca emulador, máximo 2 agentes a la vez, `gradlew --stop` al acabar.
+- Commits como `jmrgz <38158507+jmrgz@users.noreply.github.com>`, sin atribución a Claude.
+- Nada de código GPL (libzim, kiwix, Xapian, Stellarium). No tocar `KitNetworkIsolationTest` sin el dueño.
+- Informes: HTML autocontenido en local, nunca en claude.ai salvo que se pida.

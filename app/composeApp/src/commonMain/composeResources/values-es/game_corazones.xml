@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/corazones (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_corazones">Corazones</string>
+    <string name="game_corazones_sub">Evita los corazones y la reina de picas</string>
+    <string name="game_corazones_help">4 jugadores, cada uno por su cuenta, con la baraja francesa de 52 cartas: 13 cartas a cada uno. Antes de cada mano, elige 3 cartas para pasar: a la izquierda, luego a la derecha, luego al de enfrente, luego no se pasa, y vuelta a empezar. Quien tiene el 2 de tréboles sale con él. Hay que asistir al palo que salió si se puede; si no, se echa cualquier carta. Se lleva la baza la carta más alta del palo que salió (el as es la más alta), y quien la gana sale en la siguiente. En la primera baza no se pueden echar corazones ni la reina de picas si hay otra cosa. No se puede salir con corazones hasta que se haya echado alguno (salvo si solo tienes corazones). Cada corazón que te llevas vale 1 punto y la reina de picas 13. Si te llevas todos (los 13 corazones y la reina) «disparas a la luna»: tú sumas 0 y los demás 26. La partida acaba cuando alguien llega a 100 puntos o tras 10 manos: gana quien tenga menos. Para pasar, toca 3 cartas y «Pasar»; para jugar, toca una carta.</string>
+    <string name="game_corazones_hand">Mano %1$d de %2$d como mucho · partida a %3$d</string>
+    <string name="game_corazones_moon">¡%1$s disparó a la luna: 26 para todos los demás!</string>
+    <string name="game_corazones_last_hand">Última mano: %1$s</string>
+    <string name="game_corazones_pass_left">Pasa 3 cartas a la izquierda (%1$s)</string>
+    <string name="game_corazones_pass_right">Pasa 3 cartas a la derecha (%1$s)</string>
+    <string name="game_corazones_pass_across">Pasa 3 cartas al de enfrente (%1$s)</string>
+    <string name="game_corazones_last">Última baza: %1$s (+%2$d)</string>
+    <string name="game_corazones_lead">Sale el 2 de tréboles</string>
+    <string name="game_corazones_broken">Ya se puede salir con corazones</string>
+    <string name="game_corazones_got">Te han pasado:</string>
+    <string name="game_corazones_wait_pass">Esperando a que pasen los demás…</string>
+    <string name="game_corazones_choose">Elige 3 cartas para pasar (%1$d/3)</string>
+    <string name="game_corazones_pass_btn">Pasar</string>
+    <string name="game_corazones_tap">Toca una carta para echarla</string>
+    <string name="game_corazones_moon_you">¡Has disparado a la luna: 26 para todos los demás!</string>
+    <string name="game_corazones_last_you">Última baza: tuya (+%1$d)</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/pesca (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_pesca">Pêche</string>
+    <string name="game_pesca_sub">Demandez des cartes, réunissez les quatre</string>
+    <string name="game_pesca_help">De 2 à 5 joueurs, jeu français. 7 cartes chacun à 2 ou 3 joueurs, 5 à plus ; le reste forme la mare. À tour de rôle, choisissez une valeur que vous avez (par exemple 7) et demandez-la à un autre joueur. S’il a des 7, il doit tous vous les donner et vous redemandez. Sinon, « va pêcher ! » : piochez une carte dans la mare ; si c’est la valeur demandée, montrez-la et redemandez, sinon le tour passe. Quand vous avez les quatre cartes d’une valeur, c’est une famille et vous la posez aussitôt. Si vous n’avez plus de cartes, vous en piochez une à votre tour. Quand les 13 familles sont posées, celui qui en a le plus gagne. Touchez une carte de la valeur voulue, puis le joueur à qui la demander.</string>
+    <string name="game_pesca_seat">%1$s : %2$d cartes, %3$d familles</string>
+    <string name="game_pesca_got">%1$s a demandé des %3$s à %2$s et en a reçu %4$d</string>
+    <string name="game_pesca_lucky">%1$s a demandé des %3$s à %2$s : est allé pêcher et en a pris un !</string>
+    <string name="game_pesca_fish">%1$s a demandé des %3$s à %2$s : va pêcher</string>
+    <string name="game_pesca_pick_rank">Touchez une carte : la valeur voulue</string>
+    <string name="game_pesca_pick_player">À qui demander des %1$s ?</string>
+    <string name="game_pesca_got_you">Vous avez demandé des %2$s à %1$s et en avez reçu %3$d</string>
+    <string name="game_pesca_lucky_you">Vous avez demandé des %2$s à %1$s : à la pêche, et c’est réussi !</string>
+    <string name="game_pesca_fish_you">Vous avez demandé des %2$s à %1$s : à la pêche !</string>
+    <string name="game_pesca_got_from_you">%1$s vous a demandé des %2$s et vous en avez donné %3$d</string>
+    <string name="game_pesca_lucky_from_you">%1$s vous a demandé des %2$s : à la pêche, et c’est réussi !</string>
+    <string name="game_pesca_fish_from_you">%1$s vous a demandé des %2$s : à la pêche !</string>
+</resources>

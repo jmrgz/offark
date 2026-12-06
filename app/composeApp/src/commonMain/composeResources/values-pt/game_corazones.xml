@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/corazones (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_corazones">Copas</string>
+    <string name="game_corazones_sub">Evite as copas e a dama de espadas</string>
+    <string name="game_corazones_help">4 jogadores, cada um por si, baralho francês de 52 cartas: 13 cartas para cada um. Antes de cada mão, escolha 3 cartas para passar: para a esquerda, depois para a direita, depois para a frente, depois não se passa, e recomeça. Quem tem o 2 de paus sai com ele. É obrigatório seguir o naipe que saiu, se puder; senão, joga-se qualquer carta. Leva a vaza a carta mais alta do naipe que saiu (o ás é a mais alta), e quem ganha sai na seguinte. Na primeira vaza não se podem jogar copas nem a dama de espadas se houver outra carta. Não se pode sair com copas até alguém ter jogado uma (a não ser que só tenha copas). Cada copa que leva vale 1 ponto e a dama de espadas 13. Levar todas (as 13 copas e a dama) é «atirar à lua»: você soma 0 e os outros 26. A partida acaba quando alguém chega a 100 pontos ou ao fim de 10 mãos: ganha quem tiver menos. Para passar, toque em 3 cartas e em «Passar»; para jogar, toque numa carta.</string>
+    <string name="game_corazones_hand">Mão %1$d de %2$d no máximo · partida a %3$d</string>
+    <string name="game_corazones_moon">%1$s atirou à lua: 26 para todos os outros!</string>
+    <string name="game_corazones_last_hand">Última mão: %1$s</string>
+    <string name="game_corazones_pass_left">Passe 3 cartas para a esquerda (%1$s)</string>
+    <string name="game_corazones_pass_right">Passe 3 cartas para a direita (%1$s)</string>
+    <string name="game_corazones_pass_across">Passe 3 cartas para a frente (%1$s)</string>
+    <string name="game_corazones_last">Última vaza: %1$s (+%2$d)</string>
+    <string name="game_corazones_lead">Sai o 2 de paus</string>
+    <string name="game_corazones_broken">Já se pode sair com copas</string>
+    <string name="game_corazones_got">Recebeu:</string>
+    <string name="game_corazones_wait_pass">À espera que os outros passem…</string>
+    <string name="game_corazones_choose">Escolha 3 cartas para passar (%1$d/3)</string>
+    <string name="game_corazones_pass_btn">Passar</string>
+    <string name="game_corazones_tap">Toque numa carta para a jogar</string>
+    <string name="game_corazones_moon_you">Você atirou à lua: 26 para todos os outros!</string>
+    <string name="game_corazones_last_you">Última vaza: sua (+%1$d)</string>
+</resources>

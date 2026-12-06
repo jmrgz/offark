@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mesh (org.offark.app.mesh.MeshService): notifications only. The screens' texts are in composeResources/values/mesh.xml. -->
+<resources>
+    <string name="mesh_channel_status">Phone-to-phone network running</string>
+    <string name="mesh_channel_news">Messages from the phone-to-phone network</string>
+    <string name="mesh_notif_title">OffArk: phone-to-phone network on</string>
+    <plurals name="mesh_notif_nearby">
+        <item quantity="one">%1$d phone nearby · %2$s</item>
+        <item quantity="other">%1$d phones nearby · %2$s</item>
+    </plurals>
+    <string name="mesh_notif_searching">Looking for phones nearby · %1$s</string>
+    <string name="mesh_notif_bt_off">Bluetooth is off: turn it on so the phone-to-phone network can keep going</string>
+    <string name="mesh_notif_no_permission">The “Nearby devices” permission is missing: open OffArk to give it</string>
+    <string name="mesh_notif_unsupported">This phone has no Bluetooth LE: the phone-to-phone network cannot work here</string>
+    <string name="mesh_notif_error">Bluetooth is not answering. It will try again by itself</string>
+    <string name="mesh_notif_starting">Starting…</string>
+    <string name="mesh_notif_turn_off">Turn off</string>
+    <string name="mesh_mode_normal">Normal</string>
+    <string name="mesh_mode_saver">Saver</string>
+    <string name="mesh_mode_test">Test</string>
+    <string name="mesh_notif_msg_from">New message from %1$s</string>
+    <string name="mesh_notif_sos_from">SOS from %1$s</string>
+    <string name="mesh_notif_msg_text">It arrived through the phone-to-phone network. Tap to read it.</string>
+    <string name="mesh_notif_handed_title">🤝 Your message is on its way</string>
+    <string name="mesh_notif_handed">Another phone is now carrying your message for %1$s.</string>
+    <string name="mesh_notif_delivered_title">✅ Message delivered</string>
+    <string name="mesh_notif_delivered">Your message reached %1$s.</string>
+    <string name="mesh_notif_board_urgent">Urgent notice on the board</string>
+    <string name="mesh_notif_board_watched">Someone you are looking for, on the board</string>
+    <plurals name="mesh_notif_board_quiet">
+        <item quantity="one">%d new notice on the board</item>
+        <item quantity="other">%d new notices on the board</item>
+    </plurals>
+    <string name="mesh_channel_board_quiet">Board (silent notices)</string>
+</resources>

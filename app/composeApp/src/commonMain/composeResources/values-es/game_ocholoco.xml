@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/ocholoco (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_ocholoco">Ocho loco</string>
+    <string name="game_ocholoco_sub">Mismo palo o mismo número; el 8 vale para todo</string>
+    <string name="game_ocholoco_help">De 2 a 5 jugadores, baraja francesa. 7 cartas a cada uno si sois 2, 5 si sois más; se destapa una carta para empezar el montón. Por turnos, echa una carta del mismo palo o del mismo número que la de arriba del montón. Un 8 se puede echar sobre cualquier carta y quien lo echa elige el palo que tiene que seguir el siguiente. Si no puedes echar, roba de una en una hasta que puedas (cuando se acaba el mazo, se baraja el montón, menos la carta de arriba, y se hace uno nuevo). Si no queda nada que robar, pasas. Gana el primero que se queda sin cartas. Si todos pasan seguidos, la partida se para y gana quien tenga menos cartas. Toca una carta para echarla; con un 8, toca luego el palo.</string>
+    <string name="game_ocholoco_played_eight">%1$s echó un 8: ahora %2$s</string>
+    <string name="game_ocholoco_played">%1$s echó el %2$s</string>
+    <string name="game_ocholoco_drew">%1$s robó</string>
+    <string name="game_ocholoco_passed">%1$s pasó</string>
+    <string name="game_ocholoco_cards">%1$s: %2$d cartas</string>
+    <string name="game_ocholoco_choose_suit">Elige el palo</string>
+    <string name="game_ocholoco_tap">Toca una carta para echarla</string>
+    <string name="game_ocholoco_draw">No tienes nada: roba una carta</string>
+    <string name="game_ocholoco_pass">No queda nada que robar: pasa</string>
+    <string name="game_ocholoco_played_eight_you">Has echado un 8: ahora %1$s</string>
+    <string name="game_ocholoco_played_you">Has echado el %1$s</string>
+    <string name="game_ocholoco_drew_you">Has robado</string>
+    <string name="game_ocholoco_passed_you">Has pasado</string>
+</resources>

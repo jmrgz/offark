@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Herramientas explicadas para quien no sabe (feedback del propietario, 18 nov 2026). Inglés en values/uxtools.xml. -->
+<resources>
+    <!-- RCP: datos copiados de content/es/primeros_auxilios/rcp-adulto.md (ERC 2025 · AHA 2025) -->
+    <string name="ux_cpr_what">Te marca el ritmo para las compresiones del pecho (masaje cardiaco). Úsalo si alguien no responde y no respira normal.</string>
+    <string name="ux_cpr_steps_title">Qué hacer, paso a paso</string>
+    <string name="ux_cpr_s1_t">Comprueba</string>
+    <string name="ux_cpr_s1">Mira que la zona sea segura. Háblale fuerte y sacúdele los hombros. Mira si respira normal (10 segundos como máximo). Boqueadas o ronquidos = NO respira normal.</string>
+    <string name="ux_cpr_s2_t">Pide ayuda</string>
+    <string name="ux_cpr_s2">Grita para que venga alguien. Que avise a los servicios de emergencia, si los hay, y que traiga un DEA (desfibrilador).</string>
+    <string name="ux_cpr_s3_t">Manos en el centro del pecho</string>
+    <string name="ux_cpr_s3">Boca arriba, en suelo firme. Talón de una mano en el centro del pecho y la otra encima. Brazos rectos, hombros justo encima de las manos.</string>
+    <string name="ux_cpr_s4_t">Empuja fuerte</string>
+    <string name="ux_cpr_s4">Hunde el pecho 5–6 cm. Deja que suba del todo antes de volver a empujar.</string>
+    <string name="ux_cpr_s5_t">Sigue el ritmo</string>
+    <string name="ux_cpr_s5">Pulsa «Empezar» y empuja con cada pitido: 110 por minuto (lo correcto es entre 100 y 120). No pares.</string>
+    <string name="ux_cpr_s6_t">¿Ventilaciones?</string>
+    <string name="ux_cpr_s6">Solo si sabes darlas: 30 compresiones y 2 ventilaciones (boca a boca). Si no sabes o no puedes: solo compresiones, sin parar.</string>
+    <string name="ux_cpr_mode_q">¿Sabes dar ventilaciones (boca a boca)?</string>
+    <string name="ux_cpr_mode_no">No: solo compresiones</string>
+    <string name="ux_cpr_mode_yes">Sí: 30 + 2</string>
+    <string name="ux_cpr_cue_note">Al llegar a 30 suena un «din-don» y vibra largo: da 2 ventilaciones (un segundo cada una, lo justo para que el pecho suba) y sigue con el ritmo.</string>
+    <string name="ux_cpr_of_30">de 30</string>
+    <string name="ux_cpr_now_push">Empuja con cada pitido: centro del pecho, brazos rectos, 5–6 cm</string>
+    <string name="ux_cpr_now_breaths">Da 2 ventilaciones</string>
+    <string name="ux_cpr_elapsed">Tiempo: %1$s</string>
+    <string name="ux_cpr_until_title">No pares hasta que</string>
+    <string name="ux_cpr_until">llegue ayuda y te releve, la persona despierte o respire normal, o ya no puedas más. Si sois varios, turnaos cada 1–2 minutos.</string>
+    <string name="ux_cpr_diagram">Ver el esquema de RCP</string>
+    <string name="ux_cpr_guide">Abrir la guía de RCP y DEA</string>
+
+    <!-- Brújula -->
+    <string name="ux_north_q">¿Norte magnético o verdadero? ¿Cuál uso?</string>
+    <string name="ux_north_mag">Norte magnético: hacia donde apunta la aguja de una brújula de verdad.</string>
+    <string name="ux_north_true">Norte verdadero (o geográfico): el Polo Norte. Es el que usan los mapas.</string>
+    <string name="ux_north_diff">Aquí los dos nortes se separan %1$s hacia el %2$s. A esa diferencia se le llama declinación.</string>
+    <string name="ux_north_diff_unknown">Para saber cuánto se separan aquí, indica tu lugar más abajo (basta con el país).</string>
+    <string name="ux_north_advice">Para usar con mapas, usa el norte verdadero. Si comparas con una brújula de verdad, el magnético.</string>
+    <string name="ux_east">este</string>
+    <string name="ux_west">oeste</string>
+    <string name="ux_compass_mark_dot">El punto amarillo del borde señala tu punto marcado en el GPS («Volver al punto»).</string>
+
+    <!-- GPS -->
+    <string name="ux_gps_what_q">¿Qué son estos números?</string>
+    <string name="ux_gps_what">Son tu posición. Todos dicen lo mismo, escrito de distinta forma:</string>
+    <string name="ux_fmt_decimal">Grados decimales: el de los móviles y los mapas de internet. El más fácil para mandar por mensaje.</string>
+    <string name="ux_fmt_dms">Grados, minutos y segundos: el de muchos mapas de papel y libros.</string>
+    <string name="ux_fmt_dm">Grados y minutos: el de muchos GPS de mano, barcos y aviones.</string>
+    <string name="ux_fmt_utm">UTM: una cuadrícula en metros (zona, metros hacia el este, metros hacia el norte). Viene en los mapas topográficos y se usa mucho en montaña y en rescate.</string>
+    <string name="ux_gps_which">Si te piden tu posición, da el formato que te pidan. Si no lo saben, los grados decimales (o pulsa «Compartir»).</string>
+    <string name="ux_arrow_legend">Flecha amarilla: apunta hacia tu punto marcado, a %1$s. Sujeta el móvil plano, con la parte de arriba hacia delante, y camina hacia donde señala.</string>
+    <string name="ux_conv_advanced">Avanzado: convertir coordenadas</string>
+    <string name="ux_conv_purpose">Sirve para pasar coordenadas de un formato a otro: las de un mapa de papel, un mensaje o las que te dé un rescatista. Escríbelas en cualquier formato y verás los demás.</string>
+
+    <!-- Temporizador -->
+    <string name="ux_timer_seconds">Segundos</string>
+    <string name="ux_timer_seconds_hint">0 a 59</string>
+    <string name="ux_timer_start_for">Iniciar (%1$s)</string>
+
+    <!-- Barómetro -->
+    <string name="ux_baro_units">hPa (hectopascales) es la unidad de presión del aire de los partes del tiempo. Al nivel del mar suele andar por 1013.</string>
+</resources>

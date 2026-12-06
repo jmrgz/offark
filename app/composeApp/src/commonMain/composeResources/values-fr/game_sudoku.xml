@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/sudoku (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_sudoku">Sudoku</string>
+    <string name="game_sudoku_sub">De 1 à 9 sans répétition</string>
+    <string name="game_sudoku_help">Remplissez la grille de 9×9 pour que chaque ligne, chaque colonne et chaque carré de 3×3 contienne les chiffres de 1 à 9 sans répétition. Choisissez d’abord la difficulté. Touchez une case vide puis un chiffre du clavier ; ⌫ l’efface (ou touchez à nouveau le même chiffre). Les chiffres de départ sont en gras et ne peuvent pas être changés. Un chiffre en conflit avec un autre de sa ligne, sa colonne ou son carré passe en rouge. Chaque sudoku a une seule solution.</string>
+    <string name="game_sudoku_pick">Choisissez la difficulté</string>
+    <string name="game_sudoku_easy">Facile</string>
+    <string name="game_sudoku_medium">Moyen</string>
+    <string name="game_sudoku_hard">Difficile</string>
+    <string name="game_sudoku_conflict">Des chiffres se répètent (en rouge).</string>
+</resources>

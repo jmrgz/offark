@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/solitario (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_solitario">Paciência</string>
+    <string name="game_solitario_sub">O clássico de cartas, uma de cada vez</string>
+    <string name="game_solitario_help">Leve as 52 cartas para as quatro bases de cima, uma por naipe, do ás ao rei. Nas sete colunas você pode pôr uma carta sobre outra um número acima e de cor contrária (um 6 vermelho sobre um 7 preto), e mover juntas as cartas viradas para cima que já estão em ordem. Numa coluna vazia só pode ir um rei. Toque no monte para tirar uma carta; quando acabar, toque de novo para virá-lo (no máximo três passadas). Para mover: toque numa carta e depois no lugar para onde ela vai. Toque duas vezes numa carta, ou no botão «Para a base», para subi-la. Se o monte acabar e não sobrar nenhum movimento útil, a partida termina.</string>
+    <string name="game_solitario_ranks">A,2,3,4,5,6,7,8,9,10,J,Q,K</string>
+    <string name="game_solitario_to_found">Para a base</string>
+    <string name="game_solitario_passes">Passadas do monte que restam: %1$d</string>
+</resources>

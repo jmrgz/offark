@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Preguntar hablando" (F21): micrófono en Pregunta a OffArk y Buscar, y escuchar la respuesta. -->
+<resources>
+    <string name="voz_mic">Preguntar hablando</string>
+    <string name="voz_mic_stop">Dejar de escuchar</string>
+    <string name="voz_listening">Te escucho… habla ahora</string>
+    <string name="voz_listening_stopping">Un momento…</string>
+    <string name="voz_listening_note">Toca Parar cuando termines.</string>
+    <string name="voz_stop">Parar</string>
+    <string name="voz_cancel">Cancelar</string>
+    <string name="voz_close">Cerrar</string>
+    <string name="voz_try_again">Probar otra vez</string>
+    <string name="voz_explain_title">Usar el micrófono</string>
+    <string name="voz_explain_text">Para escuchar tu pregunta, OffArk necesita usar el micrófono. Ahora Android te pedirá permiso.\n\nEs el propio móvil quien pasa tu voz a texto. OffArk no graba, no guarda y no envía lo que dices.</string>
+    <string name="voz_explain_ok">Continuar</string>
+    <string name="voz_explain_no">Ahora no</string>
+    <string name="voz_err_denied">Sin permiso para el micrófono, OffArk no puede escucharte. Puedes escribir la pregunta, o tocar el micrófono otra vez y elegir Permitir.</string>
+    <string name="voz_err_blocked">El micrófono está bloqueado para OffArk. Para preguntar hablando, ábrelo en Ajustes → Permisos → Micrófono → Permitir. Mientras tanto, puedes escribir.</string>
+    <string name="voz_err_no_recognizer">Este móvil no tiene dictado por voz. Puedes escribir la pregunta. Si quieres usar la voz, activa un servicio de dictado en los ajustes del móvil.</string>
+    <string name="voz_err_no_pack">Este móvil no tiene la voz en %1$s descargada para usarla sin internet. Puedes escribir la pregunta.</string>
+    <string name="voz_err_no_pack_how">Para descargarla (hace falta internet una sola vez): Ajustes del móvil → Sistema → Idiomas (o "Idioma y entrada") → Dictado por voz o Reconocimiento de voz → Reconocimiento sin conexión → descarga %1$s. Después funciona sin internet.</string>
+    <string name="voz_err_not_heard">No te he oído. Acerca el móvil y habla después de tocar el micrófono.</string>
+    <string name="voz_err_not_understood">No he entendido la pregunta. Prueba otra vez, más despacio, o escríbela.</string>
+    <string name="voz_err_busy">El micrófono lo está usando otra cosa. Espera un momento y prueba otra vez.</string>
+    <string name="voz_err_other">No se ha podido escuchar. Prueba otra vez o escribe la pregunta.</string>
+    <string name="voz_open_voice_settings">Abrir ajustes de voz</string>
+    <string name="voz_open_app_settings">Abrir ajustes de OffArk</string>
+    <string name="voz_read_aloud">Escuchar</string>
+    <string name="voz_read_stop">Parar</string>
+    <string name="voz_read_desc">Leer en voz alta: %1$s</string>
+</resources>

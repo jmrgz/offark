@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_escoba">Escoba</string>
+    <string name="game_escoba_sub">Faites 15 et raflez la table</string>
+    <string name="game_escoba_help">À chaque manche, 4 cartes vont sur la table et chacun en reçoit 3 ; quand toutes les mains sont vides, on en redistribue 3. À votre tour jouez une carte : si avec une ou plusieurs cartes de la table elle fait 15, vous les ramassez (si vous pouvez ramasser, c’est obligatoire). Valeurs : de l’as au 7 leur chiffre, valet 8, cavalier 9, roi 10. Vider la table, c’est une escoba ; si les 4 cartes posées sur la table font 15 (ou 30), le donneur les ramasse et marque une escoba (ou deux). Quand la pioche est finie, ce qui reste sur la table va au dernier qui a ramassé. Points par manche : 1 par escoba, 1 pour le plus de cartes, 1 pour le plus de deniers, 1 pour le 7 de deniers et 1 pour le plus de 7 ; en cas d’égalité, personne ne marque. Le premier à 21 avec une avance gagne. Ici : touchez une carte de votre main, puis choisissez ce que vous ramassez, ou laissez-la sur la table.</string>
+    <string name="game_escoba_deck">Pioche</string>
+    <string name="game_escoba_round">Manche %1$d · en %2$d points</string>
+    <string name="game_escoba_pile">%1$s : %2$d cartes · %3$d escobas</string>
+    <string name="game_escoba_left">%1$s laisse sur la table : %2$s</string>
+    <string name="game_escoba_took">%1$s ramasse %2$d cartes avec : %3$s</string>
+    <string name="game_escoba_escoba">Escoba !</string>
+    <string name="game_escoba_empty">La table est vide</string>
+    <string name="game_escoba_tap">Touchez une carte de votre main</string>
+    <string name="game_escoba_choose">Choisissez ce que vous ramassez (ou retouchez la carte)</string>
+    <string name="game_escoba_leave">Laisser sur la table : %1$s</string>
+    <string name="game_escoba_take">Ramasser celles-ci (%1$d cartes)</string>
+    <string name="game_escoba_prev_round">Manche précédente</string>
+    <string name="game_escoba_last_round">Dernière manche</string>
+    <string name="game_escoba_col_escobas">Esc.</string>
+    <string name="game_escoba_col_cards">Cartes</string>
+    <string name="game_escoba_col_oros">Den.</string>
+    <string name="game_escoba_col_7oros">7 den.</string>
+    <string name="game_escoba_col_sietes">7</string>
+    <string name="game_escoba_col_points">Pts</string>
+    <string name="game_escoba_left_you">Vous laissez sur la table : %1$s</string>
+    <string name="game_escoba_took_you">Vous ramassez %1$d cartes avec : %2$s</string>
+</resources>

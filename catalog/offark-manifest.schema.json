@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://offark.org/schema/offark-manifest-1.json",
+  "title": "OffArk USB drive manifest (OffArk/offark-manifest.json)",
+  "description": "Catalogue of one OffArk USB drive. Written by builder/make-manifest.mjs, read by the app (Pendrive tab). Paths are relative to the OffArk/ folder and always use '/'. See docs/DISENO_PENDRIVE.md §3 and builder/README.md.",
+  "type": "object",
+  "required": ["format", "items"],
+  "properties": {
+    "format": {
+      "description": "Format version. The app refuses formats newer than the one it knows and asks to update OffArk (the APK is on the drive).",
+      "type": "integer", "const": 1
+    },
+    "generated": { "description": "When the manifest was written (UTC, ISO 8601).", "type": "string", "format": "date-time" },
+    "builder": { "description": "Tool and version that wrote it, e.g. 'offark-builder 0.1.0'.", "type": "string" },
+    "profile": { "description": "Profile from catalog/manifest.yaml (esencial, completo) or 'custom'. Older drives may say 'total' (merged into 'completo' on 29 nov 2026); readers treat it as 'completo'.", "type": "string" },
+    "min_app_version": { "description": "Lowest OffArk versionCode that understands this drive.", "type": "integer", "minimum": 1 },
+    "volume_label": { "description": "Expected volume label (informative).", "type": "string" },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "item": {
+      "type": "object",
+      "required": ["id", "type", "path", "size"],
+      "properties": {
+        "id": { "description": "Catalogue id (catalog/manifest.yaml) or 'file:<path>' for files the catalogue does not know. Unique in the manifest.", "type": "string", "minLength": 1 },
+        "type": {
+          "description": "Content kind. Unknown values are shown as 'other' by the app. pmtiles = OffArk map zone (OpenStreetMap vector tiles, PMTiles v3), copied into the app's own map; obf = OsmAnd map (opened with OsmAnd); mt = one file of a translation model (translate/<from>-<to>/, Bergamot, used by Tools > Translate after copying it to the phone).",
+          "type": "string",
+          "enum": ["zim", "pmtiles", "obf", "gpx", "kml", "gguf", "apk", "pdf", "doc", "lang", "mt", "other"]
+        },
+        "path": { "description": "Relative to OffArk/, '/' separated, no '..'.", "type": "string", "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$)).+$" },
+        "size": { "description": "Bytes.", "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/sha256", "description": "Lower-case hex. Verified only on demand (hashing GB from USB 2.0 is slow)." },
+        "name": { "description": "ZIM: catalogue name without the date (matches the 'usb: - zim: <name>' links in guides).", "type": "string" },
+        "title": { "description": "Display name.", "type": "string" },
+        "lang": { "description": "ISO 639-1 code or 'mul'.", "type": "string" },
+        "category": { "description": "Content category (catalog/manifest.yaml: saber, primeros_auxilios, emergencia, mapas, apps, ia...).", "type": "string" },
+        "region": { "description": "Maps: region or country (pmtiles: the zone name, e.g. 'madrid-ciudad').", "type": "string" },
+        "bbox": {
+          "description": "pmtiles: bounds of the zone [west, south, east, north] in degrees (from the PMTiles header). The app shows it and uses it to find the zone that covers a place.",
+          "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4
+        },
+        "minzoom": { "description": "pmtiles: lowest zoom level in the file.", "type": "integer", "minimum": 0 },
+        "maxzoom": { "description": "pmtiles: highest zoom level in the file (14 = street level; the app zooms further by scaling).", "type": "integer", "minimum": 0 },
+        "date": { "description": "pmtiles: date of the OpenStreetMap data (YYYY-MM-DD), from the file name the builder writes (<zone>_<date>.pmtiles).", "type": "string" },
+        "license": { "description": "SPDX id or short licence name.", "type": "string" },
+        "open_with": {
+          "description": "Android packages to open it with, in order of preference. Empty: let the system choose.",
+          "type": "array", "items": { "type": "string" }
+        },
+        "needs_copy": { "description": "The target app copies the file into its own storage (e.g. PocketPal with GGUF): warn about space.", "type": "boolean" },
+        "critical": { "description": "Small and essential: the app offers 'Copy to phone'.", "type": "boolean" },
+        "package": { "description": "APK: Android package name.", "type": "string" },
+        "version_code": { "description": "APK: versionCode.", "type": "integer" },
+        "version_name": { "description": "APK: versionName.", "type": "string" },
+        "signer_sha256": {
+          "description": "APK: SHA-256 of the signing certificate(s), lower-case hex, as printed by 'apksigner verify --print-certs'.",
+          "type": "array", "items": { "$ref": "#/$defs/sha256" }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

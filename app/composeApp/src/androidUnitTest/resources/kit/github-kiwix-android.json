@@ -1,0 +1,293 @@
+[
+ {
+  "tag_name": "v3.14.1",
+  "draft": false,
+  "prerelease": false,
+  "name": "v3.14.1",
+  "published_at": "2026-05-14T10:40:06Z",
+  "assets": [
+   {
+    "name": "v3.14.1-arm64-v8a-standalone.apk",
+    "size": 70366062,
+    "digest": "sha256:62a9910be260030e642465c17d642537e6ee4ee5f2d4596c248267c2766a88b8",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/v3.14.1/v3.14.1-arm64-v8a-standalone.apk"
+   },
+   {
+    "name": "v3.14.1-armeabi-v7a-standalone.apk",
+    "size": 64159638,
+    "digest": "sha256:a88ac1a813bbb27991e7e256214f403a016b8140b91aa80ae8fc2939d69ea0a2",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/v3.14.1/v3.14.1-armeabi-v7a-standalone.apk"
+   },
+   {
+    "name": "v3.14.1-universal-standalone.apk",
+    "size": 236167297,
+    "digest": "sha256:353e84ccda154802ed6841ad46c3140b9256c147836578817d5da8321b181ba0",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/v3.14.1/v3.14.1-universal-standalone.apk"
+   },
+   {
+    "name": "v3.14.1-x86-standalone.apk",
+    "size": 67184154,
+    "digest": "sha256:1aa7c515aed257f9e541c84ec34569e7caf9a33f911a57d99cd24d8ba61b43b3",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/v3.14.1/v3.14.1-x86-standalone.apk"
+   },
+   {
+    "name": "v3.14.1-x86_64-standalone.apk",
+    "size": 68754256,
+    "digest": "sha256:3aa782f421b9aa2c1dbdb7baef000fd766f2cd7adfebcad792253dcef1657ddf",
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/v3.14.1/v3.14.1-x86_64-standalone.apk"
+   }
+  ]
+ },
+ {
+  "tag_name": "3.14.0",
+  "draft": false,
+  "prerelease": false,
+  "name": "3.14.0",
+  "published_at": "2025-02-13T15:16:19Z",
+  "assets": [
+   {
+    "name": "3.14.0-arm64-v8a-standalone.apk",
+    "size": 35507034,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.14.0/3.14.0-arm64-v8a-standalone.apk"
+   },
+   {
+    "name": "3.14.0-arm64-v8a-standalone.dm",
+    "size": 2365,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.14.0/3.14.0-arm64-v8a-standalone.dm"
+   },
+   {
+    "name": "3.14.0-armeabi-v7a-standalone.apk",
+    "size": 31975334,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.14.0/3.14.0-armeabi-v7a-standalone.apk"
+   },
+   {
+    "name": "3.14.0-armeabi-v7a-standalone.dm",
+    "size": 2365,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.14.0/3.14.0-armeabi-v7a-standalone.dm"
+   },
+   {
+    "name": "3.14.0-universal-standalone.apk",
+    "size": 108265861,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.14.0/3.14.0-universal-standalone.apk"
+   },
+   {
+    "name": "3.14.0-universal-standalone.dm",
+    "size": 2365,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.14.0/3.14.0-universal-standalone.dm"
+   },
+   {
+    "name": "3.14.0-x86-standalone.apk",
+    "size": 37636222,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.14.0/3.14.0-x86-standalone.apk"
+   },
+   {
+    "name": "3.14.0-x86-standalone.dm",
+    "size": 2365,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.14.0/3.14.0-x86-standalone.dm"
+   },
+   {
+    "name": "3.14.0-x86_64-standalone.apk",
+    "size": 37452884,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.14.0/3.14.0-x86_64-standalone.apk"
+   },
+   {
+    "name": "3.14.0-x86_64-standalone.dm",
+    "size": 2365,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.14.0/3.14.0-x86_64-standalone.dm"
+   },
+   {
+    "name": "output-metadata.json",
+    "size": 2407,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.14.0/output-metadata.json"
+   }
+  ]
+ },
+ {
+  "tag_name": "3.13.0",
+  "draft": false,
+  "prerelease": false,
+  "name": "3.13.0",
+  "published_at": "2024-12-18T11:20:17Z",
+  "assets": [
+   {
+    "name": "3.13.0-arm64-v8a-standalone.apk",
+    "size": 34624921,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.13.0/3.13.0-arm64-v8a-standalone.apk"
+   },
+   {
+    "name": "3.13.0-armeabi-v7a-standalone.apk",
+    "size": 31351373,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.13.0/3.13.0-armeabi-v7a-standalone.apk"
+   },
+   {
+    "name": "3.13.0-universal-standalone.apk",
+    "size": 105769924,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.13.0/3.13.0-universal-standalone.apk"
+   },
+   {
+    "name": "3.13.0-x86-standalone.apk",
+    "size": 36815597,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.13.0/3.13.0-x86-standalone.apk"
+   },
+   {
+    "name": "3.13.0-x86_64-standalone.apk",
+    "size": 36587155,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.13.0/3.13.0-x86_64-standalone.apk"
+   },
+   {
+    "name": "output-metadata.json",
+    "size": 1567,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.13.0/output-metadata.json"
+   }
+  ]
+ },
+ {
+  "tag_name": "3.12.0",
+  "draft": false,
+  "prerelease": false,
+  "name": "3.12.0",
+  "published_at": "2024-11-27T11:20:58Z",
+  "assets": [
+   {
+    "name": "kiwix-arm64-v8a-release.apk",
+    "size": 34616069,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.12.0/kiwix-arm64-v8a-release.apk"
+   },
+   {
+    "name": "kiwix-armeabi-v7a-release.apk",
+    "size": 31342517,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.12.0/kiwix-armeabi-v7a-release.apk"
+   },
+   {
+    "name": "kiwix-universal-release.apk",
+    "size": 105761068,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.12.0/kiwix-universal-release.apk"
+   },
+   {
+    "name": "kiwix-x86-release.apk",
+    "size": 36806741,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.12.0/kiwix-x86-release.apk"
+   },
+   {
+    "name": "kiwix-x86_64-release.apk",
+    "size": 36578303,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.12.0/kiwix-x86_64-release.apk"
+   },
+   {
+    "name": "output-metadata.json",
+    "size": 1567,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.12.0/output-metadata.json"
+   }
+  ]
+ },
+ {
+  "tag_name": "3.11.1",
+  "draft": false,
+  "prerelease": false,
+  "name": "3.11.1",
+  "published_at": "2024-06-27T16:05:37Z",
+  "assets": [
+   {
+    "name": "kiwix-arm64-v8a-release.apk",
+    "size": 32270409,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.11.1/kiwix-arm64-v8a-release.apk"
+   },
+   {
+    "name": "kiwix-armeabi-v7a-release.apk",
+    "size": 29500665,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.11.1/kiwix-armeabi-v7a-release.apk"
+   },
+   {
+    "name": "kiwix-universal-release.apk",
+    "size": 98426484,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.11.1/kiwix-universal-release.apk"
+   },
+   {
+    "name": "kiwix-x86-release.apk",
+    "size": 34284957,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.11.1/kiwix-x86-release.apk"
+   },
+   {
+    "name": "kiwix-x86_64-release.apk",
+    "size": 34003267,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.11.1/kiwix-x86_64-release.apk"
+   },
+   {
+    "name": "output-metadata.json",
+    "size": 1533,
+    "digest": null,
+    "state": "uploaded",
+    "browser_download_url": "https://github.com/kiwix/kiwix-android/releases/download/3.11.1/output-metadata.json"
+   }
+  ]
+ },
+ {
+  "tag_name": "3.11.0",
+  "draft": false,
+  "prerelease": false,
+  "name": "3.11.0",
+  "published_at": "2024-06-07T12:27:19Z",
+  "assets": []
+ }
+]

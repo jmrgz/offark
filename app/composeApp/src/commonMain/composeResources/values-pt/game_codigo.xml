@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/codigo (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_codigo">Código secreto</string>
+    <string name="game_codigo_sub">Adivinhe a combinação de cores</string>
+    <string name="game_codigo_help">É preciso descobrir um código de 4 cores, escolhidas entre 6 (podem se repetir), em no máximo 10 tentativas. Toque nas cores para preencher as 4 casas (toque numa casa para esvaziá-la) e depois em “Testar”. Depois de cada tentativa você recebe pistas: ● (preta) para cada cor certa no lugar certo e ○ (branca) para cada cor que está no código, mas em outro lugar. Não se diz quais são. Com 1 jogador, o celular inventa o código. Com 2, cada um cria primeiro um código para o outro (sem que ele veja) e depois vocês se revezam para decifrar o seu: ganha quem conseguir em menos tentativas; com o mesmo número de tentativas, ou se ninguém conseguir, é empate. Contra a máquina, ela cria o seu código e você começa a adivinhar logo; enquanto isso, a máquina decifra um código sorteado para ela.</string>
+    <string name="game_codigo_make">Crie um código secreto para %1$s</string>
+    <string name="game_codigo_save">Salvar código</string>
+    <string name="game_codigo_wait">Esperando o outro jogador criar o código…</string>
+    <string name="game_codigo_secret">O código era</string>
+    <string name="game_codigo_legend">● cor certa no lugar certo   ○ cor certa em outro lugar</string>
+    <string name="game_codigo_yours">Suas tentativas</string>
+    <string name="game_codigo_try">Testar</string>
+    <string name="game_codigo_your_code">Seu código para o adversário</string>
+    <string name="game_codigo_clear">Apagar</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the copies of USB-drive items (filesDir/drive/) and of the app's own APK (cache/share/) and the drawing the user chose to share (cache/pizarra/) can be shared, never plans or settings.
+     cache/qr/ only holds the last photo taken to read a QR code. -->
+<paths>
+    <files-path name="drive" path="drive/" />
+    <!-- Messages: the system camera app writes the photo of a QR code here (write grant for that one call). -->
+    <cache-path name="qr" path="qr/" />
+    <!-- Shared through FileProvider: the copy of the installed APK ("Compartir OffArk", F36) and the mesh test report ("Guardar informe" > share). -->
+    <cache-path name="share" path="share/" />
+    <!-- Pizarra: a temporary PNG of the drawing the user chose to share (deleted a few minutes later). -->
+    <cache-path name="pizarra" path="pizarra/" />
+</paths>

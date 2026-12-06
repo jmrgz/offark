@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mesh_title">Red entre móviles</string>
+    <string name="mesh_home_title">Mensajes · red entre móviles</string>
+    <string name="mesh_home_off">La red entre móviles está apagada. Actívala y tus mensajes viajarán solos, de móvil en móvil.</string>
+    <string name="mesh_home_searching">Red activa · buscando móviles cerca</string>
+    <plurals name="mesh_nearby">
+        <item quantity="one">%1$d móvil cerca</item>
+        <item quantity="other">%1$d móviles cerca</item>
+    </plurals>
+    <string name="mesh_activate">Activar la red entre móviles</string>
+    <string name="mesh_only_android">La red entre móviles necesita la app de Android (Bluetooth). En esta vista previa no está disponible.</string>
+
+    <string name="mesh_intro_title">Mensajes que viajan solos</string>
+    <string name="mesh_intro_what">Con la red entre móviles activada, tu móvil pasa los mensajes a otros móviles con OffArk que estén cerca (unos 10–30 m), por Bluetooth, sin internet ni cobertura. Cada mensaje salta de bolsillo en bolsillo hasta llegar a su persona.</string>
+    <string name="mesh_intro_private">Viajan cerrados: solo los puede leer la persona a la que van. Los móviles que los llevan ven un código del destinatario, nunca quién lo escribió ni qué dice.</string>
+    <string name="mesh_intro_notif">Verás una notificación fija, “OffArk: red entre móviles activa”. Es lo que deja que la red siga funcionando con la pantalla apagada.</string>
+    <string name="mesh_intro_battery">Gasta poca batería: el Bluetooth duerme casi todo el tiempo. En modo Normal calculamos un 2–5 % al día (está por medir); el modo Ahorro gasta menos pero tarda más en encontrar a otros.</string>
+    <string name="mesh_intro_perms">El móvil te pedirá “Dispositivos cercanos” (Bluetooth) y las notificaciones. Los móviles antiguos piden la ubicación: solo se usa para encontrar móviles cerca, nunca para saber dónde estás.</string>
+    <string name="mesh_intro_later">Ahora no</string>
+    <string name="mesh_intro_qr">Siempre puedes usar también los QR, sin la red entre móviles.</string>
+    <string name="mesh_perm_denied">Sin el permiso “Dispositivos cercanos” la red entre móviles no puede funcionar. Puedes darlo en los ajustes de la app.</string>
+    <string name="mesh_open_app_settings">Abrir ajustes de la app</string>
+    <string name="mesh_open_bt_settings">Activar el Bluetooth</string>
+
+    <string name="mesh_battery_title">Que el móvil no la cierre</string>
+    <string name="mesh_battery_intro">Muchos móviles cierran las apps en segundo plano para ahorrar batería. Haz esto una vez para que la red entre móviles siga funcionando en el bolsillo.</string>
+    <string name="mesh_battery_detected">Tu móvil: %1$s</string>
+    <string name="mesh_battery_samsung">Ajustes → Aplicaciones → OffArk → Batería → Sin restricciones. Además: Ajustes → Batería → Límites de uso en segundo plano → que OffArk NO esté en “Apps en suspensión”.</string>
+    <string name="mesh_battery_xiaomi">Ajustes → Aplicaciones → OffArk → Ahorro de batería → Sin restricciones. Y en Seguridad → Permisos → Inicio automático: actívalo para OffArk.</string>
+    <string name="mesh_battery_huawei">Ajustes → Batería → Inicio de aplicaciones → OffArk → Gestionar manualmente, y activa las 3 opciones.</string>
+    <string name="mesh_battery_oppo">Ajustes → Batería → OffArk → Permitir actividad en segundo plano.</string>
+    <string name="mesh_battery_other">Ajustes → Aplicaciones → OffArk → Batería → Sin restricciones.</string>
+    <string name="mesh_battery_request">Dejar que funcione en segundo plano</string>
+    <string name="mesh_battery_ok">Hecho: el ahorro de batería no restringe a OffArk.</string>
+    <string name="mesh_battery_brand">Abrir el inicio automático del móvil</string>
+    <string name="mesh_battery_app">Abrir OffArk en Ajustes</string>
+    <string name="mesh_battery_more">Guías de cada marca: dontkillmyapp.com (cuando tengas internet).</string>
+    <string name="mesh_done">Hecho</string>
+
+    <string name="mesh_switch">Red entre móviles</string>
+    <string name="mesh_switch_text">Pasar mensajes a los móviles cercanos por Bluetooth, sin red.</string>
+    <string name="mesh_state_off">Apagada</string>
+    <string name="mesh_state_searching">Activa · buscando móviles cerca</string>
+    <string name="mesh_state_bt_off">El Bluetooth está apagado</string>
+    <string name="mesh_state_no_perm">Falta el permiso “Dispositivos cercanos”</string>
+    <string name="mesh_state_unsupported">Este móvil no tiene Bluetooth LE</string>
+    <string name="mesh_state_error">El Bluetooth no responde; lo volverá a intentar</string>
+    <string name="mesh_state_starting">Arrancando…</string>
+    <string name="mesh_central_only">Este móvil puede encontrar a otros, pero no puede ser encontrado (su Bluetooth no sabe anunciarse). Los mensajes pasan igual cuando otro móvil se acerca.</string>
+    <string name="mesh_last_contact">Último contacto hace %1$s</string>
+    <string name="mesh_no_contact">Aún no se ha cruzado con nadie</string>
+    <string name="mesh_passed">Mensajes pasados: %1$d recibidos, %2$d entregados a otros</string>
+    <string name="mesh_mode">Modo</string>
+    <string name="mesh_mode_normal">Normal (recomendado)</string>
+    <string name="mesh_mode_normal_text">Siempre escuchando un poco. Encuentra móviles en segundos, también en el bolsillo.</string>
+    <string name="mesh_mode_saver">Ahorro</string>
+    <string name="mesh_mode_saver_text">Escucha 10 segundos cada 5 minutos. Gasta menos batería; los mensajes tardan más.</string>
+    <string name="mesh_receipts">Acuses de entrega</string>
+    <string name="mesh_receipts_text">Pide acuse en tus mensajes y lo devuelve en los que recibes. Apagado: nadie sabe cuándo recibiste un mensaje.</string>
+    <string name="mesh_counter">Contar copias</string>
+    <string name="mesh_counter_text">Una marca anónima deja ver al remitente en cuántos móviles está más o menos un mensaje. Nunca dice cuáles ni dónde.</string>
+    <string name="mesh_test_mode">Modo prueba de la red</string>
+    <string name="mesh_test_mode_text">Muestra “Probar la red entre móviles”, el diagnóstico y los mensajes de prueba. Solo para pruebas con familia o amigos.</string>
+    <string name="mesh_battery_link">Batería: que el móvil no la cierre</string>
+    <string name="mesh_settings">Ajustes de la red entre móviles</string>
+
+    <string name="mesh_p_created">Esperando a que lo lleve un móvil</string>
+    <string name="mesh_p_handed">lo lleva %1$d</string>
+    <string name="mesh_p_copies">en unos %1$d móviles</string>
+    <string name="mesh_p_delivered">entregado</string>
+    <string name="mesh_p_expired">caducado</string>
+
+    <string name="mesh_send">Enviar de móvil en móvil</string>
+    <string name="mesh_send_qr">Por QR (sin la red)</string>
+    <string name="mesh_sent_note">Enviado. Viajará solo cuando se acerque un móvil con OffArk. Síguelo en Enviados.</string>
+    <string name="mesh_off_hint">Con la red entre móviles activada, tus mensajes viajan solos.</string>
+
+    <string name="mesh_diag_title">Diagnóstico de la red</string>
+    <string name="mesh_diag_phones">Móviles vistos</string>
+    <string name="mesh_diag_phones_note">Cada móvil muestra un código nuevo cada 15 minutos, así que un mismo móvil puede salir varias veces.</string>
+    <string name="mesh_diag_peer">%1$s · %2$d dBm · ~%3$s m · hace %4$s</string>
+    <string name="mesh_diag_sessions">Encuentros: %1$d (%2$d completos) · mensajes pasados: %3$d</string>
+    <string name="mesh_diag_kills">Veces que el móvil cerró la red: %1$d</string>
+    <string name="mesh_diag_battery">Batería: %1$s → %2$s</string>
+    <string name="mesh_diag_events">Últimos sucesos</string>
+    <string name="mesh_diag_send50">Enviar 50 de prueba</string>
+    <string name="mesh_diag_sent50">50 mensajes de prueba listos: irán al próximo móvil que encuentres.</string>
+    <string name="mesh_diag_save">Guardar informe</string>
+    <string name="mesh_diag_share">Compartir informe</string>
+    <string name="mesh_diag_saved_kit">Guardado en Packs: %1$s</string>
+    <string name="mesh_diag_saved">Informe guardado</string>
+    <string name="mesh_diag_save_failed">No se pudo guardar</string>
+    <string name="mesh_diag_clear">Borrar diagnóstico</string>
+    <string name="mesh_diag_empty">Nada todavía.</string>
+    <string name="mesh_diag_speed">Mejor velocidad: %1$s/s</string>
+    <string name="mesh_diag_tests">Mensajes de prueba recibidos</string>
+    <string name="mesh_diag_this_phone">Este móvil en las pruebas: %1$s</string>
+    <string name="mesh_diag_version">OffArk %1$s · %2$s</string>
+
+    <string name="mesh_test_button">Probar la red entre móviles</string>
+    <string name="mesh_test_intro">Hazlo en los dos móviles y dejadlos juntos (en la misma casa) el tiempo que podáis: 10 minutos, una tarde o un día. Usadlos con normalidad. La app hace la prueba sola y lo apunta todo.</string>
+    <string name="mesh_test_step1">1 · Permisos</string>
+    <string name="mesh_test_step2">2 · Batería</string>
+    <string name="mesh_test_step3">3 · Prueba automática</string>
+    <string name="mesh_test_give">Dar permisos</string>
+    <string name="mesh_test_ready">Listo</string>
+    <string name="mesh_test_start">Empezar la prueba</string>
+    <string name="mesh_test_stop">Parar la prueba</string>
+    <string name="mesh_test_running">Prueba en marcha. Puedes bloquear el móvil y usarlo con normalidad.</string>
+    <string name="mesh_test_waiting">Buscando el otro móvil…</string>
+    <string name="mesh_test_found">Encontró otro móvil en %1$s s</string>
+    <string name="mesh_test_first">Primer intercambio hecho en %1$s s</string>
+    <string name="mesh_test_distance">Distancia por la señal: unos %1$s m (%2$d dBm)</string>
+    <string name="mesh_test_from">Mensajes de prueba de %1$s: %2$d</string>
+    <string name="mesh_test_batch">50 mensajes de %1$s en %2$s s</string>
+    <string name="mesh_test_end">Al acabar: “Guardar informe” y tráemelo.</string>
+    <!-- Home v4: tile next to the map -->
+    <string name="mesh_tile_title">Mensajes</string>
+    <string name="mesh_tile_sub">Red entre móviles, sin internet</string>
+    <string name="mesh_tile_activate">Activar</string>
+    <!-- Reticulum over Wi-Fi (21 nov 2026) -->
+    <string name="rns_title">Cerca por wifi</string>
+    <string name="rns_sub">Habla con Sideband, MeshChat y otras apps de Reticulum en la misma wifi o punto de acceso, sin internet.</string>
+    <string name="rns_needs_mesh">Se activa al encender la red entre móviles.</string>
+    <string name="rns_no_wifi">Conéctate a una wifi (no hace falta que tenga internet) o crea un punto de acceso.</string>
+    <string name="rns_starting">Arrancando…</string>
+    <string name="rns_searching">Buscando apps cerca…</string>
+    <string name="rns_no_name">Sin nombre</string>
+    <string name="rns_hops">a %1$d saltos</string>
+</resources>

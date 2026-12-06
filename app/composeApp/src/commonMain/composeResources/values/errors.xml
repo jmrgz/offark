@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Plain error sentences by kind (org.offark.app.ui.UserErrors); the technical detail goes behind "More info". -->
+    <string name="err_kind_no_space">There is no space left. Free some space or use a bigger drive or card.</string>
+    <string name="err_kind_too_big">The file is over 4 GB and this drive does not allow it (FAT32). Format it as exFAT.</string>
+    <string name="err_kind_drive_removed">The drive or card cannot be found. Check it is still connected.</string>
+    <string name="err_kind_cant_write">Cannot save in that folder. Choose it again or try another one.</string>
+    <string name="err_kind_damaged">The file is damaged or incomplete: it did not pass the check.</string>
+    <string name="err_kind_no_connection">No internet connection, or it was cut. Connect to a Wi-Fi network and try again.</string>
+    <string name="err_kind_server">The download server is not available right now. Try again later.</string>
+    <string name="err_kind_other">Something went wrong.</string>
+    <string name="err_more_info">More info</string>
+    <string name="err_less_info">Less info</string>
+    <string name="err_try_again">Try again.</string>
+</resources>

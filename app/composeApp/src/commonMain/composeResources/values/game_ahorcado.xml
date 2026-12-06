@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/ahorcado (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_ahorcado">Hangman</string>
+    <string name="game_ahorcado_sub">Guess the word letter by letter</string>
+    <string name="game_ahorcado_help">There is a hidden word about nature or survival; its category is shown above as a clue. Tap letters on the keyboard: if they are in the word they appear in place. Each wrong letter draws a part of the hangman: 7 wrong letters and the game is lost. With several players you take turns: a right letter scores a point for each time it appears and you go on; a wrong one passes the turn. Whoever completes the word gets 3 extra points. In the end the most points wins. The words come in the language of the phone that starts the game.</string>
+    <string name="game_ahorcado_lang">en</string>
+    <string name="game_ahorcado_hint">Clue: %1$s</string>
+    <string name="game_ahorcado_wrong">Wrong: %1$d of %2$d</string>
+    <string name="game_ahorcado_tip">Right letter: one point for each time it appears, and you go on. Completing the word: +%1$d.</string>
+    <string name="game_ahorcado_cat_0">Animals</string>
+    <string name="game_ahorcado_cat_1">Plants</string>
+    <string name="game_ahorcado_cat_2">Gear</string>
+    <string name="game_ahorcado_cat_3">Weather and sky</string>
+    <string name="game_ahorcado_cat_4">Landscape</string>
+    <string name="game_ahorcado_cat_5">Body and first aid</string>
+    <string name="game_ahorcado_cat_6">Food and water</string>
+</resources>

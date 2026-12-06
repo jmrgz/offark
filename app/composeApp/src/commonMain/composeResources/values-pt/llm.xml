@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- IA do celular (F19): «Conversar com a IA» e «Perguntar ou resumir com IA» sobre o texto aberto (30 nov 2026). -->
+<resources>
+    <string name="llm_writing">Escrevendo… pode levar um minuto</string>
+    <string name="llm_stop">Parar</string>
+    <string name="llm_stopped">Parada no meio.</string>
+    <string name="llm_model">Modelo: %1$s</string>
+    <string name="llm_no_model">Para usar a IA, baixe a «IA local» em Packs. Para este celular: %1$s (%2$s).</string>
+    <string name="llm_no_model_any">Para usar a IA, baixe a «IA local» em Packs.</string>
+    <string name="llm_go_kit">Ir aos Pacotes</string>
+    <string name="llm_phone_small">Este celular tem pouca memória (RAM) para a IA.</string>
+    <string name="llm_license">Licença do modelo: %1$s</string>
+    <string name="llm_err_unsupported">Este celular não pode usar a IA do OffArk: precisa de Android 9 ou mais e de um processador de 64 bits.</string>
+    <string name="llm_err_low_memory">A IA não cabe agora na memória do celular. Reinicie o celular e tente de novo; se continuar, use a IA Básica (Pacotes).</string>
+    <string name="llm_err_too_hot">O celular está muito quente. Deixe esfriar alguns minutos e tente de novo.</string>
+    <string name="llm_err_too_slow">A IA está lenta demais neste celular agora e parou. Tente um texto mais curto, ou mais tarde.</string>
+    <string name="llm_err_load">Não foi possível abrir o modelo de IA: pode estar danificado. Apague-o e instale de novo pelos Pacotes.</string>
+    <string name="llm_err_failed">A IA falhou. Tente de novo.</string>
+    <string name="llm_packs_unplugged">A sua IA está nos seus pacotes, que agora não estão conectados. Conecte o pendrive ou o cartão.</string>
+    <string name="llm_preparing">Preparando a IA no seu celular (só na primeira vez)… %1$s</string>
+    <string name="llm_err_too_long">O texto é longo demais para a IA que cabe agora na memória. Escolha uma seção mais curta ou feche outros apps.</string>
+    <string name="llm_chat_title">Conversar com a IA</string>
+    <string name="llm_chat_open">Conversar com a IA (sem os guias)</string>
+    <string name="llm_chat_warning_title">A IA do celular é muito limitada</string>
+    <string name="llm_chat_warning">Ela responde de memória, sem internet e sem olhar seus guias, e erra com frequência. Não a use para doses, remédios, primeiros socorros nem emergências: para isso existem os guias.</string>
+    <string name="llm_chat_intro">Escreva o que quiser: ideias, dúvidas, pedir que explique algo… Cada resposta leva alguns segundos e gasta bateria.</string>
+    <string name="llm_chat_hint">Escreva uma mensagem</string>
+    <string name="llm_chat_send">Enviar</string>
+    <string name="llm_chat_new">Nova conversa</string>
+    <string name="llm_chat_medical">A IA não responde sobre saúde nem primeiros socorros: um erro pode ser grave. Procure nos guias.</string>
+    <string name="llm_chat_go_guides">Procurar nos guias</string>
+    <string name="llm_text_button">Perguntar ou resumir com IA</string>
+    <string name="llm_text_fab">Perguntar à IA</string>
+    <string name="llm_text_title">Perguntar ou resumir com IA</string>
+    <string name="llm_text_empty">Esta página não tem texto que a IA possa ler.</string>
+    <string name="llm_text_pick_section">O texto é longo para a IA deste celular: escolha uma seção.</string>
+    <string name="llm_text_whole">A IA vai ler esta página inteira.</string>
+    <string name="llm_text_cut">Esta seção é longa: a IA só vai ler o começo.</string>
+    <string name="llm_text_summary">Resumir</string>
+    <string name="llm_text_hint">Pergunte algo sobre este texto</string>
+    <string name="llm_text_ask">Perguntar</string>
+    <string name="llm_text_medical">A IA não responde perguntas de saúde: leia o próprio texto, um erro pode ser grave.</string>
+    <string name="llm_text_slow">Quanto mais longo o texto, mais demora: de alguns segundos a alguns minutos.</string>
+    <string name="llm_text_reading">Lendo o texto… pode levar alguns minutos</string>
+    <string name="llm_text_dont_know">A resposta não está neste texto.</string>
+    <string name="llm_text_hidden_numbers">A IA deu números que não estão no texto e a resposta foi ocultada. Leia o próprio texto.</string>
+    <string name="llm_text_note">Escrito por IA a partir deste texto. Pode errar: confira no texto qualquer número ou dado importante.</string>
+    <string name="llm_text_again">Outra pergunta</string>
+</resources>

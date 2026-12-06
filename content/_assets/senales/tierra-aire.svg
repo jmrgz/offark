@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" font-family="sans-serif" font-size="13">
+  <!-- Código visual tierra-aire para supervivientes (OACI, Anexo 12). Textos traducibles: data-i18n -->
+  <style>
+    .card{fill:#fff;stroke:#1f4e79;stroke-width:2}
+    .sym{stroke:#c62828;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    text{fill:#111;text-anchor:middle}
+    .t{font-weight:bold}
+  </style>
+
+  <text class="t" x="180" y="20" data-i18n="title">Señales tierra-aire (mín. 2,5 m)</text>
+
+  <!-- V -->
+  <rect class="card" x="10" y="32" width="105" height="100" rx="8"/>
+  <path class="sym" d="M42 50 L62 98 L82 50"/>
+  <text x="62" y="122" data-i18n="v">Necesito ayuda</text>
+
+  <!-- X -->
+  <rect class="card" x="127" y="32" width="105" height="100" rx="8"/>
+  <path class="sym" d="M157 50 L203 98 M203 50 L157 98"/>
+  <text x="180" y="122" data-i18n="x">Ayuda médica</text>
+
+  <!-- arrow -->
+  <rect class="card" x="245" y="32" width="105" height="100" rx="8"/>
+  <path class="sym" d="M297 100 V50 M282 66 L297 50 L312 66"/>
+  <text x="297" y="122" data-i18n="arrow">Voy hacia allí</text>
+
+  <!-- Y -->
+  <rect class="card" x="68" y="142" width="105" height="100" rx="8"/>
+  <path class="sym" d="M100 160 L120 182 L140 160 M120 182 V208"/>
+  <text x="120" y="232" data-i18n="y">Sí</text>
+
+  <!-- N -->
+  <rect class="card" x="187" y="142" width="105" height="100" rx="8"/>
+  <path class="sym" d="M218 208 V160 L258 208 V160"/>
+  <text x="240" y="232" data-i18n="n">No</text>
+</svg>

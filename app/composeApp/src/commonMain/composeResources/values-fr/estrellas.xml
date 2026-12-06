@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mapa de estrellas (F31). Inglés en values/estrellas.xml. -->
+<resources>
+    <string name="tool_stars">Étoiles</string>
+    <string name="tool_stars_sub">Trouver le nord ou le sud la nuit</string>
+
+    <string name="stars_no_place">Pour dessiner le ciel, il faut savoir à peu près où vous êtes. Choisissez un lieu (le pays suffit) ou prenez une position avec le GPS.</string>
+    <string name="stars_choose_place">Choisir un lieu</string>
+    <string name="stars_change_place">Changer de lieu</string>
+    <string name="stars_open_gps">Ouvrir le GPS</string>
+    <string name="stars_place_gps">Dernière position GPS (%1$s)</string>
+    <string name="stars_place_manual">Lieu : %1$s</string>
+
+    <string name="stars_view_front">Devant vous</string>
+    <string name="stars_view_dome">Tout le ciel</string>
+    <string name="stars_follow">Suivre le téléphone</string>
+    <string name="stars_manual">Déplacer avec le doigt</string>
+    <string name="stars_hold_flat">Tenez le téléphone à plat, écran vers le haut et le haut du téléphone vers où vous regardez. Éloignez-vous des voitures et des métaux.</string>
+    <string name="stars_drag_hint">Faites glisser le ciel sur le côté pour le tourner.</string>
+    <string name="stars_no_compass">Ce téléphone n’a pas de boussole : tournez le ciel avec le doigt jusqu’à ce qu’il corresponde à ce que vous voyez.</string>
+    <string name="stars_web">Dans le navigateur, il n’y a pas de capteurs : tournez le ciel avec le doigt.</string>
+    <string name="stars_facing">Vous regardez vers %1$s</string>
+    <string name="stars_now">Maintenant</string>
+    <string name="stars_minus_hour">−1 h</string>
+    <string name="stars_plus_hour">+1 h</string>
+    <string name="stars_time_shift">Ciel à %1$s (%2$s)</string>
+    <string name="stars_time_now">Ciel maintenant, %1$s</string>
+    <string name="stars_day">Il fait jour : les étoiles ne se voient pas. La carte montre où elles sont. Repérez-vous avec le Soleil (outil Soleil et lune).</string>
+    <string name="stars_twilight">Crépuscule : seules les étoiles les plus brillantes sont encore visibles.</string>
+    <string name="stars_moon_up">Lune : %1$s, %2$s éclairée, à %3$s° de hauteur vers le %4$s.</string>
+    <string name="stars_moon_down">Lune : %1$s, sous l’horizon.</string>
+    <string name="stars_moon">Lune</string>
+    <string name="stars_sun">Soleil</string>
+    <string name="stars_north_here">Nord</string>
+    <string name="stars_south_here">Sud</string>
+    <string name="stars_pole_south">Pôle sud céleste</string>
+    <string name="stars_horizon">horizon</string>
+    <string name="stars_below">Actuellement sous l’horizon</string>
+    <string name="stars_polaris_low">D’ici, l’étoile Polaire est très basse ou invisible : utilisez la Croix du Sud ou le Soleil.</string>
+    <string name="stars_cross_low">D’ici, la Croix du Sud est très basse ou ne se lève jamais : utilisez l’étoile Polaire.</string>
+    <string name="stars_night_mode">Utiliser le mode nuit (rouge)</string>
+    <string name="stars_night_mode_why">La lumière rouge ne vous fait pas perdre l’adaptation de vos yeux à l’obscurité. Baissez aussi la luminosité de l’écran.</string>
+    <string name="stars_clock_note">Le ciel est dessiné avec l’heure du téléphone. Si l’heure est fausse d’une heure, le ciel apparaît tourné de 15°.</string>
+    <string name="stars_data_note">Étoiles : catalogue Yale Bright Star (domaine public), %1$d étoiles jusqu’à la magnitude 4,5. Calculé sur le téléphone, sans internet.</string>
+
+    <string name="stars_north_title">Comment trouver le nord avec l’étoile Polaire</string>
+    <string name="stars_north_1">1. Cherchez le Grand Chariot (la Grande Ourse) : sept étoiles brillantes en forme de casserole avec un manche.</string>
+    <string name="stars_north_2">2. Prenez les deux étoiles du bord de la casserole, du côté opposé au manche.</string>
+    <string name="stars_north_3">3. Suivez la ligne de l’étoile du bas vers celle du haut, sur environ cinq fois la distance qui les sépare. Vous arrivez à l’étoile Polaire : une étoile isolée et pas très brillante.</string>
+    <string name="stars_north_4">4. Si le Chariot est caché ou très bas, cherchez le W de Cassiopée de l’autre côté : l’étoile Polaire est à peu près à la même distance, en face du centre du W.</string>
+    <string name="stars_north_5">5. Regardez l’étoile Polaire et descendez le regard en ligne droite jusqu’à l’horizon : le nord est là. Marquez-le au sol avec un bâton ou des pierres.</string>
+    <string name="stars_north_6">La hauteur de l’étoile Polaire au-dessus de l’horizon correspond à peu près à votre latitude. Elle ne bouge pas de toute la nuit ; les autres étoiles tournent autour d’elle.</string>
+
+    <string name="stars_south_title">Comment trouver le sud avec la Croix du Sud</string>
+    <string name="stars_south_1">1. Cherchez la Croix du Sud : quatre étoiles brillantes comme un petit cerf-volant. Tout près, il y a une Fausse Croix plus grande et moins brillante : ne les confondez pas.</string>
+    <string name="stars_south_2">2. À côté de la vraie Croix, il y a deux étoiles très brillantes, les pointeurs (Alpha et Bêta du Centaure). Elles vous indiquent laquelle est la bonne.</string>
+    <string name="stars_south_3">3. Prolongez le grand axe de la Croix, de l’étoile du haut à celle du pied, sur environ quatre fois et demie sa longueur.</string>
+    <string name="stars_south_4">4. Ce point est le pôle sud céleste. Il n’y a là aucune étoile brillante.</string>
+    <string name="stars_south_5">5. Descendez le regard en ligne droite jusqu’à l’horizon : le sud est là. Marquez-le au sol.</string>
+    <string name="stars_south_6">Pour vérifier : tracez une ligne à mi-chemin entre les deux pointeurs, à angle droit avec eux. Là où elle coupe la ligne de la Croix se trouve le pôle.</string>
+
+    <string name="stars_more_title">Autres astuces</string>
+    <string name="stars_more_1">Orion (les trois étoiles du baudrier alignées) se lève presque exactement à l’est et se couche à l’ouest, où que vous soyez dans le monde.</string>
+    <string name="stars_more_2">Toute étoile se lève à l’est et se couche à l’ouest. Observez une étoile pendant 15 minutes à côté d’un bâton fixe : si elle monte, vous regardez vers l’est ; si elle descend, vers l’ouest.</string>
+    <string name="stars_more_3">Les points brillants qui ne scintillent pas et ne sont pas sur la carte sont souvent des planètes (Vénus, Jupiter). Ne les utilisez pas pour chercher le nord.</string>
+</resources>

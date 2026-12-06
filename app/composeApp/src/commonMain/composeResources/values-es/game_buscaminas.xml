@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/buscaminas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_buscaminas">Buscaminas</string>
+    <string name="game_buscaminas_sub">Despeja el campo sin pisar minas</string>
+    <string name="game_buscaminas_help">Descubre todas las casillas que no tienen mina. Cada número dice cuántas minas hay en las 8 casillas de alrededor. La primera casilla que tocas nunca tiene mina, y si no hay minas alrededor se abre sola una zona entera. Con el modo 🚩 Bandera (o manteniendo pulsada una casilla) marcas dónde crees que hay una mina; otra pulsación la quita. Si un número ya tiene todas sus minas marcadas, tócalo para abrir de golpe las demás casillas de alrededor. Si descubres una mina, se acaba la partida.</string>
+    <string name="game_buscaminas_pick">Elige el tamaño</string>
+    <string name="game_buscaminas_size">%1$d×%2$d · %3$d minas</string>
+    <string name="game_buscaminas_dig">Descubrir</string>
+    <string name="game_buscaminas_flag">Bandera</string>
+    <string name="game_buscaminas_tip">Mantén pulsada una casilla para poner o quitar una bandera. Toca un número con todas sus banderas para abrir lo de alrededor.</string>
+</resources>

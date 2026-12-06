@@ -1,0 +1,30 @@
+# Textos del esquema palo-sombra.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+es:
+  w: "O"
+  stick: "palo"
+  m1: "1ª marca"
+  m1b: "= oeste"
+  m2: "2ª marca"
+  m2b: "(15 min) = este"
+en:
+  w: "W"
+  stick: "stick"
+  m1: "1st mark"
+  m1b: "= west"
+  m2: "2nd mark"
+  m2b: "(15 min) = east"
+fr:
+  w: "O"
+  stick: "bâton"
+  m1: "1re marque"
+  m1b: "= ouest"
+  m2: "2e marque"
+  m2b: "(15 min) = est"
+pt:
+  w: "O"
+  stick: "vara"
+  m1: "1ª marca"
+  m1b: "= oeste"
+  m2: "2ª marca"
+  m2b: "(15 min) = leste"

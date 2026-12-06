@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F22/F24/F39: pictograms, phrase search and favourites, text size -->
+<resources>
+    <string name="tool_pictos">Pictogramas</string>
+    <string name="tool_pictos_sub">Sem idioma em comum: aponte e mostre</string>
+    <string name="home_tool_pictos">Pictogramas</string>
+    <string name="picto_build">Montar uma frase</string>
+    <string name="picto_intro">Toque em um desenho para mostrá-lo em tamanho grande. As palavras vêm no idioma da outra pessoa e, embaixo, no seu.</string>
+    <string name="picto_intro_build">Modo frase: cada desenho em que você toca é adicionado à barra de cima. Depois toque em Mostrar.</string>
+    <string name="picto_review_note">As palavras em %1$s são uma tradução automática sem revisão. O que vale é o desenho.</string>
+    <string name="picto_to_phrases">Frases completas em 12 idiomas</string>
+    <string name="picto_credit">Pictogramas: OpenMoji (openmoji.org), CC BY-SA 4.0.</string>
+    <string name="picto_sentence_empty">Toque em desenhos para montar uma frase curta (até 8).</string>
+    <string name="picto_show">Mostrar</string>
+    <string name="picto_delete_last">Remover o último desenho</string>
+    <string name="picto_clear">Apagar a frase</string>
+    <string name="picto_add">Adicionar à frase</string>
+    <string name="phr_search">Buscar frases (água, médico…)</string>
+    <string name="phr_search_clear">Apagar a busca</string>
+    <string name="phr_search_none">Nenhuma frase com isso. Tente outra palavra ou use os pictogramas.</string>
+    <plurals name="phr_search_count">
+        <item quantity="one">%1$d frase</item>
+        <item quantity="other">%1$d frases</item>
+    </plurals>
+    <string name="phr_favourites">Minhas frases</string>
+    <string name="phr_fav_add">Adicionar às Minhas frases</string>
+    <string name="phr_fav_remove">Remover das Minhas frases</string>
+    <string name="phr_to_pictos">Sem idioma em comum? Use os pictogramas</string>
+    <string name="settings_text_size">Tamanho do texto nos guias</string>
+    <string name="text_size_normal">Normal</string>
+    <string name="text_size_large">Grande</string>
+    <string name="text_size_xlarge">Muito grande</string>
+    <string name="text_size_sample">Ferva a água por 1 minuto antes de beber.</string>
+    <string name="text_size_note">Vale para os guias e para os formulários do Meu plano, além do tamanho de letra do celular.</string>
+</resources>

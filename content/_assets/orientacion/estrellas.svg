@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 255" font-family="sans-serif" font-size="12">
+  <!-- Orientarse con estrellas (esquemático, no a escala exacta).
+       Izquierda: punteros de la Osa Mayor → Estrella Polar (≈5 veces su distancia) → norte.
+       Derecha: eje largo de la Cruz del Sur prolongado ≈4,5 veces + mediatriz de los punteros → polo sur celeste → sur.
+       Textos traducibles con data-i18n -->
+  <style>
+    .sky{fill:#0d1b2a}
+    .st{fill:#fff}
+    .key{fill:#ffd54f}
+    .guide{stroke:#90caf9;stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+    .fig{stroke:#5c7a99;stroke-width:1;fill:none}
+    .hz{stroke:#a5d6a7;stroke-width:2}
+    .t{fill:#e3f2fd}
+    .ttl{fill:#fff;font-size:13px;font-weight:bold;text-anchor:middle}
+    .dir{fill:#ffd54f;font-size:14px;font-weight:bold;text-anchor:middle}
+  </style>
+
+  <rect class="sky" x="0" y="0" width="270" height="255"/>
+  <rect class="sky" x="275" y="0" width="265" height="255"/>
+
+  <!-- ===== Hemisferio norte ===== -->
+  <text class="ttl" x="8" y="18" style="text-anchor:start" data-i18n="north_h">Hemisferio norte</text>
+  <!-- Osa Mayor: figura -->
+  <path class="fig" d="M16 146L38 140L58 150L82 160L78 192L120 185L128 155L82 160"/>
+  <circle class="st" cx="16" cy="146" r="2.5"/>
+  <circle class="st" cx="38" cy="140" r="2.5"/>
+  <circle class="st" cx="58" cy="150" r="2.5"/>
+  <circle class="st" cx="82" cy="160" r="2"/>
+  <circle class="st" cx="78" cy="192" r="2.5"/>
+  <!-- Punteros (Merak y Dubhe) -->
+  <circle class="key" cx="120" cy="185" r="3.5"/>
+  <circle class="key" cx="128" cy="155" r="3.5"/>
+  <!-- Prolongación hacia la Polar -->
+  <path class="guide" d="M120 185L160 35"/>
+  <text class="t" x="116" y="100">×5</text>
+  <!-- Estrella Polar -->
+  <circle class="key" cx="160" cy="35" r="4"/>
+  <text class="t" x="170" y="39" data-i18n="polaris">Estrella Polar</text>
+  <!-- Casiopea -->
+  <path class="fig" d="M205 55L218 78L232 62L246 84L260 66"/>
+  <circle class="st" cx="205" cy="55" r="2.5"/>
+  <circle class="st" cx="218" cy="78" r="2.5"/>
+  <circle class="st" cx="232" cy="62" r="2.5"/>
+  <circle class="st" cx="246" cy="84" r="2.5"/>
+  <circle class="st" cx="260" cy="66" r="2.5"/>
+  <text class="t" x="232" y="105" text-anchor="middle" data-i18n="cassiopeia">Casiopea</text>
+  <text class="t" x="70" y="215" text-anchor="middle" data-i18n="dipper">Osa Mayor (el Carro)</text>
+  <!-- Vertical al horizonte -->
+  <path class="guide" d="M160 44V230"/>
+  <line class="hz" x1="5" y1="232" x2="265" y2="232"/>
+  <text class="dir" x="160" y="250" data-i18n="north">NORTE</text>
+
+  <!-- ===== Hemisferio sur ===== -->
+  <text class="ttl" x="532" y="18" style="text-anchor:end" data-i18n="south_h">Hemisferio sur</text>
+  <!-- Cruz del Sur -->
+  <path class="fig" d="M380 40L384 70M369 58L396 52"/>
+  <circle class="key" cx="380" cy="40" r="3.5"/>
+  <circle class="key" cx="384" cy="70" r="4"/>
+  <circle class="st" cx="369" cy="58" r="3.5"/>
+  <circle class="st" cx="396" cy="52" r="2.5"/>
+  <circle class="st" cx="389" cy="63" r="1.5"/>
+  <text class="t" x="410" y="48" data-i18n="crux">Cruz del Sur</text>
+  <!-- Eje largo prolongado 4,5 veces -->
+  <path class="guide" d="M384 70L402 205"/>
+  <text class="t" x="400" y="140" data-i18n="x45">×4,5</text>
+  <!-- Punteros (Alfa y Beta Centauri) y su mediatriz -->
+  <circle class="st" cx="324" cy="118" r="4"/>
+  <circle class="st" cx="346" cy="102" r="3.5"/>
+  <path class="fig" d="M324 118L346 102"/>
+  <path class="guide" d="M335 110L402 205"/>
+  <text class="t" x="318" y="142" text-anchor="middle" data-i18n="pointers">Punteros</text>
+  <!-- Polo sur celeste -->
+  <path d="M396 205h12M402 199v12" stroke="#ffd54f" stroke-width="2"/>
+  <text class="t" x="412" y="200" data-i18n="pole1">Polo sur</text>
+  <text class="t" x="412" y="214" data-i18n="pole2">celeste</text>
+  <path class="guide" d="M402 211V230"/>
+  <line class="hz" x1="280" y1="232" x2="535" y2="232"/>
+  <text class="dir" x="402" y="250" data-i18n="south">SUR</text>
+</svg>

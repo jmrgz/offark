@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Map M2: my points (and supply sites, F5b) and my routes (GPX, F3). All encrypted on the phone. -->
+<resources>
+    <string name="my_type_home">Home / shelter</string>
+    <string name="my_type_meet">Meeting point</string>
+    <string name="my_type_water">Water</string>
+    <string name="my_type_food">Food</string>
+    <string name="my_type_fuel">Fuel</string>
+    <string name="my_type_meds">Medicine / first aid</string>
+    <string name="my_type_power">Charging</string>
+    <string name="my_type_cache">Cache / supplies</string>
+    <string name="my_type_danger">Danger</string>
+    <string name="my_type_other">Other</string>
+    <string name="my_stock_label">Anything left?</string>
+    <string name="my_stock_line">Supplies: %1$s</string>
+    <string name="my_stock_yes">Yes</string>
+    <string name="my_stock_empty">Run out</string>
+    <string name="my_stock_unknown">Not known</string>
+
+    <string name="my_layers_title">Layers</string>
+    <string name="my_layer_points">My points (%1$d)</string>
+    <string name="my_layer_routes">My routes (%1$d)</string>
+    <string name="my_layer_plan">My plan points (%1$d)</string>
+    <string name="my_list_open">My points and routes</string>
+
+    <string name="my_add_title">Add a point</string>
+    <string name="my_add_here">Where I am</string>
+    <string name="my_add_here_gps">Where I am (with GPS)</string>
+    <string name="my_add_center">At the centre of the map</string>
+    <string name="my_add_typed">Type coordinates</string>
+    <string name="my_add_typed_short">New point</string>
+    <string name="my_add_longpress">You can also press and hold anywhere on the map.</string>
+    <string name="my_save_as_point">Save to my points</string>
+
+    <string name="my_new_point">New point</string>
+    <string name="my_edit_point">Edit point</string>
+    <string name="my_name">Name</string>
+    <string name="my_type">Type</string>
+    <string name="my_place">Where it is</string>
+    <string name="my_coords">Coordinates</string>
+    <string name="my_coords_help">Decimal (40.4168, -3.7038), degrees (40°25'00"N 3°42'13"W) or UTM (30T 440291 4474254) all work.</string>
+    <string name="my_use_position">Use my position</string>
+    <string name="my_gps_nofix">No GPS signal. Try outdoors or type the coordinates.</string>
+    <string name="my_note">Note</string>
+    <string name="my_note_hint">How to get there, what is there, who knows about it…</string>
+    <string name="my_confirmed_on">Checked on %1$s</string>
+    <string name="my_confirmed_never">Not checked</string>
+    <string name="my_confirm_today">Checked now</string>
+    <string name="my_created_on">Created on %1$s</string>
+    <string name="my_save">Save</string>
+    <string name="my_encrypted_note">Saved encrypted on this phone. It never leaves it unless you share or export it. "Delete my data" deletes it.</string>
+
+    <string name="my_from_plan">From My plan</string>
+    <string name="my_from_here">From here: %1$s</string>
+    <string name="my_navigate">Head there</string>
+    <string name="my_edit">Edit</string>
+    <string name="my_move">Move</string>
+    <string name="my_move_hint">Move the map until the cross is on the new spot.</string>
+    <string name="my_move_here">Put it here</string>
+    <string name="my_delete_point_title">Delete this point?</string>
+    <string name="my_delete_point_text">"%1$s" will be deleted from this phone. It cannot be undone.</string>
+
+    <string name="my_nav_need_gps">Waiting for your position…</string>
+    <string name="my_nav_straight">In a straight line: the real way may be longer</string>
+    <string name="my_nav_stop">Stop heading there</string>
+
+    <string name="my_list_title">My points and routes</string>
+    <string name="my_tab_points">Points (%1$d)</string>
+    <string name="my_tab_routes">Routes (%1$d)</string>
+    <string name="my_filter_all">All</string>
+    <string name="my_distances_from">Distances from your last position (%1$s).</string>
+    <string name="my_distances_none">Open the map with "My position" to see distances.</string>
+    <string name="my_points_empty">No points yet. Save your home, your meeting points, where there is water or your supplies: press and hold the map or use "Add a point".</string>
+    <string name="my_routes_empty">No routes yet. Import a GPX (from your packs or another app) or record your route while you walk.</string>
+    <string name="my_go_to">Show on map</string>
+    <string name="my_export_all">Export all (GPX)</string>
+    <string name="my_export_gpx">Export GPX</string>
+    <string name="my_export_done">Saved. Note: the GPX file is not encrypted; keep it somewhere safe.</string>
+    <string name="my_export_failed">The file could not be saved.</string>
+
+    <string name="my_route_points">%1$d pts</string>
+    <string name="my_route_recorded">recorded</string>
+    <string name="my_route_imported">imported</string>
+    <string name="my_route_whole">Show all of it</string>
+    <string name="my_route_edit">Edit route</string>
+    <string name="my_route_plan_check">It is a route of My plan (to the family's home, an alternative route…)</string>
+    <string name="my_route_plan_badge">My plan route</string>
+    <string name="my_delete_route_title">Delete this route?</string>
+    <string name="my_delete_route_text">"%1$s" will be deleted from this phone. It cannot be undone.</string>
+
+    <string name="my_gpx_import_button">Import GPX</string>
+    <string name="my_gpx_title">Import GPX</string>
+    <string name="my_gpx_summary">Routes: %1$d · waypoints: %2$d</string>
+    <string name="my_here_now">You are here</string>
+    <string name="my_gpx_waypoints_as_points">Add the waypoints to my points</string>
+    <string name="my_gpx_import">Import</string>
+    <string name="my_gpx_imported">Imported. Routes: %1$d · points: %2$d</string>
+    <string name="my_gpx_bad">That file does not look like a GPX with routes or points.</string>
+    <string name="my_gpx_unreadable">The file could not be read (or it is too big, over 30 MB).</string>
+
+    <string name="my_rec_start">Record my route</string>
+    <string name="my_rec_ask_text">The path you walk is drawn on the map, even with the screen locked. At the top you will see distance and time, with buttons to pause and finish. When you finish you give it a name and it stays in “My points and routes”.</string>
+    <string name="my_rec_ask_go">Start recording</string>
+    <string name="my_rec_on">Recording your route</string>
+    <string name="my_rec_paused">Recording paused</string>
+    <string name="my_rec_pause">Pause</string>
+    <string name="my_rec_resume">Continue</string>
+    <string name="my_rec_finish">Finish</string>
+    <string name="my_rec_interrupted">The phone closed the app: tap "Continue" to go on.</string>
+    <string name="my_rec_waiting_gps">Waiting for a good GPS signal… Take the phone out of your pocket or move away from buildings.</string>
+    <string name="my_rec_finish_title">Save the route</string>
+    <string name="my_rec_default_name">Route of %1$s</string>
+    <string name="my_rec_too_short">Nothing to save yet. Walk a bit more or discard it.</string>
+    <string name="my_rec_keep">Keep recording</string>
+    <string name="my_rec_discard">Discard the recording</string>
+    <string name="my_rec_discard_title">Discard what was recorded?</string>
+
+    <string name="my_plan_meet_near">Meeting point near home</string>
+    <string name="my_plan_meet_far">Meeting point outside the neighbourhood</string>
+    <string name="my_plan_meet_out">Meeting point outside the town</string>
+    <string name="my_plan_dest">Evacuation destination %1$d</string>
+</resources>

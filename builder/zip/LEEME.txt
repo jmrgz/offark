@@ -1,0 +1,25 @@
+OffArk - Preparar Mi kit (pendrive) desde el PC
+================================================
+
+No hace falta instalar nada: esta carpeta ya trae su propio Java.
+
+1. Conecta el pendrive (mejor formateado en exFAT).
+2. Doble clic en:
+     Windows:  "Preparar kit.cmd"
+     Mac:      "Preparar kit.command"  (la primera vez: clic derecho -> Abrir -> Abrir)
+     Linux:    preparar-kit.sh  (o en una terminal: ./preparar-kit.sh)
+3. Responde a las preguntas (pendrive, qué llevar, idiomas, mapas). Hace falta internet.
+
+Se puede parar en cualquier momento (cerrando la ventana o con Ctrl+C): al volver a abrirlo
+sigue donde iba. Para poner al día un kit ya hecho, ábrelo otra vez y elige "Actualizar".
+
+El kit es el mismo que prepara la app OffArk en el móvil ("Preparar Mi kit"): se puede
+empezar en uno y terminar en el otro.
+
+Desde una consola también acepta opciones (--ayuda para verlas), por ejemplo:
+  "Preparar kit.cmd" E:\ --perfil esencial --zona comunidad-madrid --si
+
+--------------------------------------------------------------------------------
+OffArk - Prepare Mi kit (USB drive) on a computer. Nothing to install: this folder carries its own
+Java. Plug in the drive, double-click the launcher for your system, answer the questions
+(--lang en for English, --help for the options). Stop at any time; run it again to continue.

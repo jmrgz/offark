@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Parchís (games/parchis, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_parchis">Parchís</string>
+    <string name="game_parchis_sub">Cuatro fichas a casa</string>
+    <string name="game_parchis_help">El parchís tradicional, de 2 a 4 jugadores con 4 fichas cada uno. Por turnos se tira un dado. Con un 5 sacas una ficha de casa a tu salida (la casilla de tu color; si puedes, es obligatorio). Las fichas dan la vuelta al tablero en sentido contrario a las agujas del reloj y suben por el pasillo de su color hasta la meta, en el centro, a la que hay que llegar con la cuenta justa. Seguros (casillas marcadas con un círculo y salidas): ahí no se come y caben dos fichas de distinto color. Si caes en una casilla normal donde hay una ficha de otro color, te la comes: vuelve a su casa y tú cuentas 20 con cualquier ficha. La única excepción: si al sacar ficha hay dos fichas en tu salida y alguna es de otro color, te comes una. Meter una ficha en la meta da 10 más. Si no puedes contar un premio con ninguna ficha, se pierde. Dos fichas del mismo color en una casilla forman una barrera: nadie puede pasar, ni tú. Si sacas un 6 y tienes una barrera, tienes que abrirla (mover una de sus fichas) si puedes. Con un 6 vuelves a tirar, y si ya no te queda ninguna ficha en casa el 6 cuenta 7. Tres seises seguidos: la última ficha que moviste vuelve a casa, salvo que ya esté en su pasillo o en la meta, y pasa el turno. Gana quien meta antes sus 4 fichas. Tras tirar, brillan las fichas que puedes mover: tócalas en el tablero o en los botones.</string>
+    <string name="game_parchis_c0">amarillo</string>
+    <string name="game_parchis_c1">azul</string>
+    <string name="game_parchis_c2">rojo</string>
+    <string name="game_parchis_c3">verde</string>
+    <string name="game_parchis_roll">Tirar el dado</string>
+    <string name="game_parchis_rolled">%1$s saca un %2$d</string>
+    <string name="game_parchis_move">Cuentas %1$d: toca una ficha que brille</string>
+    <string name="game_parchis_bonus">Premio: cuentas %1$d con una ficha</string>
+    <string name="game_parchis_piece">Ficha %1$d</string>
+    <string name="game_parchis_no_move">No puede mover</string>
+    <string name="game_parchis_again">Has sacado un 6: vuelve a tirar</string>
+    <string name="game_parchis_capture">%1$s se come una ficha de %2$s: cuenta 20</string>
+    <string name="game_parchis_home">%1$s mete una ficha en la meta: cuenta 10</string>
+    <string name="game_parchis_out">%1$s saca una ficha</string>
+    <string name="game_parchis_three">Tres seises: la última ficha movida vuelve a casa</string>
+    <string name="game_parchis_limit">Se acabaron las jugadas: gana quien va más adelante</string>
+    <string name="game_parchis_rolled_you">Has sacado un %1$d</string>
+    <string name="game_parchis_no_move_you">No puedes mover</string>
+    <string name="game_parchis_capture_you">Te comes una ficha de %1$s: cuentas 20</string>
+    <string name="game_parchis_captured_you">%1$s te come una ficha: cuenta 20</string>
+    <string name="game_parchis_home_you">Metes una ficha en la meta: cuentas 10</string>
+    <string name="game_parchis_out_you">Sacas una ficha</string>
+</resources>

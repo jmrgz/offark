@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paquete de herramientas (F30, F31d, F31e, F31f, F31h, F32, F33, F34). Inglés en values/tools2.xml. -->
+<resources>
+    <!-- Pestaña Herramientas: secciones y fichas -->
+    <string name="tools_group_emergency">Urgence</string>
+    <string name="tools_group_orient">Orientation et météo</string>
+    <string name="tools_group_measure">Mesurer et calculer</string>
+    <string name="tools_group_org">Organisation</string>
+    <string name="tools_group_comm">Communiquer</string>
+    <string name="tool_baro">Baromètre et altimètre</string>
+    <string name="tool_baro_sub">Tendance du temps et altitude</string>
+    <string name="tool_sunmoon">Soleil et lune</string>
+    <string name="tool_sunmoon_sub">Lever, coucher et phase de la lune</string>
+    <string name="tool_level">Niveau et inclinomètre</string>
+    <string name="tool_level_sub">Pente et hauteur d’un arbre</string>
+    <string name="tool_steps">Podomètre</string>
+    <string name="tool_steps_sub">Distance à pied avec votre pas</string>
+    <string name="tool_lightalarm">Lumière et alarme</string>
+    <string name="tool_lightalarm_sub">Luxmètre et alarme à fond</string>
+    <string name="tool_calcs">Calculatrices</string>
+    <string name="tool_calcs_sub">Eau de Javel, rations, batteries et unités</string>
+    <string name="tool_pantry">Garde-manger</string>
+    <string name="tool_pantry_sub">Dates de péremption et quoi renouveler</string>
+    <string name="tool_diary">Journal</string>
+    <string name="tool_diary_sub">Incidents, symptômes et médicaments</string>
+    <string name="pantry_badge">%1$d à renouveler</string>
+
+    <!-- Comunes -->
+    <string name="tp_keep_screen">Garder l’écran allumé</string>
+    <string name="tp_hold">Figer la lecture</string>
+    <string name="tp_release">Relâcher</string>
+    <string name="tp_encrypted">Enregistré chiffré sur ce téléphone et supprimé avec « Effacer mes données ».</string>
+
+    <!-- Barómetro y altímetro (F30) -->
+    <string name="baro_web">Il n’y a pas de baromètre dans le navigateur. L’altitude et la tendance se mesurent sur le téléphone.</string>
+    <string name="baro_no_sensor">Votre téléphone n’a pas de baromètre. L’altitude ne peut se mesurer qu’avec le GPS (ci-dessous).</string>
+    <string name="baro_waiting">Lecture du capteur…</string>
+    <string name="baro_pressure">Pression</string>
+    <string name="baro_altitude">Altitude approximative : %1$s m</string>
+    <string name="baro_qnh">Pression au niveau de la mer (QNH, hPa)</string>
+    <string name="baro_qnh_hint">Le QNH est la pression d’ici ramenée au niveau de la mer : les bulletins météo et les aéroports la donnent. Si vous ne la connaissez pas, laissez 1013,25 ; en calibrant avec une altitude connue, l’altitude est plus exacte.</string>
+    <string name="baro_known_alt">Altitude connue ici (m)</string>
+    <string name="baro_calibrate">Calibrer</string>
+    <string name="baro_qnh_reset">Utiliser 1013,25</string>
+    <string name="baro_trend_title">Tendance sur 3 heures</string>
+    <string name="baro_trend_need">Il faut au moins 1 heure de relevés. Tant que cet écran est ouvert, un relevé est enregistré toutes les 10 minutes (ça ne fonctionne pas en arrière-plan, pour ne pas user la batterie). Laissez-le ouvert avec l’écran allumé ou rouvrez-le de temps en temps.</string>
+    <string name="baro_trend_change">%1$s hPa en 3 h</string>
+    <string name="baro_trend_approx">Estimé avec %1$s de relevés</string>
+    <string name="baro_t_steady">Stable</string>
+    <string name="baro_t_rising_slow">Monte lentement</string>
+    <string name="baro_t_rising">Monte</string>
+    <string name="baro_t_rising_quick">Monte vite</string>
+    <string name="baro_t_rising_vquick">Monte très vite</string>
+    <string name="baro_t_falling_slow">Baisse lentement</string>
+    <string name="baro_t_falling">Baisse</string>
+    <string name="baro_t_falling_quick">Baisse vite</string>
+    <string name="baro_t_falling_vquick">Baisse très vite</string>
+    <string name="baro_hint_storm">Baisse rapide : vent fort ou orage probable dans les prochaines heures. Cherchez un abri et attachez ce qui peut s’envoler.</string>
+    <string name="baro_hint_worse">Baisse modérée : le temps peut se dégrader.</string>
+    <string name="baro_hint_same">Pas de changement net en vue.</string>
+    <string name="baro_hint_better">Hausse : le temps s’améliore ou se stabilise en général.</string>
+    <string name="baro_hint_note">C’est un indice, pas une prévision. Si vous montez ou descendez (montagne, plusieurs étages), la pression change à cause de la hauteur et non du temps : mesurez la tendance sans bouger.</string>
+    <string name="baro_log_count">%1$d relevés enregistrés (dernières 48 h)</string>
+    <string name="baro_log_clear">Effacer les relevés</string>
+    <string name="baro_gps_title">Altitude par GPS</string>
+    <string name="baro_gps_button">Mesurer avec le GPS</string>
+    <string name="baro_gps_searching">Recherche de satellites… en extérieur, cela peut prendre plusieurs minutes.</string>
+    <string name="baro_gps_alt">GPS : %1$s m (±%2$s m)</string>
+    <string name="baro_gps_alt_noacc">GPS : %1$s m</string>
+    <string name="baro_gps_use">Calibrer le baromètre avec cette altitude</string>
+    <string name="baro_gps_note">L’altitude du GPS peut dévier de dizaines de mètres (beaucoup de téléphones la donnent par rapport à l’ellipsoïde : en Espagne, environ 50 m de trop).</string>
+    <string name="baro_gps_denied">Sans autorisation de localisation, le GPS ne peut pas être utilisé.</string>
+
+    <!-- Sol y luna (F31e) -->
+    <string name="sun_no_place">Pas de position. Ouvrez le GPS ou choisissez un lieu dans la Boussole : une position approximative suffit.</string>
+    <string name="sun_open_gps">Ouvrir le GPS</string>
+    <string name="sun_open_compass">Choisir un lieu</string>
+    <string name="sun_place_fix">Position du GPS (%1$s)</string>
+    <string name="sun_place_manual">Lieu : %1$s</string>
+    <string name="sun_today">Aujourd’hui</string>
+    <string name="sun_prev_day">Jour précédent</string>
+    <string name="sun_next_day">Jour suivant</string>
+    <string name="sun_title">Soleil</string>
+    <string name="sun_rise">Lever</string>
+    <string name="sun_set">Coucher</string>
+    <string name="sun_dawn">Première lumière</string>
+    <string name="sun_dusk">Dernière lumière</string>
+    <string name="sun_noon">Midi solaire</string>
+    <string name="sun_length">Heures de jour</string>
+    <string name="sun_left">Il reste %1$s de soleil (coucher à %2$s)</string>
+    <string name="sun_left_civil">Il n’y a plus de soleil, mais il reste un peu de lumière jusqu’à %1$s.</string>
+    <string name="sun_before">Le soleil se lève à %1$s (dans %2$s).</string>
+    <string name="sun_night">Il fait nuit.</string>
+    <string name="sun_always_up">Le soleil ne se couche pas ce jour-là.</string>
+    <string name="sun_always_down">Le soleil ne se lève pas ce jour-là.</string>
+    <string name="moon_title">Lune</string>
+    <string name="moon_illum">Éclairée : %1$s</string>
+    <string name="moon_rise">Se lève</string>
+    <string name="moon_set">Se couche</string>
+    <string name="moon_no_event">pas ce jour-là</string>
+    <string name="moon_next_full">Prochaine pleine lune</string>
+    <string name="moon_next_new">Prochaine nouvelle lune</string>
+    <string name="moon_new">Nouvelle lune</string>
+    <string name="moon_waxing_crescent">Premier croissant</string>
+    <string name="moon_first_quarter">Premier quartier</string>
+    <string name="moon_waxing_gibbous">Gibbeuse croissante</string>
+    <string name="moon_full">Pleine lune</string>
+    <string name="moon_waning_gibbous">Gibbeuse décroissante</string>
+    <string name="moon_last_quarter">Dernier quartier</string>
+    <string name="moon_waning_crescent">Dernier croissant</string>
+    <string name="sun_moon_note">Première et dernière lumière = crépuscule civil : on voit sans lampe torche. Midi solaire = quand le soleil est le plus haut ; dans l’hémisphère nord, il est alors juste au sud. Gibbeuse = plus de la moitié de la lune éclairée. Avec la pleine lune, il y a assez de lumière pour se déplacer la nuit ; avec la nouvelle lune, les nuits sont très sombres.</string>
+    <string name="sun_clock_note">Les heures dépendent de l’horloge du téléphone. S’il est tombé à court de batterie et que l’heure est fausse, corrigez-la (celle du GPS est exacte). Calcul local, erreur de 1 à 2 minutes.</string>
+
+    <!-- Nivel e inclinómetro (F31d) -->
+    <string name="level_tab_level">Niveau</string>
+    <string name="level_tab_slope">Pente</string>
+    <string name="level_tab_height">Hauteur</string>
+    <string name="level_web">Il n’y a pas de capteurs dans le navigateur. La calculatrice de hauteur fonctionne : écrivez la distance et les angles.</string>
+    <string name="level_no_sensor">Votre téléphone n’a pas d’accéléromètre. La calculatrice de hauteur fonctionne en écrivant les angles.</string>
+    <string name="level_flat_hint">Posez le téléphone à plat, écran vers le haut, sur la surface.</string>
+    <string name="level_edge_hint">Téléphone sur la tranche : posez un bord sur la surface.</string>
+    <string name="level_level">De niveau</string>
+    <string name="level_x">Gauche-droite : %1$s°</string>
+    <string name="level_y">Haut-bas : %1$s°</string>
+    <string name="level_edge">Pente : %1$s</string>
+    <string name="slope_hint">Posez le téléphone à plat, écran vers le haut, sur la pente (ou sur une planche posée dessus), dans le sens de la pente.</string>
+    <string name="slope_note">Degrés et % : 100 % correspond à 45° (vous montez de 1 m pour chaque mètre avancé) ; 10 %, c’est monter de 10 m tous les 100 m. Avec de la neige, les pentes de 30 à 45° sont les plus risquées pour les avalanches. Au-delà de 15 %, la pente est dure en portant une charge.</string>
+    <string name="height_how">1. Placez-vous à une distance connue de la base, sur un terrain plat (mesurez-la en pas).\n2. Visez le long du bord supérieur du téléphone vers le sommet et appuyez sur « Figer le sommet ».\n3. Si le sol n’est pas plat, visez aussi la base et appuyez sur « Figer la base ». Sinon, la hauteur de vos yeux est ajoutée.</string>
+    <string name="height_distance">Distance à la base (m)</string>
+    <string name="height_eye">Hauteur de vos yeux (m)</string>
+    <string name="height_angle_now">Angle actuel : %1$s°</string>
+    <string name="height_set_top">Figer le sommet</string>
+    <string name="height_set_base">Figer la base</string>
+    <string name="height_top">Sommet (°)</string>
+    <string name="height_base">Base (°, facultatif)</string>
+    <string name="height_result">≈ %1$s m</string>
+    <string name="height_need">Écrivez la distance et l’angle du sommet.</string>
+    <string name="height_note">C’est plus exact si vous vous éloignez à peu près d’autant que la hauteur (angle d’environ 45°).</string>
+    <string name="height_steps_link">Mesurer la distance en pas</string>
+
+    <!-- Podómetro (F31f) -->
+    <string name="steps_count">pas</string>
+    <string name="steps_distance">≈ %1$s</string>
+    <string name="steps_add10">+10 pas</string>
+    <string name="steps_add1">+1</string>
+    <string name="steps_sub10">−10</string>
+    <string name="steps_reset">Remettre à zéro</string>
+    <string name="steps_reset_q">Remettre les pas à zéro ?</string>
+    <string name="steps_manual_note">Appuyez sur « +10 » tous les 10 pas en marchant. En montée, sur mauvais terrain ou de nuit, le pas raccourcit : comptez 10 à 20 % d’erreur.</string>
+    <string name="steps_length">Longueur de votre pas (m)</string>
+    <string name="steps_length_hint">Si vous ne la connaissez pas : votre taille × 0,415 (1,70 m → 0,71 m).</string>
+    <string name="steps_calibrate_title">Calibrer le pas</string>
+    <string name="steps_calibrate_text">Marchez sur une distance connue (par exemple 100 m sur un chemin ou entre deux points de la carte) en comptant les pas.</string>
+    <string name="steps_cal_distance">Distance (m)</string>
+    <string name="steps_cal_steps">Pas comptés</string>
+    <string name="steps_cal_result">Votre pas : %1$s m</string>
+    <string name="steps_cal_apply">Utiliser ce pas</string>
+    <string name="steps_sensor_title">Capteur de pas du téléphone</string>
+    <string name="steps_sensor_text">Le téléphone peut compter les pas tout seul, sans GPS et presque sans user la batterie. Android demande l’autorisation « Activité physique » pour le lire. Il n’est lu que sur cet écran ; rien ne sort du téléphone.</string>
+    <string name="steps_sensor_on">Utiliser le capteur de pas</string>
+    <string name="steps_sensor_off">Arrêter d’utiliser le capteur</string>
+    <string name="steps_sensor_active">Capteur actif : les pas s’ajoutent tout seuls. Le téléphone les compte même si vous fermez l’appli ; en revenant ici, ils sont ajoutés.</string>
+    <string name="steps_sensor_denied">Sans l’autorisation, utilisez le compteur manuel.</string>
+    <string name="steps_no_sensor">Votre téléphone n’a pas de capteur de pas : utilisez le compteur manuel.</string>
+    <string name="steps_web">Il n’y a pas de capteur de pas dans le navigateur. Le compteur manuel fonctionne.</string>
+
+    <!-- Luz y alarma (F31h) -->
+    <string name="alarm_title">Alarme forte</string>
+    <string name="alarm_start">Alarme à fond</string>
+    <string name="alarm_stop">Arrêter l’alarme</string>
+    <string name="alarm_text">Le volume d’alarme monte au maximum et une sirène retentit. Quand vous l’arrêtez, le volume revient comme avant. Elle sert à appeler à l’aide ou à faire fuir un animal.</string>
+    <string name="alarm_ear">Elle sonne très fort : ne l’approchez pas de l’oreille.</string>
+    <string name="alarm_volume_fail">Impossible d’augmenter le volume (mode Ne pas déranger ?). Montez-le avec les boutons du téléphone.</string>
+    <string name="alarm_no_meter">Il n’y a pas de sonomètre : il demanderait l’autorisation du microphone, et OffArk ne la demande pas.</string>
+    <string name="lux_title">Luxmètre</string>
+    <string name="lux_web">Il n’y a pas de capteur de lumière dans le navigateur.</string>
+    <string name="lux_no_sensor">Votre téléphone n’a pas de capteur de lumière (ou ne permet pas de le lire).</string>
+    <string name="lux_dark">Obscurité</string>
+    <string name="lux_dim">Pénombre</string>
+    <string name="lux_indoor">Intérieur</string>
+    <string name="lux_bright">Intérieur très éclairé</string>
+    <string name="lux_cloudy">Jour nuageux</string>
+    <string name="lux_sun">Plein soleil</string>
+    <string name="lux_hint">Le capteur est en haut de l’écran : dirigez-le vers la lumière.</string>
+    <string name="lux_uses">Il sert à comparer des endroits : où mettre un panneau solaire, où lire, ou si une lumière se voit de l’extérieur.</string>
+
+    <!-- Calculadoras (F32) -->
+    <string name="calc_tab_bleach">Eau de Javel</string>
+    <string name="calc_tab_rations">Rations</string>
+    <string name="calc_tab_battery">Batterie</string>
+    <string name="calc_tab_units">Unités</string>
+    <string name="bleach_liters">Litres d’eau</string>
+    <string name="bleach_conc">Concentration (indiquée sur l’étiquette)</string>
+    <string name="bleach_5">5–6 %</string>
+    <string name="bleach_8">~8 %</string>
+    <string name="bleach_clear">Eau claire</string>
+    <string name="bleach_turbid">Trouble (déjà filtrée)</string>
+    <string name="bleach_result_drops">%1$s gouttes</string>
+    <string name="bleach_result_ml">≈ %1$s ml (1 ml ≈ 20 gouttes)</string>
+    <string name="bleach_wait">Remuez et attendez 30 minutes. Elle doit sentir un peu le chlore ; si elle n’a pas d’odeur, répétez la dose et attendez encore 15 minutes.</string>
+    <string name="bleach_timer">Minuteur de 30 min</string>
+    <string name="bleach_only">Seulement de l’eau de Javel adaptée à l’eau potable, sans parfum ni détergent. Ne convient pas si l’eau peut contenir de l’essence, des produits chimiques ou des métaux.</string>
+    <string name="rations_people">Personnes</string>
+    <string name="rations_days">Jours</string>
+    <string name="rations_water">Eau : %1$s L</string>
+    <string name="rations_kcal">Nourriture : %1$s kcal</string>
+    <string name="rations_dry">≈ %1$s kg de nourriture sèche (riz, pâtes, légumineuses)</string>
+    <string name="rations_basis">Avec 4 L d’eau et 2 100 kcal par personne et par jour, comme dans les guides.</string>
+    <string name="rations_have">Eau que vous avez (L)</string>
+    <string name="rations_lasts">Elle vous dure ≈ %1$s jours</string>
+    <string name="battery_unit_mah">mAh</string>
+    <string name="battery_unit_wh">Wh</string>
+    <string name="battery_capacity">Capacité de la batterie externe (mAh)</string>
+    <string name="battery_capacity_wh">Capacité de la batterie (Wh)</string>
+    <string name="battery_phone">Batterie du téléphone (mAh)</string>
+    <string name="battery_device">Consommation d’un appareil (W)</string>
+    <string name="battery_device_hint">Lampe LED ≈ 1–3 W · radio ≈ 1 W · routeur ≈ 6–10 W</string>
+    <string name="battery_usable">Énergie utile ≈ %1$s Wh</string>
+    <string name="battery_charges">Recharge le téléphone ≈ %1$s fois</string>
+    <string name="battery_hours">Appareil de %1$s W : ≈ %2$s h</string>
+    <string name="battery_note">On compte 65 % de rendement : c’est ce qui arrive réellement à l’appareil, en général. Le froid réduit la capacité.</string>
+    <string name="units_value">Valeur</string>
+    <string name="units_swap">Inverser</string>
+    <string name="units_note">gal = gallon américain (3,785 L). Le gallon britannique fait 4,546 L.</string>
+
+    <!-- Despensa (F33) -->
+    <plurals name="pantry_count">
+        <item quantity="one">%1$d produit</item>
+        <item quantity="many">%1$d produits</item>
+        <item quantity="other">%1$d produits</item>
+    </plurals>
+    <string name="pantry_add">Ajouter un produit</string>
+    <string name="pantry_edit">Modifier le produit</string>
+    <string name="pantry_save">Enregistrer</string>
+    <string name="pantry_name">Produit</string>
+    <string name="pantry_qty">Quantité (ex. 6 boîtes, 2 kg)</string>
+    <string name="pantry_category">Type</string>
+    <string name="pantry_expiry">Périme (jj/mm/aaaa)</string>
+    <string name="pantry_expiry_bad">Date non valide</string>
+    <string name="pantry_m1">+1 mois</string>
+    <string name="pantry_m6">+6 mois</string>
+    <string name="pantry_y1">+1 an</string>
+    <string name="pantry_y2">+2 ans</string>
+    <string name="pantry_nodate">Sans date</string>
+    <string name="pantry_no_date">Sans date de péremption</string>
+    <string name="pantry_today">Périme aujourd’hui</string>
+    <plurals name="pantry_in_days">
+        <item quantity="one">Périme dans %1$d jour</item>
+        <item quantity="many">Périme dans %1$d jours</item>
+        <item quantity="other">Périme dans %1$d jours</item>
+    </plurals>
+    <plurals name="pantry_ago_days">
+        <item quantity="one">Périmé depuis %1$d jour</item>
+        <item quantity="many">Périmé depuis %1$d jours</item>
+        <item quantity="other">Périmé depuis %1$d jours</item>
+    </plurals>
+    <string name="pantry_rotate_title">À renouveler bientôt</string>
+    <string name="pantry_rotate_none">Rien ne périme dans les 30 prochains jours.</string>
+    <string name="pantry_rotate_tip">Consommez-le maintenant et mettez le nouveau derrière : d’abord ce qui périme le plus tôt.</string>
+    <string name="pantry_all">Le reste (%1$d)</string>
+    <string name="pantry_empty">Le garde-manger est vide. Ajoutez ce que vous gardez pour les urgences (eau, conserves, piles, médicaments) avec sa date de péremption.</string>
+    <string name="pantry_delete_q">Supprimer « %1$s » ?</string>
+    <string name="pantry_cat_water">Eau</string>
+    <string name="pantry_cat_canned">Conserves</string>
+    <string name="pantry_cat_dry">Nourriture sèche</string>
+    <string name="pantry_cat_fresh">Produits frais</string>
+    <string name="pantry_cat_medicine">Médicaments</string>
+    <string name="pantry_cat_batteries">Piles et batteries</string>
+    <string name="pantry_cat_hygiene">Hygiène</string>
+    <string name="pantry_cat_other">Autres</string>
+
+    <!-- Diario (F34) -->
+    <string name="diary_cat_incident">Incident</string>
+    <string name="diary_cat_symptom">Symptôme</string>
+    <string name="diary_cat_medication">Médicament</string>
+    <string name="diary_cat_note">Note</string>
+    <string name="diary_text">Ce qui s’est passé</string>
+    <string name="diary_text_hint">Fièvre 38,5 °C · Paracétamol 1 g · Coupure de courant</string>
+    <string name="diary_add">Noter maintenant</string>
+    <string name="diary_search">Chercher</string>
+    <string name="diary_all">Tout</string>
+    <string name="diary_count">%1$d notes</string>
+    <string name="diary_empty">Aucune note. Écrivez ici, avec l’heure, ce qui se passe : symptômes, médicaments donnés, incidents. Cela vous sert à vous et à ceux qui vous soigneront ensuite.</string>
+    <string name="diary_none_found">Rien ne correspond à la recherche.</string>
+    <string name="diary_delete_q">Supprimer cette note ?</string>
+    <string name="diary_link">Noter dans le journal</string>
+</resources>

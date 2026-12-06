@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Herramientas explicadas para quien no sabe (feedback del propietario, 18 nov 2026). Inglés en values/uxtools.xml. -->
+<resources>
+    <!-- RCP: datos copiados de content/es/primeros_auxilios/rcp-adulto.md (ERC 2025 · AHA 2025) -->
+    <string name="ux_cpr_what">Ele marca o ritmo das compressões no peito (massagem cardíaca). Use se alguém não responde e não respira normalmente.</string>
+    <string name="ux_cpr_steps_title">O que fazer, passo a passo</string>
+    <string name="ux_cpr_s1_t">Verifique</string>
+    <string name="ux_cpr_s1">Veja se o local é seguro. Fale alto com a pessoa e sacuda os ombros dela. Veja se ela respira normalmente (no máximo 10 segundos). Respiração ofegante ou roncos = NÃO respira normalmente.</string>
+    <string name="ux_cpr_s2_t">Peça ajuda</string>
+    <string name="ux_cpr_s2">Grite para que alguém venha. Peça que avise os serviços de emergência, se houver, e que traga um DEA (desfibrilador).</string>
+    <string name="ux_cpr_s3_t">Mãos no centro do peito</string>
+    <string name="ux_cpr_s3">De barriga para cima, em chão firme. Base de uma mão no centro do peito e a outra por cima. Braços retos, ombros bem acima das mãos.</string>
+    <string name="ux_cpr_s4_t">Empurre forte</string>
+    <string name="ux_cpr_s4">Afunde o peito 5–6 cm. Deixe subir por completo antes de empurrar de novo.</string>
+    <string name="ux_cpr_s5_t">Siga o ritmo</string>
+    <string name="ux_cpr_s5">Toque em «Começar» e empurre a cada bipe: 110 por minuto (o correto é entre 100 e 120). Não pare.</string>
+    <string name="ux_cpr_s6_t">Ventilações?</string>
+    <string name="ux_cpr_s6">Só se você souber fazer: 30 compressões e 2 ventilações (boca a boca). Se não souber ou não puder: só compressões, sem parar.</string>
+    <string name="ux_cpr_mode_q">Você sabe fazer ventilações (boca a boca)?</string>
+    <string name="ux_cpr_mode_no">Não: só compressões</string>
+    <string name="ux_cpr_mode_yes">Sim: 30 + 2</string>
+    <string name="ux_cpr_cue_note">Ao chegar a 30 toca um «ding-dong» e o celular vibra por mais tempo: faça 2 ventilações (um segundo cada, só o suficiente para o peito subir) e continue no ritmo.</string>
+    <string name="ux_cpr_of_30">de 30</string>
+    <string name="ux_cpr_now_push">Empurre a cada bipe: centro do peito, braços retos, 5–6 cm</string>
+    <string name="ux_cpr_now_breaths">Faça 2 ventilações</string>
+    <string name="ux_cpr_elapsed">Tempo: %1$s</string>
+    <string name="ux_cpr_until_title">Não pare até que</string>
+    <string name="ux_cpr_until">chegue ajuda e assuma o seu lugar, a pessoa acorde ou respire normalmente, ou você não aguente mais. Se forem várias pessoas, revezem a cada 1–2 minutos.</string>
+    <string name="ux_cpr_diagram">Ver o esquema de RCP</string>
+    <string name="ux_cpr_guide">Abrir o guia de RCP e DEA</string>
+
+    <!-- Brújula -->
+    <string name="ux_north_q">Norte magnético ou verdadeiro? Qual usar?</string>
+    <string name="ux_north_mag">Norte magnético: para onde aponta a agulha de uma bússola de verdade.</string>
+    <string name="ux_north_true">Norte verdadeiro (ou geográfico): o Polo Norte. É o que os mapas usam.</string>
+    <string name="ux_north_diff">Aqui os dois nortes se separam %1$s para o %2$s. Essa diferença se chama declinação.</string>
+    <string name="ux_north_diff_unknown">Para saber quanto eles se separam aqui, indique seu local mais abaixo (basta o país).</string>
+    <string name="ux_north_advice">Para usar com mapas, use o norte verdadeiro. Se for comparar com uma bússola de verdade, o magnético.</string>
+    <string name="ux_east">leste</string>
+    <string name="ux_west">oeste</string>
+    <string name="ux_compass_mark_dot">O ponto amarelo na borda indica o seu ponto marcado no GPS («Voltar ao ponto»).</string>
+
+    <!-- GPS -->
+    <string name="ux_gps_what_q">O que são estes números?</string>
+    <string name="ux_gps_what">São a sua posição. Todos dizem a mesma coisa, escrita de formas diferentes:</string>
+    <string name="ux_fmt_decimal">Graus decimais: o dos celulares e dos mapas da internet. O mais fácil de enviar por mensagem.</string>
+    <string name="ux_fmt_dms">Graus, minutos e segundos: o de muitos mapas de papel e livros.</string>
+    <string name="ux_fmt_dm">Graus e minutos: o de muitos GPS de mão, barcos e aviões.</string>
+    <string name="ux_fmt_utm">UTM: uma grade em metros (zona, metros para o leste, metros para o norte). Vem nos mapas topográficos e é muito usado em montanha e em resgate.</string>
+    <string name="ux_gps_which">Se pedirem a sua posição, dê o formato que pedirem. Se não souberem, os graus decimais (ou toque em «Compartilhar»).</string>
+    <string name="ux_arrow_legend">Seta amarela: aponta para o seu ponto marcado, a %1$s. Segure o celular plano, com a parte de cima para a frente, e ande na direção que ela indica.</string>
+    <string name="ux_conv_advanced">Avançado: converter coordenadas</string>
+    <string name="ux_conv_purpose">Serve para passar coordenadas de um formato para outro: as de um mapa de papel, de uma mensagem ou as que um socorrista lhe der. Escreva-as em qualquer formato e você verá os outros.</string>
+
+    <!-- Temporizador -->
+    <string name="ux_timer_seconds">Segundos</string>
+    <string name="ux_timer_seconds_hint">0 a 59</string>
+    <string name="ux_timer_start_for">Iniciar (%1$s)</string>
+
+    <!-- Barómetro -->
+    <string name="ux_baro_units">hPa (hectopascais) é a unidade de pressão do ar das previsões do tempo. Ao nível do mar costuma ficar por volta de 1013.</string>
+</resources>

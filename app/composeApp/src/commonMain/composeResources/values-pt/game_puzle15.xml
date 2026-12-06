@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/puzle15 (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_puzle15">Quebra-cabeça 15</string>
+    <string name="game_puzle15_sub">Deslize as peças até ordená-las</string>
+    <string name="game_puzle15_help">Há 15 peças numeradas e um espaço vazio num tabuleiro de 4×4. Toque numa peça da mesma linha ou coluna do espaço e ela desliza até ele (junto com as que estiverem no meio). Ordene de 1 a 15, da esquerda para a direita e de cima para baixo, com o espaço no final. As peças que já estão no lugar mudam de cor. O contador no alto mostra seus movimentos. Sempre tem solução.</string>
+</resources>

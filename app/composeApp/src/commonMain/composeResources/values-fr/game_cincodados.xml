@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cinco dados (games/cincodados, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_dados">Cinq dés</string>
+    <string name="game_dados_sub">Trois lancers et une case à remplir</string>
+    <string name="game_dados_help">Se joue avec 5 dés et une feuille de 13 cases. À votre tour, lancez jusqu’à 3 fois : après chaque lancer, gardez les dés que vous voulez (touchez-les) et relancez les autres. Puis inscrivez le résultat dans une case libre (0 s’il ne convient pas). Cases : les 1 à les 6 (la somme des dés de ce nombre ; 63 ou plus sur ces six cases donne une prime de 35), brelan (trois pareils : somme de tous les dés), carré (quatre pareils : somme de tous les dés), full (trois et deux : 25), petite suite (quatre qui se suivent : 30), grande suite (cinq qui se suivent : 40), cinq pareils (50) et somme libre (somme de tous les dés). Après 13 tours, le plus haut total gagne. Seul : essayez de battre votre record.</string>
+    <string name="game_dados_round">Tour %1$d sur %2$d</string>
+    <string name="game_dados_solo">Vous jouez seul : battez votre record</string>
+    <string name="game_dados_last">%1$s inscrit %2$s : %3$d points</string>
+    <string name="game_dados_first">Lancez les dés pour commencer votre tour</string>
+    <string name="game_dados_keep_hint">Touchez les dés à garder et relancez, ou inscrivez dans une case de la feuille</string>
+    <string name="game_dados_score_hint">Plus de lancers : touchez une case libre pour inscrire</string>
+    <string name="game_dados_roll">Lancer (reste %1$d)</string>
+    <string name="game_dados_bonus">Prime (%1$d+)</string>
+    <string name="game_dados_total">Total</string>
+    <string name="game_dados_c0">Les 1</string>
+    <string name="game_dados_c1">Les 2</string>
+    <string name="game_dados_c2">Les 3</string>
+    <string name="game_dados_c3">Les 4</string>
+    <string name="game_dados_c4">Les 5</string>
+    <string name="game_dados_c5">Les 6</string>
+    <string name="game_dados_c6">Brelan</string>
+    <string name="game_dados_c7">Carré</string>
+    <string name="game_dados_c8">Full</string>
+    <string name="game_dados_c9">Petite suite</string>
+    <string name="game_dados_c10">Grande suite</string>
+    <string name="game_dados_c11">Cinq pareils</string>
+    <string name="game_dados_c12">Somme libre</string>
+    <string name="game_dados_last_you">Vous inscrivez %1$s : %2$d points</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The phone's AI (F19): "Chat with the AI" and "Ask or summarise with AI" about the open text (30 Nov 2026). -->
+<resources>
+    <string name="llm_writing">Writing… it may take a minute</string>
+    <string name="llm_stop">Stop</string>
+    <string name="llm_stopped">Stopped halfway.</string>
+    <string name="llm_model">Model: %1$s</string>
+    <string name="llm_no_model">To use the AI, download the “Local AI” in Packs. For this phone: %1$s (%2$s).</string>
+    <string name="llm_no_model_any">To use the AI, download the “Local AI” in Packs.</string>
+    <string name="llm_go_kit">Go to Packs</string>
+    <string name="llm_phone_small">This phone has too little memory (RAM) for the AI.</string>
+    <string name="llm_license">Model licence: %1$s</string>
+    <string name="llm_err_unsupported">This phone cannot use OffArk’s AI: it needs Android 9 or later and a 64-bit processor.</string>
+    <string name="llm_err_low_memory">The AI does not fit in the phone’s memory right now. Restart the phone and try again; if it keeps happening, use the Basic AI (Packs).</string>
+    <string name="llm_err_too_hot">The phone is very hot. Let it cool down for a few minutes and try again.</string>
+    <string name="llm_err_too_slow">The AI is too slow on this phone right now and has stopped. Try a shorter text, or later.</string>
+    <string name="llm_err_load">The AI model could not be opened: it may be damaged. Delete it and install it again from Packs.</string>
+    <string name="llm_err_failed">The AI failed. Try again.</string>
+    <string name="llm_packs_unplugged">Your AI is in your packs, which are not connected now. Plug in the USB drive or the card.</string>
+    <string name="llm_preparing">Getting the AI ready on your phone (only the first time)… %1$s</string>
+    <string name="llm_err_too_long">The text is too long for the AI that fits in memory right now. Pick a shorter section or close other apps.</string>
+    <string name="llm_chat_title">Chat with the AI</string>
+    <string name="llm_chat_open">Chat with the AI (without the guides)</string>
+    <string name="llm_chat_warning_title">The phone’s AI is very limited</string>
+    <string name="llm_chat_warning">It answers from memory, offline and without looking at your guides, and it is often wrong. Do not use it for doses, medicines, first aid or emergencies: that is what the guides are for.</string>
+    <string name="llm_chat_intro">Write anything: ideas, questions, ask it to explain something… Each answer takes a few seconds and uses battery.</string>
+    <string name="llm_chat_hint">Write a message</string>
+    <string name="llm_chat_send">Send</string>
+    <string name="llm_chat_new">New conversation</string>
+    <string name="llm_chat_medical">The AI does not answer about health or first aid: a mistake there can be serious. Look it up in the guides.</string>
+    <string name="llm_chat_go_guides">Search the guides</string>
+    <string name="llm_text_button">Ask or summarise with AI</string>
+    <string name="llm_text_fab">Ask the AI</string>
+    <string name="llm_text_title">Ask or summarise with AI</string>
+    <string name="llm_text_empty">This page has no text the AI can read.</string>
+    <string name="llm_text_pick_section">The text is long for this phone’s AI: pick a section.</string>
+    <string name="llm_text_whole">The AI will read this whole page.</string>
+    <string name="llm_text_cut">This section is long: the AI will only read its beginning.</string>
+    <string name="llm_text_summary">Summarise</string>
+    <string name="llm_text_hint">Ask something about this text</string>
+    <string name="llm_text_ask">Ask</string>
+    <string name="llm_text_medical">The AI does not answer health questions: read the text itself, a mistake there can be serious.</string>
+    <string name="llm_text_slow">The longer the text, the longer it takes: from a few seconds to a couple of minutes.</string>
+    <string name="llm_text_reading">Reading the text… it may take a couple of minutes</string>
+    <string name="llm_text_dont_know">The answer is not in this text.</string>
+    <string name="llm_text_hidden_numbers">The AI gave numbers that are not in the text, so its answer has been hidden. Read the text itself.</string>
+    <string name="llm_text_note">Written by AI from this text. It can be wrong: check any number or important fact in the text.</string>
+    <string name="llm_text_again">Another question</string>
+</resources>

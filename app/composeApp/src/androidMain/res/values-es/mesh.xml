@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mesh_channel_status">Red entre móviles en marcha</string>
+    <string name="mesh_channel_news">Mensajes de la red entre móviles</string>
+    <string name="mesh_notif_title">OffArk: red entre móviles activa</string>
+    <plurals name="mesh_notif_nearby">
+        <item quantity="one">%1$d móvil cerca · %2$s</item>
+        <item quantity="other">%1$d móviles cerca · %2$s</item>
+    </plurals>
+    <string name="mesh_notif_searching">Buscando móviles cerca · %1$s</string>
+    <string name="mesh_notif_bt_off">El Bluetooth está apagado: actívalo para que la red entre móviles siga</string>
+    <string name="mesh_notif_no_permission">Falta el permiso “Dispositivos cercanos”: abre OffArk para darlo</string>
+    <string name="mesh_notif_unsupported">Este móvil no tiene Bluetooth LE: aquí la red entre móviles no puede funcionar</string>
+    <string name="mesh_notif_error">El Bluetooth no responde. Lo volverá a intentar solo</string>
+    <string name="mesh_notif_starting">Arrancando…</string>
+    <string name="mesh_notif_turn_off">Apagar</string>
+    <string name="mesh_mode_normal">Normal</string>
+    <string name="mesh_mode_saver">Ahorro</string>
+    <string name="mesh_mode_test">Prueba</string>
+    <string name="mesh_notif_msg_from">Nuevo mensaje de %1$s</string>
+    <string name="mesh_notif_sos_from">SOS de %1$s</string>
+    <string name="mesh_notif_msg_text">Ha llegado por la red entre móviles. Toca para leerlo.</string>
+    <string name="mesh_notif_handed_title">🤝 Tu mensaje ya va de camino</string>
+    <string name="mesh_notif_handed">Otro móvil ya lleva tu mensaje para %1$s.</string>
+    <string name="mesh_notif_delivered_title">✅ Mensaje entregado</string>
+    <string name="mesh_notif_delivered">Tu mensaje ha llegado a %1$s.</string>
+    <string name="mesh_notif_board_urgent">Aviso urgente en el tablón</string>
+    <string name="mesh_notif_board_watched">Alguien que buscas, en el tablón</string>
+    <plurals name="mesh_notif_board_quiet">
+        <item quantity="one">%d aviso nuevo en el tablón</item>
+        <item quantity="other">%d avisos nuevos en el tablón</item>
+    </plurals>
+    <string name="mesh_channel_board_quiet">Tablón (avisos sin sonido)</string>
+</resources>

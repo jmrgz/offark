@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zim_notif_channel">Preparar búsqueda en bibliotecas</string>
+    <string name="zim_notif_title">Preparando la búsqueda en «%1$s»</string>
+    <string name="zim_notif_text">%1$d %% hecho. Puedes seguir usando el móvil.</string>
+    <string name="zim_notif_pause">Pausar</string>
+</resources>

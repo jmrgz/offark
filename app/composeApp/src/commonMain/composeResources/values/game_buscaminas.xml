@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/buscaminas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_buscaminas">Minesweeper</string>
+    <string name="game_buscaminas_sub">Clear the field without hitting a mine</string>
+    <string name="game_buscaminas_help">Uncover every square that has no mine. Each number tells how many mines are in the 8 squares around it. The first square you tap never has a mine, and where there are no mines around, a whole area opens by itself. In 🚩 Flag mode (or by holding a square) you mark where you think a mine is; tap again to remove it. When all the mines around a number are flagged, tap it to open the other squares around it at once. Uncover a mine and the game is over.</string>
+    <string name="game_buscaminas_pick">Pick the size</string>
+    <string name="game_buscaminas_size">%1$d×%2$d · %3$d mines</string>
+    <string name="game_buscaminas_dig">Uncover</string>
+    <string name="game_buscaminas_flag">Flag</string>
+    <string name="game_buscaminas_tip">Hold a square to put or remove a flag. Tap a number whose flags are all placed to open around it.</string>
+</resources>

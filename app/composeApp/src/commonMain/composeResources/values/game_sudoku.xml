@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/sudoku (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_sudoku">Sudoku</string>
+    <string name="game_sudoku_sub">1 to 9 with no repeats</string>
+    <string name="game_sudoku_help">Fill the 9×9 grid so every row, every column and every 3×3 box has the numbers 1 to 9 with no repeats. First pick the difficulty. Tap an empty square, then a number on the keypad; ⌫ clears it (or tap the same number again). The starting numbers are in bold and can’t be changed. A number that clashes with another in its row, column or box turns red. Every sudoku has exactly one solution.</string>
+    <string name="game_sudoku_pick">Pick the difficulty</string>
+    <string name="game_sudoku_easy">Easy</string>
+    <string name="game_sudoku_medium">Medium</string>
+    <string name="game_sudoku_hard">Hard</string>
+    <string name="game_sudoku_conflict">Some numbers repeat (in red).</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/cartablanca (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cartablanca">Células livres</string>
+    <string name="game_cartablanca_sub">Paciência com todas as cartas à vista</string>
+    <string name="game_cartablanca_help">Paciência para um, baralho francês. As 52 cartas são dadas viradas para cima em 8 colunas. Suba-as todas às quatro bases em cima à direita, uma por naipe, do ás ao rei. Nas colunas, uma carta vai sobre outra de um número acima e de cor contrária (um 6 vermelho sobre um 7 preto); numa coluna vazia pode ir qualquer carta. As quatro células livres em cima à esquerda guardam uma carta cada. Pode mover várias cartas em ordem de uma vez se houver espaço para o fazer uma a uma: (células livres + 1), a dobrar por cada coluna vazia. Para mover: toque numa carta (leva as que estão por baixo em ordem) e depois no destino. Toque duas vezes numa carta, ou em «Para a base», para a subir. Perde quando não há mais jogadas ou se desistir (dois toques).</string>
+    <string name="game_cartablanca_to_found">Para a base</string>
+    <string name="game_cartablanca_to_cell">Para uma célula</string>
+    <string name="game_cartablanca_give_up">Desistir</string>
+    <string name="game_cartablanca_give_up_sure">Toque outra vez para desistir</string>
+    <string name="game_cartablanca_can_move">Cartas que pode mover de uma vez: %1$d</string>
+</resources>

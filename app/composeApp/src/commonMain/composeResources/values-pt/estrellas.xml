@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mapa de estrellas (F31). Inglés en values/estrellas.xml. -->
+<resources>
+    <string name="tool_stars">Estrelas</string>
+    <string name="tool_stars_sub">Encontrar o norte ou o sul à noite</string>
+
+    <string name="stars_no_place">Para desenhar o céu, é preciso saber mais ou menos onde você está. Escolha um lugar (basta o país) ou obtenha uma posição com o GPS.</string>
+    <string name="stars_choose_place">Escolher lugar</string>
+    <string name="stars_change_place">Mudar lugar</string>
+    <string name="stars_open_gps">Abrir o GPS</string>
+    <string name="stars_place_gps">Última posição do GPS (%1$s)</string>
+    <string name="stars_place_manual">Lugar: %1$s</string>
+
+    <string name="stars_view_front">À sua frente</string>
+    <string name="stars_view_dome">Todo o céu</string>
+    <string name="stars_follow">Seguir o celular</string>
+    <string name="stars_manual">Mover com o dedo</string>
+    <string name="stars_hold_flat">Segure o celular na horizontal, com a tela para cima e a parte de cima voltada para onde você olha. Afaste-se de carros e metais.</string>
+    <string name="stars_drag_hint">Arraste o céu para o lado para girá-lo.</string>
+    <string name="stars_no_compass">Este celular não tem bússola: gire o céu com o dedo até coincidir com o que você vê.</string>
+    <string name="stars_web">No navegador não há sensores: gire o céu com o dedo.</string>
+    <string name="stars_facing">Você olha para %1$s</string>
+    <string name="stars_now">Agora</string>
+    <string name="stars_minus_hour">−1 h</string>
+    <string name="stars_plus_hour">+1 h</string>
+    <string name="stars_time_shift">Céu às %1$s (%2$s)</string>
+    <string name="stars_time_now">Céu agora, %1$s</string>
+    <string name="stars_day">É de dia: as estrelas não aparecem. O mapa mostra onde elas estão. Oriente-se pelo Sol (ferramenta Sol e lua).</string>
+    <string name="stars_twilight">Crepúsculo: ainda só se veem as estrelas mais brilhantes.</string>
+    <string name="stars_moon_up">Lua: %1$s, %2$s iluminada, a %3$s° de altura rumo ao %4$s.</string>
+    <string name="stars_moon_down">Lua: %1$s, abaixo do horizonte.</string>
+    <string name="stars_moon">Lua</string>
+    <string name="stars_sun">Sol</string>
+    <string name="stars_north_here">Norte</string>
+    <string name="stars_south_here">Sul</string>
+    <string name="stars_pole_south">Polo sul celeste</string>
+    <string name="stars_horizon">horizonte</string>
+    <string name="stars_below">Agora abaixo do horizonte</string>
+    <string name="stars_polaris_low">Daqui a Estrela Polar está muito baixa ou não aparece: use o Cruzeiro do Sul ou o Sol.</string>
+    <string name="stars_cross_low">Daqui o Cruzeiro do Sul está muito baixo ou nunca nasce: use a Estrela Polar.</string>
+    <string name="stars_night_mode">Usar o modo noite (vermelho)</string>
+    <string name="stars_night_mode_why">A luz vermelha não atrapalha a visão já acostumada ao escuro. Reduza também o brilho da tela.</string>
+    <string name="stars_clock_note">O céu é desenhado com a hora do celular. Se a hora estiver errada em uma hora, o céu aparece girado em 15°.</string>
+    <string name="stars_data_note">Estrelas: catálogo Yale Bright Star (domínio público), %1$d estrelas até a magnitude 4,5. Calculado no celular, sem internet.</string>
+
+    <string name="stars_north_title">Como encontrar o norte com a Estrela Polar</string>
+    <string name="stars_north_1">1. Procure o Carro (Ursa Maior): sete estrelas brilhantes em forma de concha com cabo.</string>
+    <string name="stars_north_2">2. Pegue as duas estrelas da borda da concha, o lado oposto ao cabo.</string>
+    <string name="stars_north_3">3. Siga a linha da estrela de baixo para a de cima por cerca de cinco vezes a distância entre elas. Você chega à Estrela Polar: uma estrela isolada e não muito brilhante.</string>
+    <string name="stars_north_4">4. Se o Carro estiver encoberto ou muito baixo, procure o W de Cassiopeia do outro lado: a Estrela Polar fica mais ou menos à mesma distância, em frente ao centro do W.</string>
+    <string name="stars_north_5">5. Olhe para a Estrela Polar e desça o olhar em linha reta até o horizonte: ali está o norte. Marque no chão com um graveto ou pedras.</string>
+    <string name="stars_north_6">A altura da Estrela Polar sobre o horizonte é mais ou menos a sua latitude. Ela não se move durante toda a noite; as outras estrelas giram ao redor dela.</string>
+
+    <string name="stars_south_title">Como encontrar o sul com o Cruzeiro do Sul</string>
+    <string name="stars_south_1">1. Procure o Cruzeiro do Sul: quatro estrelas brilhantes como uma pequena pipa. Perto há uma Falsa Cruz maior e menos brilhante: não as confunda.</string>
+    <string name="stars_south_2">2. Ao lado do Cruzeiro verdadeiro há duas estrelas muito brilhantes, as indicadoras (Alfa e Beta do Centauro). Elas mostram qual é a certa.</string>
+    <string name="stars_south_3">3. Prolongue o braço longo da Cruz, da estrela de cima até a do pé, por cerca de quatro vezes e meia o seu comprimento.</string>
+    <string name="stars_south_4">4. Esse ponto é o polo sul celeste. Ali não há nenhuma estrela brilhante.</string>
+    <string name="stars_south_5">5. Desça o olhar em linha reta até o horizonte: ali está o sul. Marque no chão.</string>
+    <string name="stars_south_6">Para conferir: trace uma linha no meio do caminho entre as duas indicadoras, em ângulo reto com elas. Onde ela cruza a linha da Cruz está o polo.</string>
+
+    <string name="stars_more_title">Outros truques</string>
+    <string name="stars_more_1">Órion (as três estrelas do cinturão em fila) nasce quase exatamente no leste e se põe no oeste, de qualquer lugar do mundo.</string>
+    <string name="stars_more_2">Toda estrela nasce no leste e se põe no oeste. Observe uma estrela por 15 minutos ao lado de um graveto fixo: se ela sobe, você olha para o leste; se desce, para o oeste.</string>
+    <string name="stars_more_3">Os pontos brilhantes que não cintilam e não estão no mapa costumam ser planetas (Vênus, Júpiter). Não os use para procurar o norte.</string>
+</resources>

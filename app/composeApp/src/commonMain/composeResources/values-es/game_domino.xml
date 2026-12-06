@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dominó (games/domino, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_domino">Dominó</string>
+    <string name="game_domino_sub">Casa los números y quédate sin fichas</string>
+    <string name="game_domino_help">Dominó de doble seis: 28 fichas. Cada jugador coge 7. Con 2 o 3 jugadores, las que sobran quedan boca abajo para robar; con 4 se juega por parejas (el compañero enfrente) y no se roba. En la primera mano sale quien tiene el seis doble (o el doble más alto) y lo pone en la mesa; en las siguientes sale quien ganó la mano anterior, con la ficha que quiera. Por turnos, cada uno pone una ficha que case con uno de los dos extremos de la fila. Si no puedes, robas hasta poder (con 2 o 3 jugadores) o pasas. La mano acaba cuando alguien se queda sin fichas (dominó) o cuando nadie puede jugar (cierre): en el cierre gana quien tiene menos puntos en la mano (con parejas, la pareja que sume menos). El ganador se apunta los puntos de las fichas que les quedan a los demás. Gana la partida quien llegue antes a 100. Toca una ficha que brille para jugarla; si cabe por los dos lados, elige el extremo.</string>
+    <string name="game_domino_round">Mano %1$d · a %2$d puntos</string>
+    <string name="game_domino_partner">Tu pareja: %1$s</string>
+    <string name="game_domino_last_win">Mano anterior: %1$s hace dominó y gana %2$d puntos</string>
+    <string name="game_domino_last_blocked">Mano anterior cerrada: gana %1$s, con menos puntos, y se apunta %2$d</string>
+    <string name="game_domino_last_tie">Mano anterior cerrada con empate: nadie puntúa</string>
+    <string name="game_domino_count">%1$s: %2$d fichas</string>
+    <string name="game_domino_boneyard">Para robar: %1$d</string>
+    <string name="game_domino_ends">Extremos: %1$d y %2$d</string>
+    <string name="game_domino_empty">La mesa está vacía</string>
+    <string name="game_domino_opening">Sales tú: pon el %1$d-%2$d</string>
+    <string name="game_domino_tap">Toca una ficha que brille para jugarla</string>
+    <string name="game_domino_must_draw">No tienes ficha que case: roba</string>
+    <string name="game_domino_must_pass">No tienes ficha que case: pasa</string>
+    <string name="game_domino_which">¿Por qué extremo?</string>
+    <string name="game_domino_end">Por el %1$d</string>
+    <string name="game_domino_draw">Robar</string>
+    <string name="game_domino_pass">Pasar</string>
+    <string name="game_domino_did_play">%1$s: %2$d|%3$d</string>
+    <string name="game_domino_did_draw_play">%1$s: %2$d del montón · %3$d|%4$d</string>
+    <string name="game_domino_did_draw">%1$s: %2$d del montón</string>
+    <string name="game_domino_did_draw_pass">%1$s: %2$d del montón · paso</string>
+    <string name="game_domino_did_pass">%1$s: paso</string>
+    <string name="game_domino_last_win_you">Mano anterior: haces dominó y ganas %1$d puntos</string>
+    <string name="game_domino_last_blocked_you">Mano anterior cerrada: ganas tú, con menos puntos, y te apuntas %1$d</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dominó (games/domino, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_domino">Dominó</string>
+    <string name="game_domino_sub">Encaixe as pontas e fique sem pedras</string>
+    <string name="game_domino_help">Dominó de duplo seis: 28 pedras. Cada jogador pega 7. Com 2 ou 3 jogadores, as que sobram ficam viradas para baixo para comprar; com 4 joga-se em duplas (o parceiro em frente) e não se compra. Na primeira mão sai quem tem a carroça de seis (ou a carroça mais alta); nas seguintes sai quem ganhou a mão anterior, com a pedra que quiser. Na sua vez, coloque uma pedra que combine com uma das duas pontas da fila. Se não puder, compre até poder (2 ou 3 jogadores) ou passe. A mão acaba quando alguém fica sem pedras (batida) ou quando ninguém pode jogar (fechada): aí ganha quem tem menos pontos na mão (em duplas, a dupla que somar menos). O vencedor marca os pontos das pedras que sobraram aos outros. Vence a partida quem chegar primeiro a 100. Toque numa pedra destacada para jogá-la; se encaixar nas duas pontas, escolha uma.</string>
+    <string name="game_domino_round">Mão %1$d · até %2$d pontos</string>
+    <string name="game_domino_partner">Seu parceiro: %1$s</string>
+    <string name="game_domino_last_win">Mão anterior: %1$s bateu e marcou %2$d pontos</string>
+    <string name="game_domino_last_blocked">Mão anterior fechada: %1$s tinha menos pontos e marcou %2$d</string>
+    <string name="game_domino_last_tie">Mão anterior fechada empatada: ninguém marca</string>
+    <string name="game_domino_count">%1$s: %2$d pedras</string>
+    <string name="game_domino_boneyard">Para comprar: %1$d</string>
+    <string name="game_domino_ends">Pontas: %1$d e %2$d</string>
+    <string name="game_domino_empty">A mesa está vazia</string>
+    <string name="game_domino_opening">Você sai: jogue a %1$d-%2$d</string>
+    <string name="game_domino_tap">Toque numa pedra destacada para jogá-la</string>
+    <string name="game_domino_must_draw">Nenhuma pedra encaixa: compre</string>
+    <string name="game_domino_must_pass">Nenhuma pedra encaixa: passe</string>
+    <string name="game_domino_which">Em qual ponta?</string>
+    <string name="game_domino_end">No %1$d</string>
+    <string name="game_domino_draw">Comprar</string>
+    <string name="game_domino_pass">Passar</string>
+    <string name="game_domino_did_play">%1$s: %2$d|%3$d</string>
+    <string name="game_domino_did_draw_play">%1$s: %2$d do monte · %3$d|%4$d</string>
+    <string name="game_domino_did_draw">%1$s: %2$d do monte</string>
+    <string name="game_domino_did_draw_pass">%1$s: %2$d do monte · passo</string>
+    <string name="game_domino_did_pass">%1$s: passo</string>
+    <string name="game_domino_last_win_you">Mão anterior: você bateu e marcou %1$d pontos</string>
+    <string name="game_domino_last_blocked_you">Mão anterior fechada: você tinha menos pontos e marcou %1$d</string>
+</resources>

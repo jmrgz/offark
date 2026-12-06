@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/veintiuno (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_veintiuno">Vingt-et-un</string>
+    <string name="game_veintiuno_sub">Approchez 21 contre la banque, jetons seulement</string>
+    <string name="game_veintiuno_help">De 1 à 5 joueurs contre la banque, tenue par le téléphone. Pas d’argent : seulement des jetons. Chacun commence avec 100 jetons et la partie dure 8 manches. À chaque manche, misez 10, 20 ou 30, puis vous recevez deux cartes face visible et la banque une face visible et une face cachée. Les cartes valent leur nombre, valet, dame et roi 10, et l’as 1 ou 11. À votre tour, demandez des cartes pour approcher 21 au plus près sans le dépasser (au-delà de 21 vous perdez aussitôt), et restez quand vous voulez. Avec vos deux premières cartes vous pouvez doubler : mise doublée et une seule carte de plus. Puis la banque retourne sa carte et doit tirer jusqu’à 17 ou plus. Battez la banque (ou qu’elle dépasse 21) pour gagner votre mise ; à égalité, vous la récupérez. 21 avec les deux premières cartes est un « vingt-et-un » et paie 3 pour 2. On ne sépare pas les paires. Un joueur avec moins de 10 jetons ne joue plus. Le plus de jetons à la fin gagne ; seul, vous gagnez si vous finissez avec plus de 100.</string>
+    <string name="game_veintiuno_dealer">Banque</string>
+    <string name="game_veintiuno_round">Manche %1$d sur %2$d</string>
+    <string name="game_veintiuno_out">%1$s : plus de jetons</string>
+    <string name="game_veintiuno_bet_n">Mise %1$d</string>
+    <string name="game_veintiuno_bust">dépassé</string>
+    <string name="game_veintiuno_natural">vingt-et-un !</string>
+    <string name="game_veintiuno_bet_q">Combien misez-vous ?</string>
+    <string name="game_veintiuno_you_have">Vous avez %1$d</string>
+    <string name="game_veintiuno_hit">Carte</string>
+    <string name="game_veintiuno_stand">Je reste</string>
+    <string name="game_veintiuno_double">Doubler</string>
+    <string name="game_veintiuno_last">Dernière manche</string>
+    <string name="game_veintiuno_bust_you">vous avez dépassé</string>
+    <string name="game_veintiuno_points">%1$d points</string>
+    <string name="game_veintiuno_dealer_hidden">%1$d visible + 1 face cachée</string>
+    <string name="game_veintiuno_bet_is">Mise : %1$d</string>
+    <string name="game_veintiuno_delta">Jetons : %1$s</string>
+</resources>

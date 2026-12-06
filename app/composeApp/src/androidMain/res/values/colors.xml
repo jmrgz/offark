@@ -1,0 +1,5 @@
+<resources>
+    <!-- brand/tokens.json -->
+    <color name="ic_launcher_background">#F7F5F0</color>
+    <color name="brand_bg">#F7F5F0</color>
+</resources>

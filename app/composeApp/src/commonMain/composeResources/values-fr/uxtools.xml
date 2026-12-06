@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Herramientas explicadas para quien no sabe (feedback del propietario, 18 nov 2026). Inglés en values/uxtools.xml. -->
+<resources>
+    <!-- RCP: datos copiados de content/es/primeros_auxilios/rcp-adulto.md (ERC 2025 · AHA 2025) -->
+    <string name="ux_cpr_what">Il vous donne le rythme des compressions thoraciques (massage cardiaque). Utilisez-le si quelqu’un ne répond pas et ne respire pas normalement.</string>
+    <string name="ux_cpr_steps_title">Que faire, étape par étape</string>
+    <string name="ux_cpr_s1_t">Vérifiez</string>
+    <string name="ux_cpr_s1">Vérifiez que la zone est sûre. Parlez-lui fort et secouez-lui les épaules. Regardez s’il respire normalement (10 secondes maximum). Halètements ou ronflements = il NE respire PAS normalement.</string>
+    <string name="ux_cpr_s2_t">Appelez à l’aide</string>
+    <string name="ux_cpr_s2">Criez pour que quelqu’un vienne. Demandez qu’on prévienne les services d’urgence, s’il y en a, et qu’on apporte un DAE (défibrillateur).</string>
+    <string name="ux_cpr_s3_t">Mains au centre de la poitrine</string>
+    <string name="ux_cpr_s3">Sur le dos, sur un sol ferme. Talon d’une main au centre de la poitrine, l’autre main par-dessus. Bras tendus, épaules juste au-dessus des mains.</string>
+    <string name="ux_cpr_s4_t">Appuyez fort</string>
+    <string name="ux_cpr_s4">Enfoncez la poitrine de 5 à 6 cm. Laissez-la remonter complètement avant de rappuyer.</string>
+    <string name="ux_cpr_s5_t">Suivez le rythme</string>
+    <string name="ux_cpr_s5">Appuyez sur « Démarrer » et poussez à chaque bip : 110 par minute (le bon rythme est entre 100 et 120). Ne vous arrêtez pas.</string>
+    <string name="ux_cpr_s6_t">Insufflations ?</string>
+    <string name="ux_cpr_s6">Seulement si vous savez les faire : 30 compressions et 2 insufflations (bouche-à-bouche). Si vous ne savez pas ou ne pouvez pas : seulement des compressions, sans arrêt.</string>
+    <string name="ux_cpr_mode_q">Savez-vous faire des insufflations (bouche-à-bouche) ?</string>
+    <string name="ux_cpr_mode_no">Non : compressions seules</string>
+    <string name="ux_cpr_mode_yes">Oui : 30 + 2</string>
+    <string name="ux_cpr_cue_note">À 30, un « ding-dong » retentit et le téléphone vibre longuement : faites 2 insufflations (une seconde chacune, juste assez pour que la poitrine se soulève) et reprenez le rythme.</string>
+    <string name="ux_cpr_of_30">sur 30</string>
+    <string name="ux_cpr_now_push">Appuyez à chaque bip : centre de la poitrine, bras tendus, 5 à 6 cm</string>
+    <string name="ux_cpr_now_breaths">Faites 2 insufflations</string>
+    <string name="ux_cpr_elapsed">Temps : %1$s</string>
+    <string name="ux_cpr_until_title">Ne vous arrêtez pas avant que</string>
+    <string name="ux_cpr_until">les secours arrivent et vous relaient, que la personne se réveille ou respire normalement, ou que vous n’en puissiez plus. Si vous êtes plusieurs, relayez-vous toutes les 1 à 2 minutes.</string>
+    <string name="ux_cpr_diagram">Voir le schéma de RCP</string>
+    <string name="ux_cpr_guide">Ouvrir le guide RCP et DAE</string>
+
+    <!-- Brújula -->
+    <string name="ux_north_q">Nord magnétique ou vrai ? Lequel utiliser ?</string>
+    <string name="ux_north_mag">Nord magnétique : là où pointe l’aiguille d’une vraie boussole.</string>
+    <string name="ux_north_true">Nord vrai (ou géographique) : le pôle Nord. C’est celui qu’utilisent les cartes.</string>
+    <string name="ux_north_diff">Ici, les deux nords sont écartés de %1$s vers l’%2$s. Cet écart s’appelle la déclinaison.</string>
+    <string name="ux_north_diff_unknown">Pour savoir de combien ils sont écartés ici, indiquez votre lieu plus bas (le pays suffit).</string>
+    <string name="ux_north_advice">Avec une carte, utilisez le nord vrai. Si vous comparez avec une vraie boussole, le nord magnétique.</string>
+    <string name="ux_east">est</string>
+    <string name="ux_west">ouest</string>
+    <string name="ux_compass_mark_dot">Le point jaune sur le bord indique votre point marqué au GPS (« Retourner au point »).</string>
+
+    <!-- GPS -->
+    <string name="ux_gps_what_q">Que sont ces chiffres ?</string>
+    <string name="ux_gps_what">C’est votre position. Tous disent la même chose, écrite de façons différentes :</string>
+    <string name="ux_fmt_decimal">Degrés décimaux : celui des téléphones et des cartes sur internet. Le plus simple à envoyer par message.</string>
+    <string name="ux_fmt_dms">Degrés, minutes et secondes : celui de beaucoup de cartes papier et de livres.</string>
+    <string name="ux_fmt_dm">Degrés et minutes : celui de beaucoup de GPS portables, de bateaux et d’avions.</string>
+    <string name="ux_fmt_utm">UTM : un quadrillage en mètres (zone, mètres vers l’est, mètres vers le nord). On le trouve sur les cartes topographiques et il est très utilisé en montagne et en secours.</string>
+    <string name="ux_gps_which">Si on vous demande votre position, donnez le format demandé. S’ils ne savent pas, les degrés décimaux (ou appuyez sur « Partager »).</string>
+    <string name="ux_arrow_legend">Flèche jaune : elle pointe vers votre point marqué, à %1$s. Tenez le téléphone à plat, le haut vers l’avant, et marchez dans la direction indiquée.</string>
+    <string name="ux_conv_advanced">Avancé : convertir des coordonnées</string>
+    <string name="ux_conv_purpose">Sert à passer des coordonnées d’un format à un autre : celles d’une carte papier, d’un message ou données par un secouriste. Écrivez-les dans n’importe quel format et vous verrez les autres.</string>
+
+    <!-- Temporizador -->
+    <string name="ux_timer_seconds">Secondes</string>
+    <string name="ux_timer_seconds_hint">0 à 59</string>
+    <string name="ux_timer_start_for">Démarrer (%1$s)</string>
+
+    <!-- Barómetro -->
+    <string name="ux_baro_units">hPa (hectopascals) est l’unité de pression de l’air des bulletins météo. Au niveau de la mer, elle est généralement autour de 1013.</string>
+</resources>

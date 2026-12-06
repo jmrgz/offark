@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 130" font-family="sans-serif" font-size="12">
+  <!-- Textos traducibles: data-i18n apunta a la clave del idioma -->
+  <style>
+    .box{fill:#fdecea;stroke:#c62828;stroke-width:2}
+    .l{font-size:34px;font-weight:bold;fill:#c62828;text-anchor:middle}
+    .w{font-size:14px;font-weight:bold;fill:#111;text-anchor:middle}
+    .s{fill:#333;text-anchor:middle}
+    .arr{stroke:#999;stroke-width:2;fill:none}
+  </style>
+
+  <rect class="box" x="6" y="8" width="78" height="114" rx="8"/>
+  <text class="l" x="45" y="48">S</text>
+  <text class="w" x="45" y="72" data-i18n="s_w">Para</text>
+  <text class="s" x="45" y="94" data-i18n="s_1">quieto,</text>
+  <text class="s" x="45" y="108" data-i18n="s_2">respira</text>
+
+  <rect class="box" x="96" y="8" width="78" height="114" rx="8"/>
+  <text class="l" x="135" y="48">T</text>
+  <text class="w" x="135" y="72" data-i18n="t_w">Piensa</text>
+  <text class="s" x="135" y="94" data-i18n="t_1">¿cómo he</text>
+  <text class="s" x="135" y="108" data-i18n="t_2">llegado?</text>
+
+  <rect class="box" x="186" y="8" width="78" height="114" rx="8"/>
+  <text class="l" x="225" y="48">O</text>
+  <text class="w" x="225" y="72" data-i18n="o_w">Observa</text>
+  <text class="s" x="225" y="94" data-i18n="o_1">entorno,</text>
+  <text class="s" x="225" y="108" data-i18n="o_2">luz, tiempo</text>
+
+  <rect class="box" x="276" y="8" width="78" height="114" rx="8"/>
+  <text class="l" x="315" y="48">P</text>
+  <text class="w" x="315" y="72" data-i18n="p_w">Planea</text>
+  <text class="s" x="315" y="94" data-i18n="p_1">elige una</text>
+  <text class="s" x="315" y="108" data-i18n="p_2">opción</text>
+
+  <path class="arr" d="M86 65 h8 M176 65 h8 M266 65 h8"/>
+</svg>

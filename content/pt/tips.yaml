@@ -1,0 +1,184 @@
+# Microdicas (1–2 frases). Mesmo id em todos os idiomas.
+# category: slug de i18n/categories.es.yaml
+# Fontes principais: Ready.gov/FEMA, CDC, USFA, EPA, OMS, ERC, FTC, Comissão Europeia.
+tips:
+  - id: tip-001
+    category: emergencia
+    text: "Terremoto: abaixe-se, proteja-se e segure-se. Não saia correndo enquanto estiver tremendo."
+  - id: tip-002
+    category: emergencia
+    text: "Incêndio com fumaça: saia engatinhando, por baixo da fumaça. Toque a porta com as costas da mão antes de abrir: se estiver quente, use outra saída."
+  - id: tip-003
+    category: emergencia
+    text: "15 cm de água em movimento podem derrubar você e 30 cm podem arrastar um carro."
+  - id: tip-004
+    category: emergencia
+    text: "Num apagão, desligue os aparelhos da tomada e deixe só uma lâmpada acesa para saber quando a luz volta."
+  - id: tip-005
+    category: emergencia
+    text: "Com a geladeira fechada, a comida se mantém fria por cerca de 4 horas; um freezer cheio, por cerca de 48."
+  - id: tip-006
+    category: emergencia
+    text: "Onda de calor: beba água mesmo sem sede e passe as horas centrais do dia no lugar mais fresco que tiver."
+  - id: tip-007
+    category: emergencia
+    text: "Nuvem tóxica: entre, feche portas e janelas e desligue a ventilação e o ar-condicionado."
+  - id: tip-008
+    category: evacuacion
+    text: "Se mandarem você evacuar, saia já e siga as rotas indicadas: os atalhos podem estar bloqueados."
+  - id: tip-009
+    category: evacuacion
+    text: "Nunca atravesse a pé nem de carro uma rua alagada: dê meia-volta."
+  - id: tip-010
+    category: evacuacion
+    text: "Antes de sair, feche a água, a luz ou o gás só se as autoridades indicarem. Se fechar o gás, só um técnico deve abri-lo de novo."
+  - id: tip-011
+    category: naturaleza
+    text: "Se você se perder, aplique o STOP: pare, pense, observe e planeje. Ficar parado facilita que o encontrem."
+  - id: tip-012
+    category: naturaleza
+    text: "Três sinais seguidos (apitos, clarões ou fogos) pedem socorro. Um apito se ouve mais longe que a sua voz e cansa menos."
+  - id: tip-013
+    category: naturaleza
+    text: "Antes de ir para o mato, avise alguém por onde você vai e a que horas volta."
+  - id: tip-014
+    category: primeros_auxilios
+    text: "Se alguém não responde e não respira normalmente, comece já compressões fortes e rápidas no centro do peito."
+  - id: tip-015
+    category: primeros_auxilios
+    text: "Hemorragia: aperte forte e diretamente sobre o ferimento, sem levantar para olhar."
+  - id: tip-016
+    category: primeros_auxilios
+    text: "Queimadura: água corrente fria (não gelada) por 20 minutos. Nada de gelo, pasta de dente nem óleo."
+  - id: tip-017
+    category: primeros_auxilios
+    text: "Adulto engasgado que não consegue tossir: 5 pancadas fortes entre as omoplatas e depois 5 compressões abdominais."
+  - id: tip-018
+    category: salud
+    text: "Com diarreia, beba pequenos goles com frequência. Os sais de reidratação oral repõem a água e os sais que se perdem."
+  - id: tip-019
+    category: salud
+    text: "Pergunte ao seu farmacêutico quanto tempo aguentam fora da geladeira os medicamentos que precisam de frio."
+  - id: tip-020
+    category: salud
+    text: "Peça ao seu médico uma receita de reserva para que a medicação de uso contínuo não acabe numa emergência."
+  - id: tip-021
+    category: vulnerables
+    text: "Se alguém depende de um aparelho médico elétrico, tenha baterias de reserva e um plano caso a luz acabe."
+  - id: tip-022
+    category: vulnerables
+    text: "Se você dá mamadeira, guarde leite em fórmula líquido pronto para beber: não precisa de água potável."
+  - id: tip-023
+    category: vulnerables
+    text: "Anote quais vizinhos idosos moram sozinhos e bata à porta deles depois de qualquer emergência."
+  - id: tip-024
+    category: salud_mental
+    text: "Limite as notícias a umas duas vezes por dia e só de fontes oficiais: o excesso aumenta a angústia."
+  - id: tip-025
+    category: salud_mental
+    text: "Se estiver sufocado, apoie bem os pés no chão e solte o ar mais devagar do que o puxa."
+  - id: tip-026
+    category: salud_mental
+    text: "As crianças se sentem seguras com rotina e uma tarefa simples, como cuidar da lanterna."
+  - id: tip-027
+    category: agua
+    text: "Guarde pelo menos 4 litros de água por pessoa e por dia (beber e higiene básica), para no mínimo 3 dias."
+  - id: tip-028
+    category: agua
+    text: "Para tornar a água potável fervendo: 1 minuto de fervura forte, ou 3 minutos acima de 2.000 m."
+  - id: tip-029
+    category: agua
+    text: "A água que você mesmo engarrafa se troca a cada 6 meses; a comprada, conforme a validade."
+  - id: tip-030
+    category: agua
+    text: "Numa falta de água, o aquecedor de água e as pedras de gelo são reserva de emergência."
+  - id: tip-031
+    category: agua
+    text: "Se tratar a água com água sanitária, que seja sem perfume nem aditivos, e espere 30 minutos antes de beber."
+  - id: tip-032
+    category: comida
+    text: "Guarde comida que vocês já comem e faça rodízio: o primeiro que entra é o primeiro que sai."
+  - id: tip-033
+    category: comida
+    text: "Se tiver dúvida de que um alimento da geladeira ainda está bom, jogue fora. Nunca o prove para conferir."
+  - id: tip-034
+    category: comida
+    text: "Tenha um abridor de latas manual junto com a despensa: o elétrico não serve sem luz."
+  - id: tip-035
+    category: fuego_energia
+    text: "Nunca use gerador, churrasqueira ou fogareiro de área externa dentro de casa ou na garagem: o monóxido de carbono mata sem cheiro."
+  - id: tip-036
+    category: fuego_energia
+    text: "Se usar gás, lenha ou gerador, instale um detector de monóxido de carbono a pilha."
+  - id: tip-037
+    category: fuego_energia
+    text: "Para a bateria durar: modo economia, brilho baixo e desligue os dados quando não precisar deles."
+  - id: tip-038
+    category: fuego_energia
+    text: "Num apagão, use lanternas, não velas: as velas causam muitos incêndios domésticos."
+  - id: tip-039
+    category: refugio
+    text: "Apagão com frio: reúnam-se num só cômodo, fechem os outros e tapem as frestas das portas com toalhas."
+  - id: tip-040
+    category: refugio
+    text: "Várias camadas de roupa esquentam mais que uma peça grossa, e deixam você tirar uma se suar."
+  - id: tip-041
+    category: higiene
+    text: "Lave as mãos com água e sabão por pelo menos 20 segundos, principalmente antes de comer e depois de ir ao banheiro."
+  - id: tip-042
+    category: higiene
+    text: "Se não houver água e sabão, use álcool em gel com pelo menos 60 % de álcool."
+  - id: tip-043
+    category: higiene
+    text: "Nunca misture água sanitária com amônia nem com outros produtos de limpeza: os gases são tóxicos."
+  - id: tip-044
+    category: orientacion
+    text: "O sol nasce mais ou menos no leste e se põe mais ou menos no oeste."
+  - id: tip-045
+    category: orientacion
+    text: "Leve um mapa em papel da sua região com os pontos de encontro marcados: não precisa de bateria nem de sinal."
+  - id: tip-046
+    category: nudos
+    text: "O nó lais de guia faz uma alça que não se aperta ao puxar. Pratique antes de precisar."
+  - id: tip-047
+    category: senales
+    text: "Quando as ligações não completam, tente SMS curtos: costumam chegar."
+  - id: tip-048
+    category: senales
+    text: "Escolha um contato que more longe: muitas vezes é mais fácil ligar para fora da área afetada do que dentro dela."
+  - id: tip-049
+    category: senales
+    text: "SOS em Morse: três curtos, três longos, três curtos. Serve com lanterna, apito ou batidas."
+  - id: tip-050
+    category: reparaciones
+    text: "Aprenda hoje onde fica o registro geral de água e como fechá-lo: num vazamento cada minuto conta."
+  - id: tip-051
+    category: huerto_animales
+    text: "Guarde as sementes em um lugar fresco, seco e escuro, em envelopes de papel ou potes fechados."
+  - id: tip-052
+    category: mascotas
+    text: "Se evacuar, leve seus animais de estimação. Tenha caixa de transporte, guia e uma foto sua com eles."
+  - id: tip-053
+    category: mascotas
+    text: "Um microchip com seus dados atualizados ajuda a recuperar um animal perdido."
+  - id: tip-054
+    category: seguridad
+    text: "Ninguém que trabalhe para uma administração vai cobrar de você para dar andamento a um auxílio: quem pedir está aplicando um golpe."
+  - id: tip-055
+    category: seguridad
+    text: "Peça identificação oficial com foto: um colete ou uma camiseta não provam nada."
+  - id: tip-056
+    category: comunidad
+    text: "Faça com seus vizinhos uma lista de quem pode precisar de ajuda e de quem sabe fazer o quê."
+  - id: tip-057
+    category: despues
+    text: "Fotografe todos os danos antes de limpar ou jogar qualquer coisa fora e guarde os recibos."
+  - id: tip-058
+    category: despues
+    text: "Depois de uma enchente, limpe e seque em 24–48 horas para frear o mofo."
+  - id: tip-059
+    category: preparacion
+    text: "Revise os kits duas vezes por ano, por exemplo quando muda o horário."
+  - id: tip-060
+    category: mi_plan
+    text: "Preencha o plano familiar com todos da casa e guarde uma cópia em papel: o celular pode ficar sem bateria."

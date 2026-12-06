@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 345" font-family="sans-serif" font-size="13">
+  <!-- Textos traducibles: data-i18n apunta a la clave del idioma -->
+  <style>
+    .box{fill:#fff;stroke:#1f4e79;stroke-width:2}
+    .ok{fill:#e3f2e1;stroke:#2e7d32}
+    .warn{fill:#fdecea;stroke:#c62828}
+    .arrow{stroke:#1f4e79;stroke-width:2;fill:none;marker-end:url(#a)}
+    text{fill:#111;text-anchor:middle}
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4e79"/></marker></defs>
+
+  <rect class="box" x="40" y="10" width="280" height="40" rx="8"/>
+  <text x="180" y="35" data-i18n="smoke">¿Humo? → gatea a ras de suelo</text>
+  <path class="arrow" d="M180 50 V68"/>
+
+  <rect class="box" x="40" y="70" width="280" height="40" rx="8"/>
+  <text x="180" y="95" data-i18n="touch">Toca la puerta con el dorso de la mano</text>
+  <path class="arrow" d="M180 110 V128"/>
+
+  <rect class="box" x="100" y="130" width="160" height="40" rx="8"/>
+  <text x="180" y="155" data-i18n="q_hot">¿Está caliente?</text>
+
+  <path class="arrow" d="M120 170 V198"/>
+  <text x="108" y="189" data-i18n="yes">Sí</text>
+  <rect class="box warn" x="10" y="200" width="160" height="50" rx="8"/>
+  <text x="90" y="221" data-i18n="hot1">No la abras:</text>
+  <text x="90" y="239" data-i18n="hot2">usa otra salida</text>
+
+  <path class="arrow" d="M240 170 V198"/>
+  <text x="254" y="189" data-i18n="no">No</text>
+  <rect class="box ok" x="190" y="200" width="160" height="50" rx="8"/>
+  <text x="270" y="221" data-i18n="cool1">Abre despacio,</text>
+  <text x="270" y="239" data-i18n="cool2">sal y cierra</text>
+
+  <path class="arrow" d="M90 250 V268"/>
+  <rect class="box warn" x="10" y="270" width="160" height="50" rx="8"/>
+  <text x="90" y="291" data-i18n="trap1">¿Atrapado? Cierra,</text>
+  <text x="90" y="309" data-i18n="trap2">tapa y haz señales</text>
+
+  <path class="arrow" d="M270 250 V268"/>
+  <rect class="box ok" x="190" y="270" width="160" height="50" rx="8"/>
+  <text x="270" y="291" data-i18n="meet1">Punto de encuentro</text>
+  <text x="270" y="309" data-i18n="meet2">y no vuelvas a entrar</text>
+
+  <text x="180" y="339" font-weight="bold" style="fill:#c62828" data-i18n="never">NUNCA vuelvas a entrar</text>
+</svg>

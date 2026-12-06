@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game "damas" (games/damas, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_damas">Draughts</string>
+    <string name="game_damas_sub">Spanish draughts: take all the pieces</string>
+    <string name="game_damas_help">Played on the dark squares; the light pieces start. Tap one of your pieces, then the square to move to. Men move one square diagonally, forwards only, and capture by jumping over an opposing piece diagonally in front of them when the square behind is empty; after a capture they keep jumping in the same move if they can. Capturing is compulsory, and you must play the move that takes the most pieces; if several take as many, one that takes the most kings. A man that reaches the far row becomes a king (♛): it moves and captures diagonally, forwards or backwards, any distance. You win when the other player has no pieces or no move left. After 40 moves each with no capture, the game is a draw.</string>
+    <string name="game_damas_must_capture">You must capture: play a move that takes %1$d pieces</string>
+    <string name="game_damas_must_capture_one">You must capture: pick a piece that can take</string>
+    <string name="game_damas_quiet_draw">Draw: 40 moves each with no capture</string>
+    <string name="game_damas_quiet_warn">If nobody captures in %1$d more moves, it’s a draw</string>
+</resources>

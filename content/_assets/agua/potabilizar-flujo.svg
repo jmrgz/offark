@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" font-family="sans-serif" font-size="13">
+  <!-- Textos traducibles: data-i18n apunta a la clave del idioma -->
+  <style>
+    .box{fill:#fff;stroke:#1f4e79;stroke-width:2;rx:8}
+    .ok{fill:#e3f2e1;stroke:#2e7d32}
+    .warn{fill:#fdecea;stroke:#c62828}
+    .arrow{stroke:#1f4e79;stroke-width:2;fill:none;marker-end:url(#a)}
+    text{fill:#111;text-anchor:middle}
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4e79"/></marker></defs>
+
+  <rect class="box warn" x="80" y="10" width="200" height="40" rx="8"/>
+  <text x="180" y="35" data-i18n="q_chem">¿Posibles químicos/gasolina?</text>
+  <path class="arrow" d="M280 30 H330 V60"/>
+  <text x="315" y="22" data-i18n="yes">Sí</text>
+  <text x="330" y="78" data-i18n="dont" style="font-weight:bold;fill:#c62828">NO USAR</text>
+
+  <path class="arrow" d="M180 50 V80"/>
+  <text x="192" y="70" data-i18n="no">No</text>
+  <rect class="box" x="80" y="82" width="200" height="40" rx="8"/>
+  <text x="180" y="107" data-i18n="q_turbid">¿Turbia?  → reposar y filtrar</text>
+
+  <path class="arrow" d="M180 122 V152"/>
+  <rect class="box" x="80" y="154" width="200" height="40" rx="8"/>
+  <text x="180" y="179" data-i18n="q_boil">¿Puedes hervir?</text>
+
+  <path class="arrow" d="M130 194 V230"/>
+  <text x="118" y="215" data-i18n="yes">Sí</text>
+  <rect class="box ok" x="20" y="232" width="150" height="56" rx="8"/>
+  <text x="95" y="256" data-i18n="boil1">Hervir 1 min</text>
+  <text x="95" y="274" data-i18n="boil3">(3 min &gt; 2.000 m)</text>
+
+  <path class="arrow" d="M230 194 V230"/>
+  <text x="244" y="215" data-i18n="no">No</text>
+  <rect class="box ok" x="190" y="232" width="150" height="56" rx="8"/>
+  <text x="265" y="256" data-i18n="bleach1">Lejía 2 gotas/L</text>
+  <text x="265" y="274" data-i18n="bleach2">esperar 30 min</text>
+</svg>

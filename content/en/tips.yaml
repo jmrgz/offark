@@ -1,0 +1,184 @@
+# Micro-tips (1–2 sentences). Same id in every language.
+# category: slug from i18n/categories.en.yaml
+# Main sources: Ready.gov/FEMA, CDC, USFA, EPA, WHO, ERC, FTC, European Commission.
+tips:
+  - id: tip-001
+    category: emergencia
+    text: "Earthquake: drop, cover and hold on. Don't run outside while the ground is shaking."
+  - id: tip-002
+    category: emergencia
+    text: "Fire with smoke: crawl out, below the smoke. Touch the door with the back of your hand before opening it: if it's hot, use another way out."
+  - id: tip-003
+    category: emergencia
+    text: "15 cm (6 inches) of moving water can knock you down and 30 cm (1 foot) can sweep a car away."
+  - id: tip-004
+    category: emergencia
+    text: "In a power cut, unplug appliances and leave just one lamp switched on so you know when the power is back."
+  - id: tip-005
+    category: emergencia
+    text: "With the door shut, a fridge keeps food cold for about 4 hours; a full freezer, about 48."
+  - id: tip-006
+    category: emergencia
+    text: "Heatwave: drink water even if you're not thirsty and spend the hottest hours in the coolest place you have."
+  - id: tip-007
+    category: emergencia
+    text: "Toxic cloud: get inside, close doors and windows and turn off ventilation and air conditioning."
+  - id: tip-008
+    category: evacuacion
+    text: "If you're told to evacuate, leave now and follow the recommended routes: shortcuts may be blocked."
+  - id: tip-009
+    category: evacuacion
+    text: "Never walk or drive through a flooded street: turn around."
+  - id: tip-010
+    category: evacuacion
+    text: "Before leaving, turn off water, power or gas only if the authorities tell you to. If you turn off the gas, only a professional should turn it back on."
+  - id: tip-011
+    category: naturaleza
+    text: "If you're lost, use STOP: stop, think, observe and plan. Staying put makes you easier to find."
+  - id: tip-012
+    category: naturaleza
+    text: "Three signals in a row (whistle blasts, flashes or fires) call for help. A whistle carries further than your voice and is less tiring."
+  - id: tip-013
+    category: naturaleza
+    text: "Before heading into the hills, tell someone your route and when you'll be back."
+  - id: tip-014
+    category: primeros_auxilios
+    text: "If someone is unresponsive and not breathing normally, start hard, fast compressions in the centre of the chest straight away."
+  - id: tip-015
+    category: primeros_auxilios
+    text: "Bleeding: press hard directly on the wound, and don't lift to check."
+  - id: tip-016
+    category: primeros_auxilios
+    text: "Burn: cool running water (not ice-cold) for 20 minutes. No ice, toothpaste or oil."
+  - id: tip-017
+    category: primeros_auxilios
+    text: "Choking adult who can't cough: 5 firm back blows between the shoulder blades, then 5 abdominal thrusts."
+  - id: tip-018
+    category: salud
+    text: "With diarrhoea, take small sips often. Oral rehydration salts replace the water and salts you lose."
+  - id: tip-019
+    category: salud
+    text: "Ask your pharmacist how long your refrigerated medicines can last out of the fridge."
+  - id: tip-020
+    category: salud
+    text: "Ask your doctor for a spare prescription so your long-term medication doesn't run out in an emergency."
+  - id: tip-021
+    category: vulnerables
+    text: "If someone relies on an electric medical device, have backup batteries and a plan for power cuts."
+  - id: tip-022
+    category: vulnerables
+    text: "If you bottle-feed, store ready-to-feed liquid formula: it doesn't need safe water."
+  - id: tip-023
+    category: vulnerables
+    text: "Note which older neighbours live alone and knock on their door after any emergency."
+  - id: tip-024
+    category: salud_mental
+    text: "Limit the news to a couple of times a day, from official sources only: too much increases distress."
+  - id: tip-025
+    category: salud_mental
+    text: "If you feel overwhelmed, press your feet into the floor and breathe out more slowly than you breathe in."
+  - id: tip-026
+    category: salud_mental
+    text: "Children feel safer with a routine and a simple job, like looking after the torch."
+  - id: tip-027
+    category: agua
+    text: "Store at least 4 litres (about 1 gallon) of water per person per day (drinking and basic hygiene), for at least 3 days."
+  - id: tip-028
+    category: agua
+    text: "To make water safe by boiling: 1 minute at a rolling boil, or 3 minutes above 2,000 m (6,500 ft)."
+  - id: tip-029
+    category: agua
+    text: "Water you bottle yourself should be replaced every 6 months; shop-bought water, by its date."
+  - id: tip-030
+    category: agua
+    text: "During a water cut, your water heater tank and ice cubes are an emergency supply."
+  - id: tip-031
+    category: agua
+    text: "If you treat water with bleach, use plain bleach with no scent or additives, and wait 30 minutes before drinking."
+  - id: tip-032
+    category: comida
+    text: "Store food you already eat and rotate it: first in, first out."
+  - id: tip-033
+    category: comida
+    text: "If you're not sure whether food from the fridge is still safe, throw it out. Never taste it to check."
+  - id: tip-034
+    category: comida
+    text: "Keep a manual can opener with your supplies: an electric one is useless without power."
+  - id: tip-035
+    category: fuego_energia
+    text: "Never use a generator, barbecue or outdoor heater inside the house or garage: carbon monoxide kills and has no smell."
+  - id: tip-036
+    category: fuego_energia
+    text: "If you use gas, wood or a generator, fit a battery carbon monoxide alarm."
+  - id: tip-037
+    category: fuego_energia
+    text: "To make your battery last: power-saving mode, low brightness and mobile data off when you don't need it."
+  - id: tip-038
+    category: fuego_energia
+    text: "In a power cut use torches, not candles: candles cause many house fires."
+  - id: tip-039
+    category: refugio
+    text: "Power cut in the cold: gather in one room, close off the others and block gaps under doors with towels."
+  - id: tip-040
+    category: refugio
+    text: "Several layers keep you warmer than one thick garment, and you can take one off if you sweat."
+  - id: tip-041
+    category: higiene
+    text: "Wash your hands with soap and water for at least 20 seconds, especially before eating and after the toilet."
+  - id: tip-042
+    category: higiene
+    text: "If there's no soap and water, use hand sanitiser with at least 60% alcohol."
+  - id: tip-043
+    category: higiene
+    text: "Never mix bleach with ammonia or other cleaners: the fumes are toxic."
+  - id: tip-044
+    category: orientacion
+    text: "The sun rises roughly in the east and sets roughly in the west."
+  - id: tip-045
+    category: orientacion
+    text: "Carry a paper map of your area with the meeting points marked: it needs no battery or signal."
+  - id: tip-046
+    category: nudos
+    text: "The bowline makes a loop that doesn't tighten when pulled. Practise it before you need it."
+  - id: tip-047
+    category: senales
+    text: "When calls won't connect, try short text messages: they often get through."
+  - id: tip-048
+    category: senales
+    text: "Pick a contact who lives far away: it's often easier to call out of the affected area than within it."
+  - id: tip-049
+    category: senales
+    text: "SOS in Morse: three short, three long, three short. Works with a torch, whistle or knocking."
+  - id: tip-050
+    category: reparaciones
+    text: "Find out today where your water shut-off valve is and how to close it: in a leak, every minute counts."
+  - id: tip-051
+    category: huerto_animales
+    text: "Store seeds somewhere cool, dry and dark, in paper envelopes or sealed jars."
+  - id: tip-052
+    category: mascotas
+    text: "If you evacuate, take your pets. Have a carrier, a lead and a photo of you with them."
+  - id: tip-053
+    category: mascotas
+    text: "A microchip with up-to-date details helps you get a lost pet back."
+  - id: tip-054
+    category: seguridad
+    text: "No genuine official will charge you to process public aid: anyone who asks is scamming you."
+  - id: tip-055
+    category: seguridad
+    text: "Ask for official photo ID: a vest or a T-shirt proves nothing."
+  - id: tip-056
+    category: comunidad
+    text: "Make a list with your neighbours of who may need help and who knows how to do what."
+  - id: tip-057
+    category: despues
+    text: "Photograph all the damage before cleaning or throwing anything away, and keep the receipts."
+  - id: tip-058
+    category: despues
+    text: "After a flood, clean and dry within 24–48 hours to stop mould."
+  - id: tip-059
+    category: preparacion
+    text: "Check your kits twice a year, for example when the clocks change."
+  - id: tip-060
+    category: mi_plan
+    text: "Fill in the family plan with everyone at home and keep a paper copy: your phone battery may die."

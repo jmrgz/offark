@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F22/F24/F39: pictograms, phrase search and favourites, text size -->
+<resources>
+    <string name="tool_pictos">Pictogrammes</string>
+    <string name="tool_pictos_sub">Pas de langue commune : montrez du doigt</string>
+    <string name="home_tool_pictos">Pictogrammes</string>
+    <string name="picto_build">Faire une phrase</string>
+    <string name="picto_intro">Touchez un dessin pour le montrer en grand. Les mots sont dans sa langue, et en dessous dans la vôtre.</string>
+    <string name="picto_intro_build">Mode phrase : chaque dessin que vous touchez s’ajoute à la barre du haut. Touchez ensuite Montrer.</string>
+    <string name="picto_review_note">Les mots en %1$s sont une traduction automatique non relue. Ce qui compte, c’est le dessin.</string>
+    <string name="picto_to_phrases">Phrases complètes en 12 langues</string>
+    <string name="picto_credit">Pictogrammes : OpenMoji (openmoji.org), CC BY-SA 4.0.</string>
+    <string name="picto_sentence_empty">Touchez des dessins pour faire une phrase courte (jusqu’à 8).</string>
+    <string name="picto_show">Montrer</string>
+    <string name="picto_delete_last">Retirer le dernier dessin</string>
+    <string name="picto_clear">Effacer la phrase</string>
+    <string name="picto_add">Ajouter à la phrase</string>
+    <string name="phr_search">Rechercher des phrases (eau, médecin…)</string>
+    <string name="phr_search_clear">Effacer la recherche</string>
+    <string name="phr_search_none">Aucune phrase ne correspond. Essayez un autre mot ou utilisez les pictogrammes.</string>
+    <plurals name="phr_search_count">
+        <item quantity="one">%1$d phrase</item>
+        <item quantity="many">%1$d phrases</item>
+        <item quantity="other">%1$d phrases</item>
+    </plurals>
+    <string name="phr_favourites">Mes phrases</string>
+    <string name="phr_fav_add">Ajouter à Mes phrases</string>
+    <string name="phr_fav_remove">Retirer de Mes phrases</string>
+    <string name="phr_to_pictos">Pas de langue commune ? Utilisez les pictogrammes</string>
+    <string name="settings_text_size">Taille du texte dans les guides</string>
+    <string name="text_size_normal">Normale</string>
+    <string name="text_size_large">Grande</string>
+    <string name="text_size_xlarge">Très grande</string>
+    <string name="text_size_sample">Faites bouillir l’eau 1 minute avant de la boire.</string>
+    <string name="text_size_note">S’applique aux guides et aux formulaires de Mon plan, en plus de la taille de police du téléphone.</string>
+</resources>

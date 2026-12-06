@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/buscaminas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_buscaminas">Démineur</string>
+    <string name="game_buscaminas_sub">Dégagez le terrain sans sauter sur une mine</string>
+    <string name="game_buscaminas_help">Découvrez toutes les cases sans mine. Chaque chiffre indique combien de mines se trouvent dans les 8 cases autour. La première case touchée n’a jamais de mine, et là où il n’y a aucune mine autour, toute une zone s’ouvre seule. En mode 🚩 Drapeau (ou en appuyant longuement sur une case), marquez où vous pensez qu’il y a une mine ; touchez à nouveau pour l’enlever. Quand toutes les mines d’un chiffre sont marquées, touchez-le pour ouvrir d’un coup les autres cases autour. Découvrir une mine termine la partie.</string>
+    <string name="game_buscaminas_pick">Choisissez la taille</string>
+    <string name="game_buscaminas_size">%1$d×%2$d · %3$d mines</string>
+    <string name="game_buscaminas_dig">Découvrir</string>
+    <string name="game_buscaminas_flag">Drapeau</string>
+    <string name="game_buscaminas_tip">Appui long sur une case pour poser ou enlever un drapeau. Touchez un chiffre dont les drapeaux sont posés pour ouvrir autour.</string>
+</resources>

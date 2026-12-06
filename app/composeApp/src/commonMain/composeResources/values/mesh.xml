@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mesh network (F8, docs/DISENO_MESH.md, docs/PRUEBA_MESH.md). Spanish in values-es/mesh.xml. -->
+<resources>
+    <string name="mesh_title">Phone-to-phone network</string>
+    <string name="mesh_home_title">Messages · phone-to-phone network</string>
+    <string name="mesh_home_off">The phone-to-phone network is off. Turn it on and your messages travel by themselves, from phone to phone.</string>
+    <string name="mesh_home_searching">Network on · looking for phones nearby</string>
+    <plurals name="mesh_nearby">
+        <item quantity="one">%1$d phone nearby</item>
+        <item quantity="other">%1$d phones nearby</item>
+    </plurals>
+    <string name="mesh_activate">Turn on the phone-to-phone network</string>
+    <string name="mesh_only_android">The phone-to-phone network needs the Android app (Bluetooth). It is not available in this preview.</string>
+
+    <string name="mesh_intro_title">Messages that travel by themselves</string>
+    <string name="mesh_intro_what">With the phone-to-phone network on, your phone passes messages to other phones with OffArk that come close (about 10–30 m), over Bluetooth, with no internet or phone signal. Each message jumps from pocket to pocket until it reaches its person.</string>
+    <string name="mesh_intro_private">They travel locked: only the person they are for can read them. Phones that carry them see a code of the recipient, never who wrote it or what it says.</string>
+    <string name="mesh_intro_notif">You will see a fixed notification, “OffArk: phone-to-phone network on”. It is what lets the network keep working with the screen off.</string>
+    <string name="mesh_intro_battery">It uses little battery: Bluetooth sleeps most of the time. In Normal mode we expect about 2–5 % a day (still to be measured); Saver mode uses less but finds others more slowly.</string>
+    <string name="mesh_intro_perms">Your phone will ask for “Nearby devices” (Bluetooth) and for notifications. Older phones ask for location instead: it is only used to find nearby phones, never to know where you are.</string>
+    <string name="mesh_intro_later">Not now</string>
+    <string name="mesh_intro_qr">You can always use QR codes too, without the phone-to-phone network.</string>
+    <string name="mesh_perm_denied">Without the “Nearby devices” permission the phone-to-phone network cannot work. You can give it in the app settings.</string>
+    <string name="mesh_open_app_settings">Open app settings</string>
+    <string name="mesh_open_bt_settings">Turn on Bluetooth</string>
+
+    <string name="mesh_battery_title">So the phone does not close it</string>
+    <string name="mesh_battery_intro">Many phones close apps in the background to save battery. Do this once so the phone-to-phone network keeps going in your pocket.</string>
+    <string name="mesh_battery_detected">Your phone: %1$s</string>
+    <string name="mesh_battery_samsung">Settings → Apps → OffArk → Battery → Unrestricted. Also: Settings → Battery → Background usage limits → OffArk must NOT be in “Sleeping apps”.</string>
+    <string name="mesh_battery_xiaomi">Settings → Apps → OffArk → Battery saver → No restrictions. And in Security → Permissions → Autostart: turn it on for OffArk.</string>
+    <string name="mesh_battery_huawei">Settings → Battery → App launch → OffArk → Manage manually, and turn on the 3 options.</string>
+    <string name="mesh_battery_oppo">Settings → Battery → OffArk → Allow background activity.</string>
+    <string name="mesh_battery_other">Settings → Apps → OffArk → Battery → Unrestricted.</string>
+    <string name="mesh_battery_request">Let it run in the background</string>
+    <string name="mesh_battery_ok">Done: battery saving does not restrict OffArk.</string>
+    <string name="mesh_battery_brand">Open the phone’s autostart settings</string>
+    <string name="mesh_battery_app">Open OffArk in Settings</string>
+    <string name="mesh_battery_more">Guides for every brand: dontkillmyapp.com (when you have internet).</string>
+    <string name="mesh_done">Done</string>
+
+    <string name="mesh_switch">Phone-to-phone network</string>
+    <string name="mesh_switch_text">Pass messages to nearby phones by Bluetooth, with no network.</string>
+    <string name="mesh_state_off">Off</string>
+    <string name="mesh_state_searching">On · looking for phones nearby</string>
+    <string name="mesh_state_bt_off">Bluetooth is off</string>
+    <string name="mesh_state_no_perm">The “Nearby devices” permission is missing</string>
+    <string name="mesh_state_unsupported">This phone has no Bluetooth LE</string>
+    <string name="mesh_state_error">Bluetooth is not answering; it will try again</string>
+    <string name="mesh_state_starting">Starting…</string>
+    <string name="mesh_central_only">This phone can find others but cannot be found (its Bluetooth cannot advertise). Messages still pass when another phone comes close.</string>
+    <string name="mesh_last_contact">Last contact %1$s ago</string>
+    <string name="mesh_no_contact">No encounter yet</string>
+    <string name="mesh_passed">Messages passed: %1$d received, %2$d given to others</string>
+    <string name="mesh_mode">Mode</string>
+    <string name="mesh_mode_normal">Normal (recommended)</string>
+    <string name="mesh_mode_normal_text">Always listening a little. Finds phones within seconds, also in your pocket.</string>
+    <string name="mesh_mode_saver">Saver</string>
+    <string name="mesh_mode_saver_text">Listens 10 seconds every 5 minutes. Uses less battery; messages take longer.</string>
+    <string name="mesh_receipts">Delivery receipts</string>
+    <string name="mesh_receipts_text">Ask for a receipt on your messages and send one back for those you get. Off: nobody learns when you received a message.</string>
+    <string name="mesh_counter">Count copies</string>
+    <string name="mesh_counter_text">An anonymous mark lets the sender see in about how many phones a message is. It never says which phones or where.</string>
+    <string name="mesh_test_mode">Network test mode</string>
+    <string name="mesh_test_mode_text">Shows “Test the phone-to-phone network”, the diagnostics and the test messages. Only for trials with family or friends.</string>
+    <string name="mesh_battery_link">Battery: so the phone does not close it</string>
+    <string name="mesh_settings">Phone-to-phone network settings</string>
+
+    <string name="mesh_p_created">Waiting for a phone to take it</string>
+    <string name="mesh_p_handed">carried by %1$d</string>
+    <string name="mesh_p_copies">in about %1$d phones</string>
+    <string name="mesh_p_delivered">delivered</string>
+    <string name="mesh_p_expired">expired</string>
+
+    <string name="mesh_send">Send from phone to phone</string>
+    <string name="mesh_send_qr">By QR (no network)</string>
+    <string name="mesh_sent_note">Sent. It will travel by itself when a phone with OffArk comes close. Follow it in Sent.</string>
+    <string name="mesh_off_hint">With the phone-to-phone network on, your messages travel by themselves.</string>
+
+    <string name="mesh_diag_title">Network diagnostics</string>
+    <string name="mesh_diag_phones">Phones seen</string>
+    <string name="mesh_diag_phones_note">Each phone shows a new code every 15 minutes, so one phone can appear several times.</string>
+    <string name="mesh_diag_peer">%1$s · %2$d dBm · ~%3$s m · %4$s ago</string>
+    <string name="mesh_diag_sessions">Encounters: %1$d (%2$d complete) · messages passed: %3$d</string>
+    <string name="mesh_diag_kills">Times the phone closed the network: %1$d</string>
+    <string name="mesh_diag_battery">Battery: %1$s → %2$s</string>
+    <string name="mesh_diag_events">Latest events</string>
+    <string name="mesh_diag_send50">Send 50 test messages</string>
+    <string name="mesh_diag_sent50">50 test messages ready: they go to the next phone you meet.</string>
+    <string name="mesh_diag_save">Save report</string>
+    <string name="mesh_diag_share">Share report</string>
+    <string name="mesh_diag_saved_kit">Saved in Packs: %1$s</string>
+    <string name="mesh_diag_saved">Report saved</string>
+    <string name="mesh_diag_save_failed">Could not save it</string>
+    <string name="mesh_diag_clear">Clear diagnostics</string>
+    <string name="mesh_diag_empty">Nothing yet.</string>
+    <string name="mesh_diag_speed">Best speed: %1$s/s</string>
+    <string name="mesh_diag_tests">Test messages received</string>
+    <string name="mesh_diag_this_phone">This phone in the tests: %1$s</string>
+    <string name="mesh_diag_version">OffArk %1$s · %2$s</string>
+
+    <string name="mesh_test_button">Test the phone-to-phone network</string>
+    <string name="mesh_test_intro">Do this on both phones and leave them together (in the same house) as long as you can: 10 minutes, an afternoon or a day. Use them normally. The app tests by itself and writes everything down.</string>
+    <string name="mesh_test_step1">1 · Permissions</string>
+    <string name="mesh_test_step2">2 · Battery</string>
+    <string name="mesh_test_step3">3 · Automatic test</string>
+    <string name="mesh_test_give">Give permissions</string>
+    <string name="mesh_test_ready">Ready</string>
+    <string name="mesh_test_start">Start the test</string>
+    <string name="mesh_test_stop">Stop the test</string>
+    <string name="mesh_test_running">Test running. You can lock the phone and use it normally.</string>
+    <string name="mesh_test_waiting">Looking for the other phone…</string>
+    <string name="mesh_test_found">Found another phone in %1$s s</string>
+    <string name="mesh_test_first">First exchange done in %1$s s</string>
+    <string name="mesh_test_distance">Distance by signal: about %1$s m (%2$d dBm)</string>
+    <string name="mesh_test_from">Test messages from %1$s: %2$d</string>
+    <string name="mesh_test_batch">50 messages from %1$s in %2$s s</string>
+    <string name="mesh_test_end">When you finish: “Save report” and bring it along.</string>
+    <!-- Home v4: tile next to the map -->
+    <string name="mesh_tile_title">Messages</string>
+    <string name="mesh_tile_sub">Phone-to-phone network, no internet</string>
+    <string name="mesh_tile_activate">Turn on</string>
+    <!-- Reticulum over Wi-Fi (21 nov 2026) -->
+    <string name="rns_title">Nearby over Wi-Fi</string>
+    <string name="rns_sub">Talk to Sideband, MeshChat and other Reticulum apps on the same Wi-Fi or hotspot, no internet.</string>
+    <string name="rns_needs_mesh">It starts when the phone-to-phone network is on.</string>
+    <string name="rns_no_wifi">Join a Wi-Fi network (it does not need internet) or create a hotspot.</string>
+    <string name="rns_starting">Starting…</string>
+    <string name="rns_searching">Looking for apps nearby…</string>
+    <string name="rns_no_name">No name</string>
+    <string name="rns_hops">%1$d hops away</string>
+</resources>

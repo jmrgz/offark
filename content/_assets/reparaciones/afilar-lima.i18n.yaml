@@ -1,0 +1,30 @@
+# Textos del esquema afilar-lima.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+es:
+  push: "Lima contra el filo"
+  push1: "del filo hacia el mango; levanta al volver"
+  bevel: "Bisel: mismo ángulo"
+  edge: "Filo"
+  edge1: "sin brillo"
+  clamp: "pieza bien sujeta · guantes"
+en:
+  push: "File into the edge"
+  push1: "edge toward handle; lift on return"
+  bevel: "Bevel: same angle"
+  edge: "Edge"
+  edge1: "no shine"
+  clamp: "tool clamped · gloves"
+fr:
+  push: "Lime contre le fil"
+  push1: "du fil vers le manche ; levez au retour"
+  bevel: "Biseau : même angle"
+  edge: "Fil"
+  edge1: "sans reflet"
+  clamp: "pièce bien serrée · gants"
+pt:
+  push: "Lima contra o fio"
+  push1: "do fio para o cabo; levante na volta"
+  bevel: "Bisel: mesmo ângulo"
+  edge: "Fio"
+  edge1: "sem brilho"
+  clamp: "peça bem presa · luvas"

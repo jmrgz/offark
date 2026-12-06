@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" font-family="sans-serif" font-size="12">
+  <!-- Textos traducibles: data-i18n apunta a la clave del idioma (posicion-lateral.i18n.yaml) -->
+  <!-- Vista desde arriba, persona tumbada con la cabeza arriba; quien ayuda está a la DERECHA ("tú").
+       1: boca arriba, preparada (brazo cercano en ángulo recto con la palma arriba, dorso de la mano
+       lejana contra la mejilla cercana, rodilla lejana levantada y flecha "tira hacia ti").
+       2: posición final de lado, mirando hacia quien ayuda (pierna de arriba con cadera y rodilla en
+       ángulo recto, mano bajo la mejilla, cabeza hacia atrás). Pasos según ERC 2025 First Aid y
+       St John Ambulance / Cruz Roja (posición de recuperación). Dibujo propio de OffArk, CC BY-SA 4.0. -->
+  <style>
+    .fig{stroke:#1f4e79;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .far{stroke:#4f83b5}
+    .head{fill:#1f4e79}
+    .hand{fill:#4f83b5}
+    .sep{stroke:#ddd;stroke-width:1}
+    .arrow{stroke:#c62828;stroke-width:2.5;fill:none;marker-end:url(#a)}
+    text{fill:#111;text-anchor:middle}
+    .t{font-size:15px;font-weight:bold}
+    .you{font-weight:bold;fill:#555}
+    .warn{fill:#c62828;font-weight:bold}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker>
+  </defs>
+  <line class="sep" x1="200" y1="10" x2="200" y2="225"/>
+
+  <!-- 1 Prepara: boca arriba -->
+  <text class="t" x="100" y="22" data-i18n="prep">1 Prepara</text>
+  <circle class="head" cx="90" cy="50" r="11"/>
+  <!-- tronco y hombros -->
+  <path class="fig" d="M90 63 V128 M72 72 H108 M80 128 H100"/>
+  <!-- brazo cercano: en ángulo recto, codo doblado, palma arriba -->
+  <path class="fig" d="M108 72 H140 V46"/>
+  <circle cx="140" cy="40" r="5" fill="#fff" stroke="#1f4e79" stroke-width="2.5"/>
+  <!-- brazo lejano: cruzado sobre el pecho, dorso de la mano contra la mejilla cercana -->
+  <path class="fig far" d="M72 72 L78 98 L99 58"/>
+  <circle class="hand" cx="101" cy="54" r="5"/>
+  <!-- pierna cercana estirada -->
+  <path class="fig" d="M100 128 L102 192"/>
+  <!-- pierna lejana: rodilla levantada (pie plano junto a la otra rodilla) -->
+  <path class="fig far" d="M80 128 L70 156 L94 166"/>
+  <circle cx="70" cy="156" r="4" fill="#fff" stroke="#4f83b5" stroke-width="2"/>
+  <!-- tira de la rodilla hacia ti -->
+  <path class="arrow" d="M64 168 Q100 214 158 172"/>
+  <text class="you" x="183" y="118" data-i18n="you">tú</text>
+  <text x="100" y="236" font-size="11" data-i18n="p1">Brazo cercano en ángulo recto</text>
+  <text x="100" y="250" font-size="11" data-i18n="p2">Dorso de la otra mano en su mejilla</text>
+  <text x="100" y="264" font-size="11" data-i18n="p3">Rodilla lejana arriba y tira hacia ti</text>
+
+  <!-- 2 De lado: posición final -->
+  <text class="t" x="300" y="22" data-i18n="side">2 De lado</text>
+  <circle class="head" cx="298" cy="51" r="11"/>
+  <!-- tronco de perfil -->
+  <path class="fig" d="M290 63 V130"/>
+  <!-- brazo de abajo: en el suelo, en ángulo recto -->
+  <path class="fig" d="M290 74 H342 V48"/>
+  <!-- brazo de arriba: mano bajo la mejilla -->
+  <path class="fig far" d="M292 76 L318 94 L310 62"/>
+  <circle class="hand" cx="309" cy="59" r="5"/>
+  <!-- pierna de abajo estirada -->
+  <path class="fig" d="M290 130 L288 194"/>
+  <!-- pierna de arriba: cadera y rodilla en ángulo recto -->
+  <path class="fig far" d="M292 130 H334 V172"/>
+  <text class="you" x="383" y="118" data-i18n="you">tú</text>
+  <text x="300" y="236" font-size="11" data-i18n="s1">Pierna de arriba en ángulo recto</text>
+  <text x="300" y="250" font-size="11" data-i18n="s2">Cabeza atrás, boca hacia el suelo</text>
+  <text x="300" y="264" font-size="11" class="warn" data-i18n="s3">Vigila la respiración sin parar</text>
+</svg>

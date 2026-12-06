@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_siete">Siete y media</string>
+    <string name="game_siete_sub">Acércate a 7 y media sin pasarte</string>
+    <string name="game_siete_help">Cada carta vale su número; la sota, el caballo y el rey valen medio punto. Se trata de acercarse a 7 y media sin pasarse. La banca va rotando: cada jugador es banca el mismo número de manos. En cada mano todos reciben una carta tapada. Por turno, cada jugador apuesta de 1 a 3 fichas y pide cartas (boca arriba) hasta plantarse; si se pasa de 7 y media, pierde lo apostado. Después juega la banca: si se pasa, paga a todos los que siguen en juego; si no, paga a quien tenga más que ella y cobra al resto (los empates son para la banca). Un 7 y media con dos cartas cobra doble. Todos empiezan con 20 fichas; al final gana quien tenga más.</string>
+    <string name="game_siete_hand">Mano %1$d de %2$d</string>
+    <string name="game_siete_bank">Banca</string>
+    <string name="game_siete_bet_n">Apuesta %1$d</string>
+    <string name="game_siete_bust">Se ha pasado de 7½</string>
+    <string name="game_siete_stood">Se planta</string>
+    <string name="game_siete_bet_q">¿Cuántas fichas apuestas?</string>
+    <string name="game_siete_you_have">Llevas %1$s</string>
+    <string name="game_siete_hit">Pedir carta</string>
+    <string name="game_siete_stand">Me planto</string>
+    <string name="game_siete_last">Mano anterior</string>
+    <string name="game_siete_bank_is">La banca: %1$s</string>
+    <string name="game_siete_bank_you">Tú eres la banca</string>
+    <string name="game_siete_bank_role">juega la última, contra todos</string>
+    <string name="game_siete_bet_is">Apuesta: %1$d</string>
+    <string name="game_siete_no_bet">Aún sin apostar</string>
+    <string name="game_siete_points">Puntos: %1$s</string>
+    <string name="game_siete_points_hidden">A la vista %1$s + 1 boca abajo</string>
+    <string name="game_siete_hidden_only">1 carta boca abajo</string>
+    <string name="game_siete_bust_you">Te has pasado de 7½</string>
+    <string name="game_siete_stood_you">Te plantas</string>
+    <string name="game_siete_playing">Le toca ahora</string>
+    <string name="game_siete_playing_you">Te toca</string>
+    <string name="game_siete_waiting">Esperando turno</string>
+    <string name="game_siete_delta">Fichas: %1$s</string>
+</resources>

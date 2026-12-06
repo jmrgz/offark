@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game "ajedrez" (games/ajedrez, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_ajedrez">Ajedrez</string>
+    <string name="game_ajedrez_sub">El clásico: da jaque mate al rey</string>
+    <string name="game_ajedrez_help">Juegan blancas contra negras; empiezan las blancas. Toca una pieza tuya y luego la casilla a la que quieres moverla: los puntos marcan dónde puede ir. Gana quien da jaque mate: el rey contrario está atacado y no tiene forma de escapar. También vale el enroque (mueve el rey dos casillas hacia la torre), la captura al paso y la coronación: un peón que llega al final se convierte en dama, torre, alfil o caballo, a tu elección. Hay tablas si el que mueve no tiene jugada y no está en jaque (rey ahogado), si pasan 50 jugadas de cada uno sin capturas ni movimientos de peón, o si no queda material para dar mate.</string>
+    <string name="game_ajedrez_check">¡Jaque!</string>
+    <string name="game_ajedrez_mate">¡Jaque mate!</string>
+    <string name="game_ajedrez_stalemate">Tablas: rey ahogado</string>
+    <string name="game_ajedrez_fifty">Tablas: 50 jugadas sin capturas ni peones</string>
+    <string name="game_ajedrez_material">Tablas: no queda material para dar mate</string>
+    <string name="game_ajedrez_promote">Coronar: elige la pieza</string>
+    <string name="game_ajedrez_queen">Dama</string>
+    <string name="game_ajedrez_rook">Torre</string>
+    <string name="game_ajedrez_bishop">Alfil</string>
+    <string name="game_ajedrez_knight">Caballo</string>
+</resources>

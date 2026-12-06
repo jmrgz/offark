@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_escoba">Escoba</string>
+    <string name="game_escoba_sub">Make 15 and sweep the table</string>
+    <string name="game_escoba_help">Each round 4 cards go on the table and everyone gets 3; when all hands are empty, 3 more are dealt. On your turn play one card: if it adds up to 15 with one or more table cards, you take them (when you can take, you must). Values: ace to 7 their number, jack 8, knight 9, king 10. Leaving the table empty is an escoba; if the 4 cards put on the table add up to 15 (or 30), the dealer takes them and scores one escoba (or two). When the deck runs out, the cards left on the table go to the last player who took. Points each round: 1 per escoba, 1 for most cards, 1 for most coins, 1 for the 7 of coins and 1 for most sevens; a tie scores nobody. First to 21 with a clear lead wins. Here: tap a card of your hand, then choose what to take, or leave it on the table.</string>
+    <string name="game_escoba_deck">Deck</string>
+    <string name="game_escoba_round">Round %1$d · to %2$d points</string>
+    <string name="game_escoba_pile">%1$s: %2$d cards · %3$d escobas</string>
+    <string name="game_escoba_left">%1$s left on the table: %2$s</string>
+    <string name="game_escoba_took">%1$s takes %2$d cards with: %3$s</string>
+    <string name="game_escoba_escoba">Escoba!</string>
+    <string name="game_escoba_empty">The table is empty</string>
+    <string name="game_escoba_tap">Tap a card of your hand</string>
+    <string name="game_escoba_choose">Choose what to take (or tap the card again)</string>
+    <string name="game_escoba_leave">Leave on the table: %1$s</string>
+    <string name="game_escoba_take">Take these (%1$d cards)</string>
+    <string name="game_escoba_prev_round">Previous round</string>
+    <string name="game_escoba_last_round">Last round</string>
+    <string name="game_escoba_col_escobas">Esc.</string>
+    <string name="game_escoba_col_cards">Cards</string>
+    <string name="game_escoba_col_oros">Coins</string>
+    <string name="game_escoba_col_7oros">7 coins</string>
+    <string name="game_escoba_col_sietes">7s</string>
+    <string name="game_escoba_col_points">Pts</string>
+    <string name="game_escoba_left_you">You left on the table: %1$s</string>
+    <string name="game_escoba_took_you">You take %1$d cards with: %2$s</string>
+</resources>

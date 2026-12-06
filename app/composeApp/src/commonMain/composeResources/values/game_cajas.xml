@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/cajas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cajas">Dots and boxes</string>
+    <string name="game_cajas_sub">Close squares and keep them</string>
+    <string name="game_cajas_help">There is a grid of dots (5×5 boxes). In turns, each player draws a line between two neighbouring dots, across or down: tap near the gap between the two dots. If your line closes the fourth side of a box, the box is yours (it takes your colour) and you play again. If not, the turn passes. Beware of drawing the third side of a box: you hand it to the next player. When no lines are left, whoever has the most boxes wins.</string>
+    <string name="game_cajas_tip">Tap between two dots to draw a line. The last line is highlighted.</string>
+</resources>

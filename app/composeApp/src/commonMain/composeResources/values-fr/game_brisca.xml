@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_brisca">Brisca</string>
+    <string name="game_brisca_sub">Remportez des plis, comptez les points</string>
+    <string name="game_brisca_help">Jeu de 40 cartes espagnol. Chacun reçoit 3 cartes et la suivante est posée face visible sous le paquet : c’est l’atout (triunfo), sa couleur l’emporte. Chacun son tour joue une carte (inutile de fournir la couleur). Le plus fort atout gagne le pli ou, sans atout, la plus forte carte de la couleur demandée. Ordre : as, trois, roi, cavalier, valet, 7, 6, 5, 4, 2. Qui gagne le pli pioche en premier et entame le suivant ; l’atout retourné est la dernière carte piochée. Points : as 11, trois 10, roi 4, cavalier 3, valet 2, le reste 0. Il y en a 120 : plus de 60 gagne (60 partout : égalité). À 4, on joue par équipes, partenaires face à face. À 3, on retire le 2 de deniers. Touchez une carte de votre main pour la jouer.</string>
+    <string name="game_brisca_trump">Atout</string>
+    <string name="game_brisca_deck">Pioche</string>
+    <string name="game_brisca_partner">Votre partenaire : %1$s</string>
+    <string name="game_brisca_last">Dernier pli : %1$s (+%2$d)</string>
+    <string name="game_brisca_empty">Rien sur la table</string>
+    <string name="game_brisca_tap">Touchez une carte pour la jouer</string>
+    <string name="game_brisca_last_you">Dernier pli : pour vous (+%1$d)</string>
+</resources>

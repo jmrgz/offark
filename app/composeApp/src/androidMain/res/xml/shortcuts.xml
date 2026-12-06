@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static launcher shortcut (long-press the OffArk icon): opens the read-only medical card. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="ficha"
+        android:enabled="true"
+        android:icon="@mipmap/ic_shortcut_ficha"
+        android:shortcutShortLabel="@string/shortcut_ficha_short"
+        android:shortcutLongLabel="@string/shortcut_ficha_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.offark.app"
+            android:targetClass="org.offark.app.MedicalCardActivity" />
+    </shortcut>
+</shortcuts>

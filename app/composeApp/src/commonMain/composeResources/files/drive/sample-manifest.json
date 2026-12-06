@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "generated": "2026-11-17T10:00:00Z",
+  "builder": "offark-builder 0.1.0",
+  "profile": "completo",
+  "min_app_version": 1,
+  "volume_label": "OFFARK",
+  "items": [
+    {
+      "id": "qwen25_1_5b",
+      "type": "gguf",
+      "path": "ai/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+      "size": 990000000,
+      "sha256": "e80c056116865e9aab9a98bfb57d836e6de28c4a925b3995ff2549922c13df95",
+      "title": "Qwen2.5 1.5B Instruct",
+      "category": "ia",
+      "license": "Apache-2.0",
+      "needs_copy": true
+    },
+    {
+      "id": "offark_apk",
+      "type": "apk",
+      "path": "apk/OffArk.apk",
+      "size": 12000000,
+      "title": "OffArk",
+      "category": "apps",
+      "license": "Apache-2.0",
+      "package": "org.offark.app"
+    },
+    {
+      "id": "file:maps/gpx/ruta-ejemplo.gpx",
+      "type": "gpx",
+      "path": "maps/gpx/ruta-ejemplo.gpx",
+      "size": 283,
+      "sha256": "cb62b5303e5698b5a15320f86e1e220322c740aca990376ad6d84bf9719fe469",
+      "title": "ruta-ejemplo",
+      "category": "mapas",
+      "critical": true
+    },
+    {
+      "id": "appropedia_en",
+      "type": "zim",
+      "path": "zim/appropedia_en_all_maxi_2026-02.zim",
+      "size": 580000000,
+      "sha256": "a862f0935e53892a66afac63c6360fcc7867f15d2c51b1b8b4be6a77d6df3fd3",
+      "name": "appropedia_en_all_maxi",
+      "title": "Appropedia (EN)",
+      "lang": "en",
+      "category": "reparaciones",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "wikipedia_en_med",
+      "type": "zim",
+      "path": "zim/wikipedia_en_medicine_maxi_2026-10.zim",
+      "size": 1860000000,
+      "sha256": "f30fcf0ec33cf1e9c0ecebca5acc38fd207385be3788ae68a8bb13f97a36594e",
+      "name": "wikipedia_en_medicine_maxi",
+      "title": "Wikipedia: medicine (EN)",
+      "lang": "en",
+      "category": "primeros_auxilios",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "wikipedia_es_nopic",
+      "type": "zim",
+      "path": "zim/wikipedia_es_all_nopic_2026-10.zim",
+      "size": 13300000000,
+      "sha256": "6ca77a917d04e36da55e924296655a1a0f99439bc26980bb2f1411b064ec4028",
+      "name": "wikipedia_es_all_nopic",
+      "title": "Wikipedia (ES, sin imágenes)",
+      "lang": "es",
+      "category": "saber",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "wikipedia_es_med",
+      "type": "zim",
+      "path": "zim/wikipedia_es_medicine_maxi_2026-10.zim",
+      "size": 470000000,
+      "sha256": "33021cf35d21fa4baeb8d475b96f86563e109136d36d26d9e284b9f704fb709b",
+      "name": "wikipedia_es_medicine_maxi",
+      "title": "Wikipedia: medicina (ES)",
+      "lang": "es",
+      "category": "primeros_auxilios",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "file:docs/LEEME.txt",
+      "type": "doc",
+      "path": "docs/LEEME.txt",
+      "size": 4200,
+      "title": "LEEME",
+      "category": "documentos",
+      "critical": true
+    }
+  ]
+}

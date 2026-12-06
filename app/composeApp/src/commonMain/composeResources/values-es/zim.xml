@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "En tus bibliotecas" (F44): títulos de artículos de las bibliotecas ZIM de Mi kit y el visor de artículos. -->
+<resources>
+    <string name="zim_section">En tus bibliotecas</string>
+    <string name="zim_section_note">Artículos de las bibliotecas de Packs. Información general: en una emergencia, sigue las guías.</string>
+    <string name="zim_in_library">en %1$s</string>
+    <string name="zim_not_available">Esta biblioteca no está disponible ahora. Conecta el pendrive con tus packs y vuelve a intentarlo.</string>
+    <string name="zim_browser_only">Las bibliotecas se abren en la app de Android.</string>
+    <string name="zim_not_found_page">Este artículo no está en la biblioteca.</string>
+    <string name="zim_pdf_no_text">Este documento solo tiene imágenes de sus páginas, sin texto que mostrar aquí.</string>
+    <string name="zim_home_intro">%1$s libros y documentos en esta colección. Toca uno para leer su texto.</string>
+    <string name="zim_home_other_format">Este formato no se puede mostrar en OffArk.</string>
+    <string name="zim_external_link">Enlace externo: no disponible sin conexión</string>
+    <string name="zim_wikipedia_footer">Texto de Wikipedia: «%1$s», de los colaboradores de Wikipedia. Licencia CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).</string>
+    <string name="zim_library_footer">Biblioteca: %1$s (%2$s)</string>
+    <string name="zim_source_footer">Fuente: %1$s</string>
+    <string name="zim_license_footer">Licencia: %1$s</string>
+    <!-- Un PDF visto como imágenes de sus páginas (los libros escaneados no tienen texto) -->
+    <string name="zim_pdf_view_pages">Ver páginas</string>
+    <string name="zim_pdf_view_text">Ver texto</string>
+    <string name="zim_pdf_page">Página %1$d de %2$d</string>
+    <string name="zim_pdf_cannot_open">No se ha podido abrir este PDF.</string>
+    <!-- Búsqueda dentro del texto (F44, fase C) -->
+    <string name="zim_text_results">Dentro de los artículos</string>
+    <string name="zim_text_note">Trozos de artículos de tus bibliotecas que hablan de lo que preguntas. Van siempre después de las guías.</string>
+    <string name="zim_text_open">Abrir artículo</string>
+    <string name="zim_text_where">%1$s · en %2$s</string>
+    <string name="zim_text_offer">Busca también dentro del texto de «%1$s». Hay que prepararla una vez.</string>
+    <string name="zim_text_prepare">Preparar</string>
+    <string name="zim_text_dialog_title">Buscar dentro del texto</string>
+    <string name="zim_text_dialog_text">OffArk leerá «%1$s» entera una sola vez y guardará unos %2$s de datos de búsqueda. Así podrá encontrar respuestas dentro de sus artículos, sin internet.
+
+Tardará unos %3$d minutos y gastará más o menos un %4$d % de batería. Puedes seguir usando el móvil. Si se para, luego sigue donde lo dejó.</string>
+    <string name="zim_text_dialog_space">Ojo: puede que no haya sitio suficiente en el móvil (hacen falta unos %1$s mientras se prepara).</string>
+    <string name="zim_text_only_charging">Solo mientras el móvil se carga</string>
+    <string name="zim_text_not_now">Ahora no</string>
+    <string name="zim_text_ready">Búsqueda dentro del texto: lista</string>
+    <string name="zim_text_none">Búsqueda dentro del texto: sin preparar</string>
+    <string name="zim_text_running">Preparando la búsqueda dentro del texto… %1$d %</string>
+    <string name="zim_text_queued">Preparación en espera…</string>
+    <string name="zim_text_waiting_charger">Seguirá sola al poner el cargador (%1$d %)</string>
+    <string name="zim_text_partial">Preparación a medias (%1$d %)</string>
+    <string name="zim_text_failed">No se pudo preparar la búsqueda dentro del texto.</string>
+    <string name="zim_text_no_space">No hay sitio suficiente en el móvil para preparar la búsqueda.</string>
+    <string name="zim_text_stale">Los datos de búsqueda guardados son de otra versión de esta biblioteca: hay que prepararlos de nuevo.</string>
+    <string name="zim_text_damaged">Los datos de búsqueda guardados están dañados: hay que prepararlos de nuevo.</string>
+    <string name="zim_text_pause">Pausar</string>
+    <string name="zim_text_continue">Continuar</string>
+    <string name="zim_text_again">Preparar de nuevo</string>
+    <string name="zim_text_waiting_battery">Poca batería: seguirá sola al cargar el móvil (%1$d %)</string>
+    <string name="zim_text_waiting_drive">Seguirá sola al conectar el pendrive (%1$d %)</string>
+    <string name="zim_text_waiting_later">Android la ha parado un rato: seguirá sola más tarde (%1$d %)</string>
+    <string name="zim_text_paused">En pausa (%1$d %). Solo sigue si tocas Continuar.</string>
+    <string name="zim_text_auto_note">Si se cierra la app o se apaga el móvil, seguirá sola después.</string>
+    <string name="zim_text_dialog_auto">Si se corta (app cerrada, móvil apagado, sin cargador o sin pendrive), seguirá sola cuando se pueda. «Pausar» la detiene hasta que toques Continuar.</string>
+</resources>

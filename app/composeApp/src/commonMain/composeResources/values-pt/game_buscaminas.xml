@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/buscaminas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_buscaminas">Campo minado</string>
+    <string name="game_buscaminas_sub">Limpe o campo sem pisar numa mina</string>
+    <string name="game_buscaminas_help">Descubra todas as casas sem mina. Cada número diz quantas minas há nas 8 casas em volta. A primeira casa que você toca nunca tem mina, e onde não há minas em volta uma área inteira se abre sozinha. No modo 🚩 Bandeira (ou segurando uma casa) você marca onde acha que há uma mina; outro toque tira a marca. Se um número já tem todas as minas marcadas, toque nele para abrir de uma vez as outras casas em volta. Se descobrir uma mina, a partida acaba.</string>
+    <string name="game_buscaminas_pick">Escolha o tamanho</string>
+    <string name="game_buscaminas_size">%1$d×%2$d · %3$d minas</string>
+    <string name="game_buscaminas_dig">Descobrir</string>
+    <string name="game_buscaminas_flag">Bandeira</string>
+    <string name="game_buscaminas_tip">Segure uma casa para pôr ou tirar uma bandeira. Toque num número com todas as bandeiras para abrir em volta.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game "cuatroenlinea" (games/cuatroenlinea, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cuatro">Quatro em linha</string>
+    <string name="game_cuatro_sub">Solte fichas e junte quatro seguidas</string>
+    <string name="game_cuatro_help">Cada um na sua vez toca numa coluna para soltar sua ficha: ela cai até o espaço livre mais baixo. Vence quem juntar quatro fichas suas em linha, na horizontal, na vertical ou na diagonal. Se o tabuleiro encher sem ninguém conseguir, é empate.</string>
+</resources>

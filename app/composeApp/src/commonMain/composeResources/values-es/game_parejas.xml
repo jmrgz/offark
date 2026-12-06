@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/parejas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_parejas">Parejas</string>
+    <string name="game_parejas_sub">Memoria con cosas de supervivencia</string>
+    <string name="game_parejas_help">Las fichas están boca abajo y cada dibujo aparece dos veces. En tu turno das la vuelta a dos fichas. Si son iguales, te llevas la pareja y vuelves a jugar. Si no, se quedan a la vista hasta que el siguiente jugador toca una ficha, y le pasa el turno. Fíjate bien y recuerda dónde está cada una. Cuando no quedan fichas, gana quien tenga más parejas. Se puede jugar solo, contra la máquina, pasando el móvil o entre varios móviles.</string>
+</resources>

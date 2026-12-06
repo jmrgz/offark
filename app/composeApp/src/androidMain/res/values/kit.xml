@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Preparar Mi kit" (org.offark.app.kit): foreground-service notification only. The screen's own texts belong to the UI. -->
+<resources>
+    <string name="kit_notif_channel">Download packs</string>
+    <string name="kit_notif_title">Downloading packs</string>
+    <string name="kit_notif_resolving">Looking up versions and sizes…</string>
+    <string name="kit_notif_pause">Pause</string>
+    <string name="kit_notif_cancel">Cancel</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/flota (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_flota">Batalha naval</string>
+    <string name="game_flota_sub">A batalha naval de papel e lápis</string>
+    <string name="game_flota_help">Cada jogador tem uma frota escondida num mar de 10×10: um navio de 4 casas, dois de 3, três de 2 e quatro de 1. Os navios são retos e nunca se tocam, nem na diagonal. Primeiro, posicione sua frota: toque em “Outra posição” até gostar e depois em “Pronto”. Em seguida, por turnos, toque numa casa do mar do adversário para atirar: “água” se não houver nada, “acertou” se atingir um navio e “afundou” quando todas as casas dele forem atingidas. Regras da casa: se acertar ou afundar, você atira de novo; e quando um navio afunda, a água em volta é marcada para você, porque ali não pode haver outro. Ganha quem afundar primeiro toda a frota adversária. Embaixo você vê sua própria frota e os tiros que ela recebeu.</string>
+    <string name="game_flota_place">Sua frota: posicione como quiser</string>
+    <string name="game_flota_shuffle">Outra posição</string>
+    <string name="game_flota_ready">Pronto</string>
+    <string name="game_flota_wait">Esperando o adversário posicionar a frota…</string>
+    <string name="game_flota_enemy_sea">Mar do adversário: toque para atirar</string>
+    <string name="game_flota_my_fleet">Sua frota</string>
+    <string name="game_flota_legend">• água   ✕ acertou   ✕ vermelho: afundou   · água junto a um afundado</string>
+    <string name="game_flota_water">água</string>
+    <string name="game_flota_hit">acertou!</string>
+    <string name="game_flota_sunk">afundou!</string>
+    <string name="game_flota_my_last">Seu tiro em %1$s: %2$s</string>
+    <string name="game_flota_their_last">O adversário atirou em %1$s: %2$s</string>
+    <string name="game_flota_shots_of">Tiros de %1$s</string>
+</resources>

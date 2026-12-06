@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" font-family="sans-serif" font-size="12">
+  <!-- Brújula de placa: partes. Textos traducibles con data-i18n -->
+  <style>
+    .plate{fill:#e8f1fa;stroke:#1f4e79;stroke-width:2}
+    .ring{fill:#fff;stroke:#1f4e79;stroke-width:3}
+    .tick{stroke:#1f4e79;stroke-width:1.5}
+    .card{font-size:13px;font-weight:bold;fill:#1f4e79;text-anchor:middle}
+    .lead{stroke:#666;stroke-width:1;fill:none}
+    .l{fill:#111;text-anchor:end}
+    .r{fill:#111;text-anchor:start}
+  </style>
+
+  <!-- Placa base con regla -->
+  <rect class="plate" x="145" y="10" width="110" height="250" rx="10"/>
+  <path class="tick" d="M145 20h8M145 30h5M145 40h8M145 50h5M145 60h8M145 70h5M145 80h8M145 90h5M145 100h8M145 110h5M145 120h8M145 130h5M145 140h8M145 150h5M145 160h8M145 170h5M145 180h8M145 190h5M145 200h8M145 210h5M145 220h8M145 230h5M145 240h8M145 250h5"/>
+
+  <!-- Flecha de dirección -->
+  <polygon points="200,16 186,44 196,44 196,72 204,72 204,44 214,44" fill="#1f4e79"/>
+
+  <!-- Línea índice -->
+  <line x1="200" y1="97" x2="200" y2="112" stroke="#111" stroke-width="3"/>
+
+  <!-- Limbo giratorio -->
+  <circle class="ring" cx="200" cy="165" r="52"/>
+  <path class="tick" d="M200 113v8M252 165h-8M200 217v-8M148 165h8M236.8 128.2l-5 5M236.8 201.8l-5 -5M163.2 201.8l5 -5M163.2 128.2l5 5"/>
+  <text class="card" x="200" y="134">N</text>
+  <text class="card" x="236" y="170">E</text>
+  <text class="card" x="200" y="206">S</text>
+  <text class="card" x="164" y="170" data-i18n="west">O</text>
+
+  <!-- Líneas de orientación -->
+  <path d="M182 138v56M218 138v56" stroke="#c62828" stroke-width="1" stroke-dasharray="3 2"/>
+
+  <!-- Flecha de orientación (contorno) -->
+  <polygon points="200,137 191,152 196,152 196,193 204,193 204,152 209,152" fill="none" stroke="#c62828" stroke-width="2"/>
+
+  <!-- Aguja magnética (girada) -->
+  <g transform="rotate(25 200 165)">
+    <polygon points="200,123 195,165 205,165" fill="#c62828"/>
+    <polygon points="195,165 200,207 205,165" fill="#fff" stroke="#333" stroke-width="1"/>
+  </g>
+  <circle cx="200" cy="165" r="3" fill="#333"/>
+
+  <!-- Etiquetas izquierda -->
+  <text class="l" x="138" y="34" data-i18n="dir">Flecha de</text>
+  <text class="l" x="138" y="48" data-i18n="dir2">dirección</text>
+  <path class="lead" d="M140 40H186"/>
+  <text class="l" x="138" y="108" data-i18n="index">Línea índice</text>
+  <path class="lead" d="M140 104H196"/>
+  <text class="l" x="138" y="239" data-i18n="ruler">Regla</text>
+  <path class="lead" d="M140 235H151"/>
+
+  <!-- Etiquetas derecha -->
+  <text class="r" x="268" y="126" data-i18n="bezel">Limbo 0–360°</text>
+  <path class="lead" d="M266 122L244 137"/>
+  <text class="r" x="268" y="152" data-i18n="needle">Aguja:</text>
+  <text class="r" x="268" y="166" data-i18n="needle2">rojo = norte</text>
+  <path class="lead" d="M266 152L211 143"/>
+  <text class="r" x="268" y="196" data-i18n="orient">Flecha de</text>
+  <text class="r" x="268" y="210" data-i18n="orient2">orientación</text>
+  <path class="lead" d="M266 196L205 182"/>
+  <text class="r" x="268" y="238" data-i18n="lines">Líneas de</text>
+  <text class="r" x="268" y="252" data-i18n="lines2">orientación</text>
+  <path class="lead" d="M266 238L219 190"/>
+</svg>

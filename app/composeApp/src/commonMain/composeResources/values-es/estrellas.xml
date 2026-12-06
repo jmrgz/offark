@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mapa de estrellas (F31). Inglés en values/estrellas.xml. -->
+<resources>
+    <string name="tool_stars">Estrellas</string>
+    <string name="tool_stars_sub">Encontrar el norte o el sur de noche</string>
+
+    <string name="stars_no_place">Para dibujar el cielo hace falta saber más o menos dónde estás. Elige un lugar (basta el país) o toma una posición con el GPS.</string>
+    <string name="stars_choose_place">Elegir lugar</string>
+    <string name="stars_change_place">Cambiar lugar</string>
+    <string name="stars_open_gps">Abrir el GPS</string>
+    <string name="stars_place_gps">Última posición del GPS (%1$s)</string>
+    <string name="stars_place_manual">Lugar: %1$s</string>
+
+    <string name="stars_view_front">Delante de ti</string>
+    <string name="stars_view_dome">Todo el cielo</string>
+    <string name="stars_follow">Seguir el móvil</string>
+    <string name="stars_manual">Mover con el dedo</string>
+    <string name="stars_hold_flat">Sujeta el móvil plano, con la pantalla hacia arriba y la parte de arriba hacia donde miras. Aléjate de coches y metales.</string>
+    <string name="stars_drag_hint">Arrastra el cielo de lado para girarlo.</string>
+    <string name="stars_no_compass">Este móvil no tiene brújula: gira el cielo con el dedo hasta que coincida con lo que ves.</string>
+    <string name="stars_web">En el navegador no hay sensores: gira el cielo con el dedo.</string>
+    <string name="stars_facing">Miras hacia %1$s</string>
+    <string name="stars_now">Ahora</string>
+    <string name="stars_minus_hour">−1 h</string>
+    <string name="stars_plus_hour">+1 h</string>
+    <string name="stars_time_shift">Cielo a las %1$s (%2$s)</string>
+    <string name="stars_time_now">Cielo ahora, %1$s</string>
+    <string name="stars_day">Es de día: las estrellas no se ven. El mapa muestra dónde están. Oriéntate con el Sol (herramienta Sol y luna).</string>
+    <string name="stars_twilight">Crepúsculo: todavía solo se ven las estrellas más brillantes.</string>
+    <string name="stars_moon_up">Luna: %1$s, %2$s iluminada, a %3$s° de altura hacia el %4$s.</string>
+    <string name="stars_moon_down">Luna: %1$s, bajo el horizonte.</string>
+    <string name="stars_moon">Luna</string>
+    <string name="stars_sun">Sol</string>
+    <string name="stars_north_here">Norte</string>
+    <string name="stars_south_here">Sur</string>
+    <string name="stars_pole_south">Polo sur del cielo</string>
+    <string name="stars_horizon">horizonte</string>
+    <string name="stars_below">Ahora bajo el horizonte</string>
+    <string name="stars_polaris_low">Desde aquí la Polar está muy baja o no se ve: usa la Cruz del Sur o el Sol.</string>
+    <string name="stars_cross_low">Desde aquí la Cruz del Sur está muy baja o no sale nunca: usa la Polar.</string>
+    <string name="stars_night_mode">Usar el modo noche (rojo)</string>
+    <string name="stars_night_mode_why">La luz roja no te quita la vista acostumbrada a la oscuridad. Baja también el brillo de la pantalla.</string>
+    <string name="stars_clock_note">El cielo se dibuja con la hora del móvil. Si la hora está mal en una hora, el cielo sale girado 15°.</string>
+    <string name="stars_data_note">Estrellas: catálogo Yale Bright Star (dominio público), %1$d estrellas hasta la magnitud 4,5. Calculado en el móvil, sin internet.</string>
+
+    <string name="stars_north_title">Cómo encontrar el norte con la Polar</string>
+    <string name="stars_north_1">1. Busca el Carro (Osa Mayor): siete estrellas brillantes en forma de cazo con mango.</string>
+    <string name="stars_north_2">2. Toma las dos estrellas del borde del cazo, el lado contrario al mango.</string>
+    <string name="stars_north_3">3. Sigue la línea de la de abajo a la de arriba unas cinco veces la distancia entre ellas. Llegas a la Polar: una estrella sola y no muy brillante.</string>
+    <string name="stars_north_4">4. Si el Carro está tapado o muy bajo, busca la W de Casiopea al otro lado: la Polar está más o menos a la misma distancia, frente al centro de la W.</string>
+    <string name="stars_north_5">5. Mira a la Polar y baja la vista en línea recta hasta el horizonte: ahí está el norte. Márcalo en el suelo con un palo o piedras.</string>
+    <string name="stars_north_6">La altura de la Polar sobre el horizonte es más o menos tu latitud. No se mueve en toda la noche; las demás estrellas giran a su alrededor.</string>
+
+    <string name="stars_south_title">Cómo encontrar el sur con la Cruz del Sur</string>
+    <string name="stars_south_1">1. Busca la Cruz del Sur: cuatro estrellas brillantes como una cometa pequeña. Cerca hay una Falsa Cruz más grande y menos brillante: no las confundas.</string>
+    <string name="stars_south_2">2. Junto a la Cruz verdadera hay dos estrellas muy brillantes, los punteros (Alfa y Beta Centauri). Te indican cuál es la buena.</string>
+    <string name="stars_south_3">3. Alarga el palo largo de la Cruz, de la estrella de arriba a la del pie, unas cuatro veces y media su longitud.</string>
+    <string name="stars_south_4">4. Ese punto es el polo sur del cielo. Allí no hay ninguna estrella brillante.</string>
+    <string name="stars_south_5">5. Baja la vista en línea recta hasta el horizonte: ahí está el sur. Márcalo en el suelo.</string>
+    <string name="stars_south_6">Para comprobarlo: traza una línea a medio camino entre los dos punteros, en ángulo recto con ellos. Donde corta la línea de la Cruz está el polo.</string>
+
+    <string name="stars_more_title">Otros trucos</string>
+    <string name="stars_more_1">Orión (las tres estrellas del cinturón en fila) sale casi exactamente por el este y se pone por el oeste, desde cualquier parte del mundo.</string>
+    <string name="stars_more_2">Toda estrella sale por el este y se pone por el oeste. Mira una estrella 15 minutos junto a un palo fijo: si sube, miras al este; si baja, al oeste.</string>
+    <string name="stars_more_3">Los puntos brillantes que no titilan y no están en el mapa suelen ser planetas (Venus, Júpiter). No los uses para buscar el norte.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game "damas" (games/damas, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_damas">Damas</string>
+    <string name="game_damas_sub">Damas españolas: come todas las fichas</string>
+    <string name="game_damas_help">Se juega en las casillas oscuras; empiezan las fichas claras. Toca una ficha tuya y luego la casilla de destino. Las fichas avanzan una casilla en diagonal, solo hacia delante, y comen saltando por encima de una ficha contraria que tengan delante en diagonal, si detrás hay una casilla libre; después de comer, si pueden, siguen saltando en la misma jugada. Comer es obligatorio, y hay que elegir la jugada que coma más fichas; si hay empate, la que coma más damas. La ficha que llega a la última fila se convierte en dama (♛): se mueve y come en diagonal hacia delante o hacia atrás, a cualquier distancia. Gana quien deja al otro sin fichas o sin jugada posible. Si pasan 40 jugadas de cada uno sin que nadie coma, son tablas.</string>
+    <string name="game_damas_must_capture">Hay que comer: elige la jugada que come %1$d fichas</string>
+    <string name="game_damas_must_capture_one">Hay que comer: elige una ficha que pueda comer</string>
+    <string name="game_damas_quiet_draw">Tablas: 40 jugadas de cada uno sin comer</string>
+    <string name="game_damas_quiet_warn">Si nadie come en %1$d jugadas más, tablas</string>
+</resources>

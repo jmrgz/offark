@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="track_notif_channel">Enregistrement d’un trajet</string>
+    <string name="track_notif_title">Enregistrement de votre trajet</string>
+    <string name="track_notif_paused">Enregistrement du trajet en pause</string>
+    <string name="track_notif_points">%1$d points</string>
+    <string name="track_notif_pause">Pause</string>
+    <string name="track_notif_resume">Continuer</string>
+</resources>

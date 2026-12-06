@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/cartablanca (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cartablanca">Free Cells</string>
+    <string name="game_cartablanca_sub">Patience with every card in sight</string>
+    <string name="game_cartablanca_help">Patience for one, French deck. All 52 cards are dealt face up into 8 columns. Move them all up to the four foundations at the top right, one per suit, from ace to king. In the columns, a card goes on one a rank higher and of the other colour (a red 6 on a black 7); any card can go into an empty column. The four free cells at the top left hold one card each. You can move several ordered cards at once if there is room to do it one at a time: (free cells + 1), doubled for each empty column. To move: tap a card (it takes the cards under it in order with it), then where it goes. Tap a card twice, or “To foundation”, to send it up. The game is lost when no move is left or when you give up (tap twice).</string>
+    <string name="game_cartablanca_to_found">To foundation</string>
+    <string name="game_cartablanca_to_cell">To a free cell</string>
+    <string name="game_cartablanca_give_up">Give up</string>
+    <string name="game_cartablanca_give_up_sure">Tap again to give up</string>
+    <string name="game_cartablanca_can_move">Cards you can move at once: %1$d</string>
+</resources>

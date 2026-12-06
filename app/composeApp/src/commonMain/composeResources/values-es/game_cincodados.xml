@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cinco dados (games/cincodados, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_dados">Cinco dados</string>
+    <string name="game_dados_sub">Tres tiradas y una casilla que rellenar</string>
+    <string name="game_dados_help">Se juega con 5 dados y una hoja de puntos de 13 casillas. En tu turno tiras hasta 3 veces: después de cada tirada puedes guardar los dados que quieras (tócalos) y volver a tirar el resto. Al final apuntas la jugada en una casilla libre (si no cumple, vale 0). Casillas: unos a seises (la suma de los dados de ese número; 63 o más entre las seis da un premio de 35), trío (tres iguales: la suma de todos), póker (cuatro iguales: la suma de todos), full (tres y dos: 25), escalera corta (cuatro seguidos: 30), escalera larga (cinco seguidos: 40), cinco iguales (50) y suma libre (la suma de todos). Tras 13 rondas gana quien más puntos tenga. Solo: intenta superar tu mejor marca.</string>
+    <string name="game_dados_round">Ronda %1$d de %2$d</string>
+    <string name="game_dados_solo">Juegas solo: intenta superar tu mejor marca</string>
+    <string name="game_dados_last">%1$s apunta %2$s: %3$d puntos</string>
+    <string name="game_dados_first">Tira los dados para empezar tu turno</string>
+    <string name="game_dados_keep_hint">Toca los dados que quieras guardar y vuelve a tirar, o apunta en una casilla de la tabla</string>
+    <string name="game_dados_score_hint">Sin tiradas: toca una casilla libre para apuntar</string>
+    <string name="game_dados_roll">Tirar (quedan %1$d)</string>
+    <string name="game_dados_bonus">Premio (%1$d+)</string>
+    <string name="game_dados_total">Total</string>
+    <string name="game_dados_c0">Unos</string>
+    <string name="game_dados_c1">Doses</string>
+    <string name="game_dados_c2">Treses</string>
+    <string name="game_dados_c3">Cuatros</string>
+    <string name="game_dados_c4">Cincos</string>
+    <string name="game_dados_c5">Seises</string>
+    <string name="game_dados_c6">Trío</string>
+    <string name="game_dados_c7">Póker</string>
+    <string name="game_dados_c8">Full</string>
+    <string name="game_dados_c9">Escalera corta</string>
+    <string name="game_dados_c10">Escalera larga</string>
+    <string name="game_dados_c11">Cinco iguales</string>
+    <string name="game_dados_c12">Suma libre</string>
+    <string name="game_dados_last_you">Apuntas %1$s: %2$d puntos</string>
+</resources>

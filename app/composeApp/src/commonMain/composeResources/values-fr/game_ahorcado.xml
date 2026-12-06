@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/ahorcado (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_ahorcado">Le pendu</string>
+    <string name="game_ahorcado_sub">Devine le mot lettre par lettre</string>
+    <string name="game_ahorcado_help">Un mot de la nature ou de la survie est caché ; sa catégorie s’affiche en haut comme indice. Touche des lettres du clavier : si elles sont dans le mot, elles apparaissent à leur place (les voyelles accentuées comptent comme sans accent ; le ç est une lettre à part). Chaque erreur dessine une partie du pendu : à 7 erreurs, c’est perdu. À plusieurs, vous jouez à tour de rôle : une bonne lettre rapporte un point par apparition et tu continues ; une erreur passe le tour. Celui qui complète le mot gagne 3 points de plus. À la fin, le plus de points gagne. Les mots sont dans la langue du téléphone qui crée la partie.</string>
+    <string name="game_ahorcado_lang">fr</string>
+    <string name="game_ahorcado_hint">Indice : %1$s</string>
+    <string name="game_ahorcado_wrong">Erreurs : %1$d sur %2$d</string>
+    <string name="game_ahorcado_tip">Bonne lettre : un point par apparition et tu continues. Compléter le mot : +%1$d.</string>
+    <string name="game_ahorcado_cat_0">Animaux</string>
+    <string name="game_ahorcado_cat_1">Plantes</string>
+    <string name="game_ahorcado_cat_2">Matériel</string>
+    <string name="game_ahorcado_cat_3">Météo et ciel</string>
+    <string name="game_ahorcado_cat_4">Paysage</string>
+    <string name="game_ahorcado_cat_5">Corps et premiers secours</string>
+    <string name="game_ahorcado_cat_6">Nourriture et eau</string>
+</resources>

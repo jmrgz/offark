@@ -1,0 +1,1022 @@
+{
+ "agua-01": {
+  "q": "How long should you boil water to make it safe to drink below 2,000 m altitude?",
+  "o": [
+   "1 minute at a rolling boil",
+   "10 seconds, as soon as it bubbles",
+   "15 minutes",
+   "1 hour"
+  ],
+  "why": "1 minute at a rolling boil is enough; above 2,000 m, boil for 3 minutes. Then let it cool covered."
+ },
+ "agua-02": {
+  "q": "You can't boil it. How much 5–6 % bleach do you add per litre of clear water?",
+  "o": [
+   "2 drops",
+   "1 teaspoon",
+   "Half a glass",
+   "20 drops"
+  ],
+  "why": "With 5–6 % bleach: 2 drops per litre of clear water (4 if it was cloudy); stir and wait 30 minutes."
+ },
+ "agua-03": {
+  "q": "How often should you replace water you stored in your own containers?",
+  "o": [
+   "Every 6 months",
+   "Every week",
+   "Every 5 years",
+   "Never, as long as it stays sealed"
+  ],
+  "why": "Replace water you stored yourself every 6 months; commercial bottled water, by its date."
+ },
+ "agua-04": {
+  "q": "How much water should you store per person per day for an emergency?",
+  "o": [
+   "4 litres",
+   "1 litre",
+   "Half a litre",
+   "25 litres"
+  ],
+  "why": "The rule is 4 litres per person per day, for drinking and basic hygiene, for at least 3 days."
+ },
+ "agua-05": {
+  "q": "The water supply is cut. Which of these sources at home can you use for drinking?",
+  "o": [
+   "The water in the water heater",
+   "The radiator heating circuit",
+   "Swimming pool water",
+   "The toilet bowl"
+  ],
+  "why": "The water heater holds usable water; radiators, pools and the toilet bowl should never be used for drinking."
+ },
+ "agua-06": {
+  "q": "Cloudy water ran through a homemade sand and charcoal filter and came out clear. What do you do before drinking it?",
+  "o": [
+   "Disinfect it: boil it or add bleach",
+   "Nothing: if it's clear, it's safe",
+   "Add a pinch of salt",
+   "Run it through the same filter again"
+  ],
+  "why": "A homemade filter only clarifies: it removes dirt, not germs. Afterwards you must always boil it or use bleach."
+ },
+ "primeros_auxilios-01": {
+  "q": "An arm is bleeding heavily and pressure doesn't stop it. Where do you put the tourniquet?",
+  "o": [
+   "5–7 cm above the wound",
+   "On the elbow, over the joint",
+   "Right on top of the wound",
+   "Below the wound, towards the hand"
+  ],
+  "why": "The tourniquet goes 5–7 cm above the wound, between the wound and the trunk, and never over a joint."
+ },
+ "primeros_auxilios-02": {
+  "q": "You applied a tourniquet and help is hours away. What do you do with it?",
+  "o": [
+   "Leave it on without loosening it",
+   "Loosen it every 15 minutes",
+   "Take it off after an hour",
+   "Loosen it as soon as bleeding stops"
+  ],
+  "why": "Never loosen or remove the tourniquet, even after hours: removing it is a job for a trained health worker."
+ },
+ "primeros_auxilios-03": {
+  "q": "In adult CPR, how deep should each chest compression be?",
+  "o": [
+   "5–6 cm",
+   "1–2 cm",
+   "2–3 cm",
+   "10–12 cm"
+  ],
+  "why": "For adults: centre of the chest, 5–6 cm deep, at a rate of 100–120 compressions per minute."
+ },
+ "primeros_auxilios-04": {
+  "q": "If you know how to give rescue breaths, what sequence do you follow in adult CPR?",
+  "o": [
+   "30 compressions + 2 breaths",
+   "15 compressions + 1 breath",
+   "5 compressions + 5 breaths",
+   "2 compressions + 30 breaths"
+  ],
+  "why": "Alternate 30 compressions and 2 breaths; if you don't know how or can't give breaths, do compressions only, non-stop."
+ },
+ "primeros_auxilios-05": {
+  "q": "An adult is choking and can't cough or speak. What do you do?",
+  "o": [
+   "5 back blows and 5 abdominal thrusts",
+   "Give them water to swallow",
+   "Do a blind finger sweep",
+   "Wait for it to pass on its own"
+  ],
+  "why": "Alternate up to 5 sharp back blows between the shoulder blades and 5 abdominal thrusts until it comes out or they stop responding."
+ },
+ "primeros_auxilios-06": {
+  "q": "A 6-month-old baby is choking and can't cough. After 5 back blows, what thrusts do you give?",
+  "o": [
+   "5 chest thrusts, with both thumbs",
+   "5 abdominal thrusts, in and up",
+   "5 on the belly with a closed fist",
+   "None: just more back blows"
+  ],
+  "why": "For babies: 5 back blows face down and 5 chest thrusts with both thumbs. Never abdominal thrusts."
+ },
+ "primeros_auxilios-07": {
+  "q": "Someone has just burned their hand. How do you cool the burn?",
+  "o": [
+   "Cool running water for 20 minutes",
+   "Ice directly on the skin",
+   "Ice-cold water for 2 minutes",
+   "Toothpaste, then leave it uncovered"
+  ],
+  "why": "Cool running water for 20 minutes, as soon as possible; no ice, ice-cold water, creams or home remedies."
+ },
+ "primeros_auxilios-08": {
+  "q": "To warm someone with hypothermia, where do you put hot water bottles?",
+  "o": [
+   "Armpits, chest and back, with cloth",
+   "Directly on the hands and feet",
+   "On the arms and legs first",
+   "Nowhere: rub them hard instead"
+  ],
+  "why": "Heat goes on the trunk (armpits, chest and back), always with cloth in between; never arms and legs first, and no rubbing."
+ },
+ "primeros_auxilios-09": {
+  "q": "After hours in the sun, someone is confused and agitated, with very hot skin. What is the best way to cool them?",
+  "o": [
+   "Put them in cold water up to the neck",
+   "Give them lots of water to drink",
+   "Wrap them up so they sweat",
+   "Take them to a doctor before cooling"
+  ],
+  "why": "It's heatstroke: cool them now, before moving them. Best is cold water up to the neck, holding them with the head out."
+ },
+ "primeros_auxilios-10": {
+  "q": "A person in shock, pale and sweaty, asks for water because they're very thirsty. What do you do?",
+  "o": [
+   "Only moisten their lips with water",
+   "Give them small sips of water",
+   "Give them a sugary soft drink",
+   "Give them something salty to eat"
+  ],
+  "why": "In shock, nothing to eat or drink even if very thirsty; if thirsty, just moisten their lips with water."
+ },
+ "primeros_auxilios-11": {
+  "q": "When do you put someone in the recovery position?",
+  "o": [
+   "Unresponsive but breathing normally",
+   "Not breathing normally or only gasping",
+   "Just after a bad fall",
+   "Awake and talking normally"
+  ],
+  "why": "The recovery position is for someone unresponsive but breathing normally; if not breathing normally or only gasping, do CPR."
+ },
+ "primeros_auxilios-12": {
+  "q": "You pull someone out of the water and they aren't breathing normally. How do you start?",
+  "o": [
+   "With 5 rescue breaths",
+   "Face down, to drain the water",
+   "With abdominal thrusts",
+   "By checking their pulse for a minute"
+  ],
+  "why": "In drowning the problem is lack of air: 5 rescue breaths, then CPR 30 + 2. Don't try to get the water out."
+ },
+ "primeros_auxilios-13": {
+  "q": "Someone is having a seizure on the floor. What is the right thing to do?",
+  "o": [
+   "Clear objects away, put nothing in the mouth",
+   "Hold them down to stop the movements",
+   "Put something between their teeth",
+   "Give them water to calm them"
+  ],
+  "why": "Protect them by moving away things they could hit; don't hold them down or put anything in their mouth, not even fingers."
+ },
+ "primeros_auxilios-14": {
+  "q": "Someone has been bitten on the leg by a snake. What should you do?",
+  "o": [
+   "Immobilise the leg, remove anything tight",
+   "Cut the wound and suck out the venom",
+   "Put a tourniquet above the bite",
+   "Put ice on the bite"
+  ],
+  "why": "Keep them still, immobilise the limb and remove rings and tight clothing; no cutting, sucking, tourniquet or ice."
+ },
+ "primeros_auxilios-15": {
+  "q": "After a fall, a leg looks broken and is bent. What do you do?",
+  "o": [
+   "Immobilise it as found",
+   "Straighten it by pulling gently",
+   "Ask them to walk a little to test it",
+   "Massage it to bring the swelling down"
+  ],
+  "why": "Don't try to straighten a bent limb: immobilise it as found, padding the gaps with clothing, and don't move the person unless in danger."
+ },
+ "primeros_auxilios-16": {
+  "q": "A dog has bitten you and the wound is deep. Do you close it with adhesive strips?",
+  "o": [
+   "No: wash it, cover it, leave it open",
+   "Yes, the sooner the better",
+   "Yes, after pouring alcohol on it",
+   "Yes, or with homemade thread stitches"
+  ],
+  "why": "Dirty, puncture and bite wounds are not closed because of infection risk: wash it, cover it and get help."
+ },
+ "primeros_auxilios-17": {
+  "q": "Bleach has splashed into someone's eye. What do you do first?",
+  "o": [
+   "Rinse with water for at least 20 minutes",
+   "Rub the eye with a clean tissue",
+   "Rinse with hot water for a minute",
+   "Cover it and wait for a doctor"
+  ],
+  "why": "Chemical in the eye: rinse now with clean lukewarm or cool water for at least 20 minutes, without waiting for anyone. Don't rub."
+ },
+ "salud-01": {
+  "q": "With no pharmacy sachets, how do you make the WHO homemade oral rehydration solution?",
+  "o": [
+   "1 L water, 6 teaspoons sugar, ½ teaspoon salt",
+   "1 L water, 1 teaspoon sugar, 6 teaspoons salt",
+   "1 L water and a whole glass of sugar",
+   "Shop-bought juice with a pinch of salt"
+  ],
+  "why": "1 litre of drinkable water, 6 level teaspoons of sugar and ½ level teaspoon of salt. Don't add extra sugar or salt."
+ },
+ "salud-02": {
+  "q": "A 2-month-old baby has a temperature of 38 °C. What do you do?",
+  "o": [
+   "Get advice straight away, before giving anything",
+   "Give ibuprofen and wait",
+   "Wait 2–3 days to see if it drops",
+   "Give them a cold bath"
+  ],
+  "why": "In a baby under 3 months, 38 °C or more means getting advice straight away, before giving anything."
+ },
+ "salud-03": {
+  "q": "Without a fridge, how long does insulin generally last at room temperature (15–30 °C)?",
+  "o": [
+   "Up to 28 days",
+   "Only a few hours",
+   "Up to 1 year",
+   "Indefinitely, if unopened"
+  ],
+  "why": "Vials or pens, opened or not, last up to 28 days at 15–30 °C (check the leaflet). Never frozen."
+ },
+ "salud-04": {
+  "q": "An adult's tooth is knocked out and you can't put it back. Where do you keep it?",
+  "o": [
+   "In milk",
+   "In a glass of water",
+   "Wrapped dry in paper",
+   "In alcohol to disinfect it"
+  ],
+  "why": "Hold it by the crown and keep it in milk or inside the mouth against the cheek; never in water, and don't let it dry out."
+ },
+ "salud-05": {
+  "q": "In an emergency birth, the baby has just been born and is breathing well. What do you do with them?",
+  "o": [
+   "Put them skin to skin on the mother and dry them",
+   "Wash them in lukewarm water",
+   "Cut the cord straight away",
+   "Hold them upside down and pat them"
+  ],
+  "why": "On the mother's chest, skin to skin; dry them and cover them, head too. Don't wash the baby, and there's no hurry to cut the cord."
+ },
+ "fuego_energia-01": {
+  "q": "How wide should the circle you clear of leaves, grass and branches be for a campfire?",
+  "o": [
+   "3 m (10 ft)",
+   "1 m",
+   "50 cm",
+   "10 m"
+  ],
+  "why": "The guide says to clear a circle 3 m (10 ft) across, with no leaves, grass or branches, 5 m or more from tents and trees."
+ },
+ "fuego_energia-02": {
+  "q": "After drowning and stirring the embers, how do you check the fire is really out?",
+  "o": [
+   "Hold the back of your hand over it",
+   "See that there are no more flames",
+   "Wait until it stops smoking",
+   "Throw a little soil on top"
+  ],
+  "why": "The last step is to feel: hold the back of your hand over it and, if it's still hot, don't leave."
+ },
+ "fuego_energia-03": {
+  "q": "If you use a generator during a power cut, where should it be?",
+  "o": [
+   "Outside, 6 m (20 ft) or more from doors",
+   "Outside, right next to an open window",
+   "In the garage with the door open",
+   "Indoors, as long as windows are open"
+  ],
+  "why": "A generator goes outside only, 6 m (20 ft) or more from doors, windows and vents; never indoors, even with windows open."
+ },
+ "fuego_energia-04": {
+  "q": "Carbon monoxide symptoms feel like flu. What clue should make you think of CO?",
+  "o": [
+   "Several people or pets feel ill at once",
+   "You notice a strong, odd smell at home",
+   "You see a grey haze in the room",
+   "It only affects people who are awake"
+  ],
+  "why": "CO has no smell and can't be seen; if several people or pets feel ill at the same time, think CO."
+ },
+ "fuego_energia-05": {
+  "q": "You're about to heat a can of food over the fire. What do you do first?",
+  "o": [
+   "Open it and remove the paper label",
+   "Keep it tightly closed so nothing spills",
+   "Shake it to spread the heat",
+   "Wet the label so it won't burn"
+  ],
+  "why": "Open it before heating, because a closed can can burst, and remove the paper label."
+ },
+ "fuego_energia-06": {
+  "q": "With no signal, why is it worth putting your phone in airplane mode?",
+  "o": [
+   "It burns battery searching for a signal",
+   "Texts get through faster that way",
+   "It makes GPS more accurate",
+   "It makes the phone charge faster"
+  ],
+  "why": "With no signal the phone burns battery searching for one: use airplane mode and turn it off only now and then to check messages."
+ },
+ "fuego_energia-07": {
+  "q": "How much water does a roof collect from 1 mm of rain on 1 m²?",
+  "o": [
+   "1 litre",
+   "10 litres",
+   "100 ml",
+   "100 litres"
+  ],
+  "why": "The guide's rule is simple: 1 mm of rain on 1 m² = 1 litre, although about 20% is lost."
+ },
+ "fuego_energia-08": {
+  "q": "To disinfect a whole rainwater tank with 12.5% unstabilised liquid chlorine, how much do you use?",
+  "o": [
+   "40 ml per 1,000 L",
+   "4 ml per 1,000 L",
+   "400 ml per 1,000 L",
+   "4 litres per 1,000 L"
+  ],
+  "why": "The guide says 40 ml of 12.5% chlorine per 1,000 L of water actually in the tank; mix and wait at least 2 hours."
+ },
+ "fuego_energia-09": {
+  "q": "What should you insulate around the fire with in a rocket-type wood stove?",
+  "o": [
+   "Wood ash or vermiculite",
+   "Sand",
+   "Earth",
+   "Mud"
+  ],
+  "why": "Insulate with light, air-filled material such as wood ash or vermiculite; sand, earth or mud are heavy, soak up heat and don't insulate."
+ },
+ "fuego_energia-10": {
+  "q": "You're going to charge your phone from the car during a power cut. Where should the car be?",
+  "o": [
+   "In the street, outdoors",
+   "In the garage with the door open",
+   "In a closed garage",
+   "In a garage attached to the house"
+  ],
+  "why": "Take the car out into the street: never leave it running in a garage, even with the door open, because of carbon monoxide."
+ },
+ "refugio-01": {
+  "q": "With no heating during a power cut, what does the guide recommend to get through the cold at home?",
+  "o": [
+   "Heat one room and live in it",
+   "Heat the whole house evenly",
+   "Use the gas oven with its door open",
+   "Have everyone sleep in their own room"
+  ],
+  "why": "Don't try to heat the whole house: heat one small room with few windows and everyone lives in it."
+ },
+ "refugio-02": {
+  "q": "For a long-term shelter, what is the minimum covered area you need per person?",
+  "o": [
+   "3.5 m²",
+   "1 m²",
+   "2 m²",
+   "10 m²"
+  ],
+  "why": "The guide asks for at least 3.5 m² covered per person, a bit more in cold climates because more time is spent inside."
+ },
+ "refugio-03": {
+  "q": "To pitch a tarp lean-to, at what height do you tie the rope between the two trees?",
+  "o": [
+   "At waist height",
+   "At knee height",
+   "Above head height",
+   "At ground level"
+  ],
+  "why": "For a lean-to the rope goes at waist height, with the back facing the wind; knee height is for the A-frame."
+ },
+ "refugio-04": {
+  "q": "You're walking or working in the cold. According to the COLD rule, when do you take off a layer?",
+  "o": [
+   "Before you start to sweat",
+   "Once you're soaked in sweat",
+   "Only when you stop to rest",
+   "Never: better not to touch your clothes"
+  ],
+  "why": "The O in COLD says take off a layer before you sweat; when you stop, put your warm layer back on straight away."
+ },
+ "nudos-01": {
+  "q": "Which knot makes a fixed loop that won't close when pulled and unties easily after a load?",
+  "o": [
+   "Bowline",
+   "Clove hitch",
+   "Reef knot",
+   "Timber hitch"
+  ],
+  "why": "The bowline makes a fixed loop that won't close when pulled, and it unties easily even after a heavy load."
+ },
+ "nudos-02": {
+  "q": "When can a clove hitch come loose by itself?",
+  "o": [
+   "If the post rotates or the load shifts",
+   "If both turns go the same way",
+   "Only if the rope is natural fibre",
+   "Never, if it's pulled tight"
+  ],
+  "why": "It comes loose if the post rotates or the load changes direction; finish it with one or two half hitches around the standing part."
+ },
+ "nudos-03": {
+  "q": "In a timber hitch with synthetic rope, what is the minimum number of twists of the end around its own part?",
+  "o": [
+   "5 times",
+   "1 time",
+   "2 times",
+   "3 times"
+  ],
+  "why": "Twist it at least 3 times, but 5 with synthetic rope, because with too few twists or slippery rope it slides off."
+ },
+ "nudos-04": {
+  "q": "When two half hitches are tied correctly, what knot do they form together around the standing part?",
+  "o": [
+   "A clove hitch",
+   "A bowline",
+   "A reef knot",
+   "A sheet bend"
+  ],
+  "why": "Tied in the same direction, the two half hitches together form a clove hitch around the standing part."
+ },
+ "nudos-05": {
+  "q": "You need to join two ropes that will carry weight. Which knot do you use?",
+  "o": [
+   "Sheet bend",
+   "Reef knot",
+   "Clove hitch",
+   "Timber hitch"
+  ],
+  "why": "A reef knot can suddenly come undone under load; to join ropes, the guide says to use the sheet bend."
+ },
+ "nudos-06": {
+  "q": "In a correctly tied sheet bend, where do the two short ends end up?",
+  "o": [
+   "On the same side of the knot",
+   "On opposite sides of the knot",
+   "One inside the bight, one outside",
+   "Cut flush with the knot"
+  ],
+  "why": "Both short ends end up on the same side; ends on opposite sides make the weaker left-handed version, so retie it."
+ },
+ "nudos-07": {
+  "q": "What cord loop do you need to tie a Prusik knot on the main rope?",
+  "o": [
+   "One thinner than the main rope",
+   "One the same thickness as the rope",
+   "One thicker than the rope",
+   "Any: thickness doesn't matter"
+  ],
+  "why": "The cord must be thinner than the rope, e.g. 5–6 mm cord on a 10–11 mm rope; the same thickness won't grip well."
+ },
+ "nudos-08": {
+  "q": "Which fixed loop is the best choice when the load is critical, such as holding a person?",
+  "o": [
+   "Figure-eight loop",
+   "Reef knot",
+   "Clove hitch",
+   "Taut-line hitch"
+  ],
+  "why": "The figure-eight loop is a very secure fixed loop that's easy to inspect: the climbing tie-in knot and the choice for people."
+ },
+ "higiene-01": {
+  "q": "If there's no water to wash your hands, which hand sanitizer works?",
+  "o": [
+   "One with at least 60% alcohol",
+   "One with at least 30% alcohol",
+   "A homemade one from rubbing alcohol",
+   "Any: the percentage doesn't matter"
+  ],
+  "why": "Use sanitizer with at least 60% alcohol (check the label) and don't make your own: it may not work or may harm your skin."
+ },
+ "higiene-02": {
+  "q": "With a two-bucket emergency toilet, what do you do after each poo?",
+  "o": [
+   "Add half a cup of cover material",
+   "Pour in a bucket of water to dilute it",
+   "Nothing: just close the lid",
+   "Pour the urine from the other bucket on it"
+  ],
+  "why": "After each poo add half a cup of sawdust, cat litter, cold ash or other cover material until covered; pee and poo stay apart."
+ },
+ "higiene-03": {
+  "q": "What forms if you mix bleach with vinegar?",
+  "o": [
+   "Chlorine gas, toxic and can kill",
+   "Chloramines, just a strong smell",
+   "Nothing: vinegar neutralises bleach",
+   "Carbon monoxide"
+  ],
+  "why": "Bleach with acids such as vinegar makes chlorine gas, which is toxic and can kill; never mix two cleaning products."
+ },
+ "orientacion-01": {
+  "q": "Declination is 10° E and the map bearing is 100°. What do you set on the compass?",
+  "o": [
+   "90°",
+   "110°",
+   "100°",
+   "280°"
+  ],
+  "why": "Going from map to compass with East declination you subtract: 100° − 10° = 90°."
+ },
+ "orientacion-02": {
+  "q": "Shadow-stick method: what does the first mark at the shadow's tip show?",
+  "o": [
+   "West",
+   "East",
+   "North",
+   "South"
+  ],
+  "why": "The 1st mark is west; after 10–15 minutes, the 2nd mark is east."
+ },
+ "orientacion-03": {
+  "q": "To reach Polaris from the Big Dipper's two pointer stars, how far do you extend the line through them?",
+  "o": [
+   "About 5 times the gap between them",
+   "About twice the gap",
+   "About 10 times the gap",
+   "Just the same as the gap"
+  ],
+  "why": "Extend the line about 5 times the gap between the pointers to reach Polaris, which lies between the Dipper and Cassiopeia."
+ },
+ "orientacion-04": {
+  "q": "On a topographic map, what do contour lines close together mean?",
+  "o": [
+   "A steep slope",
+   "A gentle slope or flat ground",
+   "A summit",
+   "A saddle"
+  ],
+  "why": "Each line joins points at the same height; when they're close together, the slope is steep."
+ },
+ "orientacion-05": {
+  "q": "In decimal-degree coordinates, what does a negative number mean?",
+  "o": [
+   "South or west",
+   "North or east",
+   "The GPS has a large error",
+   "Height below sea level"
+  ],
+  "why": "Latitude comes first, and a negative number means south or west (Madrid: 40.4168, −3.7038)."
+ },
+ "naturaleza-01": {
+  "q": "You're lost and calls won't go through. What does the guide suggest trying?",
+  "o": [
+   "A short text with your position",
+   "Calling again and again until it connects",
+   "Walking until you find signal",
+   "Turning up the screen brightness"
+  ],
+  "why": "If calls won't go through, try a short text with your position: it needs less signal."
+ },
+ "naturaleza-02": {
+  "q": "Spending the night outdoors: why shouldn't you sleep in a dry streambed?",
+  "o": [
+   "A distant storm can send a flash flood",
+   "It attracts more lightning than a peak",
+   "Sandy ground gives no insulation",
+   "Rescuers never search there"
+  ],
+  "why": "Even when dry, a distant storm can send a flash flood down it; pick a spot out of the wind and away from streambeds."
+ },
+ "naturaleza-03": {
+  "q": "STOP rule: after observing, you still don't know where you are. What plan does the guide give?",
+  "o": [
+   "Stay put and get found",
+   "Head downhill until you reach a river",
+   "Keep walking to see where it comes out",
+   "Split up to look for the path"
+  ],
+  "why": "If you don't know where you are, stay put and get found; only go back if you can see the path or a clear landmark nearby."
+ },
+ "naturaleza-04": {
+  "q": "You count 9 seconds between the flash and the thunder. How far away is the storm?",
+  "o": [
+   "About 3 km",
+   "About 9 km",
+   "About 27 km",
+   "About 900 m"
+  ],
+  "why": "Divide the seconds by 3 to get kilometres: 9 ÷ 3 = 3 km."
+ },
+ "senales-01": {
+  "q": "In ground-to-air signals, what does a large X on the ground mean?",
+  "o": [
+   "Need medical assistance",
+   "Need assistance",
+   "No",
+   "Proceeding in this direction"
+  ],
+  "why": "X means need medical assistance; V means need assistance. Each stroke should be at least 2.5 m long."
+ },
+ "senales-02": {
+  "q": "On a walkie-talkie, how do you start an urgent call?",
+  "o": [
+   "Say \"EMERGENCY\" three times",
+   "Say \"Over\" three times",
+   "Press the button without speaking",
+   "Say SOS just once"
+  ],
+  "why": "Say \"EMERGENCY\" three times, then who, where and what's happening."
+ },
+ "senales-03": {
+  "q": "When does medium-wave (AM) radio reach furthest?",
+  "o": [
+   "At night",
+   "At midday",
+   "When it's raining",
+   "At dawn in fog"
+  ],
+  "why": "At night medium wave and shortwave bounce off the atmosphere and reach hundreds or thousands of km."
+ },
+ "emergencia-01": {
+  "q": "You're indoors when an earthquake starts. What do you do?",
+  "o": [
+   "Drop, cover and hold on",
+   "Stand in a doorway",
+   "Run out into the street",
+   "Take the lift down"
+  ],
+  "why": "Drop, cover your head and neck under a sturdy table and hold on until it stops; a doorway does not protect you."
+ },
+ "emergencia-02": {
+  "q": "Flood: you're in your car and water starts getting inside. What do you do?",
+  "o": [
+   "Get onto the car roof",
+   "Stay inside with everything shut",
+   "Get out and wade across the water",
+   "Drive into a garage"
+  ],
+  "why": "If water is moving fast, stay inside the car; but if water gets into it, get onto the roof."
+ },
+ "emergencia-03": {
+  "q": "Escaping a house fire, you feel a door and it's hot. What do you do?",
+  "o": [
+   "Don't open it; use another way out",
+   "Open it fast and run through",
+   "Open it slowly to take a look",
+   "Wet it, then open it"
+  ],
+  "why": "Feel it with the back of your hand: if it's hot or smoke comes through, don't open it; use another way out."
+ },
+ "emergencia-04": {
+  "q": "In a wildfire, why must you never flee uphill?",
+  "o": [
+   "Fire climbs a slope faster than you",
+   "Smoke always sinks into valleys",
+   "There's no phone signal up there",
+   "The cool wind up there chills you"
+  ],
+  "why": "Fire climbs a slope faster than you; move away from where the fire and wind are heading, over open ground."
+ },
+ "emergencia-05": {
+  "q": "In a power outage, how long does a full freezer stay cold if kept closed?",
+  "o": [
+   "About 48 hours",
+   "About 4 hours",
+   "About 12 hours",
+   "About a week"
+  ],
+  "why": "Kept closed, a full freezer stays cold for about 48 hours and a fridge for about 4 hours."
+ },
+ "emergencia-06": {
+  "q": "In a heatwave, which signs point to heat stroke rather than heat exhaustion?",
+  "o": [
+   "Hot, red skin and confusion",
+   "Cool, pale skin and heavy sweating",
+   "Cramps and a weak pulse",
+   "Dizziness and a headache"
+  ],
+  "why": "Heat stroke brings hot, red skin, confusion and a temperature of 39.4 °C or more: cool them now."
+ },
+ "emergencia-07": {
+  "q": "Extreme cold: someone's skin is white, firm and numb (frostbite). What do you do?",
+  "o": [
+   "Warm it in warm water, without rubbing",
+   "Rub it with snow",
+   "Massage it hard",
+   "Put a heating pad on it"
+  ],
+  "why": "For frostbite: a warm room and warm (not hot) water. Don't rub or massage frostbitten skin."
+ },
+ "emergencia-08": {
+  "q": "During a hurricane, the calm of the \"eye\" arrives. What do you do?",
+  "o": [
+   "Stay inside: the wind comes back",
+   "Go out to check the damage",
+   "Drive to another shelter",
+   "Open the windows to air the house"
+  ],
+  "why": "The hurricane's eye brings calm, but don't go out: the wind comes back."
+ },
+ "emergencia-09": {
+  "q": "Fleeing a tsunami, what target does the guide give?",
+  "o": [
+   "30 m high or 1.6 km inland",
+   "5 m high or 200 m inland",
+   "10 m high or 500 m inland",
+   "The ground floor of a solid building"
+  ],
+  "why": "Go as high and as far inland as you can: 30 m above sea level or 1.6 km inland; don't wait for an official warning."
+ },
+ "emergencia-10": {
+  "q": "You shelter at home from a toxic cloud. Where do you go?",
+  "o": [
+   "An interior room, not the basement",
+   "The basement, as low as possible",
+   "By a window to watch the cloud",
+   "Out on the balcony, in the open air"
+  ],
+  "why": "Many chemical gases are heavier than air and collect low down: go to an interior room and seal the gaps."
+ },
+ "emergencia-11": {
+  "q": "Nuclear accident: you're inside a building. What's the minimum time to stay in?",
+  "o": [
+   "At least 24 hours",
+   "About 30 minutes",
+   "Two or three hours",
+   "Until it stops raining"
+  ],
+  "why": "Stay at least 24 hours, unless the authorities say otherwise or there's an immediate danger."
+ },
+ "emergencia-12": {
+  "q": "Epidemic: you've had a fever. When can you go back to normal life?",
+  "o": [
+   "After 24 h fever-free without fever reducers",
+   "As soon as a fever reducer brings it down",
+   "2 hours after the fever drops",
+   "After one full night's sleep"
+  ],
+  "why": "Wait 24 h fever-free without fever reducers, and keep taking precautions for a few days."
+ },
+ "emergencia-13": {
+  "q": "You filled the bathtub when the water outage was announced. What do you use that water for?",
+  "o": [
+   "Only for cleaning and the toilet",
+   "For drinking, as it is",
+   "For making up baby bottles",
+   "For making ice cubes"
+  ],
+  "why": "Bathtub water is only for cleaning and the toilet. For drinking, use the filled bottles and pots or treated water."
+ },
+ "comida-01": {
+  "q": "How many calories per person per day are used on average to plan food in emergencies?",
+  "o": [
+   "2,100 kcal",
+   "1,200 kcal",
+   "3,500 kcal",
+   "800 kcal"
+  ],
+  "why": "The Sphere standard used by humanitarian agencies sets an average of 2,100 kcal per person per day."
+ },
+ "comida-02": {
+  "q": "When you put newly bought food in the pantry, where does it go?",
+  "o": [
+   "Behind the older food",
+   "In front of the older food",
+   "On top, so you can see it",
+   "Anywhere, it doesn't matter"
+  ],
+  "why": "To rotate the pantry, new goes at the back and old at the front, so the oldest gets used first."
+ },
+ "comida-03": {
+  "q": "In a power cut, how long does a fridge stay cold if you keep it closed?",
+  "o": [
+   "About 4 hours",
+   "About 30 minutes",
+   "About 48 hours",
+   "A week"
+  ],
+  "why": "Closed and without power, a fridge lasts about 4 hours; after that, move perishables into a cooler with ice."
+ },
+ "comida-04": {
+  "q": "Which of these foods can be canned in a boiling water bath?",
+  "o": [
+   "Fruit jam",
+   "Green beans",
+   "Chicken meat",
+   "Mushrooms"
+  ],
+  "why": "A water bath is only for acidic foods like fruit and jams; vegetables, mushrooms and meat need a pressure canner."
+ },
+ "comida-05": {
+  "q": "According to the guide, which foods can be safely dried in the sun?",
+  "o": [
+   "Fruit only",
+   "Meat in thin strips",
+   "Fish split open",
+   "Blanched vegetables"
+  ],
+  "why": "Sun drying is for fruit only, pasteurised afterwards; never dry meat, fish or vegetables in the sun or open air."
+ },
+ "comida-06": {
+  "q": "At what temperature must meat be kept throughout salt curing?",
+  "o": [
+   "Between 0 and 4 °C",
+   "Between 10 and 15 °C",
+   "Between 18 and 22 °C",
+   "Between 25 and 30 °C"
+  ],
+  "why": "Cure only in the cold, at 0–4 °C the whole time: in warmth, meat spoils before the salt gets in."
+ },
+ "comida-07": {
+  "q": "To save fuel, what do you do once the pot is boiling?",
+  "o": [
+   "Turn the flame down low",
+   "Turn the heat up to full",
+   "Take the lid off",
+   "Add more water"
+  ],
+  "why": "Low flame once it boils: a harder boil doesn't cook faster and only burns more fuel."
+ },
+ "comida-08": {
+  "q": "When sprouting seeds, how long do you soak them at the start?",
+  "o": [
+   "8 to 12 hours",
+   "About 10 minutes",
+   "3 to 4 days",
+   "A week"
+  ],
+  "why": "Seeds are soaked 8–12 h; then pour that water away and rinse them 2–3 times a day."
+ },
+ "preparacion-01": {
+  "q": "What money should the 72-hour kit hold?",
+  "o": [
+   "Cash in small notes",
+   "Just your bank card",
+   "Large notes, they take less space",
+   "None: money is useless in an emergency"
+  ],
+  "why": "Without power, card machines and ATMs may be down: keep cash in small notes."
+ },
+ "preparacion-02": {
+  "q": "What is the single-use saline in the first aid kit for?",
+  "o": [
+   "Rinsing wounds and eyes",
+   "Drinking if you get dehydrated",
+   "Bringing down a fever",
+   "Disinfecting the thermometer"
+  ],
+  "why": "The kit includes single-use saline to rinse wounds and eyes."
+ },
+ "preparacion-03": {
+  "q": "How many go-bags should a household have?",
+  "o": [
+   "One per person",
+   "One for the whole family",
+   "One for every two adults",
+   "Just one for the children"
+  ],
+  "why": "One per person, by the door, light enough for each to carry their own."
+ },
+ "preparacion-04": {
+  "q": "In the winter car kit, what are sand or cat litter for?",
+  "o": [
+   "Giving the tyres traction",
+   "Putting out an engine fire",
+   "Soaking up oil leaks",
+   "Adding weight to the boot"
+  ],
+  "why": "Sand or cat litter goes under the tyres to give them traction on ice or snow."
+ },
+ "preparacion-05": {
+  "q": "What should the digital copy of your important documents be like?",
+  "o": [
+   "Encrypted, on a locked USB or cloud",
+   "On an ordinary USB stick with no password",
+   "Emailed to yourself unencrypted",
+   "Just loose photos on your phone"
+  ],
+  "why": "The guide calls for an encrypted digital copy on a password-protected USB and/or cloud, never ID or bank details unencrypted."
+ },
+ "preparacion-06": {
+  "q": "How often should you test the smoke alarms with the test button?",
+  "o": [
+   "Every month",
+   "Every year",
+   "Every 5 years",
+   "Only when you change the batteries"
+  ],
+  "why": "The monthly check includes testing the smoke alarms with their test button."
+ },
+ "evacuacion-01": {
+  "q": "Stuck in your car in snow, how long do you run the engine and heater?",
+  "o": [
+   "About 10 minutes each hour",
+   "Non-stop, all night, so you don't get cold",
+   "One hour on, one hour off",
+   "Never, not even a minute"
+  ],
+  "why": "Engine and heater about 10 minutes each hour, with the exhaust clear and a window slightly open."
+ },
+ "evacuacion-02": {
+  "q": "Evacuating on foot, how much moving water is enough to knock you down?",
+  "o": [
+   "15 cm (6 in)",
+   "1 metre",
+   "60 cm",
+   "1.5 metres"
+  ],
+  "why": "The guide warns not to walk through moving water: 15 cm (6 in) knocks you down."
+ },
+ "evacuacion-03": {
+  "q": "To be ready to evacuate by car, how full do you always keep the tank?",
+  "o": [
+   "At least half full",
+   "On the reserve",
+   "A quarter is enough",
+   "It doesn't matter, refuel on the way"
+  ],
+  "why": "Always keep the tank at least half full, and fill it up if evacuation looks likely."
+ },
+ "evacuacion-04": {
+  "q": "Faced with a chemical or radioactive cloud, what do you usually do?",
+  "o": [
+   "Stay inside",
+   "Drive away as soon as possible",
+   "Go up onto the roof",
+   "Walk to the nearest shelter"
+  ],
+  "why": "With a chemical or radioactive cloud you usually stay inside, close up, seal and listen to the radio."
+ },
+ "evacuacion-05": {
+  "q": "Which animals are always allowed in official shelters?",
+  "o": [
+   "Service animals",
+   "Any dog on a lead",
+   "Cats in a carrier",
+   "Small pets"
+  ],
+  "why": "Service animals are always allowed; many shelters don't accept pets, so find out beforehand where to take them."
+ },
+ "huerto_animales-01": {
+  "q": "At what age do hens usually start laying eggs?",
+  "o": [
+   "At about 18–22 weeks",
+   "At just 4–6 weeks old",
+   "At a year and a half",
+   "At 2 years"
+  ],
+  "why": "Hens start laying at about 18–22 weeks old."
+ },
+ "huerto_animales-02": {
+  "q": "Why shouldn't you save seeds from hybrid (F1) varieties?",
+  "o": [
+   "They don't come true to the parent",
+   "Their seeds never manage to germinate",
+   "They are poisonous",
+   "They rot within a month"
+  ],
+  "why": "Save only open-pollinated or heirloom seeds: hybrids (F1) don't come true to the parent plant."
+ },
+ "mascotas-01": {
+  "q": "Why put a photo of you with your pet in its emergency kit?",
+  "o": [
+   "It proves it's yours if it gets lost",
+   "It calms the pet on the journey",
+   "The vet always asks for it before vaccinating",
+   "It's used to work out its dose"
+  ],
+  "why": "A photo of you with your pet proves it's yours if it gets lost."
+ },
+ "vulnerables-01": {
+  "q": "If you can't wash bottles and teats properly with safe water and soap, how do you feed the baby?",
+  "o": [
+   "From a clean cup",
+   "From a bottle rinsed with water",
+   "From the unwashed bottle",
+   "Give only water"
+  ],
+  "why": "If you can't wash bottles and teats properly, don't use them: feed from a clean cup."
+ },
+ "vulnerables-02": {
+  "q": "How much spare medication should an older person have ready?",
+  "o": [
+   "At least 2 weeks",
+   "1 day's worth",
+   "3 days' worth",
+   "No reserve is needed"
+  ],
+  "why": "The guide recommends having at least 2 weeks of medication ready."
+ }
+}

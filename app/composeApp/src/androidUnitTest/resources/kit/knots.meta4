@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metalink xmlns="urn:ietf:params:xml:ns:metalink">
+  <generator>MirrorBrain/2.19.0</generator>
+  <origin dynamic="true">https://lb.download.kiwix.org/zim/other/zimgit-knots_en_2024-08.zim.meta4</origin>
+  <published>2026-11-17T12:00:17Z</published>
+  <publisher>
+    <name>Kiwix project</name>
+    <url>https://kiwix.org</url>
+  </publisher>
+
+  <file name="zimgit-knots_en_2024-08.zim">
+    <size>27945133</size>
+
+    <!-- <mtime>1724937203</mtime> -->
+
+    <!-- internal id: 190 -->
+    <hash type="md5">01aad14f7b42567ad8ff0a665491b22e</hash>
+    <hash type="sha-1">d4cc7f38e9cdd9bc1a16351b91f9e2bbe1c427e5</hash>
+    <hash type="sha-256">7c3120b19fc2dc190b5ebfee01af54150136643d7b9d29d7fa9a6ba29787a57b</hash>
+    <pieces length="4194304" type="sha-1">
+      <hash>0a98d5bf6520f5194a2c18446f7e1a61b90517b1</hash>
+      <hash>6890646a4a192f07693703b4e76521fd9f8e2421</hash>
+      <hash>7aa157e6802bd46687aab21047f7a38580541451</hash>
+      <hash>86f6846d18e9260f8adf11b9d29790c0d04f48bb</hash>
+      <hash>b90dde018aa47da631563a1911fe5681f293db05</hash>
+      <hash>2723cb453df0dd879c34ab6b5f16a1ff278697bf</hash>
+      <hash>6906134745e4b2526889f313e3b9d99e75d011c9</hash>
+    </pieces>
+
+
+    <!-- Found 10 mirrors: 0 in the same network prefix, 0 in the same autonomous system,
+         0 handling this country, 6 in the same region, 2 elsewhere -->
+
+    <!-- Mirrors in the same network (unknown): -->
+
+    <!-- Mirrors in the same AS (unknown): -->
+
+    <!-- Mirrors which handle this country (ES): -->
+
+    <!-- Mirrors in the same continent (EU): -->
+    <url location="fr" priority="1">https://mirror.download.kiwix.org/zim/other/zimgit-knots_en_2024-08.zim</url>
+    <url location="nl" priority="2">https://ftp.nluug.nl/pub/kiwix/zim/other/zimgit-knots_en_2024-08.zim</url>
+    <url location="dk" priority="3">https://mirrors.dotsrc.org/kiwix/zim/other/zimgit-knots_en_2024-08.zim</url>
+    <url location="se" priority="4">https://mirror.accum.se/mirror/kiwix.org/zim/other/zimgit-knots_en_2024-08.zim</url>
+    <url location="de" priority="5">https://ftp.fau.de/kiwix/zim/other/zimgit-knots_en_2024-08.zim</url>
+    <url location="fr" priority="6">https://mirror-sites-fr.mblibrary.info/mirror-sites/download.kiwix.org/zim/other/zimgit-knots_en_2024-08.zim</url>
+
+    <!-- Mirrors in the rest of the world: -->
+    <url location="us" priority="7">https://wi.mirror.driftle.ss/kiwix/zim/other/zimgit-knots_en_2024-08.zim</url>
+    <url location="aq" priority="8">https://mirror-sites-in.mblibrary.info/mirror-sites/download.kiwix.org/zim/other/zimgit-knots_en_2024-08.zim</url>
+  </file>
+</metalink>

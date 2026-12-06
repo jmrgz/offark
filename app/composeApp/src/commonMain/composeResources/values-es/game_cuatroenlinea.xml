@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game "cuatroenlinea" (games/cuatroenlinea, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cuatro">Cuatro en línea</string>
+    <string name="game_cuatro_sub">Deja caer fichas y haz cuatro seguidas</string>
+    <string name="game_cuatro_help">Por turnos, toca una columna para dejar caer tu ficha: cae hasta el hueco libre más bajo. Gana quien junte cuatro fichas suyas seguidas, en horizontal, vertical o diagonal. Si se llena el tablero sin que nadie lo consiga, empate.</string>
+</resources>

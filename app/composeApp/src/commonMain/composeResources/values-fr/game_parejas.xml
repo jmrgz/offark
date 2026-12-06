@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/parejas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_parejas">Paires</string>
+    <string name="game_parejas_sub">Mémoire avec du matériel de survie</string>
+    <string name="game_parejas_help">Les tuiles sont face cachée et chaque dessin apparaît deux fois. À votre tour, retournez deux tuiles. Si elles sont identiques, vous gardez la paire et rejouez. Sinon, elles restent visibles jusqu’à ce que le joueur suivant touche une tuile, et c’est à lui. Regardez bien et retenez où se trouve chacune. Quand il ne reste plus de tuiles, celui qui a le plus de paires gagne. Se joue seul, contre la machine, en se passant le téléphone ou entre plusieurs téléphones.</string>
+</resources>

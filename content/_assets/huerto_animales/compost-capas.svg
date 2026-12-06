@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 200" font-family="sans-serif" font-size="12">
+  <!-- Montón de compost en capas: base de ramas, capas alternas de marrón y verde, tapado con marrón. Textos traducibles con data-i18n -->
+  <style>
+    .b{font-weight:bold;font-size:13px}
+    .s{fill:#444;font-size:11px}
+    .lead{stroke:#666;stroke-width:1;fill:none}
+  </style>
+  <line x1="10" y1="180" x2="190" y2="180" stroke="#5d4037" stroke-width="2"/>
+  <rect x="30" y="160" width="140" height="20" fill="#8d6e63"/>
+  <path d="M38 175l12-8M60 176l14-10M86 174l12-9M110 176l14-10M136 175l12-9" stroke="#4e342e" stroke-width="2"/>
+  <rect x="30" y="135" width="140" height="25" fill="#c8a165"/>
+  <rect x="30" y="122" width="140" height="13" fill="#6aa84f"/>
+  <rect x="30" y="97" width="140" height="25" fill="#c8a165"/>
+  <rect x="30" y="84" width="140" height="13" fill="#6aa84f"/>
+  <rect x="30" y="56" width="140" height="28" fill="#c8a165"/>
+  <path class="lead" d="M170 170L205 170"/>
+  <text class="b" x="208" y="174" fill="#4e342e" data-i18n="base">Base: ramas</text>
+  <path class="lead" d="M170 147L205 132"/>
+  <text class="b" x="208" y="126" fill="#a0742b" data-i18n="brown">Marrón ×2–3</text>
+  <text class="s" x="208" y="140" data-i18n="brownd">hojas secas, paja, cartón</text>
+  <path class="lead" d="M170 128L205 92"/>
+  <text class="b" x="208" y="88" fill="#3d7a2a" data-i18n="green">Verde ×1</text>
+  <text class="s" x="208" y="102" data-i18n="greend">restos de cocina, hierba</text>
+  <path class="lead" d="M170 66L205 50"/>
+  <text class="b" x="208" y="46" fill="#a0742b" data-i18n="top">Tapa: marrón</text>
+  <text class="s" x="208" y="60" data-i18n="topd">como esponja escurrida</text>
+  <path d="M30 40L170 40" stroke="#666" stroke-dasharray="4 3"/>
+  <text class="s" x="100" y="33" text-anchor="middle" data-i18n="size">≥ 1 m × 1 m × 1 m</text>
+</svg>

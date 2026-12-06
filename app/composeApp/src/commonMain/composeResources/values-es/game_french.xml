@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- French-deck cards (games/french, docs/JUEGOS.md). -->
+<resources>
+    <string name="fcards_spades">picas</string>
+    <string name="fcards_hearts">corazones</string>
+    <string name="fcards_diamonds">diamantes</string>
+    <string name="fcards_clubs">tréboles</string>
+    <string name="fcards_ranks">A,2,3,4,5,6,7,8,9,10,J,Q,K</string>
+    <string name="fcards_ace">as</string>
+    <string name="fcards_jack">jota</string>
+    <string name="fcards_queen">reina</string>
+    <string name="fcards_king">rey</string>
+    <string name="fcards_name">%1$s de %2$s</string>
+</resources>

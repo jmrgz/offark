@@ -1,0 +1,26 @@
+# Orden = orden en el menú de la app
+emergencia:        { icon: "🆘", name: "Emergencia ahora" }
+evacuacion:        { icon: "🚶", name: "Evacuar y desplazarse" }
+naturaleza:        { icon: "🌲", name: "Perdido en la naturaleza" }
+primeros_auxilios: { icon: "🩹", name: "Primeros auxilios" }
+salud:             { icon: "💊", name: "Salud sin médico" }
+vulnerables:       { icon: "👶", name: "Personas vulnerables" }
+salud_mental:      { icon: "🧠", name: "Salud mental y niños" }
+agua:              { icon: "💧", name: "Agua" }
+comida:            { icon: "🍲", name: "Comida" }
+fuego_energia:     { icon: "🔥", name: "Fuego, calor y energía" }
+refugio:           { icon: "🏠", name: "Refugio" }
+higiene:           { icon: "🧼", name: "Higiene y saneamiento" }
+orientacion:       { icon: "🧭", name: "Orientación" }
+nudos:             { icon: "🪢", name: "Nudos y cuerdas" }
+senales:           { icon: "📡", name: "Comunicación y señales" }
+reparaciones:      { icon: "🔧", name: "Herramientas y reparaciones" }
+huerto_animales:   { icon: "🌱", name: "Huerto y animales" }
+mascotas:          { icon: "🐾", name: "Mascotas" }
+seguridad:         { icon: "🛡️", name: "Seguridad" }
+ocio:              { icon: "🎲", name: "Ocio y juegos" }
+comunidad:         { icon: "🤝", name: "Comunidad" }
+despues:           { icon: "📄", name: "Después del desastre" }
+preparacion:       { icon: "🎒", name: "Preparación" }
+mi_plan:           { icon: "📋", name: "Mi plan" }
+usar_offark:       { icon: "📱", name: "Usar OffArk" }

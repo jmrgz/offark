@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Ask by voice" (F21): microphone in Ask OffArk and Search, and listening to the answer. -->
+<resources>
+    <string name="voz_mic">Ask by voice</string>
+    <string name="voz_mic_stop">Stop listening</string>
+    <string name="voz_listening">I am listening… speak now</string>
+    <string name="voz_listening_stopping">One moment…</string>
+    <string name="voz_listening_note">Tap Stop when you are done.</string>
+    <string name="voz_stop">Stop</string>
+    <string name="voz_cancel">Cancel</string>
+    <string name="voz_close">Close</string>
+    <string name="voz_try_again">Try again</string>
+    <string name="voz_explain_title">Use the microphone</string>
+    <string name="voz_explain_text">To hear your question, OffArk needs the microphone. Android will now ask for your permission.\n\nThe phone itself turns your voice into text. OffArk does not record, keep or send what you say.</string>
+    <string name="voz_explain_ok">Continue</string>
+    <string name="voz_explain_no">Not now</string>
+    <string name="voz_err_denied">Without the microphone, OffArk cannot hear you. You can type the question, or tap the microphone again and choose Allow.</string>
+    <string name="voz_err_blocked">The microphone is blocked for OffArk. To ask by voice, open Settings → Permissions → Microphone → Allow. Meanwhile, you can type.</string>
+    <string name="voz_err_no_recognizer">This phone has no voice typing. You can type the question. To use your voice, turn on a voice typing service in the phone settings.</string>
+    <string name="voz_err_no_pack">This phone has not downloaded the %1$s voice for use without internet. You can type the question.</string>
+    <string name="voz_err_no_pack_how">To download it (needs internet just once): phone Settings → System → Languages (or "Language and input") → Voice typing or Speech recognition → Offline speech recognition → download %1$s. It then works without internet.</string>
+    <string name="voz_err_not_heard">I did not hear you. Hold the phone closer and speak after tapping the microphone.</string>
+    <string name="voz_err_not_understood">I did not understand the question. Try again, more slowly, or type it.</string>
+    <string name="voz_err_busy">Something else is using the microphone. Wait a moment and try again.</string>
+    <string name="voz_err_other">Could not listen. Try again or type the question.</string>
+    <string name="voz_open_voice_settings">Open voice settings</string>
+    <string name="voz_open_app_settings">Open OffArk settings</string>
+    <string name="voz_read_aloud">Listen</string>
+    <string name="voz_read_stop">Stop</string>
+    <string name="voz_read_desc">Read aloud: %1$s</string>
+</resources>

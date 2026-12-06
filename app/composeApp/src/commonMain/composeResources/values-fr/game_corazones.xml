@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/corazones (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_corazones">Cœurs</string>
+    <string name="game_corazones_sub">Évitez les cœurs et la dame de pique</string>
+    <string name="game_corazones_help">4 joueurs, chacun pour soi, jeu français de 52 cartes : 13 cartes chacun. Avant chaque donne, choisissez 3 cartes à passer : à gauche, puis à droite, puis en face, puis on ne passe pas, et on recommence. Celui qui a le 2 de trèfle l’entame. Il faut fournir à la couleur demandée si on peut ; sinon on joue n’importe quelle carte. La plus forte carte de la couleur demandée remporte le pli (l’as est la plus forte) et son gagnant entame le suivant. Au premier pli, pas de cœur ni de dame de pique sauf si on n’a rien d’autre. On ne peut pas entamer à cœur tant qu’aucun cœur n’a été joué (sauf si on n’a que des cœurs). Chaque cœur ramassé coûte 1 point et la dame de pique 13. Tout ramasser (les 13 cœurs et la dame) s’appelle « tirer la lune » : vous marquez 0 et les autres 26. La partie s’arrête quand quelqu’un atteint 100 points ou après 10 donnes : le moins de points gagne. Pour passer, touchez 3 cartes puis « Passer » ; pour jouer, touchez une carte.</string>
+    <string name="game_corazones_hand">Donne %1$d sur %2$d au plus · partie en %3$d</string>
+    <string name="game_corazones_moon">%1$s a tiré la lune : 26 pour tous les autres !</string>
+    <string name="game_corazones_last_hand">Dernière donne : %1$s</string>
+    <string name="game_corazones_pass_left">Passez 3 cartes à gauche (%1$s)</string>
+    <string name="game_corazones_pass_right">Passez 3 cartes à droite (%1$s)</string>
+    <string name="game_corazones_pass_across">Passez 3 cartes en face (%1$s)</string>
+    <string name="game_corazones_last">Dernier pli : %1$s (+%2$d)</string>
+    <string name="game_corazones_lead">Le 2 de trèfle entame</string>
+    <string name="game_corazones_broken">On peut entamer à cœur</string>
+    <string name="game_corazones_got">Vous avez reçu :</string>
+    <string name="game_corazones_wait_pass">En attente des autres…</string>
+    <string name="game_corazones_choose">Choisissez 3 cartes à passer (%1$d/3)</string>
+    <string name="game_corazones_pass_btn">Passer</string>
+    <string name="game_corazones_tap">Touchez une carte pour la jouer</string>
+    <string name="game_corazones_moon_you">Vous avez tiré la lune : 26 pour tous les autres !</string>
+    <string name="game_corazones_last_you">Dernier pli : pour vous (+%1$d)</string>
+</resources>

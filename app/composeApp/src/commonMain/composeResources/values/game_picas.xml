@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/picas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_picas">Spades</string>
+    <string name="game_picas_sub">In pairs: bid your tricks, spades are trumps</string>
+    <string name="game_picas_help">4 players in two pairs, partners opposite. French deck: 13 cards each. First everyone bids how many tricks they think they will take; a pair’s bids add up to its contract. Bidding “Nil” (0) means you promise to take no trick at all. Then the player after the dealer leads. Follow the suit led if you can; otherwise play any card. Spades are always trumps: the highest spade takes the trick, or else the highest card of the suit led (ace high). Spades cannot be led until one has been played, unless you only have spades. Scoring per pair: making the contract gives 10 points per trick bid plus 1 per extra trick (a “bag”); every 10 bags cost 100 points. Falling short costs 10 per trick bid. A Nil made gives +100, a Nil broken −100. The game ends when a pair reaches 300 points or after 10 hands: the higher score wins.</string>
+    <string name="game_picas_nil">Nil</string>
+    <string name="game_picas_hand">Hand %1$d of %2$d at most · game to %3$d</string>
+    <string name="game_picas_partner">Your partner: %1$s</string>
+    <string name="game_picas_bidding">Bidding: each player says how many tricks they will take</string>
+    <string name="game_picas_last">Last trick: %1$s</string>
+    <string name="game_picas_lead">Nothing on the table yet</string>
+    <string name="game_picas_broken">Spades are open</string>
+    <string name="game_picas_bid_q">How many tricks will you take?</string>
+    <string name="game_picas_tap">Tap a card to play it</string>
+    <string name="game_picas_team">%1$s and %2$s: %3$d points</string>
+    <string name="game_picas_team_yours">Your pair</string>
+    <string name="game_picas_bags">Bags (extra tricks): %1$d — every 10 cost 100</string>
+    <string name="game_picas_seat">%1$s — bid: %2$s · tricks taken: %3$d</string>
+    <string name="game_picas_seat_nobid">%1$s — no bid yet</string>
+    <string name="game_picas_team_last">Last hand: %1$s points</string>
+    <string name="game_picas_last_you">You took the last trick</string>
+</resources>

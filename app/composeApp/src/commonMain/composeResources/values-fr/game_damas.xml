@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game "damas" (games/damas, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_damas">Dames</string>
+    <string name="game_damas_sub">Dames espagnoles : prenez toutes les pièces</string>
+    <string name="game_damas_help">On joue sur les cases foncées ; les pions clairs commencent. Touchez un de vos pions, puis la case d’arrivée. Les pions avancent d’une case en diagonale, seulement vers l’avant, et prennent en sautant par-dessus un pion adverse placé devant eux en diagonale si la case derrière est libre ; après une prise, ils continuent à sauter dans le même coup s’ils le peuvent. La prise est obligatoire, et il faut jouer le coup qui prend le plus de pièces ; à égalité, celui qui prend le plus de dames. Le pion qui atteint la dernière rangée devient une dame (♛) : elle se déplace et prend en diagonale, en avant ou en arrière, à n’importe quelle distance. On gagne quand l’autre n’a plus de pièces ou plus de coup possible. Après 40 coups de chaque côté sans prise, la partie est nulle.</string>
+    <string name="game_damas_must_capture">Prise obligatoire : jouez un coup qui prend %1$d pièces</string>
+    <string name="game_damas_must_capture_one">Prise obligatoire : choisissez un pion qui peut prendre</string>
+    <string name="game_damas_quiet_draw">Nulle : 40 coups de chaque côté sans prise</string>
+    <string name="game_damas_quiet_warn">Sans prise dans les %1$d prochains coups, partie nulle</string>
+</resources>

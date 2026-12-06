@@ -1,0 +1,461 @@
+# Catálogo del contenido extendido (va en el pendrive, nunca en el repo).
+# Generado a partir del pendrive personal existente (17 nov 2026).
+# TODO: el builder debe resolver la última versión en download.kiwix.org en vez de fijar fechas.
+# Licencias revisadas 18 nov 2026 (las que siguen con license_check NO se pueden redistribuir tal cual):
+#   usda-2015_en      PD-USGov: USDA Complete Guide to Home Canning (AIB 539, rev. 2015). OK.
+#   ready.gov_es_all  PD-USGov (17 USC 105). Condiciones de Ready.gov: no alterar contenido ni sugerir
+#                     respaldo de FEMA/Gobierno de EE. UU. OK.
+#   medlineplus.gov_es_all  MIXTA: texto federal de dominio público, pero el ZIM (alcance /spanish/.*)
+#                     incluye la enciclopedia A.D.A.M. (© Ebix, "prohibida la duplicación o distribución")
+#                     y fichas de medicamentos ASHP (© ASHP, todos los derechos reservados). NO redistribuible.
+#   solar.lowtechmagazine.com_mul_all  "© Kris De Decker", sin licencia abierta en la web. NO sin permiso
+#                     (pedirlo a solar@lowtechmagazine.com).
+#   zimgit-post-disaster_en  sin licencia; recopilación de 108 PDF con libros comerciales (SAS Survival
+#                     Handbook, Foxfire, Hesperian…). NO redistribuible. Riesgo más alto.
+#   zimgit-knots_en   sin licencia; incluye libros "All rights reserved" (Gibson 1961, Smith 1975, Adamides). NO.
+#   zimgit-water_en   sin licencia; 3 de 7 PDF libres (EPA, USGS, SODIS), el resto sin licencia. Dudoso.
+#   zimgit-food-preparation_en  sin licencia; 17 PDF con obras de terceros (BSA, Agromisa…). Dudoso, probablemente NO.
+#   Ningún ZIM de esta lista trae campo License en sus metadatos. Que Kiwix los aloje no permite copiarlos
+#   a pendrives de terceros. Opciones: quitarlos de los perfiles o dejar que el usuario los descargue él mismo.
+#   Ojo: ifixit_es es CC-BY-NC-SA-3.0 (no comercial).
+# OPCIÓN B APLICADA (18 nov 2026, docs/LICENCIAS_CATALOGO.md): las entradas con licencia dudosa están
+#   fuera de todos los perfiles (`profiles: []`) y llevan `optional: true`, `third_party: true` y
+#   `license_note`. La app las ofrece en "Preparar Mi kit" → Avanzado → "Contenido de terceros".
+#   Además el propietario confirmó que son redundantes con las guías de la propia app (nudos, agua…).
+#   optional      el usuario la puede añadir a mano en "Preparar Mi kit"; ningún perfil la incluye
+#   third_party   contenido de terceros con licencia no libre o dudosa: nunca en pendrives ya hechos o vendidos
+#   license_note  explicación corta para la app y el builder
+#
+# Campos que usa builder/make-manifest.mjs para generar OffArk/offark-manifest.json
+# (formato: catalog/offark-manifest.schema.json, docs/DISENO_PENDRIVE.md §3):
+#   name     ZIM: prefijo del fichero sin la fecha (wikipedia_es_medicine_maxi_2026-10.zim)
+#   match    APK/GGUF: expresión regular (sin mayúsculas) que debe aparecer en el nombre del fichero
+#   package  APK: paquete Android. Kiwix = la variante standalone (abre ZIM desde cualquier carpeta)
+#   title    nombre visible en la app
+#   critical true = la app sugiere "Copiar al móvil" (pequeño e imprescindible)
+#
+# Campos de descarga que usa la app ("Preparar Mi kit", org.offark.app.kit; docs/BACKLOG.md F4b).
+# El motor resuelve la URL al planificar; tamaño y sha256 vienen de la fuente cuando la publica:
+#   kiwix_dir  ZIM: carpeta de download.kiwix.org/zim/<kiwix_dir>/. Se elige el <name>_AAAA-MM.zim
+#              más reciente del listado; tamaño y sha256 del .meta4 (o del .sha256) de Kiwix
+#   source     APK/GGUF/mapas: de dónde se descarga
+#     self       APK: la propia app instalada (se copia del móvil, sin red)
+#     github     APK: última release estable de `repo` con un asset que cumpla `asset` (regex);
+#                sha256 del campo digest de la API de GitHub
+#     fdroid     APK: repositorio F-Droid propio (`repo`, index-v2.json): versión más alta del
+#                `package`, con tamaño y sha256 del índice
+#     listing    APK: listado HTML en `url`; fichero más reciente que cumpla `pattern` (regex, el
+#                grupo 1 es la versión). Sin sha256 publicado: la integridad depende de TLS y de la
+#                firma del APK
+#     hf         GGUF: Hugging Face fijado: `repo`, `file`, `revision` (commit), `bytes`, `sha256`
+#     protomaps  PMTiles: recorte de la zona (bbox, maxzoom) del build diario de Protomaps por
+#                peticiones de rango, en el propio móvil
+#     mozilla    MT (traductor): modelos de Firefox Translations; `files` = lista de
+#                { path, url, bytes, sha256 } fijados (tools/mt/mt-models.mjs). Van a OffArk/translate/<path>
+#   signer_sha256  APK: SHA-256 del certificado de firma que debe llevar el APK descargado (lo que
+#              imprime `apksigner verify --print-certs`). Si no coincide, el APK se borra y no se guarda.
+#              Imprescindible en `listing` (OsmAnd no publica hash). Valores sacados del APK oficial
+#              con apksigner (OsmAnd 5.5.0 de download.osmand.net, Briar 1.5.24 de su repo F-Droid,
+#              que además lo publica en index-v2.json), 17 nov 2026; Kiwix 4.0.0 (GitHub y
+#              download.kiwix.org) y Organic Maps 2026.11.11-39 (GitHub), 18 nov 2026
+#   Una entrada sin `license` (las license_check) se puede descargar, pero la app la marca como
+#   licencia sin revisar.
+#   alt        APK: fuentes alternativas, en orden, si la principal desaparece o falla (404, sin red
+#              hacia ella, suma que no cuadra, firma que no cuadra). Cada una es { source: …, … } con
+#              los mismos campos que arriba, más:
+#     fdroid_api   repositorio oficial f-droid.org (api/v1/packages/<package> -> repo/<package>_<vc>.apk).
+#                  F-Droid no da el hash por la API (su índice pesa > 70 MB): exige `signer_sha256`.
+#              Una `alt` sin signer_sha256 propio usa el de la entrada. Ojo: f-droid.org firma Organic
+#              Maps con SU clave (e216…), distinta de la de GitHub (b9c7…): instala en un móvil sin
+#              Organic Maps, pero no actualiza encima de la versión de GitHub (F37, 18 nov 2026).
+#
+# Integridad y copias (F37, docs/ARQUITECTURA.md "Descargas seguras", 18 nov 2026). Quién publica hash:
+#   Kiwix ZIM     sí: .meta4 (MirrorBrain: tamaño, SHA-256 y lista de réplicas) y .sha256, SOLO en
+#                 download.kiwix.org (las réplicas no los tienen: comprobado 18 nov 2026)
+#   GitHub        sí: campo `digest` de cada asset (releases recientes; las antiguas no lo tienen)
+#   F-Droid       sí: index-v2.json (repo propio de Briar); f-droid.org por API no -> firma fijada
+#   Hugging Face  sí: fijado aquí (sha256 + revision)
+#   Mozilla (MT)  sí: Remote Settings publica tamaño y SHA-256 de cada fichero; fijados aquí
+#   OsmAnd        no publica hash -> firma fijada
+#   Kiwix APK en download.kiwix.org/release: solo .md5 (no vale como prueba) -> firma fijada.
+#                 El APK es idéntico byte a byte al de GitHub (4.0.0, comprobado 18 nov 2026)
+#   Protomaps     builds.json da md5/b3sum del planeta entero; el recorte se hace en el móvil, así
+#                 que no hay hash previo: TLS + comprobación de estructura PMTiles. El hash del
+#                 recorte se apunta en el manifiesto del kit para las copias posteriores
+#
+# mirrors: réplicas oficiales por prefijo de URL. Cualquier URL (listado o fichero) que empiece por la
+# clave se puede pedir también, en ese orden, a cada réplica cambiando el prefijo (las claves más largas
+# primero). Para los ZIM, además, las réplicas que da el .meta4 de Kiwix en el momento. Todas HTTPS y
+# comprobadas a mano el 18 nov 2026. dumps.wikimedia.org (Fundación Wikimedia) publica los ZIM de sus
+# proyectos con los mismos nombres. Internet Archive: solo hay copias subidas por particulares, antiguas
+# y sin suma oficial (p. ej. wikipedia_es_medicine_maxi_2023-09): NO se usa.
+mirrors:
+  "https://download.kiwix.org/zim/wikipedia/":  ["https://dumps.wikimedia.org/other/kiwix/zim/wikipedia/"]
+  "https://download.kiwix.org/zim/wikibooks/":  ["https://dumps.wikimedia.org/other/kiwix/zim/wikibooks/"]
+  "https://download.kiwix.org/zim/wikivoyage/": ["https://dumps.wikimedia.org/other/kiwix/zim/wikivoyage/"]
+  "https://download.kiwix.org/": ["https://ftp.fau.de/kiwix/", "https://mirrors.dotsrc.org/kiwix/", "https://ftp.nluug.nl/pub/kiwix/"]
+  "https://f-droid.org/repo/": ["https://mirrors.dotsrc.org/fdroid/repo/"]
+  "https://download.mapterhorn.com/": ["https://data.source.coop/mapterhorn/mapterhorn/"]
+
+# Perfiles de bibliotecas y apps. Qué lleva cada uno: los `items` con ese perfil (la app los lista con
+# `item_text`). max_gb = límite de diseño que comprueba KitPlanAndSourcesTest (con España y Portugal);
+# la app NO lo muestra: recomienda el tamaño de pendrive a partir del total real (KitSizes.recommendedDriveGb).
+#   esencial  Wikipedia de medicina + traductor (idioma elegido ↔ inglés) + copia de OffArk (ES+EN ~2,4 GB)
+#   completo  + Wikipedia entera (ES), MDWiki, reparaciones, cultivar, Wikilibros, niños y TODOS los traductores
+#             (es, fr, pt, uk, ar ↔ inglés, ~270 MB, sea cual sea el idioma elegido) (ES+EN ~28 GB)
+#   Hubo un tercer perfil, `total` (completo + libros técnicos clásicos en inglés, Gutenberg LCC T). Se unió a
+#   completo el 29 nov 2026: gutenberg_en_tech es ahora `optional` (se añade a mano, licencia libre, no de
+#   terceros) y quien lea "total" (petición guardada, offark-manifest.json de pendrives ya hechos, --perfil
+#   total del programa del PC, make-manifest --profile total) lo trata como completo (KitRequest.canonicalProfile).
+#   Ningún perfil lleva IA: va en su propio pack (pseudo-perfil `ia`, abajo).
+# Idiomas: los ZIM y los traductores (`lang` = el idioma que no es el inglés) siguen los idiomas elegidos, salvo
+# los tipos de `any_language` del perfil (completo: `mt`, todos los traductores, que son para hablar con
+# otros, no para leer).
+# Textos visibles en los 4 idiomas de la app (es, en, fr, pt): item_title (si el título depende del idioma),
+# item_text (descripción) y license_text (nota de licencia visible). license_note sigue siendo la nota interna.
+profiles:
+  esencial:  { max_gb: 32 }
+  completo:  { max_gb: 128, any_language: [mt] }
+# "ocio" no es un perfil: es el pack aparte de Ocio (libros y novelas libres), que se suma a cualquiera
+# con su propia casilla (KitWizard.leisure). Sus elementos llevan `profiles: [ocio]`.
+# "ia" tampoco: es el pack aparte de IA local (23 nov 2026), opcional y con tres niveles, uno por tamaño de
+# móvil. Sus elementos llevan `profiles: [ia]` y `tier: basica | media | avanzada` (uno por nivel; la app y el
+# programa del PC eligen el nivel, nunca varios salvo "todas" para un pendrive). tools/build-catalog.mjs lo exige.
+
+# Descripción corta de cada elemento para "Descargar packs" (qué es, en palabras llanas), en los 4 idiomas
+# de la app (KitPlanAndSourcesTest lo exige). Sin nombres de apps de terceros: todo se abre dentro de OffArk.
+item_text:
+  mt_es_en:            { es: "Para el traductor sin internet de la app (Herramientas → Traducir): español ↔ inglés", en: "For the app's offline translator (Tools → Translate): Spanish ↔ English", fr: "Pour le traducteur hors ligne de l’appli (Outils → Traduire) : espagnol ↔ anglais", pt: "Para o tradutor offline do app (Ferramentas → Traduzir): espanhol ↔ inglês" }
+  mt_fr_en:            { es: "Traductor sin internet: francés ↔ inglés (y con otros idiomas, pasando por el inglés)", en: "Offline translator: French ↔ English (and other languages, through English)", fr: "Traducteur hors ligne : français ↔ anglais (et d’autres langues, en passant par l’anglais)", pt: "Tradutor offline: francês ↔ inglês (e outros idiomas, passando pelo inglês)" }
+  mt_pt_en:            { es: "Traductor sin internet: portugués ↔ inglés (y con otros idiomas, pasando por el inglés)", en: "Offline translator: Portuguese ↔ English (and other languages, through English)", fr: "Traducteur hors ligne : portugais ↔ anglais (et d’autres langues, en passant par l’anglais)", pt: "Tradutor offline: português ↔ inglês (e outros idiomas, passando pelo inglês)" }
+  mt_uk_en:            { es: "Traductor sin internet: ucraniano ↔ inglés (y con otros idiomas, pasando por el inglés)", en: "Offline translator: Ukrainian ↔ English (and other languages, through English)", fr: "Traducteur hors ligne : ukrainien ↔ anglais (et d’autres langues, en passant par l’anglais)", pt: "Tradutor offline: ucraniano ↔ inglês (e outros idiomas, passando pelo inglês)" }
+  mt_ar_en:            { es: "Traductor sin internet: árabe ↔ inglés (y con otros idiomas, pasando por el inglés)", en: "Offline translator: Arabic ↔ English (and other languages, through English)", fr: "Traducteur hors ligne : arabe ↔ anglais (et d’autres langues, en passant par l’anglais)", pt: "Tradutor offline: árabe ↔ inglês (e outros idiomas, passando pelo inglês)" }
+  wikipedia_es_nopic:  { es: "Toda la Wikipedia en español, sin fotos: más de un millón de artículos", en: "The whole Spanish Wikipedia, without pictures: over a million articles", fr: "Toute la Wikipédia en espagnol, sans photos : plus d’un million d’articles", pt: "Toda a Wikipédia em espanhol, sem fotos: mais de um milhão de artigos" }
+  wikipedia_es_med:    { es: "Los artículos de medicina y salud de la Wikipedia, con imágenes", en: "Wikipedia's medicine and health articles, with pictures (Spanish)", fr: "Les articles de médecine et de santé de Wikipédia, avec images (en espagnol)", pt: "Os artigos de medicina e saúde da Wikipédia, com imagens (em espanhol)" }
+  medlineplus_es:      { es: "Enciclopedia médica y fichas de medicamentos de la Biblioteca de Medicina de EE. UU.", en: "Medical encyclopedia and drug leaflets from the US National Library of Medicine (Spanish)", fr: "Encyclopédie médicale et fiches de médicaments de la Bibliothèque de médecine des États-Unis (en espagnol)", pt: "Enciclopédia médica e bulas da Biblioteca Nacional de Medicina dos EUA (em espanhol)" }
+  ifixit_es:           { es: "Manuales paso a paso para reparar móviles, aparatos, coches y más", en: "Step-by-step manuals to repair phones, appliances, cars and more (Spanish)", fr: "Manuels pas à pas pour réparer téléphones, appareils, voitures et plus (en espagnol)", pt: "Manuais passo a passo para consertar celulares, aparelhos, carros e mais (em espanhol)" }
+  wikibooks_es:        { es: "Libros de texto libres: cocina, ciencias, oficios, idiomas", en: "Free textbooks: cooking, science, trades, languages (Spanish)", fr: "Manuels libres : cuisine, sciences, métiers, langues (en espagnol)", pt: "Livros didáticos livres: culinária, ciências, ofícios, idiomas (em espanhol)" }
+  appropedia_en:       { es: "Tecnología sencilla y sostenible: agua, energía, construcción (en inglés)", en: "Simple, sustainable technology: water, energy, building", fr: "Technologie simple et durable : eau, énergie, construction (en anglais)", pt: "Tecnologia simples e sustentável: água, energia, construção (em inglês)" }
+  lowtech_mul:         { es: "Revista sobre tecnología de bajo consumo y vivir con menos energía", en: "Magazine about low-energy technology and living with less power", fr: "Magazine sur la technologie sobre et la vie avec moins d’énergie", pt: "Revista sobre tecnologia de baixo consumo e viver com menos energia" }
+  post_disaster_en:    { es: "Recopilación de libros en inglés sobre supervivencia y reconstrucción tras un desastre", en: "Collection of books on survival and rebuilding after a disaster", fr: "Recueil de livres en anglais sur la survie et la reconstruction après une catastrophe", pt: "Coletânea de livros em inglês sobre sobrevivência e reconstrução após um desastre" }
+  water_en:            { es: "PDF en inglés sobre potabilizar y almacenar agua", en: "PDFs on making water safe and storing it", fr: "PDF en anglais pour rendre l’eau potable et la stocker", pt: "PDFs em inglês sobre tornar a água potável e armazená-la" }
+  knots_en:            { es: "Libros en inglés sobre nudos", en: "Books on knots", fr: "Livres en anglais sur les nœuds", pt: "Livros em inglês sobre nós" }
+  food_prep_en:        { es: "PDF en inglés sobre conservar y preparar alimentos", en: "PDFs on preserving and preparing food", fr: "PDF en anglais pour conserver et préparer les aliments", pt: "PDFs em inglês sobre conservar e preparar alimentos" }
+  usda_en:             { es: "Guía oficial de EE. UU. para hacer conservas en casa (en inglés)", en: "Official US guide to home canning", fr: "Guide officiel américain des conserves maison (en anglais)", pt: "Guia oficial dos EUA para fazer conservas em casa (em inglês)" }
+  gutenberg_es:        { es: "Miles de libros clásicos en español, libres de derechos", en: "Thousands of classic books in Spanish, out of copyright", fr: "Des milliers de livres classiques en espagnol, libres de droits", pt: "Milhares de livros clássicos em espanhol, em domínio público" }
+  gutenberg_en_agri:   { es: "Libros clásicos en inglés de agricultura, ganadería, caza y pesca", en: "Classic books on farming, livestock, hunting and fishing", fr: "Livres classiques en anglais sur l’agriculture, l’élevage, la chasse et la pêche", pt: "Livros clássicos em inglês sobre agricultura, pecuária, caça e pesca" }
+  gutenberg_en_tech:   { es: "Libros clásicos en inglés de tecnología, oficios y cocina", en: "Classic books on technology, trades and cooking", fr: "Livres classiques en anglais sur la technique, les métiers et la cuisine", pt: "Livros clássicos em inglês sobre tecnologia, ofícios e culinária" }
+  gutenberg_en_fiction: { es: "Novelas y libros infantiles clásicos en inglés", en: "Classic novels and children's books", fr: "Romans et livres pour enfants classiques en anglais", pt: "Romances e livros infantis clássicos em inglês" }
+  vikidia_es:          { es: "Enciclopedia para niños de 8 a 13 años", en: "Encyclopedia for children aged 8 to 13 (Spanish)", fr: "Encyclopédie pour les enfants de 8 à 13 ans (en espagnol)", pt: "Enciclopédia para crianças de 8 a 13 anos (em espanhol)" }
+  wikipedia_fr_med:    { es: "Los artículos de medicina y salud de la Wikipedia en francés, con imágenes", en: "Wikipedia's medicine and health articles, with pictures (French)", fr: "Les articles de médecine et de santé de Wikipédia, avec images", pt: "Os artigos de medicina e saúde da Wikipédia, com imagens (em francês)" }
+  wikipedia_pt_med:    { es: "Los artículos de medicina y salud de la Wikipedia en portugués, con imágenes", en: "Wikipedia's medicine and health articles, with pictures (Portuguese)", fr: "Les articles de médecine et de santé de Wikipédia, avec images (en portugais)", pt: "Os artigos de medicina e saúde da Wikipédia, com imagens" }
+  wikipedia_fr_nopic:  { es: "Toda la Wikipedia en francés, sin fotos: más de dos millones de artículos", en: "The whole French Wikipedia, without pictures: over two million articles", fr: "Toute la Wikipédia en français, sans photos : plus de deux millions d’articles", pt: "Toda a Wikipédia em francês, sem fotos: mais de dois milhões de artigos" }
+  wikipedia_pt_nopic:  { es: "Toda la Wikipedia en portugués, sin fotos: más de un millón de artículos", en: "The whole Portuguese Wikipedia, without pictures: over a million articles", fr: "Toute la Wikipédia en portugais, sans photos : plus d’un million d’articles", pt: "Toda a Wikipédia em português, sem fotos: mais de um milhão de artigos" }
+  vikidia_fr:          { es: "Enciclopedia para niños de 8 a 13 años (francés)", en: "Encyclopedia for children aged 8 to 13 (French)", fr: "Encyclopédie pour les enfants de 8 à 13 ans", pt: "Enciclopédia para crianças de 8 a 13 anos (em francês)" }
+  vikidia_pt:          { es: "Enciclopedia para niños de 8 a 13 años (portugués; aún pequeña)", en: "Encyclopedia for children aged 8 to 13 (Portuguese; still small)", fr: "Encyclopédie pour les enfants de 8 à 13 ans (en portugais ; encore petite)", pt: "Enciclopédia para crianças de 8 a 13 anos (ainda pequena)" }
+  wikibooks_fr:        { es: "Libros de texto libres: cocina, ciencias, oficios, idiomas (francés)", en: "Free textbooks: cooking, science, trades, languages (French)", fr: "Manuels libres : cuisine, sciences, métiers, langues", pt: "Livros didáticos livres: culinária, ciências, ofícios, idiomas (em francês)" }
+  wikibooks_pt:        { es: "Libros de texto libres: cocina, ciencias, oficios, idiomas (portugués)", en: "Free textbooks: cooking, science, trades, languages (Portuguese)", fr: "Manuels libres : cuisine, sciences, métiers, langues (en portugais)", pt: "Livros didáticos livres: culinária, ciências, ofícios, idiomas" }
+  gutenberg_fr:        { es: "Miles de libros clásicos en francés, libres de derechos", en: "Thousands of classic books in French, out of copyright", fr: "Des milliers de livres classiques en français, libres de droits", pt: "Milhares de livros clássicos em francês, em domínio público" }
+  gutenberg_pt:        { es: "Cientos de libros clásicos en portugués, libres de derechos", en: "Hundreds of classic books in Portuguese, out of copyright", fr: "Des centaines de livres classiques en portugais, libres de droits", pt: "Centenas de livros clássicos em português, em domínio público" }
+  vikidia_en:          { es: "Enciclopedia para niños, en inglés", en: "Encyclopedia for children aged 8 to 13", fr: "Encyclopédie pour enfants, en anglais", pt: "Enciclopédia para crianças, em inglês" }
+  wikipedia_en_simple: { es: "Wikipedia en inglés sencillo, fácil de leer (resúmenes)", en: "Wikipedia in plain, easy English (summaries)", fr: "Wikipédia en anglais simple, facile à lire (résumés)", pt: "Wikipédia em inglês simples, fácil de ler (resumos)" }
+  wikipedia_es_mini:   { es: "Toda la Wikipedia en español, solo el resumen de cada artículo", en: "The whole Spanish Wikipedia, only the summary of each article", fr: "Toute la Wikipédia en espagnol, seulement le résumé de chaque article", pt: "Toda a Wikipédia em espanhol, só o resumo de cada artigo" }
+  wikipedia_en_med:    { es: "Los artículos de medicina de la Wikipedia en inglés, más completos que en español", en: "Wikipedia's medicine and health articles, with pictures", fr: "Les articles de médecine de Wikipédia en anglais, plus complets", pt: "Os artigos de medicina da Wikipédia em inglês, mais completos" }
+  mdwiki_en:           { es: "Enciclopedia médica revisada por médicos (en inglés)", en: "Medical encyclopedia reviewed by doctors", fr: "Encyclopédie médicale relue par des médecins (en anglais)", pt: "Enciclopédia médica revisada por médicos (em inglês)" }
+  offark_apk:          { es: "Esta app, para instalarla en otros móviles sin internet", en: "This app, to install on other phones without internet", fr: "Cette appli, pour l’installer sur d’autres téléphones sans internet", pt: "Este app, para instalar em outros celulares sem internet" }
+  qwen25_0_5b:         { es: "IA local básica: responde con tus guías, resume y ayuda a escribir, sin internet. Para móviles de 3 GB de RAM; respuestas sencillas", en: "Basic local AI: answers from your guides, summarises and helps you write, offline. For phones with 3 GB of RAM; simple answers", fr: "IA locale de base : répond à partir de vos guides, résume et aide à écrire, sans internet. Pour les téléphones de 3 Go de RAM ; réponses simples", pt: "IA local básica: responde com seus guias, resume e ajuda a escrever, sem internet. Para celulares de 3 GB de RAM; respostas simples" }
+  qwen25_1_5b:         { es: "IA local media: responde con tus guías, resume y ayuda a escribir, sin internet. Para móviles de 4 GB de RAM; rápida y correcta", en: "Medium local AI: answers from your guides, summarises and helps you write, offline. For phones with 4 GB of RAM; fast and decent", fr: "IA locale moyenne : répond à partir de vos guides, résume et aide à écrire, sans internet. Pour les téléphones de 4 Go de RAM ; rapide et correcte", pt: "IA local média: responde com seus guias, resume e ajuda a escrever, sem internet. Para celulares de 4 GB de RAM; rápida e razoável" }
+  qwen3_4b_2507:       { es: "IA local avanzada: responde con tus guías, resume y ayuda a escribir, sin internet. Para móviles de 8 GB de RAM; la mejor, más lenta", en: "Advanced local AI: answers from your guides, summarises and helps you write, offline. For phones with 8 GB of RAM; the best, slower", fr: "IA locale avancée : répond à partir de vos guides, résume et aide à écrire, sans internet. Pour les téléphones de 8 Go de RAM ; la meilleure, plus lente", pt: "IA local avançada: responde com seus guias, resume e ajuda a escrever, sem internet. Para celulares de 8 GB de RAM; a melhor, mais lenta" }
+  gemma3_1b:           { es: "Otra IA pequeña, de Google", en: "Another small AI, by Google", fr: "Une autre petite IA, de Google", pt: "Outra IA pequena, do Google" }
+  llama32_3b:          { es: "IA más capaz y más lenta, de Meta (necesita 6 GB de RAM)", en: "A more capable, slower AI, by Meta (needs 6 GB of RAM)", fr: "IA plus capable et plus lente, de Meta (6 Go de RAM nécessaires)", pt: "IA mais capaz e mais lenta, da Meta (precisa de 6 GB de RAM)" }
+  phi4_mini:           { es: "IA de Microsoft (licencia MIT), sobre todo en inglés: en español, francés y portugués responde peor que la avanzada. Necesita 8 GB de RAM", en: "AI by Microsoft (MIT licence), mostly English: in Spanish, French and Portuguese it answers worse than the advanced one. Needs 8 GB of RAM", fr: "IA de Microsoft (licence MIT), surtout en anglais : en espagnol, français et portugais elle répond moins bien que l’avancée. 8 Go de RAM nécessaires", pt: "IA da Microsoft (licença MIT), sobretudo em inglês: em espanhol, francês e português responde pior que a avançada. Precisa de 8 GB de RAM" }
+  maps_world_basic:    { es: "Todo el mundo con países, ciudades y carreteras principales (sin calles)", en: "The whole world with countries, cities and main roads (no streets)", fr: "Le monde entier avec pays, villes et routes principales (sans les rues)", pt: "O mundo inteiro com países, cidades e estradas principais (sem ruas)" }
+  maps_zone:           { es: "Las zonas que elijas, con calles, portales, farmacias y fuentes", en: "The areas you choose, with streets, house numbers, pharmacies and water points", fr: "Les zones de votre choix, avec rues, numéros, pharmacies et points d’eau", pt: "As zonas que você escolher, com ruas, números, farmácias e pontos de água" }
+  maps_relief:         { es: "Relieve de esas zonas: sombras de montes y curvas de nivel (útil en el campo)", en: "Relief of those areas: hill shading and contour lines (useful in the countryside)", fr: "Relief de ces zones : ombrage des reliefs et courbes de niveau (utile à la campagne)", pt: "Relevo dessas zonas: sombreamento e curvas de nível (útil no campo)" }
+
+# Título visible por idioma cuando `title` depende del idioma (las marcas y nombres propios no se traducen).
+# Sin entrada para un idioma: `title`. El código entre paréntesis es el idioma del contenido.
+item_title:
+  mt_es_en:            { es: "Traductor español ↔ inglés", en: "Spanish ↔ English translator", fr: "Traducteur espagnol ↔ anglais", pt: "Tradutor espanhol ↔ inglês" }
+  mt_fr_en:            { es: "Traductor francés ↔ inglés", en: "French ↔ English translator", fr: "Traducteur français ↔ anglais", pt: "Tradutor francês ↔ inglês" }
+  mt_pt_en:            { es: "Traductor portugués ↔ inglés", en: "Portuguese ↔ English translator", fr: "Traducteur portugais ↔ anglais", pt: "Tradutor português ↔ inglês" }
+  mt_uk_en:            { es: "Traductor ucraniano ↔ inglés", en: "Ukrainian ↔ English translator", fr: "Traducteur ukrainien ↔ anglais", pt: "Tradutor ucraniano ↔ inglês" }
+  mt_ar_en:            { es: "Traductor árabe ↔ inglés", en: "Arabic ↔ English translator", fr: "Traducteur arabe ↔ anglais", pt: "Tradutor árabe ↔ inglês" }
+  wikipedia_es_nopic:  { es: "Wikipedia (ES, sin imágenes)", en: "Wikipedia (ES, no pictures)", fr: "Wikipédia (ES, sans images)", pt: "Wikipédia (ES, sem imagens)" }
+  wikipedia_es_med:    { es: "Wikipedia: medicina (ES)", en: "Wikipedia: medicine (ES)", fr: "Wikipédia : médecine (ES)", pt: "Wikipédia: medicina (ES)" }
+  wikipedia_es_mini:   { es: "Wikipedia (ES, resúmenes)", en: "Wikipedia (ES, summaries)", fr: "Wikipédia (ES, résumés)", pt: "Wikipédia (ES, resumos)" }
+  wikipedia_en_med:    { es: "Wikipedia: medicina (EN)", en: "Wikipedia: medicine (EN)", fr: "Wikipédia : médecine (EN)", pt: "Wikipédia: medicina (EN)" }
+  wikipedia_en_simple: { es: "Wikipedia en inglés sencillo (EN)", en: "Simple English Wikipedia (EN)", fr: "Wikipédia en anglais simple (EN)", pt: "Wikipédia em inglês simples (EN)" }
+  wikibooks_es:        { es: "Wikilibros (ES)", en: "Wikibooks (ES)", fr: "Wikilivres (ES)", pt: "Wikilivros (ES)" }
+  vikidia_es:          { es: "Vikidia: enciclopedia para niños (ES)", en: "Vikidia: encyclopedia for kids (ES)", fr: "Vikidia : encyclopédie pour enfants (ES)", pt: "Vikidia: enciclopédia para crianças (ES)" }
+  wikipedia_fr_med:    { es: "Wikipedia: medicina (FR)", en: "Wikipedia: medicine (FR)", fr: "Wikipédia : médecine (FR)", pt: "Wikipédia: medicina (FR)" }
+  wikipedia_pt_med:    { es: "Wikipedia: medicina (PT)", en: "Wikipedia: medicine (PT)", fr: "Wikipédia : médecine (PT)", pt: "Wikipédia: medicina (PT)" }
+  wikipedia_fr_nopic:  { es: "Wikipedia (FR, sin imágenes)", en: "Wikipedia (FR, no pictures)", fr: "Wikipédia (FR, sans images)", pt: "Wikipédia (FR, sem imagens)" }
+  wikipedia_pt_nopic:  { es: "Wikipedia (PT, sin imágenes)", en: "Wikipedia (PT, no pictures)", fr: "Wikipédia (PT, sans images)", pt: "Wikipédia (PT, sem imagens)" }
+  vikidia_fr:          { es: "Vikidia: enciclopedia para niños (FR)", en: "Vikidia: encyclopedia for kids (FR)", fr: "Vikidia : encyclopédie pour enfants (FR)", pt: "Vikidia: enciclopédia para crianças (FR)" }
+  vikidia_pt:          { es: "Vikidia: enciclopedia para niños (PT)", en: "Vikidia: encyclopedia for kids (PT)", fr: "Vikidia : encyclopédie pour enfants (PT)", pt: "Vikidia: enciclopédia para crianças (PT)" }
+  wikibooks_fr:        { es: "Wikilibros (FR)", en: "Wikibooks (FR)", fr: "Wikilivres (FR)", pt: "Wikilivros (FR)" }
+  wikibooks_pt:        { es: "Wikilibros (PT)", en: "Wikibooks (PT)", fr: "Wikilivres (PT)", pt: "Wikilivros (PT)" }
+  gutenberg_fr:        { es: "Project Gutenberg: libros (FR)", en: "Project Gutenberg: books (FR)", fr: "Project Gutenberg : livres (FR)", pt: "Project Gutenberg: livros (FR)" }
+  gutenberg_pt:        { es: "Project Gutenberg: libros (PT)", en: "Project Gutenberg: books (PT)", fr: "Project Gutenberg : livres (PT)", pt: "Project Gutenberg: livros (PT)" }
+  vikidia_en:          { es: "Vikidia: enciclopedia para niños (EN)", en: "Vikidia: encyclopedia for kids (EN)", fr: "Vikidia : encyclopédie pour enfants (EN)", pt: "Vikidia: enciclopédia para crianças (EN)" }
+  mdwiki_en:           { es: "MDWiki: enciclopedia médica (EN)", en: "MDWiki medical encyclopedia (EN)", fr: "MDWiki : encyclopédie médicale (EN)", pt: "MDWiki: enciclopédia médica (EN)" }
+  usda_en:             { es: "USDA: guía de conservas caseras (EN)", en: "USDA home canning guide (EN)", fr: "USDA : guide des conserves maison (EN)", pt: "USDA: guia de conservas caseiras (EN)" }
+  gutenberg_es:        { es: "Project Gutenberg: libros (ES)", en: "Project Gutenberg: books (ES)", fr: "Project Gutenberg : livres (ES)", pt: "Project Gutenberg: livros (ES)" }
+  gutenberg_en_agri:   { es: "Project Gutenberg: agricultura (EN)", en: "Project Gutenberg: agriculture (EN)", fr: "Project Gutenberg : agriculture (EN)", pt: "Project Gutenberg: agricultura (EN)" }
+  gutenberg_en_tech:   { es: "Project Gutenberg: tecnología (EN)", en: "Project Gutenberg: technology (EN)", fr: "Project Gutenberg : technique (EN)", pt: "Project Gutenberg: tecnologia (EN)" }
+  gutenberg_en_fiction: { es: "Project Gutenberg: novela e infantil (EN)", en: "Project Gutenberg: fiction and children's books (EN)", fr: "Project Gutenberg : romans et jeunesse (EN)", pt: "Project Gutenberg: romances e infantis (EN)" }
+  post_disaster_en:    { es: "Recursos tras un desastre (EN)", en: "Post-disaster resources (EN)", fr: "Ressources après une catastrophe (EN)", pt: "Recursos pós-desastre (EN)" }
+  water_en:            { es: "Agua (EN)", en: "Water (EN)", fr: "Eau (EN)", pt: "Água (EN)" }
+  knots_en:            { es: "Nudos (EN)", en: "Knots (EN)", fr: "Nœuds (EN)", pt: "Nós (EN)" }
+  food_prep_en:        { es: "Preparar alimentos (EN)", en: "Food preparation (EN)", fr: "Préparation des aliments (EN)", pt: "Preparo de alimentos (EN)" }
+  maps_world_basic:    { es: "Mundo (básico)", en: "World (basic)", fr: "Monde (de base)", pt: "Mundo (básico)" }
+
+# Nota de licencia que ve el usuario (Avanzado y el programa del PC), por idioma. license_note es la interna.
+license_text:
+  medlineplus_es:      { es: "Incluye textos con derechos reservados: solo para tu uso, no lo repartas", en: "Includes copyrighted texts: for your own use only, do not pass it on", fr: "Contient des textes protégés : pour votre usage seulement, ne le distribuez pas", pt: "Inclui textos com direitos reservados: só para seu uso, não distribua" }
+  lowtech_mul:         { es: "Sin licencia abierta: solo para tu uso, no lo repartas", en: "No open licence: for your own use only, do not pass it on", fr: "Sans licence libre : pour votre usage seulement, ne le distribuez pas", pt: "Sem licença aberta: só para seu uso, não distribua" }
+  post_disaster_en:    { es: "Incluye libros comerciales: solo para tu uso, no lo repartas", en: "Includes commercial books: for your own use only, do not pass it on", fr: "Contient des livres commerciaux : pour votre usage seulement, ne le distribuez pas", pt: "Inclui livros comerciais: só para seu uso, não distribua" }
+  water_en:            { es: "Licencia dudosa: solo para tu uso, no lo repartas", en: "Unclear licence: for your own use only, do not pass it on", fr: "Licence douteuse : pour votre usage seulement, ne le distribuez pas", pt: "Licença duvidosa: só para seu uso, não distribua" }
+  knots_en:            { es: "Incluye libros con derechos reservados: solo para tu uso, no lo repartas", en: "Includes copyrighted books: for your own use only, do not pass it on", fr: "Contient des livres protégés : pour votre usage seulement, ne le distribuez pas", pt: "Inclui livros com direitos reservados: só para seu uso, não distribua" }
+  food_prep_en:        { es: "Licencia dudosa: solo para tu uso, no lo repartas", en: "Unclear licence: for your own use only, do not pass it on", fr: "Licence douteuse : pour votre usage seulement, ne le distribuez pas", pt: "Licença duvidosa: só para seu uso, não distribua" }
+  ifixit_es:           { es: "No comercial: no lo pongas en pendrives que se vendan", en: "Non-commercial: never on drives that are sold", fr: "Non commercial : jamais sur des clés USB vendues", pt: "Não comercial: nunca em pen drives vendidos" }
+  gemma3_1b:           { es: "Términos de Google con usos prohibidos que hay que pasar a quien lo reciba. No es licencia libre", en: "Google terms with prohibited uses that must be passed on to whoever receives it. Not a free licence", fr: "Conditions de Google avec usages interdits à transmettre à qui le reçoit. Pas une licence libre", pt: "Termos do Google com usos proibidos que devem ser repassados a quem o receber. Não é licença livre" }
+  llama32_3b:          { es: "Licencia comunitaria de Meta (aviso «Built with Llama» y política de uso). No es licencia libre", en: "Meta community licence ('Built with Llama' notice and use policy). Not a free licence", fr: "Licence communautaire de Meta (mention « Built with Llama » et politique d’usage). Pas une licence libre", pt: "Licença comunitária da Meta (aviso «Built with Llama» e política de uso). Não é licença livre" }
+  gutenberg_es:        { es: "Dominio público en EE. UU.: comprueba el de tu país antes de repartirlo", en: "Public domain in the US: check your country before passing it on", fr: "Domaine public aux États-Unis : vérifiez dans votre pays avant de le distribuer", pt: "Domínio público nos EUA: confira o do seu país antes de distribuir" }
+  gutenberg_fr:        { es: "Dominio público en EE. UU.: comprueba el de tu país antes de repartirlo", en: "Public domain in the US: check your country before passing it on", fr: "Domaine public aux États-Unis : vérifiez dans votre pays avant de le distribuer", pt: "Domínio público nos EUA: confira o do seu país antes de distribuir" }
+  gutenberg_pt:        { es: "Dominio público en EE. UU.: comprueba el de tu país antes de repartirlo", en: "Public domain in the US: check your country before passing it on", fr: "Domaine public aux États-Unis : vérifiez dans votre pays avant de le distribuer", pt: "Domínio público nos EUA: confira o do seu país antes de distribuir" }
+  gutenberg_en_fiction: { es: "Dominio público en EE. UU.: comprueba el de tu país antes de repartirlo", en: "Public domain in the US: check your country before passing it on", fr: "Domaine public aux États-Unis : vérifiez dans votre pays avant de le distribuer", pt: "Domínio público nos EUA: confira o do seu país antes de distribuir" }
+
+
+items:
+  # ── Bibliotecas Kiwix (ZIM) ──────────────────────────────
+  - { id: wikipedia_es_nopic,  type: zim, lang: es, category: saber,        size_gb: 13.3,  profiles: [completo], name: wikipedia_es_all_nopic, title: "Wikipedia (ES, sin imágenes)", license: CC-BY-SA-4.0, kiwix_dir: wikipedia }
+  - { id: wikipedia_es_med,    type: zim, lang: es, category: primeros_auxilios, size_gb: 0.47, profiles: [esencial, completo], name: wikipedia_es_medicine_maxi, title: "Wikipedia: medicina (ES)", license: CC-BY-SA-4.0, kiwix_dir: wikipedia }
+  - { id: medlineplus_es,      type: zim, lang: es, category: primeros_auxilios, size_gb: 1.77, profiles: [], name: medlineplus.gov_es_all, title: "MedlinePlus (ES)", license_check: true, kiwix_dir: zimit, optional: true, third_party: true, license_note: "Texto federal PD, pero el ZIM incluye A.D.A.M. (© Ebix) y fichas ASHP (©). No redistribuible: solo descarga del usuario desde Kiwix" }
+  - { id: ifixit_es,           type: zim, lang: es, category: reparaciones, size_gb: 3.68,  profiles: [completo], name: ifixit_es_all, title: "iFixit (ES)", license: CC-BY-NC-SA-3.0, license_note: "No comercial: nunca en pendrives vendidos", kiwix_dir: ifixit }
+  - { id: wikibooks_es,        type: zim, lang: es, category: saber,        size_gb: 0.28,  profiles: [completo], name: wikibooks_es_all_maxi, title: "Wikilibros (ES)", license: CC-BY-SA-4.0, kiwix_dir: wikibooks }
+  - { id: appropedia_en,       type: zim, lang: en, category: reparaciones, size_gb: 0.58,  profiles: [completo], name: appropedia_en_all_maxi, title: "Appropedia (EN)", license: CC-BY-SA-4.0, kiwix_dir: other }
+  - { id: lowtech_mul,         type: zim, lang: mul, category: energia,     size_gb: 0.70,  profiles: [], name: solar.lowtechmagazine.com_mul_all, title: "Low-tech Magazine", license_check: true, kiwix_dir: zimit, optional: true, third_party: true, license_note: "© Kris De Decker, sin licencia abierta. Solo descarga del usuario, o pedir permiso a solar@lowtechmagazine.com" }
+  - { id: post_disaster_en,    type: zim, lang: en, category: emergencia,   size_gb: 0.64,  profiles: [], name: zimgit-post-disaster_en, title: "Post-disaster resources (EN)", license_check: true, kiwix_dir: other, optional: true, third_party: true, license_note: "Recopilación sin licencia con libros comerciales (SAS, Foxfire, Hesperian…). No redistribuible: solo descarga del usuario" }
+  - { id: water_en,            type: zim, lang: en, category: agua,         size_gb: 0.02,  profiles: [], name: zimgit-water_en, title: "Water (EN)", critical: true, license_check: true, kiwix_dir: other, optional: true, third_party: true, license_note: "Sin licencia; 3 de 7 PDF libres (EPA, USGS, SODIS), el resto no. Dudoso: solo descarga del usuario" }
+  - { id: knots_en,            type: zim, lang: en, category: nudos,        size_gb: 0.03,  profiles: [], name: zimgit-knots_en, title: "Knots (EN)", critical: true, license_check: true, kiwix_dir: other, optional: true, third_party: true, license_note: "Sin licencia; incluye libros All rights reserved. No redistribuible: solo descarga del usuario" }
+  - { id: food_prep_en,        type: zim, lang: en, category: comida,       size_gb: 0.10,  profiles: [], name: zimgit-food-preparation_en, title: "Food preparation (EN)", license_check: true, kiwix_dir: other, optional: true, third_party: true, license_note: "Sin licencia; 17 PDF de terceros (BSA, Agromisa…). Dudoso, probablemente no: solo descarga del usuario" }
+  - { id: usda_en,             type: zim, lang: en, category: comida,       size_gb: 0.02,  profiles: [completo], name: usda-2015_en, title: "USDA food guides 2015 (EN)", license: PD-USGov, kiwix_dir: other }
+
+  # ── Libros, enciclopedias para niños y medicina (F27, 17 nov 2026) ─────────
+  # Nombres y tamaños comprobados en download.kiwix.org y en el catálogo OPDS de library.kiwix.org
+  # (17 nov 2026). size_gb = fichero más reciente del listado. Licencias: ver docs/LICENCIAS_CATALOGO.md.
+  # Project Gutenberg: textos de dominio público en EE. UU.; en otros países depende del autor
+  # (p. ej. España: autores fallecidos hace más de 80 años, o 70 si murieron después de 1987).
+  # El inglés completo (gutenberg_en_all, 206 GiB) no cabe: se eligen secciones LCC útiles.
+  - { id: gutenberg_es,        type: zim, lang: es, category: ocio,       size_gb: 1.83,  profiles: [ocio], name: gutenberg_es_all, title: "Project Gutenberg: libros (ES)", license: PD-US, license_note: "Dominio público en EE. UU.; comprueba el de tu país antes de redistribuir", kiwix_dir: gutenberg }
+  - { id: gutenberg_en_agri,   type: zim, lang: en, category: cultivar,       size_gb: 4.5,   profiles: [completo], name: gutenberg_en_lcc-s, title: "Project Gutenberg: agriculture (EN)", license: PD-US, license_note: "LCC S: agricultura, ganadería, silvicultura, caza y pesca. Dominio público en EE. UU.", kiwix_dir: gutenberg }
+  - { id: gutenberg_en_tech,   type: zim, lang: en, category: reparaciones,       size_gb: 12.9,  profiles: [], optional: true, name: gutenberg_en_lcc-t, title: "Project Gutenberg: technology (EN)", license: PD-US, license_note: "LCC T: tecnología, oficios, cocina. Dominio público en EE. UU.", kiwix_dir: gutenberg }
+  - { id: gutenberg_en_fiction, type: zim, lang: en, category: ocio,      size_gb: 19.3,  profiles: [ocio], name: gutenberg_en_lcc-pz, title: "Project Gutenberg: fiction and children's books (EN)", license: PD-US, license_note: "LCC PZ: novela y literatura infantil. Dominio público en EE. UU.", kiwix_dir: gutenberg }
+  # Enciclopedias para niños y lectura fácil
+  - { id: vikidia_es,          type: zim, lang: es, category: ninos,        size_gb: 0.13,  profiles: [completo], name: vikidia_es_all_maxi, title: "Vikidia: enciclopedia para niños (ES)", license: CC-BY-SA-3.0, kiwix_dir: vikidia }
+  - { id: vikidia_en,          type: zim, lang: en, category: ninos,        size_gb: 0.08,  profiles: [completo], name: vikidia_en_all_maxi, title: "Vikidia: encyclopedia for kids (EN)", license: CC-BY-SA-3.0, kiwix_dir: vikidia }
+  - { id: wikipedia_en_simple, type: zim, lang: en, category: saber,        size_gb: 0.53,  profiles: [completo], name: wikipedia_en-simple_all_mini, title: "Simple English Wikipedia (EN, mini)", license: CC-BY-SA-4.0, kiwix_dir: wikipedia }
+  # Alternativa ligera a wikipedia_es_nopic (resumen de cada artículo): fuera de perfiles, la elige el usuario.
+  - { id: wikipedia_es_mini,   type: zim, lang: es, category: saber,        size_gb: 4.11,  profiles: [], optional: true, name: wikipedia_es_all_mini, title: "Wikipedia (ES, resúmenes)", license: CC-BY-SA-4.0, kiwix_dir: wikipedia }
+  # Medicina (WikiEM ya no está en el catálogo de Kiwix; WikiMed = Wikipedia medicine + MDWiki)
+  - { id: wikipedia_en_med,    type: zim, lang: en, category: primeros_auxilios, size_gb: 1.86, profiles: [esencial, completo], name: wikipedia_en_medicine_maxi, title: "Wikipedia: medicine (EN)", license: CC-BY-SA-4.0, kiwix_dir: wikipedia }
+  - { id: mdwiki_en,           type: zim, lang: en, category: primeros_auxilios, size_gb: 2.30, profiles: [completo], name: mdwiki_en_all_maxi, title: "MDWiki medical encyclopedia (EN)", license: CC-BY-SA, license_note: "Texto CC BY-SA (WikiProjectMed). La variante maxi no lleva vídeos (algunos de MDWiki son NC/ND)", kiwix_dir: other }
+  # Cursos: Khan Academy es CC BY-NC-SA 3.0 (no comercial) y pesa 150–180 GB (2023): solo a elección del usuario.
+  # ── Francés y portugués (29 nov 2026) ─────────────────────────
+  # Comprobado el 29 nov 2026 en download.kiwix.org y el catálogo OPDS (tamaño = fichero más reciente).
+  # Sin MDWiki ni MedlinePlus en fr/pt: lo único médico es la Wikipedia de medicina. iFixit fr/pt existen
+  # (3,6 GB cada uno) pero casi todo sigue en inglés: no se ofrecen. pt = una sola Wikipedia (Brasil y Portugal).
+  - { id: wikipedia_fr_med,    type: zim, lang: fr, category: primeros_auxilios, size_gb: 0.86, profiles: [esencial, completo], name: wikipedia_fr_medicine_maxi, title: "Wikipédia : médecine (FR)", license: CC-BY-SA-4.0, kiwix_dir: wikipedia }
+  - { id: wikipedia_pt_med,    type: zim, lang: pt, category: primeros_auxilios, size_gb: 0.29, profiles: [esencial, completo], name: wikipedia_pt_medicine_maxi, title: "Wikipédia: medicina (PT)", license: CC-BY-SA-4.0, kiwix_dir: wikipedia }
+  - { id: wikipedia_fr_nopic,  type: zim, lang: fr, category: saber,        size_gb: 12.9,  profiles: [completo], name: wikipedia_fr_all_nopic, title: "Wikipédia (FR, sans images)", license: CC-BY-SA-4.0, kiwix_dir: wikipedia }
+  - { id: wikipedia_pt_nopic,  type: zim, lang: pt, category: saber,        size_gb: 7.07,  profiles: [completo], name: wikipedia_pt_all_nopic, title: "Wikipédia (PT, sem imagens)", license: CC-BY-SA-4.0, kiwix_dir: wikipedia }
+  - { id: vikidia_fr,          type: zim, lang: fr, category: ninos,        size_gb: 1.43,  profiles: [completo], name: vikidia_fr_all_maxi, title: "Vikidia : encyclopédie pour enfants (FR)", license: CC-BY-SA-3.0, kiwix_dir: vikidia }
+  - { id: vikidia_pt,          type: zim, lang: pt, category: ninos,        size_gb: 0.02,  profiles: [completo], name: vikidia_pt_all_maxi, title: "Vikidia: enciclopédia para crianças (PT)", license: CC-BY-SA-3.0, kiwix_dir: vikidia }
+  - { id: wikibooks_fr,        type: zim, lang: fr, category: saber,        size_gb: 1.15,  profiles: [completo], name: wikibooks_fr_all_maxi, title: "Wikilivres (FR)", license: CC-BY-SA-4.0, kiwix_dir: wikibooks }
+  - { id: wikibooks_pt,        type: zim, lang: pt, category: saber,        size_gb: 0.17,  profiles: [completo], name: wikibooks_pt_all_maxi, title: "Wikilivros (PT)", license: CC-BY-SA-4.0, kiwix_dir: wikibooks }
+  - { id: gutenberg_fr,        type: zim, lang: fr, category: ocio,         size_gb: 10.5,  profiles: [ocio], name: gutenberg_fr_all, title: "Project Gutenberg : livres (FR)", license: PD-US, license_note: "Dominio público en EE. UU.; comprueba el de tu país antes de redistribuir", kiwix_dir: gutenberg }
+  - { id: gutenberg_pt,        type: zim, lang: pt, category: ocio,         size_gb: 0.52,  profiles: [ocio], name: gutenberg_pt_all, title: "Project Gutenberg: livros (PT)", license: PD-US, license_note: "Dominio público en EE. UU.; comprueba el de tu país antes de redistribuir", kiwix_dir: gutenberg }
+
+  # ── Apps (APK) ───────────────────────────────────────────
+  - { id: offark_apk,     type: apk, category: apps, size_gb: 0.01, profiles: [esencial, completo], title: OffArk, match: "^offark", package: org.offark.app, license: Apache-2.0, source: self }
+
+  # ── IA local (GGUF) ──────────────────────────────────────
+  # "OffArk + IA" (F19, docs/ia/DISENO_IA.md) usa los que llevan `ram_gb`:
+  #   ram_gb     RAM total mínima del móvil para usarlo con la IA de la app (GB)
+  #   avail_gb   RAM libre que debe haber al cargarlo (GB); si no, "cierra otras apps"
+  #   tier       nivel del pack de IA local (pseudo-perfil `ia`): basica | media | avanzada
+  # Pack aparte de IA local (23 nov 2026): fuera de esencial/completo, con tres niveles de licencia libre
+  # (Apache-2.0). La app recomienda el mayor que cabe en la RAM del móvil:
+  #   basica    Qwen2.5 0.5B              ~3 GB de RAM
+  #   media     Qwen2.5 1.5B              ~4 GB
+  #   avanzada  Qwen3 4B Instruct 2507    ~8 GB (estimado: KV de 2048 tokens ~300 MB; medir en el móvil). Solo
+  #             "instruct" (sin <think>); la plantilla de su GGUF lleva <|im_start|> y llama.cpp la aplica como
+  #             chatml (format_chat de native/llama-android). Qwen3 1.7B es híbrido (piensa por defecto): fuera.
+  # Opcionales (Avanzado, a mano): Gemma (términos de Google con política de uso) y Llama 3.2 (licencia
+  # comunitaria de Meta: límite de 700 M usuarios, "Built with Llama", política de uso) son restrictivas;
+  # Phi-4 mini es MIT pero flojo en español, francés y portugués.
+  - { id: qwen25_0_5b,  type: gguf, category: ia, size_gb: 0.49, profiles: [ia], tier: basica, license: Apache-2.0, title: "Qwen2.5 0.5B Instruct", match: "qwen2[._-]?5-0[._]5b", ram_gb: 3, avail_gb: 0.35, source: hf, repo: Qwen/Qwen2.5-0.5B-Instruct-GGUF, file: qwen2.5-0.5b-instruct-q4_k_m.gguf, revision: 9217f5db79a29953eb74d5343926648285ec7e67, bytes: 491400032, sha256: 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db }
+  - { id: qwen25_1_5b,  type: gguf, category: ia, size_gb: 1.12, profiles: [ia], tier: media, license: Apache-2.0, title: "Qwen2.5 1.5B Instruct", match: "qwen2[._-]?5-1[._]5b", ram_gb: 4, avail_gb: 0.6, source: hf, repo: Qwen/Qwen2.5-1.5B-Instruct-GGUF, file: qwen2.5-1.5b-instruct-q4_k_m.gguf, revision: 91cad51170dc346986eccefdc2dd33a9da36ead9, bytes: 1117320736, sha256: 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e }
+  - { id: qwen3_4b_2507, type: gguf, category: ia, size_gb: 2.50, profiles: [ia], tier: avanzada, license: Apache-2.0, title: "Qwen3 4B Instruct 2507", match: "qwen_?3-4b-instruct-2507", ram_gb: 8, avail_gb: 1.2, source: hf, repo: bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF, file: Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf, revision: ae44f08e1392f39c0e474af10c3ff8355c8b6688, bytes: 2497280736, sha256: 2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e }
+  - { id: gemma3_1b,    type: gguf, category: ia, size_gb: 0.81, profiles: [], optional: true, license: Gemma-terms, license_note: "Términos de Gemma (Google): uso con política de usos prohibidos que hay que trasladar a quien lo reciba. No es licencia libre: no va por defecto", title: "Gemma 3 1B", match: "gemma-?3-1b", ram_gb: 4, avail_gb: 0.45, source: hf, repo: bartowski/google_gemma-3-1b-it-GGUF, file: google_gemma-3-1b-it-Q4_K_M.gguf, revision: 116f76234503685a98f572982177b11d44ec8ff1, bytes: 806058496, sha256: 12bf0fff8815d5f73a3c9b586bd8fee8e7b248c935de70dec367679873d0f29d }
+  - { id: llama32_3b,   type: gguf, category: ia, size_gb: 2.02, profiles: [], optional: true, license: Llama-3.2-community, license_note: "Licencia comunitaria de Meta: límite de 700 M usuarios, aviso \"Built with Llama\" y política de uso. No es licencia libre: no va por defecto", title: "Llama 3.2 3B Instruct", match: "llama-?3[._]2-3b", ram_gb: 6, avail_gb: 0.8, source: hf, repo: bartowski/Llama-3.2-3B-Instruct-GGUF, file: Llama-3.2-3B-Instruct-Q4_K_M.gguf, revision: 5ab33fa94d1d04e903623ae72c95d1696f09f9e8, bytes: 2019377696, sha256: 6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff }
+  - { id: phi4_mini,     type: gguf, category: ia, size_gb: 2.49, profiles: [], optional: true, license: MIT, license_note: "MIT (libre), pero entrenado sobre todo en inglés: peor que Qwen en español, francés y portugués. No va por defecto", title: "Phi-4 mini Instruct", match: "phi-?4-mini", ram_gb: 8, avail_gb: 0.9, source: hf, repo: bartowski/microsoft_Phi-4-mini-instruct-GGUF, file: microsoft_Phi-4-mini-instruct-Q4_K_M.gguf, revision: 7ff82c2aaa4dde30121698a973765f39be5288c0, bytes: 2491874688, sha256: 01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2 }
+
+  # ── Traducción offline (F22, docs/DISENO_TRADUCCION.md) ─────────────
+  # Herramientas → Traducir (tool:traducir), motor Bergamot dentro de la app (native/bergamot-android).
+  # Modelos de Firefox Translations (Mozilla, MPL-2.0; se usan sin modificar y como ficheros aparte), sacados
+  # de la misma lista que usa Firefox (Remote Settings, colección translations-models) con
+  # tools/mt/mt-models.mjs: cada fichero fijado por URL de Mozilla, tamaño y SHA-256 (`source: mozilla`,
+  # `files`: path relativo a OffArk/translate/). Un par = las dos direcciones (es→en y en→es); los pares sin
+  # inglés (es→fr) van por inglés en dos pasos. Se eligen los modelos "tiny" (~17 MB) cuando Mozilla los
+  # publica para todos; si no, el "base" más nuevo (ar, en→uk: ~32 MB, mejores y algo más lentos).
+  # size_gb = suma exacta de los ficheros (sin comprimir), 18 nov 2026. comet = calidad publicada por Mozilla
+  # (FLORES) de los modelos tiny 1.0, por dirección; orientativa para ar/uk, que usan el base.
+  - id: mt_es_en
+    type: mt
+    lang: es
+    category: idiomas
+    size_gb: 0.043
+    profiles: [esencial, completo]
+    title: "Traductor español ↔ inglés"
+    license: MPL-2.0
+    engine: bergamot
+    arch: "tiny"
+    comet: "0.85 / 0.84"
+    source: mozilla
+    files:
+      # es->en: version 1.0
+      - { path: "es-en/model.esen.intgemm.alphas.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/9ee26e91-9b52-44ba-8d30-c0230dd587b2.bin", bytes: 17140755, sha256: "4b6b7f451094aaa447d012658af158ffc708fc8842dde2f871a58404f5457fe0" }
+      - { path: "es-en/lex.50.50.esen.s2t.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/54c5d8e2-3900-4a31-860e-8a18f7d028b5.bin", bytes: 3860888, sha256: "f11a2c23ef85ab1fee1c412b908d69bc20d66fd59faa8f7da5a5f0347eddf969" }
+      - { path: "es-en/vocab.esen.spm", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/cab5e093-7b55-47ea-a247-9747cc0109e3.spm", bytes: 825463, sha256: "909b1eea1face0d7f90a474fe29a8c0fef8d104b6e41e65616f864c964ba8845" }
+      # en->es: version 1.0
+      - { path: "en-es/model.enes.intgemm.alphas.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/50fbae09-5219-4393-ad75-28b23f44a17d.bin", bytes: 17140755, sha256: "fa7460037a3163e03fe1d23602f964bff2331da6ee813637e092ddf37156ef53" }
+      - { path: "en-es/lex.50.50.enes.s2t.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/d2d8de5b-b41e-4eb0-b978-dd48725e3e77.bin", bytes: 3347104, sha256: "3a113d713dec3cf1d12bba5b138ae616e28bba4bbc7fe7fd39ba145e26b86d7f" }
+      - { path: "en-es/vocab.enes.spm", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/e9c774ba-69ff-4951-8783-895aeeb05439.spm", bytes: 825463, sha256: "909b1eea1face0d7f90a474fe29a8c0fef8d104b6e41e65616f864c964ba8845" }
+  - id: mt_fr_en
+    type: mt
+    lang: fr
+    category: idiomas
+    size_gb: 0.053
+    profiles: [esencial, completo]
+    title: "Traductor francés ↔ inglés"
+    license: MPL-2.0
+    engine: bergamot
+    arch: "tiny"
+    comet: "0.88 / 0.86"
+    source: mozilla
+    files:
+      # fr->en: version 1.0
+      - { path: "fr-en/model.fren.intgemm.alphas.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/e8e44aae-f20c-48c7-89c8-dade397a5858.bin", bytes: 17140961, sha256: "185f76d24c2d400fe4ea0cb2487df77722641b97a3ef10633872e8a7fdf40e09" }
+      - { path: "fr-en/lex.50.50.fren.s2t.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/75287f2c-8f15-4045-a435-ec1b9394d973.bin", bytes: 8818768, sha256: "3148abf21ea98a4d69d0e4504e0d68a6c060204a9b9a39b76855aee1d5b2c8ea" }
+      - { path: "fr-en/vocab.fren.spm", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/3096e2ad-89fe-4f9b-aac7-57f011bd4c49.spm", bytes: 831382, sha256: "4c84b95b62c930f0791466d73eb996841eef474c96d0c2f0e6c6d80640f2005a" }
+      # en->fr: version 1.0
+      - { path: "en-fr/model.enfr.intgemm.alphas.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/762a23ff-317e-4f0d-95ff-e9d95674a521.bin", bytes: 17140961, sha256: "0678019c4d74c8c81d2de17e3e58d3aba5f5eb48f5595d9240c17f69d30461de" }
+      - { path: "en-fr/lex.50.50.enfr.s2t.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/7178ceaa-3ae6-49cb-a7f0-a72bdded2d9b.bin", bytes: 7886500, sha256: "38fb44bad1fd5f1e6bfdcf15cc8baa09d61aad2a4f9c587914e24e7b5c25c32c" }
+      - { path: "en-fr/vocab.enfr.spm", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/808114a9-eff2-47c3-a981-b7119105c40c.spm", bytes: 831382, sha256: "4c84b95b62c930f0791466d73eb996841eef474c96d0c2f0e6c6d80640f2005a" }
+  - id: mt_pt_en
+    type: mt
+    lang: pt
+    category: idiomas
+    size_gb: 0.045
+    profiles: [esencial, completo]
+    title: "Traductor portugués ↔ inglés"
+    license: MPL-2.0
+    engine: bergamot
+    arch: "tiny"
+    comet: "0.89 / 0.89"
+    source: mozilla
+    files:
+      # pt->en: version 1.0
+      - { path: "pt-en/model.pten.intgemm.alphas.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/dc4327ec-9ebc-4c12-8037-48cd30f3076d.bin", bytes: 17140899, sha256: "b4a1fd101f59ca258bfb051a3a4e5762497b9f91d7e74f28b7a2d68dc075f8fa" }
+      - { path: "pt-en/lex.50.50.pten.s2t.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/013e0ebf-3d6b-4723-b83e-0e00ed29477f.bin", bytes: 4801740, sha256: "702d9b09fbc020168998bb81afc927e74262f5a1455e9b443608a5d8efa4b52d" }
+      - { path: "pt-en/vocab.pten.spm", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/75fa56af-540e-4a56-8a9f-1317ae7a9c61.spm", bytes: 817234, sha256: "2326a27577b5ffa0b822c55fe850986961728097521de35fcc186f7d6dce72d4" }
+      # en->pt: version 1.0
+      - { path: "en-pt/model.enpt.intgemm.alphas.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/b268bf87-94b6-4893-9da1-c4e75284ace7.bin", bytes: 17140899, sha256: "8fb05a27509bea3f67d2f59506485584d5cdbdcafa82b251576c27e91bd7011e" }
+      - { path: "en-pt/lex.50.50.enpt.s2t.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/be3a2e24-b12e-4c0e-b07a-c7b0ba6ab421.bin", bytes: 4345620, sha256: "dd0e64865277f0a1cf15a26a5b50e9e0570235afd8dab7c5e0249ad7057531d6" }
+      - { path: "en-pt/vocab.enpt.spm", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/745bff57-f929-41d9-8f0f-913513cfd334.spm", bytes: 817234, sha256: "2326a27577b5ffa0b822c55fe850986961728097521de35fcc186f7d6dce72d4" }
+  - id: mt_uk_en
+    type: mt
+    lang: uk
+    category: idiomas
+    size_gb: 0.057
+    profiles: [completo]
+    title: "Traductor ucraniano ↔ inglés"
+    license: MPL-2.0
+    engine: bergamot
+    arch: "tiny (uk→en) + base (en→uk)"
+    comet: "0.84 / 0.86"
+    source: mozilla
+    files:
+      # uk->en: version 1.1
+      - { path: "uk-en/model.uken.intgemm.alphas.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/31e03e41-af47-4de2-9420-f6fd206e0114.bin", bytes: 17141051, sha256: "2e7b8bc9d2569d8b4ae244e964cdc343a0aa3735cc83ecb664be84a37cb45f48" }
+      - { path: "uk-en/lex.50.50.uken.s2t.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/3e01a41b-9384-4bfc-98b9-031df4f9ee5e.bin", bytes: 3914120, sha256: "32b5e0df493671a223cb5cb32430181cbb7fe6b5562c91dbc3d35410d37e5ff6" }
+      - { path: "uk-en/vocab.uken.spm", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/3155c3f0-b486-40f3-bfdd-1b3b734cc171.spm", bytes: 886410, sha256: "8b51480dfc4ca2d7a08d2bfdaa9e57353ca97e6cf3d5f9aba4c0179d3665bfc0" }
+      # en->uk: version 2.2
+      - { path: "en-uk/model.enuk.intgemm.alphas.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/6c69578a-1f77-44ce-993d-4d37c81e081e.bin", bytes: 31561787, sha256: "ed8bb4a811e1c45a259e91052080d25e5c8b4e2df0e59cb1521c04a57855ef97" }
+      - { path: "en-uk/lex.50.50.enuk.s2t.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/e7b2fd05-abf2-4e30-a612-59bce8a6702c.bin", bytes: 3054364, sha256: "dbfd4f8dc95da9c575164f7fc95ef00a2fb5f7d9f51b656559f99eeebdb57c87" }
+      - { path: "en-uk/vocab.enuk.spm", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/ffea5811-fcfe-486e-8812-6284bd33ee3a.spm", bytes: 922077, sha256: "4dd6a91feff71e745395dcc0d52f885848ca0d843d5f70628ca51b3be1b70b45" }
+  - id: mt_ar_en
+    type: mt
+    lang: ar
+    category: idiomas
+    size_gb: 0.073
+    profiles: [completo]
+    title: "Traductor árabe ↔ inglés"
+    license: MPL-2.0
+    engine: bergamot
+    arch: "base"
+    comet: "0.86 / 0.86"
+    source: mozilla
+    files:
+      # ar->en: version 2.2
+      - { path: "ar-en/model.aren.intgemm.alphas.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/d66f948a-452f-45d4-adc1-e9cb9acb8766.bin", bytes: 31561787, sha256: "7b7af0282dc5f4d8805b9a298c2fa828967e3f09ca10f1942ebeea0b2cfc12fa" }
+      - { path: "ar-en/lex.50.50.aren.s2t.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/856e509e-56c6-4b05-ab20-acd66650eaf0.bin", bytes: 4627200, sha256: "4b45f14dbea40d368093a13563fc1ca48457ee70c1291c82b206f3baff210081" }
+      - { path: "ar-en/vocab.aren.spm", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/2dc6ab68-1f3e-4149-9c7c-d3dc1e6f70c3.spm", bytes: 860035, sha256: "51b4ee3f828d10015464523d0b4f5a6c086b0b2a9bde716a581001cf6c260366" }
+      # en->ar: version 2.2
+      - { path: "en-ar/model.enar.intgemm.alphas.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/e282aa49-a77e-466e-b1b7-f98f34a9ea58.bin", bytes: 31561787, sha256: "ae659d7045fc2e5d6ba50583586a5d94ee4358d92c019847e37b57a0e627faa8" }
+      - { path: "en-ar/lex.50.50.enar.s2t.bin", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/d821aec4-485b-4747-b643-6e63cda5117d.bin", bytes: 3139692, sha256: "2b7194817c5dd9225ca90c0d908cc92e1d6d1f45625781a5feb037ac568d6a61" }
+      - { path: "en-ar/vocab.enar.spm", url: "https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/793d9667-7929-4375-855d-96bbed2f113d.spm", bytes: 863591, sha256: "8d93c54aa5e2044c416ec680b5ff9af0227bd698521666e8b1a1ea1b041fbae8" }
+
+  # ── Mapas ────────────────────────────────────────────────
+  # Mapas propios de OffArk (F1): teselas vectoriales OpenStreetMap en PMTiles, recortadas por
+  # builder/make-maps.mjs del build diario de Protomaps. La app las copia del pendrive al móvil.
+  # Tamaños medidos el 17 nov 2026 (build 20261117): ver builder/README.md "Map zones".
+  - { id: maps_world_basic, type: pmtiles, category: mapas, size_gb: 0.045, profiles: [esencial, completo], name: mundo-basico, title: "Mundo (básico)", maxzoom: 6, license: ODbL-1.0, source: protomaps }
+  - { id: maps_zone, type: pmtiles, category: mapas, size_gb: null, profiles: [esencial, completo], per_region: true, maxzoom: 15, license: ODbL-1.0, source: protomaps }
+  # Relieve (F5): elevación de Mapterhorn (planet.pmtiles z0–12, teselas WebP terrarium) recortada a cada zona,
+  # "maps/<zona>-relieve_<fecha>.pmtiles". La app dibuja el sombreado y genera las curvas de nivel en el móvil.
+  # Opcional (en ningún perfil): se añade con la casilla "Relieve" o `--add maps_relief`. maxzoom: tope; la app
+  # baja a z11/z10 en zonas grandes (ReliefData.zoomFor). Licencias: docs/LICENCIAS_CATALOGO.md "Relieve".
+  - { id: maps_relief, type: pmtiles, category: mapas, size_gb: null, profiles: [], per_region: true, maxzoom: 12, license: "Mapterhorn: open data with attribution (Copernicus GLO-30; IGN/CNIG CC-BY-4.0; others)", source: mapterhorn }
+
+# Zonas predefinidas para builder/make-maps.mjs --region <name> (bbox = oeste, sur, este, norte).
+# maxzoom 15: farmacias, agua potable, refugios y aseos solo vienen en las teselas z15 de Protomaps
+# (con z14 no aparecen en "Lugares útiles"); z15 ocupa ~2× z14. Cualquier otra: --zone nombre=bbox.
+# size_mb: tamaño del recorte z15 medido con el build de Protomaps 20261117 (`pmtiles extract --dry-run`,
+# KitLiveIntegrationTest.mapRegionSizes);
+# la app lo muestra como orientación, el tamaño exacto sale al preparar.
+map_regions:
+  - { name: mundo-basico, title: "Mundo (básico)", bbox: [-180, -85, 180, 85], maxzoom: 6, size_mb: 45 }
+  - { name: espana, title: "España", bbox: [-18.4, 27.5, 4.4, 43.9], maxzoom: 15, size_mb: 3952 }
+  - { name: espana-peninsula, title: "España peninsular y Baleares", bbox: [-9.4, 35.9, 4.4, 43.9], maxzoom: 15, size_mb: 3364 }
+  - { name: canarias, title: "Canarias", bbox: [-18.4, 27.5, -13.3, 29.5], maxzoom: 15, size_mb: 63 }
+  - { name: portugal, title: "Portugal", bbox: [-9.6, 36.9, -6.1, 42.2], maxzoom: 15, size_mb: 653 }
+  - { name: comunidad-madrid, title: "Comunidad de Madrid", bbox: [-4.58, 39.88, -3.05, 41.17], maxzoom: 15, size_mb: 121 }
+  - { name: madrid-ciudad, title: "Madrid (ciudad)", bbox: [-3.80, 40.36, -3.60, 40.50], maxzoom: 15, size_mb: 19.4 }
+  - { name: barcelona-provincia, title: "Provincia de Barcelona", bbox: [1.35, 41.19, 2.78, 42.33], maxzoom: 15, size_mb: 173 }
+  - { name: valencia-provincia, title: "Provincia de Valencia", bbox: [-1.53, 38.69, 0.03, 40.22], maxzoom: 15, size_mb: 115 }
+# Visible name of each zone in the 4 app languages (`title` above stays as the internal, Spanish one).
+# tools/build-catalog.mjs exige uno por zona con es, en, fr y pt.
+region_title:
+  mundo-basico:        { es: "Mundo (básico)", en: "World (basic)", fr: "Monde (de base)", pt: "Mundo (básico)" }
+  espana:              { es: "España", en: "Spain", fr: "Espagne", pt: "Espanha" }
+  espana-peninsula:    { es: "España peninsular y Baleares", en: "Mainland Spain and the Balearic Islands", fr: "Espagne péninsulaire et Baléares", pt: "Espanha peninsular e Baleares" }
+  canarias:            { es: "Canarias", en: "Canary Islands", fr: "Canaries", pt: "Canárias" }
+  portugal:            { es: "Portugal", en: "Portugal", fr: "Portugal", pt: "Portugal" }
+  comunidad-madrid:    { es: "Comunidad de Madrid", en: "Madrid region", fr: "Communauté de Madrid", pt: "Comunidade de Madri" }
+  madrid-ciudad:       { es: "Madrid (ciudad)", en: "Madrid (city)", fr: "Madrid (ville)", pt: "Madri (cidade)" }
+  barcelona-provincia: { es: "Provincia de Barcelona", en: "Province of Barcelona", fr: "Province de Barcelone", pt: "Província de Barcelona" }
+  valencia-provincia:  { es: "Provincia de Valencia", en: "Province of Valencia", fr: "Province de Valence", pt: "Província de Valência" }

@@ -1,0 +1,46 @@
+[versions]
+agp = "8.13.1"
+kotlin = "2.4.21"
+compose-multiplatform = "1.11.1"
+material3 = "1.9.0"
+material-icons = "1.7.3"
+androidx-activity = "1.12.4"
+androidsvg = "1.4"
+kotlinx-serialization = "1.11.0"
+kotlinx-coroutines = "1.10.2"
+bouncycastle = "1.80"
+zxing = "3.5.3"
+maplibre = "13.7.1"
+zstd-jni = "1.5.7-6"
+xz = "1.10"
+android-minSdk = "26"
+android-compileSdk = "36"
+android-targetSdk = "36"
+
+[libraries]
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+androidsvg = { module = "com.caverock:androidsvg-aar", version.ref = "androidsvg" }
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
+compose-material-icons-core = { module = "org.jetbrains.compose.material:material-icons-core", version.ref = "material-icons" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+bouncycastle-prov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
+maplibre-android = { module = "org.maplibre.gl:android-sdk-opengl", version.ref = "maplibre" }
+zstd-jni = { module = "com.github.luben:zstd-jni", version.ref = "zstd-jni" }
+xz = { module = "org.tukaani:xz", version.ref = "xz" }
+# PC kit builder only (builder/preparar-kit): APK signature checks, the library behind apksigner (Apache-2.0)
+apksig = { module = "com.android.tools.build:apksig", version.ref = "agp" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+# Tests only: virtual time for the mesh engine tests (Apache-2.0, never in the APK)
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

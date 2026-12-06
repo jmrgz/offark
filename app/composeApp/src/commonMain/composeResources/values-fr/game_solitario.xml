@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/solitario (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_solitario">Solitaire</string>
+    <string name="game_solitario_sub">Le classique des cartes, une à la fois</string>
+    <string name="game_solitario_help">Montez les 52 cartes sur les quatre fondations du haut, une par couleur, de l’as au roi. Dans les sept colonnes, posez une carte sur une autre d’un rang supérieur et de couleur opposée (un 6 rouge sur un 7 noir), et déplacez ensemble les cartes visibles déjà en ordre. Seul un roi peut aller dans une colonne vide. Touchez la pioche pour tirer une carte ; quand elle est vide, touchez-la encore pour la retourner (trois passages au plus). Pour déplacer : touchez une carte, puis l’endroit où elle va. Touchez deux fois une carte, ou le bouton « Vers la fondation », pour la monter. Quand la pioche est épuisée et qu’aucun coup utile ne reste, la partie se termine.</string>
+    <string name="game_solitario_ranks">A,2,3,4,5,6,7,8,9,10,V,D,R</string>
+    <string name="game_solitario_to_found">Vers la fondation</string>
+    <string name="game_solitario_passes">Passages de la pioche restants : %1$d</string>
+</resources>

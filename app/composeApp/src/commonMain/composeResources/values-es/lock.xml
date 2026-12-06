@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F38: PIN para los datos personales, PIN de pánico y borrado de emergencia. En su propio fichero para fusionar limpio con strings.xml. -->
+<resources>
+    <string name="lock_section">Privacidad</string>
+    <string name="lock_title">Proteger mis datos</string>
+    <string name="lock_state_on">Activado: un PIN protege tus datos personales</string>
+    <string name="lock_state_off">Desactivado</string>
+    <string name="lock_intro">Pide un PIN antes de abrir tus datos personales: Mi plan (también la ficha de salud), la ficha médica dentro de la app, tus puntos y rutas del mapa, y los mensajes. Las guías, las herramientas y los mapas siguen abiertos.</string>
+    <string name="lock_ice_note">La ficha médica de emergencia que se abre desde el acceso directo o la pantalla de bloqueo siempre se ve sin PIN: es para quien te ayude.</string>
+    <string name="lock_set_pin">Poner un PIN</string>
+    <string name="lock_change_pin">Cambiar el PIN</string>
+    <string name="lock_remove_pin">Quitar el PIN</string>
+    <string name="lock_now">Bloquear ahora</string>
+    <string name="lock_pin_field">PIN (de 4 a 8 cifras)</string>
+    <string name="lock_pin_repeat">Repite el PIN</string>
+    <string name="lock_pin_mismatch">Los dos PIN no coinciden.</string>
+    <string name="lock_pin_invalid">Usa de 4 a 8 cifras.</string>
+    <string name="lock_save">Guardar</string>
+    <string name="lock_saved">Guardado.</string>
+    <string name="lock_enter">Introduce tu PIN</string>
+    <string name="lock_enter_sub">Esta parte de OffArk guarda tus datos personales.</string>
+    <string name="lock_digits">%1$d cifras escritas</string>
+    <string name="lock_delete">Borrar cifra</string>
+    <string name="lock_ok">OK</string>
+    <string name="lock_wrong">PIN incorrecto.</string>
+    <string name="lock_wrong_left">PIN incorrecto. Te quedan %1$d intentos antes de tener que esperar.</string>
+    <string name="lock_wait">Demasiados intentos. Espera %1$s.</string>
+    <string name="lock_use_pin">Usar el PIN</string>
+    <string name="lock_unlock_biometric">Usar huella o cara</string>
+    <string name="lock_biometric_title">Desbloquear OffArk</string>
+    <string name="lock_biometric_switch">Desbloquear también con huella o cara</string>
+    <string name="lock_biometric_note">El PIN siempre funciona también. El PIN de pánico solo se puede teclear.</string>
+    <string name="lock_forgot">¿Olvidaste el PIN?</string>
+    <string name="lock_forgot_text">No se puede recuperar: el PIN no se guarda en ningún sitio. Puedes borrar tus datos personales y quitar el PIN, y empezar de nuevo.</string>
+    <string name="lock_forgot_confirm">Borrar y quitar el PIN</string>
+    <string name="lock_auto_title">Volver a bloquear al salir de la app</string>
+    <string name="lock_auto_n">Tras %1$d min fuera de la app</string>
+    <string name="lock_panic_title">PIN de pánico</string>
+    <string name="lock_panic_text">Un segundo PIN. Si alguien te obliga a abrir OffArk, tecléalo en vez del tuyo: tus datos personales se borran sin ningún aviso y la app se abre vacía, sin PIN.</string>
+    <string name="lock_panic_set">Poner un PIN de pánico</string>
+    <string name="lock_panic_change">Cambiar el PIN de pánico</string>
+    <string name="lock_panic_remove">Quitar el PIN de pánico</string>
+    <string name="lock_panic_on">El PIN de pánico está activado.</string>
+    <string name="lock_panic_same">El PIN de pánico tiene que ser distinto de tu PIN.</string>
+    <string name="wipe_title">Borrado de emergencia</string>
+    <string name="wipe_text">Mantén pulsado el botón 5 segundos para borrar al momento tus datos personales. Se te preguntará una vez más.</string>
+    <string name="wipe_what">Se borra: Mi plan y la ficha médica, casillas marcadas, registros de las herramientas, posiciones guardadas, puntos y rutas del mapa, pizarras guardadas, mensajes, contactos y la clave de mensajería.\nNo se borra: guías, herramientas, zonas de mapa instaladas, Packs ni los ajustes.</string>
+    <string name="wipe_hold">Mantén pulsado para borrar</string>
+    <string name="wipe_holding">Sigue pulsando… %1$d</string>
+    <string name="wipe_confirm_title">¿Borrar ahora tus datos personales?</string>
+    <string name="wipe_confirm">Borrar ya</string>
+    <string name="wipe_done">Datos personales borrados.</string>
+</resources>

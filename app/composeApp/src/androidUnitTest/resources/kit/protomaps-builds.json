@@ -1,0 +1,42 @@
+[
+ {
+  "key": "20261113.pmtiles",
+  "size": 139431874442,
+  "md5sum": "t8FhWux137WG4saYf+v+ZQ==",
+  "b3sum": "bbebb8179f44930cda052b6b00dea7468ab2635262a5784502e7d2fd096dc496",
+  "uploaded": "2026-11-13T09:03:32.081Z",
+  "version": "4.15.2"
+ },
+ {
+  "key": "20261114.pmtiles",
+  "size": 139488191421,
+  "md5sum": "lzXuDdWtCvUZLiB2Mf9o3A==",
+  "b3sum": "5279eb6352b877972bde95b6e8ad23477ff2f462bb8606258a13a5a30ea5c455",
+  "uploaded": "2026-11-14T09:04:04.129Z",
+  "version": "4.15.2"
+ },
+ {
+  "key": "20261115.pmtiles",
+  "size": 139532869447,
+  "md5sum": "2TeUVzLIrMFfM8LneiDhzw==",
+  "b3sum": "77a87421aba19e2a6d71201939683fea0fabdea403ce2a2417d795945a0a6fe9",
+  "uploaded": "2026-11-15T09:09:48.528Z",
+  "version": "4.15.2"
+ },
+ {
+  "key": "20261116.pmtiles",
+  "size": 139535414652,
+  "md5sum": "YzHaNrmGgXtYpbRnuQ34pw==",
+  "b3sum": "a5b3a6ea7a0fdafb8469aa2c5801c82fbeac73adf69087dc521ca15b9f5add3b",
+  "uploaded": "2026-11-16T09:04:00.861Z",
+  "version": "4.15.2"
+ },
+ {
+  "key": "20261117.pmtiles",
+  "size": 139547428331,
+  "md5sum": "hKPqtB5lzZzHKO5NlYsxDg==",
+  "b3sum": "905b35cf7223db0151205f73de92f495da80a12d56e2190da7a958d6426d7e1d",
+  "uploaded": "2026-11-17T09:09:23.297Z",
+  "version": "4.15.2"
+ }
+]

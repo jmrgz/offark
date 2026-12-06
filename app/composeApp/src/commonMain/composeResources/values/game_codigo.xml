@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/codigo (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_codigo">Secret code</string>
+    <string name="game_codigo_sub">Guess the colour combination</string>
+    <string name="game_codigo_help">Find a code of 4 colours, chosen from 6 (repeats allowed), in 10 tries at most. Tap colours to fill the 4 slots (tap a slot to empty it), then “Try”. After each try you get clues: ● (black) for each right colour in the right place and ○ (white) for each colour that is in the code but somewhere else. You are not told which ones. With 1 player, the phone makes the code. With 2, each first makes a code for the other (without them seeing it), then you take turns breaking yours: whoever does it in fewer tries wins; the same number of tries, or nobody breaking it, is a draw. Against the machine, it makes your code and you start guessing straight away; meanwhile it breaks a code drawn at random for it.</string>
+    <string name="game_codigo_make">Make a secret code for %1$s</string>
+    <string name="game_codigo_save">Save code</string>
+    <string name="game_codigo_wait">Waiting for the other player to make their code…</string>
+    <string name="game_codigo_secret">The code was</string>
+    <string name="game_codigo_legend">● right colour, right place   ○ right colour, wrong place</string>
+    <string name="game_codigo_yours">Your tries</string>
+    <string name="game_codigo_try">Try</string>
+    <string name="game_codigo_your_code">Your code for the other player</string>
+    <string name="game_codigo_clear">Clear</string>
+</resources>

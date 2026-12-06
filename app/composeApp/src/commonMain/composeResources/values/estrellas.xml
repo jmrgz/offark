@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Star map (F31). Spanish in values-es/estrellas.xml. No apostrophes on purpose. -->
+<resources>
+    <string name="tool_stars">Stars</string>
+    <string name="tool_stars_sub">Find north or south at night</string>
+
+    <string name="stars_no_place">To draw the sky the app needs to know roughly where you are. Choose a place (a country is enough) or get a GPS fix.</string>
+    <string name="stars_choose_place">Choose place</string>
+    <string name="stars_change_place">Change place</string>
+    <string name="stars_open_gps">Open GPS</string>
+    <string name="stars_place_gps">Last GPS fix (%1$s)</string>
+    <string name="stars_place_manual">Place: %1$s</string>
+
+    <string name="stars_view_front">In front of you</string>
+    <string name="stars_view_dome">Whole sky</string>
+    <string name="stars_follow">Follow the phone</string>
+    <string name="stars_manual">Move with your finger</string>
+    <string name="stars_hold_flat">Hold the phone flat, screen up, with its top pointing where you are looking. Keep away from cars and metal.</string>
+    <string name="stars_drag_hint">Drag the sky sideways to turn it.</string>
+    <string name="stars_no_compass">This phone has no compass: turn the sky with your finger until it matches what you see.</string>
+    <string name="stars_web">In the browser there are no sensors: turn the sky with your finger.</string>
+    <string name="stars_facing">Looking towards %1$s</string>
+    <string name="stars_now">Now</string>
+    <string name="stars_minus_hour">−1 h</string>
+    <string name="stars_plus_hour">+1 h</string>
+    <string name="stars_time_shift">Sky at %1$s (%2$s)</string>
+    <string name="stars_time_now">Sky now, %1$s</string>
+    <string name="stars_day">It is daytime: stars cannot be seen. The map shows where they are. Use the Sun instead (Sun and moon tool).</string>
+    <string name="stars_twilight">Twilight: only the brightest stars are visible yet.</string>
+    <string name="stars_moon_up">Moon: %1$s, %2$s lit, %3$s° high towards %4$s.</string>
+    <string name="stars_moon_down">Moon: %1$s, below the horizon.</string>
+    <string name="stars_moon">Moon</string>
+    <string name="stars_sun">Sun</string>
+    <string name="stars_north_here">North</string>
+    <string name="stars_south_here">South</string>
+    <string name="stars_pole_south">South pole of the sky</string>
+    <string name="stars_horizon">horizon</string>
+    <string name="stars_below">Below the horizon now</string>
+    <string name="stars_polaris_low">From here the Pole Star is very low or hidden: use the Southern Cross or the Sun.</string>
+    <string name="stars_cross_low">From here the Southern Cross is very low or never rises: use the Pole Star.</string>
+    <string name="stars_night_mode">Use red night mode</string>
+    <string name="stars_night_mode_why">Red light keeps your eyes used to the dark. Turn the screen brightness down too.</string>
+    <string name="stars_clock_note">The sky is drawn from the phone clock. If the time is wrong by one hour, the sky turns 15°.</string>
+    <string name="stars_data_note">Stars: Yale Bright Star Catalogue (public domain), %1$d stars up to magnitude 4.5. Calculated on the phone, without internet.</string>
+
+    <string name="stars_north_title">How to find north with the Pole Star</string>
+    <string name="stars_north_1">1. Find the Big Dipper (Plough): seven bright stars shaped like a saucepan with a handle.</string>
+    <string name="stars_north_2">2. Take the two stars at the front edge of the pan, the side away from the handle.</string>
+    <string name="stars_north_3">3. Follow the line from the bottom one to the top one, about five times the gap between them. You reach the Pole Star: on its own and not very bright.</string>
+    <string name="stars_north_4">4. If the Dipper is hidden or low, find the W of Cassiopeia on the other side: the Pole Star is about the same distance away, in front of the middle of the W.</string>
+    <string name="stars_north_5">5. Look at the Pole Star and lower your eyes straight down to the horizon: that is north. Mark it on the ground with a stick or stones.</string>
+    <string name="stars_north_6">The height of the Pole Star above the horizon is roughly your latitude. It does not move during the night; the other stars turn around it.</string>
+
+    <string name="stars_south_title">How to find south with the Southern Cross</string>
+    <string name="stars_south_1">1. Find the Southern Cross: four bright stars like a small kite. A bigger and dimmer False Cross is nearby: do not confuse them.</string>
+    <string name="stars_south_2">2. Next to the real Cross are two very bright stars, the Pointers (Alpha and Beta Centauri). They show which cross is the right one.</string>
+    <string name="stars_south_3">3. Extend the long bar of the Cross, from the top star to the foot, about four and a half times its length.</string>
+    <string name="stars_south_4">4. That point is the south pole of the sky. There is no bright star there.</string>
+    <string name="stars_south_5">5. Lower your eyes straight down to the horizon: that is south. Mark it on the ground.</string>
+    <string name="stars_south_6">To check: draw a line halfway between the two Pointers, at right angles to them. Where it meets the line of the Cross is the pole.</string>
+
+    <string name="stars_more_title">Other tips</string>
+    <string name="stars_more_1">Orion (the three stars of the belt in a row) rises almost exactly in the east and sets in the west, from anywhere on Earth.</string>
+    <string name="stars_more_2">Any star rises in the east and sets in the west. Watch a star for 15 minutes against a fixed stick: if it goes up you are looking east, if it goes down, west.</string>
+    <string name="stars_more_3">Bright points that do not twinkle and are not on the map are usually planets (Venus, Jupiter). Do not use them to find north.</string>
+</resources>

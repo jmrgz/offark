@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game "ajedrez" (games/ajedrez, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_ajedrez">Échecs</string>
+    <string name="game_ajedrez_sub">Le classique : mettez le roi échec et mat</string>
+    <string name="game_ajedrez_help">Les Blancs jouent contre les Noirs ; les Blancs commencent. Touchez une de vos pièces, puis la case où vous voulez l’amener : les points montrent où elle peut aller. On gagne par échec et mat : le roi adverse est attaqué et n’a aucun moyen de s’échapper. Le roque (le roi se déplace de deux cases vers une tour), la prise en passant et la promotion sont permis : un pion qui atteint le bout devient dame, tour, fou ou cavalier, au choix. Partie nulle si le joueur au trait n’a aucun coup sans être en échec (pat), après 50 coups de chaque côté sans prise ni coup de pion, ou s’il ne reste plus assez de pièces pour mater.</string>
+    <string name="game_ajedrez_check">Échec !</string>
+    <string name="game_ajedrez_mate">Échec et mat !</string>
+    <string name="game_ajedrez_stalemate">Nulle : pat</string>
+    <string name="game_ajedrez_fifty">Nulle : 50 coups sans prise ni coup de pion</string>
+    <string name="game_ajedrez_material">Nulle : plus assez de pièces pour mater</string>
+    <string name="game_ajedrez_promote">Promotion : choisissez la pièce</string>
+    <string name="game_ajedrez_queen">Dame</string>
+    <string name="game_ajedrez_rook">Tour</string>
+    <string name="game_ajedrez_bishop">Fou</string>
+    <string name="game_ajedrez_knight">Cavalier</string>
+</resources>

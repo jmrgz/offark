@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Pregunta a OffArk" (F18): answers from the guides, offline, no AI model. -->
+<resources>
+    <string name="ia_title">Ask OffArk</string>
+    <string name="ia_mode_search">Search</string>
+    <string name="ia_mode_ask">Ask</string>
+    <string name="ia_home_ask">Ask</string>
+    <string name="ia_hint">Ask in your own words</string>
+    <string name="ia_intro">Write your question as you would say it. OffArk finds the parts of your guides that answer it. It works without internet.</string>
+    <string name="ia_examples">For example</string>
+    <string name="ia_example_1">How do I make water safe to drink?</string>
+    <string name="ia_example_2">Someone is bleeding a lot</string>
+    <string name="ia_example_3">The power is out, what do I do with the fridge?</string>
+    <string name="ia_example_4">How do I find north at night?</string>
+    <string name="ia_from_guides">Answer taken from your guides</string>
+    <string name="ia_from_guides_note">These are the parts of your guides that best match your question. Read the whole guide before you act.</string>
+    <string name="ia_open_guide">Open guide</string>
+    <string name="ia_warning_label">Careful</string>
+    <string name="ia_related_tools">Related tools</string>
+    <string name="ia_nothing">Nothing in your guides matches that. Try other words, or use Search.</string>
+    <string name="ia_tool_title">Ask OffArk</string>
+    <string name="ia_tool_sub">Ask a question; the answer comes from your guides</string>
+    <string name="ia_section_in">%1$s · %2$s</string>
+    <string name="ia_guides_unrelated">Your guides do not talk about this.</string>
+    <string name="ia_show_similar">See the closest passages</string>
+</resources>

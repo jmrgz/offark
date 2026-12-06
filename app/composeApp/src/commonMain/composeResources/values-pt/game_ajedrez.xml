@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game "ajedrez" (games/ajedrez, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_ajedrez">Xadrez</string>
+    <string name="game_ajedrez_sub">O clássico: dê xeque-mate no rei</string>
+    <string name="game_ajedrez_help">As brancas jogam contra as pretas; as brancas começam. Toque numa peça sua e depois na casa para onde quer levá-la: os pontos mostram aonde ela pode ir. Vence quem der xeque-mate: o rei adversário está sendo atacado e não tem como escapar. Valem o roque (o rei anda duas casas em direção à torre), a captura en passant e a promoção: um peão que chega ao fim vira dama, torre, bispo ou cavalo, à sua escolha. É empate se quem joga não tem lance e não está em xeque (afogamento), depois de 50 lances de cada um sem captura nem lance de peão, ou se não sobra material para dar mate.</string>
+    <string name="game_ajedrez_check">Xeque!</string>
+    <string name="game_ajedrez_mate">Xeque-mate!</string>
+    <string name="game_ajedrez_stalemate">Empate: afogamento</string>
+    <string name="game_ajedrez_fifty">Empate: 50 lances sem captura nem lance de peão</string>
+    <string name="game_ajedrez_material">Empate: não sobra material para dar mate</string>
+    <string name="game_ajedrez_promote">Promoção: escolha a peça</string>
+    <string name="game_ajedrez_queen">Dama</string>
+    <string name="game_ajedrez_rook">Torre</string>
+    <string name="game_ajedrez_bishop">Bispo</string>
+    <string name="game_ajedrez_knight">Cavalo</string>
+</resources>

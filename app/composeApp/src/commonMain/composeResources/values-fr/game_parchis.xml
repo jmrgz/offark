@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Parchís (games/parchis, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_parchis">Parchís (petits chevaux)</string>
+    <string name="game_parchis_sub">Ramenez vos quatre pions</string>
+    <string name="game_parchis_help">Le parchís espagnol traditionnel, de 2 à 4 joueurs avec 4 pions chacun. On lance un dé à tour de rôle. Un 5 sort un pion de l’écurie sur votre case de départ (la case de votre couleur ; obligatoire si possible). Les pions font un tour du plateau dans le sens inverse des aiguilles d’une montre puis montent la colonne de leur couleur jusqu’au centre, qu’il faut atteindre au compte exact. Cases refuges (cases avec un cercle et cases de départ) : on n’y prend pas, et deux pions de couleurs différentes peuvent s’y partager la case. Sur une case normale occupée par un pion d’une autre couleur, vous le prenez : il retourne à l’écurie et vous avancez de 20 avec n’importe quel pion. Seule exception : si, quand vous sortez un pion, deux pions sont sur votre case de départ et l’un est d’une autre couleur, vous en prenez un. Amener un pion au centre donne 10 de plus. Une prime qu’aucun pion ne peut jouer est perdue. Deux pions d’une même couleur sur une case forment une barrière que personne ne franchit, pas même vous. Si vous faites un 6 et avez une barrière, vous devez l’ouvrir (jouer l’un de ses pions) si possible. Un 6 fait rejouer, et quand vous n’avez plus de pion à l’écurie le 6 vaut 7. Trois 6 de suite : le dernier pion joué retourne à l’écurie, sauf s’il est déjà dans sa colonne ou au centre, et la main passe. Le premier à rentrer ses 4 pions gagne. Après le lancer, les pions jouables brillent : touchez-les sur le plateau ou sur les boutons.</string>
+    <string name="game_parchis_c0">jaune</string>
+    <string name="game_parchis_c1">bleu</string>
+    <string name="game_parchis_c2">rouge</string>
+    <string name="game_parchis_c3">vert</string>
+    <string name="game_parchis_roll">Lancer le dé</string>
+    <string name="game_parchis_rolled">%1$s fait %2$d</string>
+    <string name="game_parchis_move">Avancez de %1$d : touchez un pion qui brille</string>
+    <string name="game_parchis_bonus">Prime : avancez de %1$d avec un pion</string>
+    <string name="game_parchis_piece">Pion %1$d</string>
+    <string name="game_parchis_no_move">Aucun coup possible</string>
+    <string name="game_parchis_again">Vous avez fait 6 : rejouez</string>
+    <string name="game_parchis_capture">%1$s prend un pion de %2$s : avance de 20</string>
+    <string name="game_parchis_home">%1$s rentre un pion : avance de 10</string>
+    <string name="game_parchis_out">%1$s sort un pion</string>
+    <string name="game_parchis_three">Trois 6 : le dernier pion joué retourne à l’écurie</string>
+    <string name="game_parchis_limit">Plus de coups : le plus avancé gagne</string>
+    <string name="game_parchis_rolled_you">Vous faites %1$d</string>
+    <string name="game_parchis_no_move_you">Vous ne pouvez pas jouer</string>
+    <string name="game_parchis_capture_you">Vous prenez un pion de %1$s : avancez de 20</string>
+    <string name="game_parchis_captured_you">%1$s prend un de vos pions : avance de 20</string>
+    <string name="game_parchis_home_you">Vous rentrez un pion : avancez de 10</string>
+    <string name="game_parchis_out_you">Vous sortez un pion</string>
+</resources>

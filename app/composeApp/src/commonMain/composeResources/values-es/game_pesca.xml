@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/pesca (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_pesca">Pesca</string>
+    <string name="game_pesca_sub">Pide cartas y junta los cuatro iguales</string>
+    <string name="game_pesca_help">De 2 a 5 jugadores, baraja francesa. 7 cartas a cada uno si sois 2 o 3, 5 si sois más; el resto es el estanque. Por turnos, elige un número que tengas (por ejemplo el 7) y pídeselo a otro jugador. Si tiene sietes, te los da todos y vuelves a pedir. Si no, «¡a pescar!»: robas una carta del estanque; si es el número que pediste, lo enseñas y vuelves a pedir, y si no, pasa el turno. Cuando tienes las cuatro cartas de un número, es un cuarteto y lo bajas enseguida. Si te quedas sin cartas, robas una en tu turno. Cuando están los 13 cuartetos, gana quien tenga más. Toca una carta del número que quieres y luego al jugador al que se lo pides.</string>
+    <string name="game_pesca_seat">%1$s: %2$d cartas, %3$d cuartetos</string>
+    <string name="game_pesca_got">%1$s pidió %3$s a %2$s y le dio %4$d</string>
+    <string name="game_pesca_lucky">%1$s pidió %3$s a %2$s: fue a pescar y ¡lo pescó!</string>
+    <string name="game_pesca_fish">%1$s pidió %3$s a %2$s: ¡a pescar!</string>
+    <string name="game_pesca_pick_rank">Toca una carta: el número que quieres</string>
+    <string name="game_pesca_pick_player">¿A quién le pides %1$s?</string>
+    <string name="game_pesca_got_you">Pediste %2$s a %1$s y te dio %3$d</string>
+    <string name="game_pesca_lucky_you">Pediste %2$s a %1$s: fuiste a pescar y ¡lo pescaste!</string>
+    <string name="game_pesca_fish_you">Pediste %2$s a %1$s: ¡a pescar!</string>
+    <string name="game_pesca_got_from_you">%1$s te pidió %2$s y le diste %3$d</string>
+    <string name="game_pesca_lucky_from_you">%1$s te pidió %2$s: fue a pescar y ¡lo pescó!</string>
+    <string name="game_pesca_fish_from_you">%1$s te pidió %2$s: ¡a pescar!</string>
+</resources>

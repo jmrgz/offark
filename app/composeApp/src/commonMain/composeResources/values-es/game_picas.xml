@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/picas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_picas">Picas</string>
+    <string name="game_picas_sub">Por parejas: apuesta tus bazas, las picas mandan</string>
+    <string name="game_picas_help">4 jugadores en dos parejas; cada pareja se sienta frente a frente. Baraja francesa: 13 cartas a cada uno. Primero cada uno apuesta cuántas bazas cree que hará; las apuestas de la pareja se suman y son su contrato. Apostar «Nulo» (0) es prometer no hacer ninguna baza. Luego sale el jugador que va después del que reparte. Hay que asistir al palo que salió si se puede; si no, se echa cualquier carta. Las picas siempre son triunfo: gana la baza la pica más alta o, si no hay, la carta más alta del palo que salió (el as es la más alta). No se puede salir con picas hasta que se haya echado alguna, salvo si solo tienes picas. Puntos por pareja: cumplir el contrato da 10 puntos por baza apostada más 1 por cada baza de más (una «sobra»); cada 10 sobras restan 100 puntos. No llegar resta 10 por baza apostada. Un Nulo cumplido da +100 y uno fallado −100. La partida acaba cuando una pareja llega a 300 puntos o tras 10 manos: gana la que tenga más.</string>
+    <string name="game_picas_nil">Nulo</string>
+    <string name="game_picas_hand">Mano %1$d de %2$d como mucho · partida a %3$d</string>
+    <string name="game_picas_partner">Tu pareja: %1$s</string>
+    <string name="game_picas_bidding">Apuestas: cada uno dice cuántas bazas hará</string>
+    <string name="game_picas_last">Última baza: %1$s</string>
+    <string name="game_picas_lead">La mesa está vacía</string>
+    <string name="game_picas_broken">Ya se puede salir con picas</string>
+    <string name="game_picas_bid_q">¿Cuántas bazas harás?</string>
+    <string name="game_picas_tap">Toca una carta para echarla</string>
+    <string name="game_picas_team">%1$s y %2$s: %3$d puntos</string>
+    <string name="game_picas_team_yours">Tu pareja</string>
+    <string name="game_picas_bags">Sobras (bazas de más): %1$d — cada 10 restan 100</string>
+    <string name="game_picas_seat">%1$s — apuesta: %2$s · bazas hechas: %3$d</string>
+    <string name="game_picas_seat_nobid">%1$s — sin apostar todavía</string>
+    <string name="game_picas_team_last">Última mano: %1$s puntos</string>
+    <string name="game_picas_last_you">La última baza es tuya</string>
+</resources>

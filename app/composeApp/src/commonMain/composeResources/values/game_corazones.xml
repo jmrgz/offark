@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/corazones (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_corazones">Hearts</string>
+    <string name="game_corazones_sub">Avoid hearts and the queen of spades</string>
+    <string name="game_corazones_help">4 players, each on their own, French deck of 52 cards: 13 cards each. Before each hand, choose 3 cards to pass: to the left, then to the right, then across, then no passing, and round again. Whoever has the 2 of clubs leads it. Everyone must follow the suit led if they can; otherwise they play any card. The highest card of the suit led takes the trick (ace high) and leads the next one. On the first trick no hearts or queen of spades may be played unless there is nothing else. Hearts cannot be led until a heart has been played (unless you only have hearts). Each heart taken costs 1 point and the queen of spades 13. Taking all of them (all 13 hearts and the queen) is “shooting the moon”: you get 0 and everyone else 26. The game ends when someone reaches 100 points or after 10 hands: the fewest points wins. Tap 3 cards and “Pass” to pass; tap a card to play it.</string>
+    <string name="game_corazones_hand">Hand %1$d of %2$d at most · game to %3$d</string>
+    <string name="game_corazones_moon">%1$s shot the moon: 26 for everyone else!</string>
+    <string name="game_corazones_last_hand">Last hand: %1$s</string>
+    <string name="game_corazones_pass_left">Pass 3 cards to the left (%1$s)</string>
+    <string name="game_corazones_pass_right">Pass 3 cards to the right (%1$s)</string>
+    <string name="game_corazones_pass_across">Pass 3 cards across (%1$s)</string>
+    <string name="game_corazones_last">Last trick: %1$s (+%2$d)</string>
+    <string name="game_corazones_lead">The 2 of clubs leads</string>
+    <string name="game_corazones_broken">Hearts are open</string>
+    <string name="game_corazones_got">You received:</string>
+    <string name="game_corazones_wait_pass">Waiting for the others to pass…</string>
+    <string name="game_corazones_choose">Choose 3 cards to pass (%1$d/3)</string>
+    <string name="game_corazones_pass_btn">Pass</string>
+    <string name="game_corazones_tap">Tap a card to play it</string>
+    <string name="game_corazones_moon_you">You shot the moon: 26 for everyone else!</string>
+    <string name="game_corazones_last_you">Last trick: yours (+%1$d)</string>
+</resources>

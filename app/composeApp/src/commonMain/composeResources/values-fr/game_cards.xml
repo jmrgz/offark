@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish-deck card games (games/, docs/JUEGOS.md). -->
+<resources>
+    <string name="cards_oros">deniers</string>
+    <string name="cards_copas">coupes</string>
+    <string name="cards_espadas">épées</string>
+    <string name="cards_bastos">bâtons</string>
+    <string name="cards_as">as</string>
+    <string name="cards_sota">valet</string>
+    <string name="cards_caballo">cavalier</string>
+    <string name="cards_rey">roi</string>
+    <string name="cards_name">%1$s de %2$s</string>
+    <string name="cards_back">carte face cachée</string>
+</resources>

@@ -1,0 +1,34 @@
+# Textos del esquema lona-configuraciones.svg. Claves = atributo data-i18n del SVG.
+# El SVG lleva el texto en ES como valor por defecto; la app sustituye según idioma.
+es:
+  leanto: "Cobertizo"
+  aframe: "Tienda en A"
+  rope_waist: "cuerda a la cintura"
+  rope_knee: "cuerda a la rodilla"
+  wind: "viento"
+  pad: "aislante del suelo"
+  stake: "estaca"
+en:
+  leanto: "Lean-to"
+  aframe: "A-frame"
+  rope_waist: "rope at waist height"
+  rope_knee: "rope at knee height"
+  wind: "wind"
+  pad: "ground insulation"
+  stake: "stake"
+fr:
+  leanto: "Appentis"
+  aframe: "Tente en A"
+  rope_waist: "corde à hauteur de la taille"
+  rope_knee: "corde à hauteur du genou"
+  wind: "vent"
+  pad: "isolant du sol"
+  stake: "piquet"
+pt:
+  leanto: "Abrigo inclinado"
+  aframe: "Barraca em A"
+  rope_waist: "corda na altura da cintura"
+  rope_knee: "corda na altura do joelho"
+  wind: "vento"
+  pad: "isolante do chão"
+  stake: "estaca"

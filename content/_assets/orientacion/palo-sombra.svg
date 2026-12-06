@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" font-family="sans-serif" font-size="12">
+  <!-- Método del palo y la sombra, visto desde arriba. Textos traducibles con data-i18n -->
+  <style>
+    .ground{fill:#f4efe4}
+    .shadow{stroke:#555;stroke-width:3;stroke-dasharray:6 4;fill:none}
+    .ew{stroke:#1f4e79;stroke-width:2.5;fill:none;marker-end:url(#a);marker-start:url(#b)}
+    .ns{stroke:#c62828;stroke-width:2.5;fill:none;marker-end:url(#c)}
+    .mark{fill:#1f4e79}
+    .t{fill:#111;text-anchor:middle}
+    .big{font-size:15px;font-weight:bold}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4e79"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#1f4e79"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker>
+  </defs>
+
+  <rect class="ground" x="0" y="0" width="360" height="250"/>
+
+  <!-- Línea oeste-este por las dos marcas -->
+  <path class="ew" d="M45 90H300"/>
+  <text class="t big" x="30" y="95" data-i18n="w">O</text>
+  <text class="t big" x="318" y="95">E</text>
+
+  <!-- Línea norte-sur perpendicular -->
+  <path class="ns" d="M172 160V22"/>
+  <text class="t big" x="172" y="16" style="fill:#c62828">N</text>
+
+  <!-- Sombras desde la base del palo -->
+  <path class="shadow" d="M200 215L105 90M200 215L240 90"/>
+  <circle cx="200" cy="215" r="7" fill="#6d4c2f"/>
+  <text class="t" x="200" y="240" data-i18n="stick">palo</text>
+
+  <!-- Marcas -->
+  <circle class="mark" cx="105" cy="90" r="8"/>
+  <text x="105" y="94" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+  <circle class="mark" cx="240" cy="90" r="8"/>
+  <text x="240" y="94" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+
+  <text class="t" x="95" y="56" data-i18n="m1">1ª marca</text>
+  <text class="t" x="95" y="70" data-i18n="m1b">= oeste</text>
+  <text class="t" x="262" y="56" data-i18n="m2">2ª marca</text>
+  <text class="t" x="262" y="70" data-i18n="m2b">(15 min) = este</text>
+</svg>

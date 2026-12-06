@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/parejas (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_parejas">Pares</string>
+    <string name="game_parejas_sub">Memória com itens de sobrevivência</string>
+    <string name="game_parejas_help">As peças ficam viradas para baixo e cada desenho aparece duas vezes. Na sua vez, vire duas peças. Se forem iguais, você fica com o par e joga de novo. Se não, elas ficam à vista até o próximo jogador tocar numa peça, e a vez passa. Preste atenção e lembre onde está cada uma. Quando não sobram peças, vence quem tiver mais pares. Dá para jogar sozinho, contra a máquina, passando o celular ou entre vários celulares.</string>
+</resources>

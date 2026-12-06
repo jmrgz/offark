@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tools pack (F30, F31d, F31e, F31f, F31h, F32, F33, F34). Spanish in values-es/tools2.xml. -->
+<resources>
+    <!-- Tools tab: sections and tiles -->
+    <string name="tools_group_emergency">Emergency</string>
+    <string name="tools_group_orient">Navigation and weather</string>
+    <string name="tools_group_measure">Measure and calculate</string>
+    <string name="tools_group_org">Organise</string>
+    <string name="tools_group_comm">Communicate</string>
+    <string name="tool_baro">Barometer and altimeter</string>
+    <string name="tool_baro_sub">Weather trend and altitude</string>
+    <string name="tool_sunmoon">Sun and moon</string>
+    <string name="tool_sunmoon_sub">Sunrise, sunset and moon phase</string>
+    <string name="tool_level">Level and inclinometer</string>
+    <string name="tool_level_sub">Slope and the height of a tree</string>
+    <string name="tool_steps">Pedometer</string>
+    <string name="tool_steps_sub">Walking distance with your step</string>
+    <string name="tool_lightalarm">Light and alarm</string>
+    <string name="tool_lightalarm_sub">Light meter and full-volume alarm</string>
+    <string name="tool_calcs">Calculators</string>
+    <string name="tool_calcs_sub">Bleach, rations, batteries and units</string>
+    <string name="tool_pantry">Pantry</string>
+    <string name="tool_pantry_sub">Expiry dates and what to rotate</string>
+    <string name="tool_diary">Diary</string>
+    <string name="tool_diary_sub">Incidents, symptoms and medication</string>
+    <string name="pantry_badge">%1$d to rotate</string>
+
+    <!-- Common -->
+    <string name="tp_keep_screen">Keep the screen on</string>
+    <string name="tp_hold">Hold reading</string>
+    <string name="tp_release">Release</string>
+    <string name="tp_encrypted">Stored encrypted on this phone and wiped by “Delete my data”.</string>
+
+    <!-- Barometer and altimeter (F30) -->
+    <string name="baro_web">There is no barometer in the browser. Altitude and trend are measured on the phone.</string>
+    <string name="baro_no_sensor">Your phone has no barometer. Altitude can only be measured with the GPS (below).</string>
+    <string name="baro_waiting">Reading the sensor…</string>
+    <string name="baro_pressure">Pressure</string>
+    <string name="baro_altitude">Approximate altitude: %1$s m</string>
+    <string name="baro_qnh">Sea-level pressure (QNH, hPa)</string>
+    <string name="baro_qnh_hint">QNH is the pressure here converted to sea level: weather reports and airports give it. If you do not know it, leave 1013.25; calibrating with a known altitude makes the altitude more accurate.</string>
+    <string name="baro_known_alt">Known altitude here (m)</string>
+    <string name="baro_calibrate">Calibrate</string>
+    <string name="baro_qnh_reset">Use 1013.25</string>
+    <string name="baro_trend_title">3-hour trend</string>
+    <string name="baro_trend_need">At least 1 hour of readings is needed. While this screen is open a reading is stored every 10 minutes (it does not run in the background, to save battery). Leave it open with the screen on, or open it again now and then.</string>
+    <string name="baro_trend_change">%1$s hPa in 3 h</string>
+    <string name="baro_trend_approx">Estimated from %1$s of readings</string>
+    <string name="baro_t_steady">Steady</string>
+    <string name="baro_t_rising_slow">Rising slowly</string>
+    <string name="baro_t_rising">Rising</string>
+    <string name="baro_t_rising_quick">Rising quickly</string>
+    <string name="baro_t_rising_vquick">Rising very rapidly</string>
+    <string name="baro_t_falling_slow">Falling slowly</string>
+    <string name="baro_t_falling">Falling</string>
+    <string name="baro_t_falling_quick">Falling quickly</string>
+    <string name="baro_t_falling_vquick">Falling very rapidly</string>
+    <string name="baro_hint_storm">Fast fall: strong wind or a storm is likely in the next hours. Find shelter and secure anything that could blow away.</string>
+    <string name="baro_hint_worse">Moderate fall: the weather may get worse.</string>
+    <string name="baro_hint_same">No clear change ahead.</string>
+    <string name="baro_hint_better">Rising: the weather usually improves or settles.</string>
+    <string name="baro_hint_note">This is a hint, not a forecast. If you climb or descend (a mountain, several floors), the pressure changes with height, not weather: measure the trend without moving.</string>
+    <string name="baro_log_count">%1$d readings stored (last 48 h)</string>
+    <string name="baro_log_clear">Delete readings</string>
+    <string name="baro_gps_title">Altitude from GPS</string>
+    <string name="baro_gps_button">Measure with GPS</string>
+    <string name="baro_gps_searching">Looking for satellites… outdoors it can take several minutes.</string>
+    <string name="baro_gps_alt">GPS: %1$s m (±%2$s m)</string>
+    <string name="baro_gps_alt_noacc">GPS: %1$s m</string>
+    <string name="baro_gps_use">Calibrate the barometer with this altitude</string>
+    <string name="baro_gps_note">GPS altitude can be off by tens of metres (many phones give it above the ellipsoid, not sea level).</string>
+    <string name="baro_gps_denied">Without the location permission the GPS cannot be used.</string>
+
+    <!-- Sun and moon (F31e) -->
+    <string name="sun_no_place">No position. Open the GPS or choose a place in the Compass: an approximate position is enough.</string>
+    <string name="sun_open_gps">Open GPS</string>
+    <string name="sun_open_compass">Choose a place</string>
+    <string name="sun_place_fix">GPS position (%1$s)</string>
+    <string name="sun_place_manual">Place: %1$s</string>
+    <string name="sun_today">Today</string>
+    <string name="sun_prev_day">Previous day</string>
+    <string name="sun_next_day">Next day</string>
+    <string name="sun_title">Sun</string>
+    <string name="sun_rise">Sunrise</string>
+    <string name="sun_set">Sunset</string>
+    <string name="sun_dawn">First light</string>
+    <string name="sun_dusk">Last light</string>
+    <string name="sun_noon">Solar noon</string>
+    <string name="sun_length">Daylight</string>
+    <string name="sun_left">%1$s of sun left (sets at %2$s)</string>
+    <string name="sun_left_civil">The sun has set, but there is some light until %1$s.</string>
+    <string name="sun_before">Sunrise at %1$s (in %2$s).</string>
+    <string name="sun_night">It is night.</string>
+    <string name="sun_always_up">The sun does not set this day.</string>
+    <string name="sun_always_down">The sun does not rise this day.</string>
+    <string name="moon_title">Moon</string>
+    <string name="moon_illum">Illuminated: %1$s</string>
+    <string name="moon_rise">Rises</string>
+    <string name="moon_set">Sets</string>
+    <string name="moon_no_event">not that day</string>
+    <string name="moon_next_full">Next full moon</string>
+    <string name="moon_next_new">Next new moon</string>
+    <string name="moon_new">New moon</string>
+    <string name="moon_waxing_crescent">Waxing crescent</string>
+    <string name="moon_first_quarter">First quarter</string>
+    <string name="moon_waxing_gibbous">Waxing gibbous</string>
+    <string name="moon_full">Full moon</string>
+    <string name="moon_waning_gibbous">Waning gibbous</string>
+    <string name="moon_last_quarter">Last quarter</string>
+    <string name="moon_waning_crescent">Waning crescent</string>
+    <string name="sun_moon_note">First and last light = civil twilight: you can see without a torch. Solar noon = when the sun is highest; in the northern hemisphere it is then due south. Gibbous = more than half the moon lit. A full moon gives light to move at night; with a new moon nights are very dark.</string>
+    <string name="sun_clock_note">Times depend on the phone’s clock. If the battery died and the time is wrong, correct it (GPS time is exact). Computed locally, 1–2 minutes error.</string>
+
+    <!-- Level and inclinometer (F31d) -->
+    <string name="level_tab_level">Level</string>
+    <string name="level_tab_slope">Slope</string>
+    <string name="level_tab_height">Height</string>
+    <string name="level_web">There are no sensors in the browser. The height calculator works: type the distance and the angles.</string>
+    <string name="level_no_sensor">Your phone has no accelerometer. The height calculator works by typing the angles.</string>
+    <string name="level_flat_hint">Lay the phone face up on the surface.</string>
+    <string name="level_edge_hint">Phone on its edge: rest one edge on the surface.</string>
+    <string name="level_level">Level</string>
+    <string name="level_x">Left-right: %1$s°</string>
+    <string name="level_y">Top-bottom: %1$s°</string>
+    <string name="level_edge">Slope: %1$s</string>
+    <string name="slope_hint">Lay the phone face up on the slope (or on a board on it), pointing along the slope.</string>
+    <string name="slope_note">Degrees and %: 100 % is 45° (you climb 1 m for every metre forward); 10 % is climbing 10 m every 100 m. With snow, slopes of 30–45° carry the highest avalanche risk. Above 15 % a slope is hard going with a load.</string>
+    <string name="height_how">1. Stand at a known distance from the base, on level ground (measure it in steps).\n2. Look along the phone’s top edge at the top and tap “Set top”.\n3. If the ground is not level, do the same at the base and tap “Set base”. Otherwise your eye height is added.</string>
+    <string name="height_distance">Distance to the base (m)</string>
+    <string name="height_eye">Your eye height (m)</string>
+    <string name="height_angle_now">Angle now: %1$s°</string>
+    <string name="height_set_top">Set top</string>
+    <string name="height_set_base">Set base</string>
+    <string name="height_top">Top (°)</string>
+    <string name="height_base">Base (°, optional)</string>
+    <string name="height_result">≈ %1$s m</string>
+    <string name="height_need">Type the distance and the angle to the top.</string>
+    <string name="height_note">Most accurate when you stand about as far away as the height (angle around 45°).</string>
+    <string name="height_steps_link">Measure the distance in steps</string>
+
+    <!-- Pedometer (F31f) -->
+    <string name="steps_count">steps</string>
+    <string name="steps_distance">≈ %1$s</string>
+    <string name="steps_add10">+10 steps</string>
+    <string name="steps_add1">+1</string>
+    <string name="steps_sub10">−10</string>
+    <string name="steps_reset">Reset</string>
+    <string name="steps_reset_q">Reset the steps to zero?</string>
+    <string name="steps_manual_note">Tap “+10” every 10 steps while you walk. Uphill, on rough ground or at night your step gets shorter: expect 10–20 % error.</string>
+    <string name="steps_length">Your step length (m)</string>
+    <string name="steps_length_hint">If you do not know it: your height × 0.415 (1.70 m → 0.71 m).</string>
+    <string name="steps_calibrate_title">Calibrate your step</string>
+    <string name="steps_calibrate_text">Walk a known distance (for example 100 m on a track or between two points on the map) counting your steps.</string>
+    <string name="steps_cal_distance">Distance (m)</string>
+    <string name="steps_cal_steps">Steps counted</string>
+    <string name="steps_cal_result">Your step: %1$s m</string>
+    <string name="steps_cal_apply">Use this step</string>
+    <string name="steps_sensor_title">Phone step sensor</string>
+    <string name="steps_sensor_text">The phone can count steps by itself, without GPS and using almost no battery. Android asks for the “Physical activity” permission to read it. It is only read on this screen; nothing leaves the phone.</string>
+    <string name="steps_sensor_on">Use the step sensor</string>
+    <string name="steps_sensor_off">Stop using the sensor</string>
+    <string name="steps_sensor_active">Sensor on: steps are added automatically. The phone counts them even if you close the app; they are added when you come back here.</string>
+    <string name="steps_sensor_denied">Without the permission, use the manual counter.</string>
+    <string name="steps_no_sensor">Your phone has no step sensor: use the manual counter.</string>
+    <string name="steps_web">There is no step sensor in the browser. The manual counter works.</string>
+
+    <!-- Light and alarm (F31h) -->
+    <string name="alarm_title">Loud alarm</string>
+    <string name="alarm_start">Full-volume alarm</string>
+    <string name="alarm_stop">Stop the alarm</string>
+    <string name="alarm_text">Turns the alarm volume to maximum and plays a siren. When you stop it, the volume goes back to what it was. Use it to call for help or scare off an animal.</string>
+    <string name="alarm_ear">It is very loud: keep it away from your ear.</string>
+    <string name="alarm_volume_fail">The volume could not be raised (Do Not Disturb?). Turn it up with the phone’s buttons.</string>
+    <string name="alarm_no_meter">There is no sound meter: it would need the microphone permission, and OffArk does not ask for it.</string>
+    <string name="lux_title">Light meter</string>
+    <string name="lux_web">There is no light sensor in the browser.</string>
+    <string name="lux_no_sensor">Your phone has no light sensor (or does not allow reading it).</string>
+    <string name="lux_dark">Darkness</string>
+    <string name="lux_dim">Dim</string>
+    <string name="lux_indoor">Indoors</string>
+    <string name="lux_bright">Brightly lit room</string>
+    <string name="lux_cloudy">Overcast day</string>
+    <string name="lux_sun">Direct sun</string>
+    <string name="lux_hint">The sensor is at the top of the screen: point the screen at the light.</string>
+    <string name="lux_uses">Useful to compare places: where to put a solar panel, where to read, or whether a light shows from outside.</string>
+
+    <!-- Calculators (F32) -->
+    <string name="calc_tab_bleach">Bleach</string>
+    <string name="calc_tab_rations">Rations</string>
+    <string name="calc_tab_battery">Battery</string>
+    <string name="calc_tab_units">Units</string>
+    <string name="bleach_liters">Litres of water</string>
+    <string name="bleach_conc">Strength (on the label)</string>
+    <string name="bleach_5">5–6 %</string>
+    <string name="bleach_8">~8 %</string>
+    <string name="bleach_clear">Clear water</string>
+    <string name="bleach_turbid">Cloudy (already filtered)</string>
+    <string name="bleach_result_drops">%1$s drops</string>
+    <string name="bleach_result_ml">≈ %1$s ml (1 ml ≈ 20 drops)</string>
+    <string name="bleach_wait">Stir and wait 30 minutes. It should smell slightly of chlorine; if not, repeat the dose and wait another 15 minutes.</string>
+    <string name="bleach_timer">30-minute timer</string>
+    <string name="bleach_only">Only bleach suitable for drinking water, with no perfume or detergent. It does not help if the water may contain fuel, chemicals or metals.</string>
+    <string name="rations_people">People</string>
+    <string name="rations_days">Days</string>
+    <string name="rations_water">Water: %1$s L</string>
+    <string name="rations_kcal">Food: %1$s kcal</string>
+    <string name="rations_dry">≈ %1$s kg of dry food (rice, pasta, pulses)</string>
+    <string name="rations_basis">With 4 L of water and 2,100 kcal per person per day, as in the guides.</string>
+    <string name="rations_have">Water you have (L)</string>
+    <string name="rations_lasts">It lasts ≈ %1$s days</string>
+    <string name="battery_unit_mah">mAh</string>
+    <string name="battery_unit_wh">Wh</string>
+    <string name="battery_capacity">Power bank capacity (mAh)</string>
+    <string name="battery_capacity_wh">Battery capacity (Wh)</string>
+    <string name="battery_phone">Phone battery (mAh)</string>
+    <string name="battery_device">Power use of a device (W)</string>
+    <string name="battery_device_hint">LED lamp ≈ 1–3 W · radio ≈ 1 W · router ≈ 6–10 W</string>
+    <string name="battery_usable">Usable energy ≈ %1$s Wh</string>
+    <string name="battery_charges">Charges the phone ≈ %1$s times</string>
+    <string name="battery_hours">%1$s W device: ≈ %2$s h</string>
+    <string name="battery_note">Counts 65 % efficiency: what usually reaches the device. Cold reduces capacity.</string>
+    <string name="units_value">Value</string>
+    <string name="units_swap">Swap</string>
+    <string name="units_note">gal = US gallon (3.785 L). The imperial gallon is 4.546 L.</string>
+
+    <!-- Pantry (F33) -->
+    <plurals name="pantry_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="pantry_add">Add item</string>
+    <string name="pantry_edit">Edit item</string>
+    <string name="pantry_save">Save</string>
+    <string name="pantry_name">Item</string>
+    <string name="pantry_qty">Quantity (e.g. 6 cans, 2 kg)</string>
+    <string name="pantry_category">Type</string>
+    <string name="pantry_expiry">Expires (yyyy-mm-dd)</string>
+    <string name="pantry_expiry_bad">Invalid date</string>
+    <string name="pantry_m1">+1 month</string>
+    <string name="pantry_m6">+6 months</string>
+    <string name="pantry_y1">+1 year</string>
+    <string name="pantry_y2">+2 years</string>
+    <string name="pantry_nodate">No date</string>
+    <string name="pantry_no_date">No expiry date</string>
+    <string name="pantry_today">Expires today</string>
+    <plurals name="pantry_in_days">
+        <item quantity="one">Expires in %1$d day</item>
+        <item quantity="other">Expires in %1$d days</item>
+    </plurals>
+    <plurals name="pantry_ago_days">
+        <item quantity="one">Expired %1$d day ago</item>
+        <item quantity="other">Expired %1$d days ago</item>
+    </plurals>
+    <string name="pantry_rotate_title">Rotate these soon</string>
+    <string name="pantry_rotate_none">Nothing expires in the next 30 days.</string>
+    <string name="pantry_rotate_tip">Use it now and put the new one behind: first in, first out.</string>
+    <string name="pantry_all">Everything else (%1$d)</string>
+    <string name="pantry_empty">The pantry is empty. Add what you keep for emergencies (water, cans, batteries, medicines) with its expiry date.</string>
+    <string name="pantry_delete_q">Delete “%1$s”?</string>
+    <string name="pantry_cat_water">Water</string>
+    <string name="pantry_cat_canned">Canned food</string>
+    <string name="pantry_cat_dry">Dry food</string>
+    <string name="pantry_cat_fresh">Fresh food</string>
+    <string name="pantry_cat_medicine">Medicines</string>
+    <string name="pantry_cat_batteries">Batteries</string>
+    <string name="pantry_cat_hygiene">Hygiene</string>
+    <string name="pantry_cat_other">Other</string>
+
+    <!-- Diary (F34) -->
+    <string name="diary_cat_incident">Incident</string>
+    <string name="diary_cat_symptom">Symptom</string>
+    <string name="diary_cat_medication">Medication</string>
+    <string name="diary_cat_note">Note</string>
+    <string name="diary_text">What happened</string>
+    <string name="diary_text_hint">Fever 38.5 °C · Paracetamol 1 g · Power cut</string>
+    <string name="diary_add">Log now</string>
+    <string name="diary_search">Search</string>
+    <string name="diary_all">All</string>
+    <string name="diary_count">%1$d entries</string>
+    <string name="diary_empty">No entries yet. Write down here, with the time, what happens: symptoms, medication given, incidents. Useful for you and for whoever treats you later.</string>
+    <string name="diary_none_found">Nothing matches the search.</string>
+    <string name="diary_delete_q">Delete this entry?</string>
+    <string name="diary_link">Write in the diary</string>
+</resources>

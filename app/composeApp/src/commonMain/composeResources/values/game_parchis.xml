@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Parchís (games/parchis, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_parchis">Parchís</string>
+    <string name="game_parchis_sub">Bring your four pieces home</string>
+    <string name="game_parchis_help">Traditional Spanish parchís, 2 to 4 players with 4 pieces each. Roll one die in turn. A 5 brings a piece out of your nest onto your start square (the square of your colour; you must if you can). Pieces go once round the board anticlockwise and up the column of their colour to the centre, which needs the exact count. Safe squares (circled squares and start squares): no capturing there, and two pieces of different colours can share them. Land on a normal square with another colour’s piece and you capture it: it goes back to its nest and you count 20 with any piece. The one exception: if, when you bring a piece out, two pieces sit on your start square and one is another colour, you capture one. Getting a piece to the centre gives 10 more. A prize no piece can use is lost. Two pieces of one colour on a square form a barrier nobody can pass, not even you. If you roll a 6 and have a barrier, you must open it (move one of its pieces) if you can. A 6 rolls again, and once none of your pieces is left in the nest a 6 counts 7. Three sixes in a row: the last piece you moved goes back to the nest, unless it is already in its home column or the centre, and the turn passes. First to bring all 4 pieces home wins. After a roll the pieces you can move glow: tap them on the board or on the buttons.</string>
+    <string name="game_parchis_c0">yellow</string>
+    <string name="game_parchis_c1">blue</string>
+    <string name="game_parchis_c2">red</string>
+    <string name="game_parchis_c3">green</string>
+    <string name="game_parchis_roll">Roll the die</string>
+    <string name="game_parchis_rolled">%1$s rolled %2$d</string>
+    <string name="game_parchis_move">Move %1$d: tap a glowing piece</string>
+    <string name="game_parchis_bonus">Prize: move %1$d with one piece</string>
+    <string name="game_parchis_piece">Piece %1$d</string>
+    <string name="game_parchis_no_move">No move possible</string>
+    <string name="game_parchis_again">You rolled a 6: roll again</string>
+    <string name="game_parchis_capture">%1$s captured a piece of %2$s: move 20</string>
+    <string name="game_parchis_home">%1$s brought a piece home: move 10</string>
+    <string name="game_parchis_out">%1$s brought a piece out</string>
+    <string name="game_parchis_three">Three sixes: the last piece moved goes back to the nest</string>
+    <string name="game_parchis_limit">Out of moves: the furthest ahead wins</string>
+    <string name="game_parchis_rolled_you">You rolled %1$d</string>
+    <string name="game_parchis_no_move_you">You can’t move</string>
+    <string name="game_parchis_capture_you">You captured a piece of %1$s: move 20</string>
+    <string name="game_parchis_captured_you">%1$s captured one of your pieces: moves 20</string>
+    <string name="game_parchis_home_you">You brought a piece home: move 10</string>
+    <string name="game_parchis_out_you">You brought a piece out</string>
+</resources>

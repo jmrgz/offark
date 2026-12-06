@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- L'IA du téléphone (F19) : « Discuter avec l'IA » et « Questionner ou résumer avec l'IA » sur le texte ouvert (30 nov 2026). -->
+<resources>
+    <string name="llm_writing">Rédaction… cela peut prendre une minute</string>
+    <string name="llm_stop">Arrêter</string>
+    <string name="llm_stopped">Arrêtée en cours de route.</string>
+    <string name="llm_model">Modèle : %1$s</string>
+    <string name="llm_no_model">Pour utiliser l’IA, téléchargez l’« IA locale » dans Packs. Pour ce téléphone : %1$s (%2$s).</string>
+    <string name="llm_no_model_any">Pour utiliser l’IA, téléchargez l’« IA locale » dans Packs.</string>
+    <string name="llm_go_kit">Aller à Packs</string>
+    <string name="llm_phone_small">Ce téléphone a trop peu de mémoire (RAM) pour l’IA.</string>
+    <string name="llm_license">Licence du modèle : %1$s</string>
+    <string name="llm_err_unsupported">Ce téléphone ne peut pas utiliser l’IA d’OffArk : il faut Android 9 ou plus et un processeur 64 bits.</string>
+    <string name="llm_err_low_memory">L’IA ne tient pas dans la mémoire du téléphone pour l’instant. Redémarrez le téléphone et réessayez ; si cela continue, utilisez l’IA Basique (Packs).</string>
+    <string name="llm_err_too_hot">Le téléphone est très chaud. Laissez-le refroidir quelques minutes et réessayez.</string>
+    <string name="llm_err_too_slow">L’IA est trop lente sur ce téléphone en ce moment et s’est arrêtée. Essayez un texte plus court, ou plus tard.</string>
+    <string name="llm_err_load">Impossible d’ouvrir le modèle d’IA : il est peut-être abîmé. Supprimez-le et réinstallez-le depuis Packs.</string>
+    <string name="llm_err_failed">L’IA a échoué. Réessayez.</string>
+    <string name="llm_packs_unplugged">Votre IA est dans vos packs, qui ne sont pas connectés. Branchez la clé USB ou la carte.</string>
+    <string name="llm_preparing">Préparation de l’IA sur votre téléphone (seulement la première fois)… %1$s</string>
+    <string name="llm_err_too_long">Le texte est trop long pour l’IA qui tient en mémoire maintenant. Choisissez une section plus courte ou fermez d’autres applis.</string>
+    <string name="llm_chat_title">Discuter avec l’IA</string>
+    <string name="llm_chat_open">Discuter avec l’IA (sans les guides)</string>
+    <string name="llm_chat_warning_title">L’IA du téléphone est très limitée</string>
+    <string name="llm_chat_warning">Elle répond de mémoire, sans internet et sans regarder vos guides, et se trompe souvent. Ne l’utilisez pas pour des doses, des médicaments, les premiers secours ni les urgences : les guides sont là pour ça.</string>
+    <string name="llm_chat_intro">Écrivez ce que vous voulez : idées, questions, lui demander d’expliquer quelque chose… Chaque réponse prend quelques secondes et consomme de la batterie.</string>
+    <string name="llm_chat_hint">Écrivez un message</string>
+    <string name="llm_chat_send">Envoyer</string>
+    <string name="llm_chat_new">Nouvelle conversation</string>
+    <string name="llm_chat_medical">L’IA ne répond pas sur la santé ni les premiers secours : une erreur peut être grave. Cherchez dans les guides.</string>
+    <string name="llm_chat_go_guides">Chercher dans les guides</string>
+    <string name="llm_text_button">Questionner ou résumer avec l’IA</string>
+    <string name="llm_text_fab">Demander à l’IA</string>
+    <string name="llm_text_title">Questionner ou résumer avec l’IA</string>
+    <string name="llm_text_empty">Cette page n’a pas de texte que l’IA puisse lire.</string>
+    <string name="llm_text_pick_section">Le texte est long pour l’IA de ce téléphone : choisissez une section.</string>
+    <string name="llm_text_whole">L’IA lira toute cette page.</string>
+    <string name="llm_text_cut">Cette section est longue : l’IA n’en lira que le début.</string>
+    <string name="llm_text_summary">Résumer</string>
+    <string name="llm_text_hint">Posez une question sur ce texte</string>
+    <string name="llm_text_ask">Demander</string>
+    <string name="llm_text_medical">L’IA ne répond pas aux questions de santé : lisez le texte lui-même, une erreur peut être grave.</string>
+    <string name="llm_text_slow">Plus le texte est long, plus c’est lent : de quelques secondes à quelques minutes.</string>
+    <string name="llm_text_reading">Lecture du texte… cela peut prendre quelques minutes</string>
+    <string name="llm_text_dont_know">La réponse n’est pas dans ce texte.</string>
+    <string name="llm_text_hidden_numbers">L’IA a donné des chiffres absents du texte, sa réponse a été masquée. Lisez le texte lui-même.</string>
+    <string name="llm_text_note">Rédigé par l’IA à partir de ce texte. Elle peut se tromper : vérifiez dans le texte tout chiffre ou fait important.</string>
+    <string name="llm_text_again">Autre question</string>
+</resources>

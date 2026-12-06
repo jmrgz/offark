@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home v2 (H1) + Home v3 (H2): header, search, "Your preparation", tools, cards, 7 guide blocks. Spanish in values-es/home.xml. -->
+<resources>
+    <string name="tab_map">Map</string>
+    <string name="home_night_on">Night mode (red, saves battery)</string>
+    <string name="home_night_off">Leave night mode</string>
+    <string name="home_search">Search the guides…</string>
+    <string name="home_tools">Tools</string>
+    <string name="home_tools_more">More</string>
+    <string name="home_guides">Guides</string>
+    <!-- Short labels of the tools row -->
+    <string name="home_tool_flashlight">Flashlight</string>
+    <string name="home_tool_sos">SOS</string>
+    <string name="home_tool_cpr">CPR</string>
+    <string name="home_tool_compass">Compass</string>
+    <string name="home_tool_gps">GPS</string>
+    <string name="home_tool_whistle">Whistle</string>
+    <string name="home_tool_whiteboard">Whiteboard</string>
+    <string name="home_tool_timer">Timer</string>
+    <string name="home_tool_phrases">Phrases</string>
+    <!-- The 7 guide blocks (data/GuideBlocks.kt) -->
+    <string name="block_emergencias">Emergencies &amp; moving</string>
+    <string name="block_salud">Health</string>
+    <string name="block_agua_comida">Water &amp; food</string>
+    <string name="block_refugio">Shelter, fire &amp; energy</string>
+    <string name="block_comunicar">Communication &amp; community</string>
+    <string name="block_largo_plazo">Long-term living</string>
+    <string name="block_prepararse">Getting ready</string>
+    <!-- My kit status (OffArk folder on a USB drive, card or phone storage) -->
+    <string name="kit_ready">Packs ready · %1$s · %2$s</string>
+    <string name="kit_checked_recent">checked this month</string>
+    <plurals name="kit_checked_months">
+        <item quantity="one">checked %1$d month ago</item>
+        <item quantity="other">checked %1$d months ago</item>
+    </plurals>
+    <string name="kit_review">Check your packs</string>
+    <string name="kit_works_without">Guides, tools, My plan and the basic world map already work without the packs. The packs add libraries, detailed maps, local AI and extra apps. They can be on a USB drive, a memory card or the phone storage.</string>
+    <string name="kit_badge">Packs not ready</string>
+    <!-- Home v3 (H2): "Your preparation" card -->
+    <string name="ready_title">Your preparation</string>
+    <string name="ready_count_desc">%1$d of %2$d steps done</string>
+    <string name="ready_hint_start">Start with any of them: every step counts.</string>
+    <plurals name="ready_hint_left">
+        <item quantity="one">Going well. Just %1$d step left.</item>
+        <item quantity="other">Going well. %1$d steps left.</item>
+    </plurals>
+    <string name="ready_done_title">Ready!</string>
+    <string name="ready_done_text">You have it all. Check it again every 6 months.</string>
+    <string name="ready_kit">Packs</string>
+    <string name="ready_medical">Medical card</string>
+    <string name="ready_plan">My plan</string>
+    <string name="ready_contacts">Contacts</string>
+    <string name="ready_map">Map of your area</string>
+    <string name="ready_item_done">%1$s: done</string>
+    <string name="ready_item_todo">%1$s: to do. Tap to complete it</string>
+    <!-- Home v3: other cards -->
+    <string name="home_continue">Continue reading</string>
+    <string name="home_map_title">Your area</string>
+    <string name="home_map_last">Last map view</string>
+    <string name="home_map_none">Add the map of your area</string>
+    <string name="home_map_open">Open the map</string>
+    <string name="home_map_desc">Preview of the map of your area. Opens the map.</string>
+    <string name="home_tip_title">Tip of the day</string>
+    <string name="home_logo_desc">OffArk logo</string>
+    <string name="home_theme_cycle">Change theme: light, dark or red night</string>
+    <string name="home_night_info_title">Red night mode</string>
+    <string name="home_night_info_text">Use your phone in the dark without losing your night vision: your eyes need 20–30 minutes to adjust to darkness and a white screen ruins it in seconds. You are also harder to spot from afar, you won’t wake anyone, and on many screens it saves battery. Tap the moon again to change theme.</string>
+    <string name="home_night_info_ok">Got it</string>
+    <!-- Home v4: Packs (21 nov 2026) -->
+    <string name="packs_title">Packs</string>
+    <string name="packs_sub">Extend what OffArk knows. It works without them.</string>
+    <string name="packs_knowledge">Knowledge</string>
+    <string name="packs_knowledge_off">Medical Wikipedia, books, manuals and courses</string>
+    <plurals name="packs_knowledge_on">
+        <item quantity="one">%1$d library</item>
+        <item quantity="other">%1$d libraries</item>
+    </plurals>
+    <string name="packs_maps">Maps and relief</string>
+    <string name="packs_maps_off">Detailed map of your area, hills and contour lines</string>
+    <string name="packs_maps_on">Map of your area</string>
+    <string name="packs_maps_relief">Map of your area and relief</string>
+    <string name="packs_ai">AI assistant</string>
+    <string name="packs_ai_off">Answers from your guides and says where it comes from</string>
+    <string name="packs_ai_on">Ready to ask</string>
+    <string name="packs_translate">Translator</string>
+    <string name="packs_translate_off">Translate text without internet</string>
+    <plurals name="packs_translate_on">
+        <item quantity="one">%1$d language pair</item>
+        <item quantity="other">%1$d language pairs</item>
+    </plurals>
+    <string name="packs_installed">Installed</string>
+    <string name="packs_add">Add</string>
+    <string name="ready_show_steps">Show the steps</string>
+    <string name="ready_hide_steps">Hide the steps</string>
+    <string name="home_outages_title">No power, water, internet or payments?</string>
+    <string name="home_outages_sub">What to do now, or before an outage you were warned about</string>
+</resources>

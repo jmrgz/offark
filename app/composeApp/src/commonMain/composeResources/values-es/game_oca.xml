@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La oca (games/oca, docs/JUEGOS.md). -->
+<resources>
+    <string name="game_oca">La oca</string>
+    <string name="game_oca_sub">De oca a oca y tiro porque me toca</string>
+    <string name="game_oca_help">El tradicional juego de la oca: 63 casillas y un dado. Por turnos, cada uno tira y avanza su ficha. Hay que llegar justo a la 63, el jardín de la oca; si te pasas, retrocedes lo que sobra. Casillas especiales: oca 🪿 (5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59): «de oca a oca y tiro porque me toca», saltas a la siguiente oca y vuelves a tirar. Puentes 🌉 (6 y 12): saltas al otro puente y vuelves a tirar. Posada 🏨 (19): pierdes un turno. Dados 🎲 (26 y 53): saltas al otro dado y vuelves a tirar. Pozo 🕳️ (31): te quedas hasta que caiga otro jugador. Laberinto 🌀 (42): vuelves a la 30. Cárcel ⛓️ (52): pierdes dos turnos. Muerte 💀 (58): vuelves a la salida. Gana quien llegue primero al jardín.</string>
+    <string name="game_oca_roll">Tirar el dado</string>
+    <string name="game_oca_rolled">%1$s saca un %2$d</string>
+    <string name="game_oca_bounce">Se pasa de la 63 y rebota hasta la %1$d</string>
+    <string name="game_oca_again">Vuelve a tirar</string>
+    <string name="game_oca_freed">%1$s sale del pozo</string>
+    <string name="game_oca_limit">Se acabaron las tiradas: gana quien va más adelante</string>
+    <string name="game_oca_ev_oca">De oca a oca y tiro porque me toca</string>
+    <string name="game_oca_ev_puente">De puente a puente y tiro porque me lleva la corriente</string>
+    <string name="game_oca_ev_dados">De dado a dado y tiro porque me ha tocado</string>
+    <string name="game_oca_ev_posada">Posada: pierde un turno</string>
+    <string name="game_oca_ev_pozo">Al pozo: espera a que caiga otro</string>
+    <string name="game_oca_ev_laberinto">Laberinto: vuelve a la 30</string>
+    <string name="game_oca_ev_carcel">Cárcel: pierde dos turnos</string>
+    <string name="game_oca_ev_muerte">Muerte: vuelta a la salida</string>
+    <string name="game_oca_ev_win">¡Llega al jardín de la oca!</string>
+    <string name="game_oca_rolled_you">Has sacado un %1$d</string>
+    <string name="game_oca_bounce_you">Te pasas de la 63 y rebotas hasta la %1$d</string>
+    <string name="game_oca_again_you">Vuelves a tirar</string>
+    <string name="game_oca_freed_you">Sales del pozo</string>
+    <string name="game_oca_ev_posada_you">Posada: pierdes un turno</string>
+    <string name="game_oca_ev_pozo_you">Al pozo: esperas a que caiga otro</string>
+    <string name="game_oca_ev_laberinto_you">Laberinto: vuelves a la 30</string>
+    <string name="game_oca_ev_carcel_you">Cárcel: pierdes dos turnos</string>
+    <string name="game_oca_ev_win_you">¡Llegas al jardín de la oca!</string>
+</resources>

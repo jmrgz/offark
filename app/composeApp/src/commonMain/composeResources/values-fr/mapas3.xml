@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mapa M3: lugares útiles (F2) desde los mapas instalados, "Lo más cercano" y elegir un sitio en el mapa para Mi plan. -->
+<resources>
+    <string name="poi_title">Lieux utiles</string>
+    <string name="poi_group_health">Santé</string>
+    <string name="poi_group_pharmacy">Pharmacies</string>
+    <string name="poi_group_water">Eau potable</string>
+    <string name="poi_group_shelter">Abris et refuges</string>
+    <string name="poi_group_emergency">Pompiers et police</string>
+    <string name="poi_group_fuel">Stations-service</string>
+    <string name="poi_group_food">Alimentation</string>
+    <string name="poi_hint">Ils apparaissent quand vous zoomez sur la carte. Ils viennent de vos cartes : si une zone n’en a pas, ils ne s’affichent pas.</string>
+    <string name="poi_kind_hospital">Hôpital</string>
+    <string name="poi_kind_clinic">Centre de santé</string>
+    <string name="poi_kind_doctors">Cabinet médical</string>
+    <string name="poi_kind_pharmacy">Pharmacie</string>
+    <string name="poi_kind_drinking_water">Eau potable</string>
+    <string name="poi_kind_water_point">Point d’eau</string>
+    <string name="poi_kind_shelter">Abri</string>
+    <string name="poi_kind_alpine_hut">Refuge de montagne</string>
+    <string name="poi_kind_wilderness_hut">Refuge libre</string>
+    <string name="poi_kind_refugee_site">Centre d’accueil</string>
+    <string name="poi_kind_hostel">Auberge</string>
+    <string name="poi_kind_fire_station">Pompiers</string>
+    <string name="poi_kind_police">Police</string>
+    <string name="poi_kind_fuel">Station-service</string>
+    <string name="poi_kind_supermarket">Supermarché</string>
+    <string name="poi_kind_convenience">Épicerie</string>
+    <string name="poi_kind_marketplace">Marché</string>
+    <string name="poi_kind_other">Lieu</string>
+    <string name="poi_source">Donnée d’OpenStreetMap : elle a pu changer. Vérifiez dès que vous le pouvez.</string>
+    <string name="near_title">Le plus proche</string>
+    <string name="near_from_gps">Depuis l’endroit où vous êtes</string>
+    <string name="near_from_last">Depuis votre dernière position connue (%1$s)</string>
+    <string name="near_from_center">Depuis le centre de la carte : nous ne savons pas encore où vous êtes</string>
+    <string name="near_searching">Recherche dans vos cartes…</string>
+    <string name="near_none">Aucun à proximité dans vos cartes</string>
+    <string name="near_cat_hospital">Hôpital</string>
+    <string name="near_cat_clinic">Centre de santé</string>
+    <string name="near_cat_pharmacy">Pharmacie</string>
+    <string name="near_cat_water">Eau potable</string>
+    <string name="near_cat_shelter">Abri ou refuge</string>
+    <string name="near_lacks_detail">Votre carte de cette zone n’a pas le maximum de détail, et les pharmacies et les fontaines n’existent que là. Si vous le pouvez, préparez à nouveau la zone avec plus de détail.</string>
+    <string name="near_no_zone">Vous n’avez pas de carte détaillée de cette zone. Vous pouvez l’ajouter depuis Packs.</string>
+    <string name="near_note">Jusqu’à 25 km, en ligne droite : le chemin réel peut être plus long.</string>
+    <string name="near_again">Chercher à nouveau</string>
+    <string name="pick_hint">Déplacez la carte jusqu’à ce que la croix soit juste au-dessus de l’endroit.</string>
+    <string name="pick_here">Choisir cet endroit</string>
+    <string name="form_pick_on_map">Choisir sur la carte</string>
+    <string name="form_show_on_map">Voir sur la carte</string>
+</resources>

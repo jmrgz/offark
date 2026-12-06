@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mapa sin conexión (F1, M1): MapLibre + zonas PMTiles copiadas desde el pendrive. -->
+<resources>
+    <string name="tool_map">Mapa</string>
+    <string name="tool_map_sub">Sem conexão, zonas dos seus pacotes</string>
+    <string name="map_web">O mapa só funciona no app Android. Lá, as zonas são copiadas dos seus pacotes e funcionam sem internet.</string>
+
+    <string name="map_empty_title">Ainda não há mapas neste celular</string>
+    <string name="map_empty_text">Os mapas estão nos seus pacotes OffArk (pen drive, cartão ou memória do celular), em OffArk/maps. Escolha a pasta OffArk em Pacotes, abra “Zonas” e copie as que você precisar. Depois o mapa funciona sem os pacotes e sem internet.</string>
+    <string name="map_open_zones">Zonas</string>
+
+    <string name="map_zones_title">Zonas do mapa</string>
+    <string name="map_zones_intro">Cada zona é um arquivo. Copie para o celular só o que você precisar: os pacotes guardam o resto. Todas as zonas aparecem ao mesmo tempo.</string>
+    <string name="map_zones_phone">Neste celular</string>
+    <string name="map_zones_phone_none">Nenhuma ainda.</string>
+    <string name="map_zones_drive">Nseus pacotes</string>
+    <string name="map_zones_drive_none">Seus pacotes não têm zonas de mapa (OffArk/maps/*.pmtiles).</string>
+    <string name="map_drive_pick">Escolha a pasta OffArk dos seus pacotes para ver os mapas dele.</string>
+    <string name="map_drive_gone">Pacotes não conectados. As zonas que já estão no celular continuam funcionando.</string>
+    <string name="map_free">Livre neste celular: %1$s</string>
+    <string name="map_zone_copy">Copiar para o celular</string>
+    <string name="map_zone_update">Atualizar</string>
+    <string name="map_zone_installed">No celular</string>
+    <string name="map_zone_world">Mundo (básico)</string>
+    <string name="map_zone_date">dados de %1$s</string>
+    <string name="map_zone_visible">Mostrar no mapa</string>
+    <string name="map_zone_view">Ver</string>
+    <string name="map_zone_delete_title">Apagar a zona?</string>
+    <string name="map_zone_delete_text">“%1$s” (%2$s) será apagada deste celular. Você pode copiá-la de novo dos seus pacotes.</string>
+    <string name="map_import_file">Importar arquivo .pmtiles</string>
+    <string name="map_copying">Copiando… %1$d %</string>
+    <string name="map_import_done">“%1$s” já está no mapa.</string>
+    <string name="map_import_nospace">Sem espaço: são necessários %1$s e há %2$s livres.</string>
+    <string name="map_import_hash">A cópia não passou na verificação. Não foi instalada: tente de novo ou use outra cópia dos pacotes.</string>
+    <string name="map_import_bad">Esse arquivo não é um mapa do OffArk (PMTiles com tiles vetoriais).</string>
+    <string name="map_import_failed">Não foi possível copiar o mapa.</string>
+    <string name="map_import_cancelled">Cópia cancelada.</string>
+    <string name="map_world_hint">Dica: copie também o mapa do mundo básico, para ver algo fora das suas zonas.</string>
+
+    <string name="map_my_position">Minha posição</string>
+    <string name="map_follow_on">Seguindo sua posição</string>
+    <string name="map_searching">Procurando sinal de GPS…</string>
+    <string name="map_gps_perm">Para mostrar onde você está, o OffArk precisa da permissão de localização. O GPS funciona sem internet e só é usado enquanto o mapa está na tela.</string>
+    <string name="map_gps_disabled">A localização está desativada nos ajustes do celular.</string>
+    <string name="map_zoom_in">Aproximar</string>
+    <string name="map_zoom_out">Afastar</string>
+    <string name="map_north">Norte para cima</string>
+    <string name="map_point">Ponto selecionado</string>
+    <string name="map_mark_return">Salvar como ponto de retorno</string>
+    <string name="map_marked">Salvo. Ferramentas → GPS mostra a distância e a direção até ele.</string>
+
+    <string name="map_missing_title">Você não tem esta zona em detalhe</string>
+    <string name="map_missing_add">Adicionar dos Pacotes</string>
+    <string name="map_here_title">Para este lugar</string>
+    <string name="map_here_none">Seus pacotes não têm nenhuma zona deste lugar. Baixe-a com internet (botão acima) ou prepare-a em um PC com o builder do OffArk.</string>
+    <string name="map_builtin_world">Mundo básico (incluído no app) · zoom 0–5</string>
+    <string name="map_zone_on_card">No cartão SD</string>
+    <string name="map_zone_on_phone">Na memória do celular</string>
+    <string name="map_zones_away">Em um cartão SD que não está inserido</string>
+    <string name="map_zones_away_text">Continuam salvas no cartão. Coloque-o de volta para vê-las no mapa.</string>
+    <string name="map_zones_where">As novas zonas são salvas em</string>
+</resources>

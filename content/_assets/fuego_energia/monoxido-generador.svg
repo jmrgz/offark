@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" font-family="sans-serif" font-size="13">
+  <!-- Textos traducibles: data-i18n apunta a la clave del idioma (monoxido-generador.i18n.yaml) -->
+  <style>
+    text{fill:#111;text-anchor:middle}
+    .house{fill:#fff;stroke:#1f4e79;stroke-width:2}
+    .win{fill:#e3f2fd;stroke:#1f4e79;stroke-width:2}
+    .dim{stroke:#2e7d32;stroke-width:2;fill:none;marker-start:url(#g);marker-end:url(#g)}
+    .no{stroke:#c62828;stroke-width:3}
+  </style>
+  <defs><marker id="g" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker></defs>
+
+  <!-- Casa -->
+  <path class="house" d="M20 110 L95 50 L170 110 V200 H20 Z"/>
+  <rect class="win" x="120" y="125" width="34" height="30"/>
+  <rect class="win" x="45" y="140" width="34" height="60"/>
+
+  <!-- Generador fuera -->
+  <rect x="290" y="165" width="50" height="35" rx="4" fill="#e3f2e1" stroke="#2e7d32" stroke-width="2"/>
+  <text x="315" y="187" style="font-size:11px" data-i18n="gen">Generador</text>
+  <path d="M300 160 q-6 -12 0 -24 q6 -12 0 -24" stroke="#777" stroke-width="2" fill="none"/>
+
+  <!-- Distancia -->
+  <path class="dim" d="M174 215 H286"/>
+  <text x="230" y="235" style="font-weight:bold;fill:#2e7d32" data-i18n="dist">≥ 6 m</text>
+  <text x="230" y="252" style="font-size:11px" data-i18n="dist2">de puertas y ventanas</text>
+
+  <!-- Nunca dentro -->
+  <rect x="190" y="12" width="160" height="80" rx="8" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+  <text x="270" y="32" style="font-weight:bold;fill:#c62828" data-i18n="never">NUNCA DENTRO</text>
+  <text x="270" y="52" style="font-size:12px" data-i18n="never1">generador · barbacoa</text>
+  <text x="270" y="68" style="font-size:12px" data-i18n="never2">hornillo · brasero</text>
+  <text x="270" y="84" style="font-size:12px" data-i18n="never3">coche en el garaje</text>
+
+  <!-- Alarma CO -->
+  <circle cx="95" cy="95" r="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+  <text x="95" y="99" style="font-size:9px;font-weight:bold" data-i18n="co">CO</text>
+  <text x="95" y="230" style="font-size:12px" data-i18n="alarm">Detector de CO con pilas</text>
+</svg>

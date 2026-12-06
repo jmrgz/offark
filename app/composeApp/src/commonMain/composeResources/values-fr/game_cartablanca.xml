@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- games/cartablanca (docs/JUEGOS.md). -->
+<resources>
+    <string name="game_cartablanca">Cellules libres</string>
+    <string name="game_cartablanca_sub">Réussite avec toutes les cartes visibles</string>
+    <string name="game_cartablanca_help">Réussite pour un joueur, jeu français. Les 52 cartes sont distribuées face visible en 8 colonnes. Montez-les toutes sur les quatre fondations en haut à droite, une par couleur, de l’as au roi. Dans les colonnes, une carte va sur une carte d’une valeur au-dessus et de l’autre couleur (un 6 rouge sur un 7 noir) ; n’importe quelle carte peut aller dans une colonne vide. Les quatre cellules libres en haut à gauche gardent une carte chacune. On peut déplacer plusieurs cartes en ordre d’un coup s’il y a la place de le faire une à une : (cellules libres + 1), doublé pour chaque colonne vide. Pour déplacer : touchez une carte (elle emmène les cartes en ordre sous elle), puis sa destination. Touchez deux fois une carte, ou « Vers la fondation », pour la monter. La partie est perdue quand il n’y a plus de coup ou si vous abandonnez (deux touches).</string>
+    <string name="game_cartablanca_to_found">Vers la fondation</string>
+    <string name="game_cartablanca_to_cell">Vers une cellule</string>
+    <string name="game_cartablanca_give_up">Abandonner</string>
+    <string name="game_cartablanca_give_up_sure">Touchez encore pour abandonner</string>
+    <string name="game_cartablanca_can_move">Cartes déplaçables d’un coup : %1$d</string>
+</resources>

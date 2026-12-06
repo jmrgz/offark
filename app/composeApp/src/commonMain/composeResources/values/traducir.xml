@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tools > Translate (F22, docs/DISENO_TRADUCCION.md) -->
+<resources>
+    <string name="tool_translate">Translate</string>
+    <string name="tool_translate_sub">Any text, without internet</string>
+    <string name="tr_from">From</string>
+    <string name="tr_to">To</string>
+    <string name="tr_swap">Swap languages</string>
+    <string name="tr_input_label">Text to translate</string>
+    <string name="tr_input_hint">Type or paste here</string>
+    <string name="tr_translate">Translate</string>
+    <string name="tr_working">Translating…</string>
+    <string name="tr_clear">Clear</string>
+    <string name="tr_copy">Copy</string>
+    <string name="tr_copied">Copied</string>
+    <string name="tr_speak">Read aloud</string>
+    <string name="tr_stop">Stop</string>
+    <string name="tr_show">Show to the other person</string>
+    <string name="tr_rotate">Turn for the other person</string>
+    <string name="tr_close">Close</string>
+    <string name="tr_via_english">Translated through English (two steps): it may lose some meaning.</string>
+    <string name="tr_too_long">Only the first %1$d characters are translated.</string>
+    <string name="tr_warning">Machine translation: it can get things wrong. For health and emergencies, use the reviewed Emergency phrases.</string>
+    <string name="tr_to_phrases">Open Emergency phrases</string>
+    <string name="tr_none_title">No languages on this phone yet</string>
+    <string name="tr_none_text">The translator needs a language pack (about 45 MB each). Add it in Packs, then install it here.</string>
+    <string name="tr_not_installed">%1$s → %2$s is not on this phone. Add it in Packs.</string>
+    <string name="tr_open_kit">Add it in Packs</string>
+    <string name="tr_kit_title">Language packs in Packs</string>
+    <string name="tr_kit_text">Install them on the phone so they work without the USB drive.</string>
+    <string name="tr_install">Install on the phone (%1$s)</string>
+    <string name="tr_installing">Installing… %1$s</string>
+    <string name="tr_installed_title">On this phone</string>
+    <string name="tr_remove">Remove from the phone</string>
+    <string name="tr_remove_confirm">Remove %1$s from the phone? You can install it again from Packs.</string>
+    <string name="tr_cancel">Cancel</string>
+    <string name="tr_no_space">Not enough space on the phone: %1$s needed.</string>
+    <string name="tr_copy_failed">Could not copy it from Packs. Check the USB drive and try again.</string>
+    <string name="tr_unsupported">This phone cannot run the translator (it needs Android 9 or newer on a 64-bit ARM phone, like almost all phones made since 2018). Emergency phrases and Pictograms work everywhere.</string>
+    <string name="tr_web_note">The translator runs on the phone only.</string>
+    <string name="tr_failed">The translation failed.</string>
+    <string name="tr_time">%1$s s</string>
+    <string name="tr_pair">%1$s ↔ %2$s</string>
+    <string name="phr_to_translate">Translate your own text</string>
+</resources>
