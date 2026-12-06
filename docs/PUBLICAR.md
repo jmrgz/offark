@@ -97,4 +97,4 @@ Sin `ACCESS_BACKGROUND_LOCATION`, sin `REQUEST_INSTALL_PACKAGES`, sin acceso a S
       Releases e IzzyOnDroid tengan la misma firma y se puedan actualizar entre sí al compartirlas.
 - [ ] Versión final (`assembleRelease`/`bundleRelease`) probada en el móvil de pruebas.
 - [ ] Capturas (teléfono, 4 idiomas) y gráfico de cabecera 1024×500.
-- [ ] Repositorio público y GitHub Pages activo (la política tiene que abrirse antes de enviar a revisión).
+- [x] Repositorio público y GitHub Pages activo (6 dic 2026): https://jmrgz.github.io/offark/privacidad.html
