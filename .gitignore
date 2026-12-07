@@ -36,3 +36,6 @@ __pycache__/
 
 # Paquetes imprimibles generados (tools/print/build-pdfs.mjs)
 print-out/
+
+# Working renders of the store graphics (the published ones are in fastlane/metadata/)
+fastlane/_src/*.png

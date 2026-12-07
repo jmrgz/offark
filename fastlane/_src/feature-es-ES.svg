@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+<rect width="1024" height="500" fill="#0B3A41"/>
+<circle cx="230" cy="250" r="150" fill="#10181B"/>
+<g transform="translate(110 130) scale(5)"><path fill="#E8A33D" d="M24 5.5c3 4 7.5 7.4 7.5 12a7.5 7.5 0 0 1-15 0c0-4.6 4.5-8 7.5-12z"/><path fill="#5CC4CC" d="M5 28h38l-4.4 10.3A4.4 4.4 0 0 1 34.5 41h-21a4.4 4.4 0 0 1-4.1-2.7z"/></g>
+<text x="420" y="235" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="104" fill="#FFFFFF">Off<tspan fill="#E8A33D">Ark</tspan></text>
+<text x="424" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="36" fill="#CFE3E5">Tu kit de supervivencia offline</text>
+<text x="424" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="25" fill="#8FB3B7">Guías · Mapas · Herramientas · Mensajes sin internet</text>
+</svg>
