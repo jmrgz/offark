@@ -88,7 +88,7 @@ android {
         applicationId = "org.offark.app"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
+        versionCode = 2
         versionName = "0.1.0" + if (meshTestBuild) "-mesh-prueba" else ""
         // Test build: "Modo prueba de la mesh" starts switched on (Settings; off by default otherwise).
         buildConfigField("boolean", "MESH_TEST", meshTestBuild.toString())

@@ -54,6 +54,9 @@ else()
   set(GGML_CPU_ALL_VARIANTS ON CACHE BOOL "" FORCE)
   # Android 15+ devices with 16 KB pages
   set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,max-page-size=16384 -Wl,--gc-sections")
+  # The CPU variants (libggml-cpu-android_*.so) are MODULE libraries: they need the same flags (Google Play
+  # rejected the first upload, 7 Dec 2026: "does not support 16 KB memory page sizes").
+  set(CMAKE_MODULE_LINKER_FLAGS "${CMAKE_MODULE_LINKER_FLAGS} -Wl,-z,max-page-size=16384 -Wl,--gc-sections")
 endif()
 # Every library in one folder (build.sh copies them from there)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)

@@ -60,7 +60,8 @@ out="$work/android-arm64"
 configure "$out" -DOFFARK_CLI=OFF
 "$cmbin/ninja$exe" -C "$out" -j "$JOBS" offark_llm
 mkdir -p "$dest"
-rm -f "$dest"/*.so
+# Only this engine's libraries: the translator (liboffark_translate.so, native/bergamot-android) lives here too.
+rm -f "$dest"/liboffark_llm.so "$dest"/libllama.so "$dest"/libggml*.so
 for f in "$out"/bin/*.so; do
   "$strip" --strip-unneeded -o "$dest/$(basename "$f")" "$f"
 done
