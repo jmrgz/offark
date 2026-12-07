@@ -2,6 +2,21 @@
 
 Última actualización: 29 nov 2026 (noche). Rama `main`. 691 pruebas automáticas, 0 fallos.
 
+## ▶ Retomar aquí (7 dic): OffArk enviada a revisión en Google Play
+
+- **Enviada a revisión** el 7 dic 2026: `org.offark.app`, versión 2 (0.1.0), 178 países, ficha en es/en/fr/pt
+  (textos e imágenes en `fastlane/metadata/android/`), sin publicación gestionada: si la aprueban, sale sola.
+- Firma: clave propia fuera del repositorio (`~/.offark/signing.properties`), subida a Google como clave de firma
+  de la app (PEPK), así las APK de Play y de GitHub/IzzyOnDroid llevan la misma firma.
+- Play entrega OffArk en una sola pieza (`bundle { … enableSplit = false }`), para poder compartirla sin internet.
+- Arreglado para Play: motor de IA con páginas de 16 KB (variantes `libggml-cpu-*` son módulos), enlace a la
+  política de privacidad dentro de la app (Ajustes → Privacidad).
+- Declaraciones hechas: privacidad, seguridad de datos (no se recoge nada), salud (podómetro), servicios en primer
+  plano con 3 vídeos de demostración (enlace de Drive del dueño), clasificación IARC, público 13+, no comerciante.
+- **Siguiente**: esperar la revisión; luego APK firmada en GitHub Releases + IzzyOnDroid; página «Qué comprar para
+  tu kit» en la web; el móvil de pruebas lleva una versión firmada con la clave de pruebas (habrá que desinstalar
+  una vez para pasar a la de Play, con copia de los datos).
+
 ## ▶ Retomar aquí (1 dic): feedback del probador hecho y probado en el móvil de pruebas; queda preparar la publicación
 
 | # | Feedback del probador (30 nov) | Resultado |
