@@ -562,6 +562,13 @@ fun SettingsScreen(onShowDisclaimer: () -> Unit, nav: AppNav) {
             // F36: give the app to another phone without internet
             NavRow(icon = Res.drawable.ic_share, label = stringResource(Res.string.share_entry), onClick = { nav.openShareApp() })
             HorizontalDivider(Modifier.padding(top = 8.dp))
+            // Google Play asks for the privacy policy inside the app too; the summary reads offline.
+            SectionTitle(stringResource(Res.string.privacy_title))
+            Text(stringResource(Res.string.privacy_text), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val uri = androidx.compose.ui.platform.LocalUriHandler.current
+            val privacyUrl = stringResource(Res.string.privacy_url)
+            NavRow(icon = Res.drawable.ic_book, label = stringResource(Res.string.privacy_open), onClick = { runCatching { uri.openUri(privacyUrl) } })
+            HorizontalDivider(Modifier.padding(top = 8.dp))
             SectionTitle(stringResource(Res.string.licenses))
             Text(stringResource(Res.string.licenses_text), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             NavRow(icon = Res.drawable.ic_book, label = stringResource(Res.string.licenses_full_open), onClick = { showLicenses = true })

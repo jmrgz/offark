@@ -407,4 +407,8 @@
     <string name="easy_read_toggle">Lecture facile</string>
     <string name="easy_listen_step">Écouter cette étape</string>
     <string name="easy_read_credit">Pictogrammes : OpenMoji (CC BY-SA 4.0). Le dessin n’est qu’une aide : c’est le texte qui compte.</string>
+    <string name="privacy_title">Confidentialité</string>
+    <string name="privacy_text">OffArk ne collecte, n’envoie et ne vend aucune donnée. Ce que vous enregistrez reste sur ce téléphone.</string>
+    <string name="privacy_open">Lire la politique de confidentialité (internet)</string>
+    <string name="privacy_url">https://jmrgz.github.io/offark/confidentialite.html</string>
 </resources>

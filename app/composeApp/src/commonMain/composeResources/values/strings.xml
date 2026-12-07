@@ -406,4 +406,8 @@
     <string name="easy_read_toggle">Easy read</string>
     <string name="easy_listen_step">Listen to this step</string>
     <string name="easy_read_credit">Pictograms: OpenMoji (CC BY-SA 4.0). A picture is only a hint: the text is what counts.</string>
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_text">OffArk collects, sends and sells no data. Everything you save stays on this phone.</string>
+    <string name="privacy_open">Read the privacy policy (internet)</string>
+    <string name="privacy_url">https://jmrgz.github.io/offark/privacy.html</string>
 </resources>

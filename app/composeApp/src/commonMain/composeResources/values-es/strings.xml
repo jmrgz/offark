@@ -406,4 +406,8 @@
     <string name="easy_read_toggle">Lectura fácil</string>
     <string name="easy_listen_step">Escuchar este paso</string>
     <string name="easy_read_credit">Pictogramas: OpenMoji (CC BY-SA 4.0). El dibujo es solo una ayuda: lo que cuenta es el texto.</string>
+    <string name="privacy_title">Privacidad</string>
+    <string name="privacy_text">OffArk no recoge, no envía y no vende ningún dato. Lo que guardas se queda en este móvil.</string>
+    <string name="privacy_open">Leer la política de privacidad (internet)</string>
+    <string name="privacy_url">https://jmrgz.github.io/offark/privacidad.html</string>
 </resources>
