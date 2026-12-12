@@ -1,28 +1,52 @@
-OffArk is your survival kit on your phone. It works without internet, without accounts and without ads.
+When the network, the power or everything at once goes down, OffArk keeps working. A complete survival kit on your phone: no internet, no signal, no servers, no accounts and no ads.
 
-WHAT TO DO WHEN EVERYTHING FAILS
-• No power, water, internet or payments? It tells you what to do now, or how to prepare if you were warned about an outage.
-• Over 180 step-by-step guides: first aid, water, fire, shelter, evacuation, earthquakes, floods, blackouts…
-• Easy reading with pictograms and read-aloud.
+Built for the worst: massive or global blackouts, wars, the internet and payments going down, disasters, pandemics, or weeks in a shelter or a bunker. Everything you need to know and use, in your pocket before you need it.
 
-TOOLS THAT NEED NO NETWORK
-• Flashlight, SOS and Morse, CPR metronome, compass, GPS with coordinates.
-• Water and ration calculators, pedometer, diary, pantry, whiteboard and more.
+183 STEP-BY-STEP GUIDES
+• What to do now: guided decisions for blackouts, no water, no internet or no payments.
+• First aid and health without a doctor: bleeding, CPR, fractures, burns, emergency childbirth.
+• Water, food, fire and power: purifying water, keeping food without a fridge, 12 V solar, generators.
+• Shelter, evacuation, nuclear accidents, toxic clouds, epidemics.
+• Long term: gardening, seeds, livestock, canning, repairs, welding, soap, barter, organising your neighbours.
+• Easy reading with pictograms, read aloud and calculators inside the guides.
+
+26 TOOLS THAT NEED NO NETWORK
+• Emergency: CPR metronome, SOS and Morse, flashlight, whistle and alarm, tourniquet log.
+• Navigation and weather: compass with true north, GPS (decimal, DMS, UTM) with "back to point", barometer and altimeter, sun and moon, star map.
+• Measure and calculate: level and inclinometer, pedometer, light meter, calculators for bleach, rations, batteries and units.
+• Organise: timers, medication, pantry with expiry dates, diary.
+• Communicate: messages, notice board, emergency radio for 34 countries, emergency phrases in 12 languages, translator, 99 pictograms, whiteboard.
 
 OFFLINE MAPS
-• World map included. Download your area with streets, relief and contour lines.
-• Record routes, save places and search without internet.
+• World map included. Download your area, a country or a continent: streets, house numbers, pharmacies and water points.
+• Terrain and contour lines, offline search, nearest hospital, water or shelter.
+• Record routes, mark meeting points, caches and hazards, import and export GPX.
 
-MESSAGES BETWEEN NEARBY PHONES
-• Text your family with no coverage, over Bluetooth and Wi-Fi, with encrypted messages.
+MESSAGES WITHOUT SIGNAL
+• Phone-to-phone network over Bluetooth: messages hop from pocket to pocket until they arrive, encrypted so only the recipient can read them.
+• "I'm OK" and "SOS with location", paper QR messages and a board for nearby notices.
+• Compatible with the Reticulum network (Sideband, MeshChat).
 
-PACKS: WHOLE LIBRARIES IN YOUR POCKET
-• Wikipedia, manuals and books to read offline, on the phone, a memory card or a USB drive.
-• Local AI and translator that run on the phone itself.
-• Share OffArk and the packs with other phones without internet.
+OPTIONAL PACKS: THE WORLD'S KNOWLEDGE, OFFLINE
+On your phone, an SD card or a USB drive; they can also be prepared from a PC:
+• Full Wikipedia and Wikipedia medicine, MDWiki, Wikibooks, Vikidia.
+• iFixit repair manuals, Appropedia, home canning (USDA), farming books and thousands of Project Gutenberg books.
+• Offline translators: Spanish, French, Portuguese, Ukrainian and Arabic ↔ English.
+• AI on the phone itself, in three levels to fit your device: chat, summarise or ask about a guide or an article. Nothing leaves your phone.
+• Detailed maps and terrain for your area.
 
-YOUR PRIVACY
-• OffArk collects, sends and sells no data. Your family plan and medical card are stored encrypted on your phone.
-• Open source.
+SHARE WITHOUT INTERNET
+Pass OffArk, maps and packs to other phones over its own Wi-Fi with a QR code, Quick Share, Bluetooth or a USB drive. One prepared person can prepare their whole group.
 
-The guides do not replace professional help: if emergency services are available, call them.
+PRIVACY AND SECURITY
+• It collects, sends and sells no data at all. Open source.
+• Family plan, meeting points and medical card encrypted; the medical card is also reachable from the lock screen.
+• PIN or fingerprint, a panic PIN that wipes your data and emergency wipe.
+• Red night mode to keep your night vision.
+
+FOR THE LONG HOURS
+28 games, alone or across several phones without internet: chess, draughts, cards, dominoes, sudoku…
+
+In English, Spanish, French and Portuguese.
+
+The guides are not a substitute for professional help: if emergency services are available, call them.

@@ -2,6 +2,15 @@
 
 Última actualización: 29 nov 2026 (noche). Rama `main`. 691 pruebas automáticas, 0 fallos.
 
+## ▶ Retomar aquí (12 dic): ficha de Google Play rehecha, falta subirla
+
+- Enfoque de la ficha: supervivencia extrema (apagones globales, guerras, caída de internet y pagos, búnker). Herramientas
+  nombradas una a una (26, sin contar Juegos), mapas, mensajes, packs con todo lo que pueden llevar; juegos al final.
+- Textos en `fastlane/metadata/android/<idioma>/` (4 idiomas, dentro de los límites 30/80/4000).
+- Capturas con titular y cabecera nueva: `python -I fastlane/_src/make_store_images.py` (capturas en bruto en
+  `fastlane/_src/raw/<idioma>/`). Vista previa: `..\pruebas\ficha-play\vista-previa-ficha.html`.
+- **Siguiente**: subirlo a mano en Play Console (Presencia en la tienda → Ficha principal, 4 idiomas). Con el móvil de
+  pruebas, sacar una 8.ª captura (mensajes o packs) y rehacer las fr/pt/en con «Madrid (ciudad)» traducido.
 ## ▶ Retomar aquí (7 dic): OffArk enviada a revisión en Google Play
 
 - **Enviada a revisión** el 7 dic 2026: `org.offark.app`, versión 2 (0.1.0), 178 países, ficha en es/en/fr/pt

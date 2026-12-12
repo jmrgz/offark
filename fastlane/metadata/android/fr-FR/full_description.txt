@@ -1,28 +1,52 @@
-OffArk est votre kit de survie dans votre téléphone. Il fonctionne sans internet, sans compte et sans publicité.
+Quand le réseau, le courant ou tout à la fois tombe, OffArk continue de fonctionner. Un kit de survie complet dans votre téléphone : sans internet, sans réseau, sans serveurs, sans compte et sans publicité.
 
-QUE FAIRE QUAND TOUT LÂCHE
-• Sans électricité, eau, internet ou paiements ? Il vous dit quoi faire maintenant, ou comment vous préparer si une coupure est annoncée.
-• Plus de 180 guides pas à pas : premiers secours, eau, feu, abri, évacuation, séismes, inondations, pannes de courant…
-• Lecture facile avec pictogrammes et lecture à voix haute.
+Pensé pour le pire : pannes massives ou mondiales, guerres, chute d’internet et des paiements, catastrophes, pandémies ou semaines dans un abri ou un bunker. Tout ce qu’il faut savoir et utiliser, dans votre poche avant d’en avoir besoin.
 
-DES OUTILS SANS RÉSEAU
-• Lampe torche, SOS et Morse, métronome RCP, boussole, GPS avec coordonnées.
-• Calculateurs d'eau et de rations, podomètre, journal, garde-manger, ardoise et plus.
+183 GUIDES PAS À PAS
+• Que faire maintenant : décisions guidées en cas de panne de courant, sans eau, sans internet ou sans paiements.
+• Premiers secours et santé sans médecin : hémorragies, RCP, fractures, brûlures, accouchement d’urgence.
+• Eau, nourriture, feu et énergie : potabiliser, conserver sans frigo, solaire 12 V, groupe électrogène.
+• Abri, évacuation, accident nucléaire, nuage toxique, épidémies.
+• Long terme : potager, semences, animaux, conserves, réparations, soudure, savon, troc, organiser le voisinage.
+• Lecture facile avec pictogrammes, lecture à voix haute et calculatrices dans les guides.
+
+26 OUTILS SANS RÉSEAU
+• Urgence : métronome RCP, SOS et Morse, lampe torche, sifflet et alarme, suivi de garrot.
+• Orientation et météo : boussole avec nord géographique, GPS (décimal, DMS, UTM) avec « retour au point », baromètre et altimètre, soleil et lune, carte des étoiles.
+• Mesurer et calculer : niveau et inclinomètre, podomètre, luxmètre, calculatrices d’eau de Javel, rations, batteries et unités.
+• S’organiser : minuteurs, médicaments, garde-manger avec dates de péremption, journal.
+• Communiquer : messages, tableau d’annonces, radio d’urgence de 34 pays, phrases d’urgence en 12 langues, traducteur, 99 pictogrammes, tableau blanc.
 
 CARTES HORS LIGNE
-• Carte du monde incluse. Téléchargez votre zone avec rues, relief et courbes de niveau.
-• Enregistrez des itinéraires, des points et cherchez des lieux sans internet.
+• Carte du monde incluse. Téléchargez votre zone, un pays ou un continent : rues, numéros, pharmacies et points d’eau.
+• Relief et courbes de niveau, recherche hors ligne, hôpital, eau ou abri le plus proche.
+• Enregistrez des itinéraires, marquez points de rendez-vous, caches et dangers, importez et exportez du GPX.
 
-MESSAGES ENTRE TÉLÉPHONES PROCHES
-• Écrivez à votre famille sans couverture, par Bluetooth et wifi, avec des messages chiffrés.
+MESSAGES SANS RÉSEAU
+• Réseau entre téléphones par Bluetooth : les messages passent de poche en poche jusqu’à destination, chiffrés pour que seul le destinataire les lise.
+• « Je vais bien » et « SOS avec position », messages QR sur papier et tableau d’annonces de proximité.
+• Compatible avec le réseau Reticulum (Sideband, MeshChat).
 
-PACKS : DES BIBLIOTHÈQUES ENTIÈRES DANS VOTRE POCHE
-• Wikipédia, manuels et livres à lire hors ligne, sur le téléphone, une carte mémoire ou une clé USB.
-• IA locale et traducteur qui fonctionnent dans le téléphone.
-• Partagez OffArk et les packs avec d'autres téléphones sans internet.
+PACKS OPTIONNELS : LE SAVOIR DU MONDE, HORS LIGNE
+Sur le téléphone, une carte SD ou une clé USB ; ils se préparent aussi depuis un PC :
+• Wikipédia complète et Wikipédia médecine, MDWiki, Wikilivres, Vikidia.
+• Manuels de réparation iFixit, Appropedia, conserves maison (USDA), livres d’agriculture et des milliers de livres du Projet Gutenberg.
+• Traducteurs hors ligne : espagnol, français, portugais, ukrainien et arabe ↔ anglais.
+• IA dans le téléphone, en trois niveaux selon votre appareil : discutez, résumez ou interrogez un guide ou un article. Rien ne quitte le téléphone.
+• Cartes détaillées et relief de votre zone.
 
-VOTRE VIE PRIVÉE
-• OffArk ne collecte, n'envoie et ne vend aucune donnée. Votre plan familial et votre fiche médicale sont chiffrés dans votre téléphone.
-• Code source ouvert.
+PARTAGEZ SANS INTERNET
+Transmettez OffArk, les cartes et les packs à d’autres téléphones par son propre Wi-Fi avec un QR code, Quick Share, Bluetooth ou une clé USB. Une personne préparée peut préparer tout son groupe.
 
-Les guides ne remplacent pas l'aide professionnelle : si des services d'urgence sont disponibles, prévenez-les.
+CONFIDENTIALITÉ ET SÉCURITÉ
+• Aucune donnée collectée, envoyée ni vendue. Code source ouvert.
+• Plan familial, points de rendez-vous et fiche médicale chiffrés ; la fiche médicale est aussi accessible depuis l’écran de verrouillage.
+• PIN ou empreinte, PIN de panique qui efface vos données et effacement d’urgence.
+• Mode nuit rouge pour préserver la vision nocturne.
+
+POUR LES LONGUES HEURES
+28 jeux, seul ou entre plusieurs téléphones sans internet : échecs, dames, cartes, dominos, sudoku…
+
+En français, espagnol, anglais et portugais.
+
+Les guides ne remplacent pas l’aide professionnelle : si les secours sont disponibles, prévenez-les.

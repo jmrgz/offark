@@ -1,28 +1,52 @@
-OffArk é o seu kit de sobrevivência no celular. Funciona sem internet, sem contas e sem anúncios.
+Quando a rede, a luz ou tudo de uma vez cair, o OffArk continua funcionando. Um kit de sobrevivência completo no seu celular: sem internet, sem sinal, sem servidores, sem contas e sem anúncios.
 
-O QUE FAZER QUANDO TUDO FALHA
-• Sem luz, água, internet ou pagamentos? Ele diz o que fazer agora, ou como se preparar se avisaram de um corte.
-• Mais de 180 guias passo a passo: primeiros socorros, água, fogo, abrigo, evacuação, terremotos, enchentes, apagões…
-• Leitura fácil com pictogramas e leitura em voz alta.
+Feito para o pior: apagões em massa ou globais, guerras, queda da internet e dos pagamentos, catástrofes, pandemias ou semanas em um abrigo ou bunker. Tudo o que é preciso saber e usar, no seu bolso antes de precisar.
 
-FERRAMENTAS QUE NÃO PRECISAM DE REDE
-• Lanterna, SOS e Morse, metrônomo de RCP, bússola, GPS com coordenadas.
-• Calculadoras de água e rações, pedômetro, diário, despensa, lousa e mais.
+183 GUIAS PASSO A PASSO
+• O que fazer agora: decisões guiadas para apagão, sem água, sem internet ou sem pagamentos.
+• Primeiros socorros e saúde sem médico: hemorragias, RCP, fraturas, queimaduras, parto de emergência.
+• Água, comida, fogo e energia: potabilizar, conservar sem geladeira, solar de 12 V, gerador.
+• Abrigo, evacuação, acidente nuclear, nuvem tóxica, epidemias.
+• Longo prazo: horta, sementes, animais, conservas, consertos, solda, sabão, escambo, organizar os vizinhos.
+• Leitura fácil com pictogramas, leitura em voz alta e calculadoras dentro dos guias.
 
-MAPAS OFFLINE
-• Mapa-múndi incluído. Baixe sua região com ruas, relevo e curvas de nível.
-• Grave rotas, salve pontos e busque lugares sem internet.
+26 FERRAMENTAS SEM REDE
+• Emergência: metrônomo de RCP, SOS e Morse, lanterna, apito e alarme, registro de torniquete.
+• Orientação e clima: bússola com norte verdadeiro, GPS (decimal, GMS, UTM) com "voltar ao ponto", barômetro e altímetro, sol e lua, mapa de estrelas.
+• Medir e calcular: nível e inclinômetro, pedômetro, luxímetro, calculadoras de água sanitária, rações, baterias e unidades.
+• Organizar: temporizadores, medicação, despensa com validades, diário.
+• Comunicar: mensagens, mural de avisos, rádio de emergência de 34 países, frases de emergência em 12 idiomas, tradutor, 99 pictogramas, quadro branco.
 
-MENSAGENS ENTRE CELULARES PRÓXIMOS
-• Escreva para sua família sem sinal, por Bluetooth e wi-fi, com mensagens criptografadas.
+MAPAS SEM CONEXÃO
+• Mapa do mundo incluído. Baixe sua região, um país ou um continente: ruas, números, farmácias e pontos de água.
+• Relevo e curvas de nível, busca sem internet, hospital, água ou abrigo mais próximos.
+• Grave rotas, marque pontos de encontro, esconderijos e perigos, importe e exporte GPX.
 
-PACOTES: BIBLIOTECAS INTEIRAS NO SEU BOLSO
-• Wikipédia, manuais e livros para ler offline, no celular, num cartão ou num pen drive.
-• IA local e tradutor que funcionam no próprio celular.
-• Compartilhe o OffArk e os pacotes com outros celulares sem internet.
+MENSAGENS SEM SINAL
+• Rede entre celulares por Bluetooth: as mensagens pulam de bolso em bolso até chegar, criptografadas para que só o destinatário as leia.
+• "Estou bem" e "SOS com localização", mensagens em QR de papel e mural de avisos próximos.
+• Compatível com a rede Reticulum (Sideband, MeshChat).
 
-SUA PRIVACIDADE
-• O OffArk não coleta, não envia e não vende nenhum dado. Seu plano familiar e sua ficha médica ficam criptografados no celular.
-• Código aberto.
+PACOTES OPCIONAIS: O CONHECIMENTO DO MUNDO, OFFLINE
+No celular, num cartão SD ou num pen drive; também podem ser preparados no PC:
+• Wikipédia inteira e Wikipédia de medicina, MDWiki, Wikilivros, Vikidia.
+• Manuais de conserto iFixit, Appropedia, conservas caseiras (USDA), livros de agricultura e milhares de livros do Projeto Gutenberg.
+• Tradutores sem internet: espanhol, francês, português, ucraniano e árabe ↔ inglês.
+• IA no próprio celular, em três níveis conforme o aparelho: converse, resuma ou pergunte sobre um guia ou artigo. Nada sai do celular.
+• Mapas detalhados e relevo da sua região.
+
+COMPARTILHE SEM INTERNET
+Passe o OffArk, mapas e pacotes para outros celulares pelo próprio Wi-Fi com um QR, Quick Share, Bluetooth ou pen drive. Uma pessoa preparada pode preparar todo o seu grupo.
+
+PRIVACIDADE E SEGURANÇA
+• Não coleta, não envia e não vende nenhum dado. Código aberto.
+• Plano familiar, pontos de encontro e ficha médica criptografados; a ficha médica também na tela de bloqueio.
+• PIN ou digital, PIN de pânico que apaga seus dados e apagamento de emergência.
+• Modo noite vermelho para preservar a visão noturna.
+
+PARA AS HORAS LONGAS
+28 jogos, sozinho ou entre vários celulares sem internet: xadrez, damas, cartas, dominó, sudoku…
+
+Em português, espanhol, inglês e francês.
 
 Os guias não substituem a ajuda profissional: se houver serviços de emergência disponíveis, avise-os.
