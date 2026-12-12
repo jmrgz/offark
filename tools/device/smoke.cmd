@@ -3,7 +3,7 @@ rem OffArk: prueba rapida en el movil por USB (adb). Lanza smoke.sh con Git Bash
 rem   smoke.cmd               instala el APK debug y recorre las pantallas
 rem   smoke.cmd --dry-run     solo el plan, sin movil
 rem   smoke.cmd --no-install  usa la app ya instalada
-rem Capturas y registros en %USERPROFILE%\OffArk-prueba\capturas\<fecha-hora>\
+rem Capturas y registros en ..\pruebas\capturas\<fecha-hora>\ (carpeta junto al repo)
 setlocal
 set "BASH="
 if exist "%ProgramFiles%\Git\bin\bash.exe" set "BASH=%ProgramFiles%\Git\bin\bash.exe"

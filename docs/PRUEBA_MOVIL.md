@@ -25,7 +25,7 @@ Tiempo total aproximado: **2 h 30 min** (1 h 10 min solo con la prioridad 1).
 3. Lanza la prueba automática: doble clic en `tools\device\smoke.cmd` (o en Git Bash `tools/device/smoke.sh`).
    - Acepta en el móvil el aviso "¿Permitir depuración USB?".
    - El script **instala encima** (nunca desinstala ni borra tus datos), abre las pantallas clave y saca capturas en
-     `%USERPROFILE%\OffArk-prueba\capturas\<fecha-hora>\`. Al final mira `resumen.txt`: **Cierres: no** y **ANR: no**.
+     `..\pruebas\capturas\<fecha-hora>\` (junto al repo). Al final mira `resumen.txt`: **Cierres: no** y **ANR: no**.
    - Si dice "firmado con otra clave": no desinstales; lanza `smoke.cmd --no-install` para probar la versión que ya tienes.
    - Para verlo sin móvil: `smoke.cmd --dry-run`.
 4. Pon el móvil en **modo avión** con wifi y Bluetooth apagados para todo lo que no diga lo contrario.

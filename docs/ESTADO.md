@@ -86,7 +86,7 @@ escapado a mano en el XML francés: buscar `'` en values-fr). La app quedó otra
     guías y 56 s general. Con guías dijo **«5 ml de lejía por litro»** para beber (es la dosis de lavar garrafas;
     lo correcto, 2 gotas). Decisión: **sigue en 8 GB**.
   - Sin probar aún (móvil bloqueado): «Quitar de mis packs» con el fichero de prueba `OffArk/docs/prueba-quitar.txt`
-    ya metido en el manifiesto de la SD (copia del manifiesto original en `%USERPROFILE%\OffArk-prueba\backup-sd-29nov\`);
+    ya metido en el manifiesto de la SD (copia del manifiesto original en `..\pruebas\backup-sd-29nov\`);
     zonas en francés; 8 juegos (oca, escoba, cinquillo, siete y media, solitario, picas, puntos y cajas, código
     secreto); alturas de las curvas; «Libre en este móvil» en la SD; pestaña Mapa al venir de rutas.
   - En el móvil de pruebas queda el modelo Qwen3 4B (2,5 GB) en `files/drive/ai/` de la app: borrarlo al acabar.
@@ -98,7 +98,7 @@ escapado a mano en el XML francés: buscar `'` en values-fr). La app quedó otra
 
 ## Retomar (24 nov): una sola app, sin apps de terceros, IA más útil
 
-- **Una sola APK** (`%USERPROFILE%\OffArk-prueba\offark.apk`): el motor de IA (llama.cpp, ~5 MB, arm64) va en todas las
+- **Una sola APK** (`..\pruebas\offark.apk`): el motor de IA (llama.cpp, ~5 MB, arm64) va en todas las
   versiones (`src/androidMain/jniLibs`); ya no existen los build types `ia`/`iaRelease` ni `offark-ia.apk`.
 - **Fuera apps de terceros**: PocketPal eliminado (manifiesto, constructor del PC, textos); Kiwix ya no se ofrece
   para abrir bibliotecas («Abrir en Kiwix» quitado; los PDF escaneados de un ZIM se ven como páginas con
@@ -167,7 +167,7 @@ escapado a mano en el XML francés: buscar `'` en values-fr). La app quedó otra
   Quiz de supervivencia (102 preguntas de las guías), ajedrez, damas, cuatro en línea, tres en raya,
   brisca, escoba, cinquillo, siete y media, dominó, cinco dados, oca, parchís, hundir la flota, puntos y
   cajas, código secreto, ahorcado, parejas, sudoku, buscaminas, solitario, puzle 15.
-- 651 pruebas en verde. APK: `%USERPROFILE%\OffArk-prueba\offark-juegos.apk` (sin instalar: móvil de pruebas desconectado).
+- 651 pruebas en verde. APK: `..\pruebas\offark-juegos.apk` (sin instalar: móvil de pruebas desconectado).
 - Falta: ver los tableros en el móvil, probar juegos entre 2 móviles, guías nuevas (agua, reconstruir,
   oficios), bibliotecas FR/PT y contenido práctico en español para «Total».
 
@@ -181,7 +181,7 @@ del 19 nov 14:47 (incluye todo lo de `main`).
 | Qué | Resultado |
 |---|---|
 | Instalar APK debug | ✅ `adb install -r`, sin perder datos |
-| `smoke.cmd` | ✅ 15/19 pantallas, **0 cierres, 0 ANR**, ~190 MB PSS. Capturas en `%USERPROFILE%\OffArk-prueba\capturas\2026-11-20_23-08-53\` |
+| `smoke.cmd` | ✅ 15/19 pantallas, **0 cierres, 0 ANR**, ~190 MB PSS. Capturas en `..\pruebas\capturas\2026-11-20_23-08-53\` |
 | Pestañas de abajo | ✅ Funcionan (probado a mano). Capturas en `capturas\manual-pestanas\` |
 | Mapa | ✅ No sale en blanco: calles, lugares y marcadores a 20 m |
 | Primeros auxilios, Estrellas, Mensajes | ✅ Se ven bien |
@@ -226,7 +226,7 @@ del 19 nov 14:47 (incluye todo lo de `main`).
 | Mi kit → **Packs** | En toda la app y las guías, 4 idiomas (PT «Pacotes»); concordancia revisada a mano |
 | Arreglos de la prueba | Aviso de carpeta sin packs en lenguaje sencillo; «agua»/«water» abren con las guías de Agua (eval 96,3 % igual); alturas en las curvas gruesas (copia suavizada para la etiqueta; **ver en el móvil**); smoke.sh (teclado, Buscar/Ajustes/Licencias, pestaña Packs) |
 | **Reticulum por wifi** | `org.offark.app.rns`: AutoInterface + anuncios + mensajes de un paquete + **links** (DIRECT). Habla con Sideband/MeshChat/NomadNet en la misma wifi o punto de acceso. Mensajes → «Cerca por wifi». Probado contra Python (RNS 1.6.1, LXMF 1.3.1). **Falta probarlo en el móvil con Sideband** y los mensajes grandes («Resource») |
-| APK | `%USERPROFILE%\OffArk-prueba\offark-21nov.apk` (todo lo de hoy) |
+| APK | `..\pruebas\offark-21nov.apk` (todo lo de hoy) |
 | Tests | 558, 0 fallos (+ RnsInteropTest con `OFFARK_RNS_PYTHON`) |
 
 Encontrado 1–4 y 8: **arreglados** (falta verlos en el móvil).
@@ -255,10 +255,10 @@ una sola ranura microSD. adb en `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.e
 
 | Qué | Dónde |
 |---|---|
-| APK normal (45,8 MB) | `%USERPROFILE%\OffArk-prueba\offark.apk` |
-| APK «OffArk + IA» (50,2 MB) | `%USERPROFILE%\OffArk-prueba\offark-ia.apk` (se instala encima, sin perder datos) |
-| Kit desde el PC (Windows) | `%USERPROFILE%\OffArk-prueba\OffArk-preparar-kit-windows-x64.zip` |
-| Script de prueba | `tools\device\smoke.cmd` (instala, abre 19 pantallas, capturas en `%USERPROFILE%\OffArk-prueba\capturas\`) |
+| APK normal (45,8 MB) | `..\pruebas\offark.apk` |
+| APK «OffArk + IA» (50,2 MB) | `..\pruebas\offark-ia.apk` (se instala encima, sin perder datos) |
+| Kit desde el PC (Windows) | `..\pruebas\OffArk-preparar-kit-windows-x64.zip` |
+| Script de prueba | `tools\device\smoke.cmd` (instala, abre 19 pantallas, capturas en `..\pruebas\capturas\`) |
 | Lista de comprobación | `docs\PRUEBA_MOVIL.md` (prioridad 1: primeros auxilios y mapas, ~70 min) |
 | Lista de la IA | `docs\ia\DISENO_IA.md` §6 |
 

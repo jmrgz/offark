@@ -6,7 +6,7 @@
 #   tools/device/smoke.sh ruta/a/otro.apk # instala ese APK
 #   tools/device/smoke.sh --no-install    # usa la app que ya está instalada
 #   tools/device/smoke.sh -s SERIAL     # elige el móvil si hay varios (o OFFARK_ADB_SERIAL=SERIAL)
-#   tools/device/smoke.sh --out DIR       # carpeta de salida (por defecto ~/OffArk-prueba/capturas/<fecha-hora>, o OFFARK_SMOKE_OUT)
+#   tools/device/smoke.sh --out DIR       # carpeta de salida (por defecto ../pruebas/capturas/<fecha-hora> junto al repo, o OFFARK_SMOKE_OUT)
 #
 # Qué hace: espera el móvil, "adb install -r" (nunca desinstala ni borra datos: los del propietario
 # viven ahí), abre la app, recorre las pantallas clave, saca una captura de cada una, guarda el
@@ -60,7 +60,7 @@ fi
 
 STAMP="$(date +%Y-%m-%d_%H-%M-%S)"
 if [ -z "$OUT" ]; then
-    OUT="${OFFARK_SMOKE_OUT:-$HOME/OffArk-prueba/capturas}/$STAMP"
+    OUT="${OFFARK_SMOKE_OUT:-$REPO/../pruebas/capturas}/$STAMP"
 fi
 
 # ------------------------------------------------------------------ helpers
