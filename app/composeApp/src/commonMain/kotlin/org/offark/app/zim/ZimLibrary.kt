@@ -107,7 +107,10 @@ object ZimLibrary {
     suspend fun reset() = mutex.withLock { driveSignature = null }
 
     private fun reopen(locations: List<ZimLocation>) {
-        val keep = books.filter { b -> locations.any { it.key == b.location.key && it.size == b.location.size } }
+        // A file found loose in the folder and catalogued later is opened again: UsbScreen finds it by its item.
+        val keep = books.filter { b ->
+            locations.any { it.key == b.location.key && it.size == b.location.size && it.item?.path == b.location.item?.path }
+        }
         books.filterNot { it in keep }.forEach { it.file.close() }
         val opened = ArrayList(keep)
         for (loc in locations) {

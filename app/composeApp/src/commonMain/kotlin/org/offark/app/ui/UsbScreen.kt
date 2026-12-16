@@ -457,7 +457,8 @@ private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit, group: List<Dri
                 Icon(painterResource(itemIcon(item)), null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(item.displayTitle, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    val catalog by produceState<org.offark.app.kit.KitCatalog?>(null) { value = runCatching { org.offark.app.kit.KitCatalogs.bundled() }.getOrNull() }
+                    Text(catalog?.taskTitle(item.id, item.displayTitle, lang) ?: item.displayTitle, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     val meta = listOfNotNull(
                         formatBytes(group.sumOf { it.size }, lang),
                         item.lang.takeIf { it.isNotBlank() }?.uppercase(),

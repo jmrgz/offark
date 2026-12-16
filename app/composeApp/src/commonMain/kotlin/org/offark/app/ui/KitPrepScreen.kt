@@ -1129,7 +1129,7 @@ private fun SummaryStep(catalog: KitCatalog, folder: KitFolder?, plan: KitPlan, 
             SummaryRow(Res.drawable.ic_package, stringResource(Res.string.kitui_sum_libraries),
                 stringResource(profileName(KitWizard.profile)) + (if (libs > 0) " · " + langs + " · " + stringResource(Res.string.kitui_sum_files, libs) else ""))
             SummaryRow(Res.drawable.ic_map, stringResource(Res.string.kitui_sum_zones),
-                if (!KitWizard.maps) stringResource(Res.string.kitui_profile_none)
+                if (plan.tasks.none { it.type == "pmtiles" }) stringResource(Res.string.kitui_profile_none)
                 else zones.joinToString(", ") { it.title }.ifBlank { stringResource(Res.string.kitui_sum_zones_none) })
             val size = formatBytes(plan.estimatedBytes, lang)
             SummaryRow(Res.drawable.ic_download, stringResource(Res.string.kitui_sum_size),
@@ -1347,7 +1347,7 @@ private fun DoneView(s: KitState, onOpenKit: () -> Unit) {
         if (problems > 0) NoteCard(stringResource(Res.string.kitui_done_problems, problems), warning = true)
         NoteCard(stringResource(Res.string.kitui_done_manifest), icon = Res.drawable.ic_checklist)
         // "missing for profile" follows from the user's own choice (languages, unticked items): not worth a warning here.
-        val warnings = s.warnings.filterNot { it.startsWith("missing for profile") }
+        val warnings = s.warnings.filterNot { it.startsWith("missing for profile") || "needs exFAT" in it } // the file is already stored: it did fit
         if (warnings.isNotEmpty()) Text(warnings.joinToString("\n") { "· $it" }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         FileList(s, finished = true)
     }

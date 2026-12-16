@@ -22,7 +22,7 @@ la versión de Play y todos los packs en la SD:
 - Probado en emulador y, el 16 dic, en el móvil del dueño con los packs en la SD (instalada encima de la de Play).
 - **Agricultura y ganadería**: 9 guías nuevas en 4 idiomas (192 en total), `review: sourced`. Sin revisar por un agricultor o veterinario.
 - **Agricultura y ganadería** (16 dic): sección propia en el asistente de packs, en todos los idiomas aunque los libros estén en inglés
-  (`KitRequest.isFarming`, categoría `cultivar`); biblioteca nueva `gardening_en` (Stack Exchange, 0,93 GB, CC BY-SA), **sin abrir aún en la app**.
+  (`KitRequest.isFarming`, categoría `cultivar`); biblioteca nueva `gardening_en` (Stack Exchange, 0,93 GB, CC BY-SA), probada en el móvil del dueño desde la tarjeta (buscar, abrir, fotos).
 - **Carteles de Play** (`fastlane/_src/posters.py`): 2 biblioteca, 3 campo, 4 pendrive; «cortes» y «brújula» salen (máximo 8 imágenes).
 - **0.1.2, «Biblioteca del campo»**: manuales de INTA, FAO y boletines antiguos del USDA, primero en español. Revisar la licencia de cada uno:
   los NC no pueden ir en pendrives que se vendan; CD3WD, sin licencia clara.

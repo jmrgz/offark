@@ -470,7 +470,7 @@ private fun Color.css(): String = "#" + (toArgb() and 0xFFFFFF).toString(16).pad
  */
 private const val READER_CSS =
     "img{max-width:100%;height:auto}" +
-        ".pure-skin-gutenberg header,.pure-skin-gutenberg .l10nselector,#spinner,.zim_epub{display:none!important}" +
+        ".pure-skin-gutenberg header,.pure-skin-gutenberg .l10nselector,#spinner,.zim_epub,.site-header--link img{display:none!important}" +
         "@media(max-width:720px){" +
         "html,body{max-width:100%;overflow-wrap:break-word}" +
         ".mw-body,#content,#bodyContent{margin-left:0!important;margin-right:0!important;border:0!important}" +
@@ -491,6 +491,8 @@ internal fun themeCss(theme: AppTheme, bg: Color, fg: Color, link: Color, outlin
         "html,body{background:${bg.css()}!important;color:${fg.css()}!important}" +
         "*{background-color:transparent!important;background-image:none!important;color:inherit!important;border-color:${outline.css()}!important;box-shadow:none!important;text-shadow:none!important}" +
         "a,a *{color:${link.css()}!important}" +
+        // Stack Exchange: votes and dates carry their own dark letters.
+        "[class*=\"fc-\"]:not(a){color:${fg.css()}!important}" +
         // Titles over a photo (iFixit's categories): light letters on a white photo could not be read.
         ".categoryListCell h5.title,.blurbListCell h5.title,.featured-category-title{background-color:${bg.css()}!important}" +
         ".featured-category-item{position:relative}.featured-category-title{position:absolute!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;" +
