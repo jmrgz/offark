@@ -176,6 +176,16 @@ class ZimReaderTest {
     }
 
     @Test
+    fun homePageHasItsOwnStyle() {
+        val z = open()
+        val style = ZimPageStyle("body{color:red}", { "" }, "", homeCss = "table{display:block}")
+        fun css(path: String) = (ZimServer.serve("0123456789abcdef", z, path, mainFrame = true, style) as ZimResponse.Content)
+            .bytes.decodeToString().substringAfter("<style id=\"offark-theme\">").substringBefore("</style>")
+        assertEquals("body{color:red}table{display:block}", css("/Agua"))
+        assertEquals("body{color:red}", css("/C%C3%A1ncer"))
+    }
+
+    @Test
     fun htmlHelpers() {
         assertEquals("&lt;b&gt; &amp; &quot;x&quot;", ZimHtml.escape("<b> & \"x\""))
         assertEquals("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style id=\"offark-theme\">x</style><p>a</p>f",

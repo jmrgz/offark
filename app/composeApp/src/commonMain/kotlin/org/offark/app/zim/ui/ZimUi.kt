@@ -409,7 +409,7 @@ fun ZimArticleScreen(bookId: String, path: String) {
                 if (book.isWikipedia) listOf(wikipedia.replace("%TITLE%", title), library)
                 else listOf(source, license, library),
             )
-        }, notFound, pdfNoText, homeIntro, homeOther, pdfPages)
+        }, notFound, pdfNoText, homeIntro, homeOther, pdfPages, READER_HOME_CSS)
     }
     val zoom = (100 * AppSettings.textScale * LocalDensity.current.fontScale).roundToInt().coerceIn(50, 300)
     // Full-text results open at their section ("path#anchor").
@@ -471,15 +471,56 @@ private fun Color.css(): String = "#" + (toArgb() and 0xFFFFFF).toString(16).pad
 private const val READER_CSS =
     "img{max-width:100%;height:auto}" +
         ".pure-skin-gutenberg header,.pure-skin-gutenberg .l10nselector,#spinner,.zim_epub,.site-header--link img{display:none!important}" +
+        // Ready.gov, on any screen: the curtain of its menu (it needs JavaScript) and boxes wider than the page.
+        ".usa-overlay{display:none!important}.usa-section,.dialog-off-canvas-main-canvas{overflow-x:clip}.skip-link{display:none!important}" +
         "@media(max-width:720px){" +
         "html,body{max-width:100%;overflow-wrap:break-word}" +
         ".mw-body,#content,#bodyContent{margin-left:0!important;margin-right:0!important;border:0!important}" +
         ".mw-body{padding:12px!important}" +
-        ".mw-parser-output div,.mw-parser-output section,.mw-parser-output figure{max-width:100%!important;box-sizing:border-box}" +
-        ".mw-parser-output table{display:block;width:auto!important;max-width:100%!important;overflow-x:auto;float:none!important;margin-left:0!important;margin-right:0!important}" +
+        ".mw-parser-output div,.mw-parser-output p,.mw-parser-output section,.mw-parser-output figure{max-width:100%!important;box-sizing:border-box}" +
+        ".mw-parser-output table{display:block;width:auto!important;min-width:0!important;max-width:100%!important;overflow-x:auto;float:none!important;margin-left:0!important;margin-right:0!important}" +
         ".mw-parser-output [style*=\"display: flex\"],.mw-parser-output [style*=\"display:flex\"]{flex-wrap:wrap}" +
         ".mw-parser-output [class^=\"portal-boton\"]{width:50%!important;border-radius:0!important}" +
-        "pre{white-space:pre-wrap}" +
+        "pre{white-space:pre-wrap;overflow-wrap:anywhere}" +
+        // Wikis: photo galleries, notices, fact boxes and formulas with a fixed width.
+        ".gallery{padding-left:0!important}.gallerybox,.gallerybox .thumb{max-width:100%!important;box-sizing:border-box}" +
+        ".gallerybox .thumb{height:auto!important}" +
+        ".mw-parser-output figure.noresize{display:block;overflow-x:auto}" +
+        ".mbox__content,.mbox__content__wrapper{display:block!important}.mbox__content *{overflow-wrap:anywhere!important;word-break:break-word}" +
+        ".mw-parser-output .infobox{width:100%!important;overflow-wrap:anywhere}" +
+        ".mw-parser-output .infobox>tbody{display:table;width:100%}.mw-parser-output .infobox img{max-width:min(100%,65vw)}" +
+        ".navbox tbody,.navbox tr,.navbox th,.navbox td{display:block!important;width:auto!important;white-space:normal!important;text-align:left!important}" +
+        "math{max-width:100%;overflow-x:auto;overflow-y:hidden}" +
+        // Tables of data still scroll on their own when they do not fit, but fit more often.
+        ".mw-parser-output .wikitable{font-size:.85em!important}" +
+        ".mw-parser-output .wikitable th,.mw-parser-output .wikitable td{padding:3px 4px!important}" +
+        ".mw-parser-output th,.mw-parser-output td{white-space:normal!important;hyphens:auto}" +
+        // A table with a single row only places boxes side by side: one under another.
+        ".mw-parser-output table:not(.wikitable):not(:has(>tbody>tr+tr))>tbody,.mw-parser-output table:not(.wikitable):not(:has(>tbody>tr+tr))>tbody>tr," +
+        ".mw-parser-output table:not(.wikitable):not(:has(>tbody>tr+tr))>tbody>tr>td{display:block;width:auto!important}" +
+        // Appropedia's and iFixit's home pages.
+        ".grid-3{grid-template-columns:minmax(0,1fr)!important}.main-page-project{width:auto!important;max-width:100%!important}" +
+        "div.homepage-top h1{width:auto!important;max-width:100%;padding-left:12px;padding-right:12px;font-size:28px!important}" +
+        // Project Gutenberg's books: verses that never wrap, page numbers in the margin, thick rules.
+        ".poem,.poem *{white-space:normal!important}.poem{margin-left:8%!important}.pagenum{display:none!important}" +
+        "body{width:auto!important;min-width:0!important}[class~=\"g1\"],[class~=\"g2\"],[class~=\"g3\"]{margin-right:0!important}" +
+        "body>div,body>p,body>pre,.pg_body_wrapper div,.pg_body_wrapper p{max-width:100%!important;box-sizing:border-box}" +
+        "hr,img{max-width:100%;box-sizing:border-box}" +
+        ".figure,[class^=\"fig\"]{max-width:100%!important}" +
+        "body>table,.pg_body_wrapper table,.transnote table{display:block;max-width:100%!important;overflow-x:auto}" +
+        "}"
+
+/**
+ * Home pages of the libraries: their tables only place boxes side by side (Wikibooks), so on a phone
+ * the boxes go one under another.
+ */
+private const val READER_HOME_CSS =
+    "@media(max-width:720px){" +
+        ".mw-parser-output table,.mw-parser-output tbody,.mw-parser-output tr,.mw-parser-output td,.mw-parser-output th" +
+        "{display:block!important;width:auto!important;height:auto!important;box-sizing:border-box}" +
+        ".mw-parser-output p,.mw-parser-output div{min-width:0!important;max-width:100%!important}" +
+        ".mw-parser-output [style*=\"nowrap\"],.mw-parser-output .nowrap{white-space:normal!important}.mw-parser-output a.external{overflow-wrap:anywhere}" +
+        ".mw-ui-button{max-width:100%;white-space:normal!important;box-sizing:border-box}" +
         "}"
 
 /** Light: the library's own look. Dark and night (red on black): forced colours, dimmed images. */

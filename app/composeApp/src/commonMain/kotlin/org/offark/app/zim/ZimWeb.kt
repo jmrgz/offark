@@ -93,6 +93,8 @@ class ZimPageStyle(
     val homeOtherFormat: String = "",
     /** Label of the "see the pages" link of a PDF's text view; empty when the platform cannot draw PDF pages. */
     val pdfPagesLink: String = "",
+    /** Added to [css] on the library's own home page only. */
+    val homeCss: String = "",
 )
 
 /** A PDF opened as a page: the viewer may show its pages as images (Android: ZimPdfPages.android.kt). */
@@ -152,8 +154,9 @@ object ZimServer {
         val bytes = runCatching { zim.content(target, max) }.getOrElse { return notFound(style) }
         val base = mime.substringBefore(';').trim().lowercase()
         if (base == "text/html" && style != null) {
-            val html = ZimHtml.decode(bytes, mime).let { if (mainFrame && target.index == zim.mainEntry()?.index) ZimHtml.withoutKiwixSection(it) else it }
-            val out = ZimHtml.inject(html, style.css, style.footer(target.title))
+            val home = mainFrame && target.index == zim.mainEntry()?.let { zim.resolve(it) }?.index
+            val html = ZimHtml.decode(bytes, mime).let { if (home) ZimHtml.withoutKiwixSection(it) else it }
+            val out = ZimHtml.inject(html, if (home) style.css + style.homeCss else style.css, style.footer(target.title))
             return ZimResponse.Content("text/html", out.encodeToByteArray(), "utf-8")
         }
         val charset = Regex("charset=([\\w-]+)", RegexOption.IGNORE_CASE).find(mime)?.groupValues?.get(1)
