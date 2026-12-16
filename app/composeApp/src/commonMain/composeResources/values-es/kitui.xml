@@ -43,7 +43,7 @@
     <string name="kitui_profile_esencial">Esencial</string>
     <string name="kitui_profile_esencial_text">Medicina: la Wikipedia de medicina, el traductor sin internet (tu idioma ↔ inglés) y una copia de OffArk para pasarla a otros móviles.</string>
     <string name="kitui_profile_completo">Completo</string>
-    <string name="kitui_profile_completo_text">Lo esencial más una Wikipedia entera (sin fotos), manuales de reparación, libros de cultivo, enciclopedias para niños y el traductor sin internet de todos los idiomas (español, francés, portugués, ucraniano, árabe ↔ inglés).</string>
+    <string name="kitui_profile_completo_text">Lo esencial más una Wikipedia entera (sin fotos; la inglesa, muy grande, se marca aparte), manuales de reparación, libros de cultivo, enciclopedias para niños y el traductor sin internet de todos los idiomas (español, francés, portugués, ucraniano, árabe ↔ inglés).</string>
     <string name="kitui_about">Unos %1$s</string>
     <string name="kitui_fits">Cabe</string>
     <string name="kitui_not_fits">Solo hay %1$s libres</string>
@@ -55,6 +55,8 @@
     <string name="kitui_languages_note">Las bibliotecas vienen solo en los idiomas que marques, y el traductor también en Esencial (Completo trae todos los traductores). Los mapas, la IA y la copia de OffArk sirven para todos.</string>
     <string name="kitui_languages_en_tip">En inglés hay mucha más medicina y manuales. Márcalo solo si lo lees.</string>
     <string name="kitui_languages_few">En tu idioma aún hay pocas bibliotecas: hemos añadido el inglés. Quítalo si no lo lees.</string>
+    <string name="kitui_enwiki_title">La Wikipedia entera en inglés</string>
+    <string name="kitui_enwiki_text">Ocupa mucho, así que decides tú: texto completo o solo resúmenes. Marca una si te cabe.</string>
     <string name="kitui_advanced">Avanzado: elegir uno a uno</string>
     <string name="kitui_group_libraries">Bibliotecas</string>
     <string name="kitui_group_maps">Mapas</string>

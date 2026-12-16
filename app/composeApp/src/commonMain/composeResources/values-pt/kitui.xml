@@ -43,7 +43,7 @@
     <string name="kitui_profile_esencial">Essencial</string>
     <string name="kitui_profile_esencial_text">Medicina: a Wikipédia de medicina, o tradutor offline (seu idioma ↔ inglês) e uma cópia do OffArk para passar a outros celulares.</string>
     <string name="kitui_profile_completo">Completo</string>
-    <string name="kitui_profile_completo_text">O essencial mais uma Wikipédia inteira (sem fotos), manuais de conserto, livros de cultivo, enciclopédias para crianças e o tradutor sem internet de todos os idiomas (espanhol, francês, português, ucraniano, árabe ↔ inglês).</string>
+    <string name="kitui_profile_completo_text">O essencial mais uma Wikipédia inteira (sem fotos; a em inglês, muito grande, é marcada à parte), manuais de conserto, livros de cultivo, enciclopédias para crianças e o tradutor sem internet de todos os idiomas (espanhol, francês, português, ucraniano, árabe ↔ inglês).</string>
     <string name="kitui_about">Cerca de %1$s</string>
     <string name="kitui_fits">Cabe</string>
     <string name="kitui_not_fits">Só há %1$s livres</string>
@@ -55,6 +55,8 @@
     <string name="kitui_languages_note">As bibliotecas vêm só nos idiomas que você marcar, e o tradutor também no Essencial (o Completo traz todos os tradutores). Os mapas, a IA e a cópia do OffArk servem para todos.</string>
     <string name="kitui_languages_en_tip">Em inglês há muito mais medicina e manuais. Marque só se você lê.</string>
     <string name="kitui_languages_few">Ainda há poucas bibliotecas no seu idioma: o inglês foi adicionado. Desmarque se você não lê.</string>
+    <string name="kitui_enwiki_title">A Wikipédia inteira em inglês</string>
+    <string name="kitui_enwiki_text">Ela é muito grande, então você decide: texto completo ou só resumos. Marque uma se couber.</string>
     <string name="kitui_advanced">Avançado: escolher um a um</string>
     <string name="kitui_group_libraries">Bibliotecas</string>
     <string name="kitui_group_maps">Mapas</string>

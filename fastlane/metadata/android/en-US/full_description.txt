@@ -29,7 +29,8 @@ MESSAGES WITHOUT SIGNAL
 
 OPTIONAL PACKS: THE WORLD'S KNOWLEDGE, OFFLINE
 On your phone, an SD card or a USB drive; they can also be prepared from a PC:
-• Full Wikipedia and Wikipedia medicine, MDWiki, Wikibooks, Vikidia.
+• Choose one or more languages: English, Spanish, French and Portuguese.
+• Full Wikipedia and Wikipedia medicine, MDWiki, Simple English Wikipedia, Vikidia.
 • iFixit repair manuals, Appropedia, home canning (USDA), farming books and thousands of Project Gutenberg books.
 • Offline translators: Spanish, French, Portuguese, Ukrainian and Arabic ↔ English.
 • AI on the phone itself, in three levels to fit your device: chat, summarise or ask about a guide or an article. Nothing leaves your phone.

@@ -410,4 +410,6 @@
     <string name="privacy_text">OffArk collects, sends and sells no data. Everything you save stays on this phone.</string>
     <string name="privacy_open">Read the privacy policy (internet)</string>
     <string name="privacy_url">https://jmrgz.github.io/offark/privacy.html</string>
+    <string name="usb_outside_title">Everything outside your phone</string>
+    <string name="usb_outside_text">Keep your packs on a USB drive or a memory card: libraries, translators and maps are stored there, not in the phone. In an emergency, grab the drive and plug it into any Android phone: it also carries OffArk, ready to install.\n\nLibraries are read straight from it. Maps, the AI and each translator language are copied to the phone when you use them.</string>
 </resources>

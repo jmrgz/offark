@@ -2,6 +2,26 @@
 
 Última actualización: 29 nov 2026 (noche). Rama `main`. 691 pruebas automáticas, 0 fallos.
 
+## ▶ Retomar aquí (16 dic): bibliotecas navegables, traductor desde los packs y pendrive (rama `feat/bibliotecas`)
+
+OffArk 0.1.0 y la ficha nueva están **publicadas en Google Play** (visto en Play Console el 16 dic). Feedback del dueño con
+la versión de Play y todos los packs en la SD:
+
+- **Cada biblioteca tiene inicio propio** (`zim/ui/ZimHomeUi.kt`, `zim/ZimBrowse.kt`): buscador normal, sin IA, solo en esa biblioteca
+  (títulos, también palabras de en medio; dentro del texto si está preparada), portada, al azar, temas e índice A–Z. Sobre cada
+  artículo, barra «Buscar e índice»; la IA pasa de botón flotante a icono. Wikipedia entera supera `MAX_TITLES`: sin palabras de en medio.
+- **Project Gutenberg** (`zim/ZimGutenberg.kt`): su portada y sus autores necesitan JavaScript (el visor no lo ejecuta); se leen sus
+  ficheros de datos: lista de libros, búsqueda por título y autor, página de autor.
+- **Lector**: tema oscuro legible en iFixit, páginas de wiki adaptadas al móvil (Vikidia), fuera el apartado de Kiwix de Wikipedia.
+- **Traductor**: los idiomas de los packs cuentan como disponibles; se copian solos la primera vez. Packs: una tarjeta por traductor.
+- **Pendrive**: tarjeta «Todo fuera del móvil» en Packs.
+- **Ficha de Play** (local, **sin subir**): cartel de la biblioteca como 2.ª imagen (`library()` en `make_store_images.py`), solo con
+  lo que el catálogo tiene en cada idioma; gráfico destacado; «elige tus idiomas»; textos al día.
+- **Catálogo**: nuevas `wikipedia_en_nopic` (53 GB) y `wikipedia_en_mini` (14 GB), opcionales, e `ifixit_en/fr/pt` en Completo. La ficha las
+  anuncia: **no subirla antes que la 0.1.1**. Estas cinco no se han abierto aún en la app.
+- Probado en emulador y, el 16 dic, en el móvil del dueño con los packs en la SD (instalada encima de la de Play).
+- **Siguiente**: mapas leídos directamente de los packs (hoy hay que copiarlos); subir a Play la 0.1.1 (versionCode 3, AAB compilado; novedades en `changelogs/3.txt`) junto con la ficha.
+
 ## ▶ Retomar aquí (12 dic): ficha de Google Play rehecha, falta subirla
 
 - Enfoque de la ficha: supervivencia extrema (apagones globales, guerras, caída de internet y pagos, búnker). Herramientas

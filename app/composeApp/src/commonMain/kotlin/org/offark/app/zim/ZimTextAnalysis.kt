@@ -495,7 +495,7 @@ object ZimDocTitles {
         zimLocked(lock) { cache[key] }?.let { return it }
         val docs = runCatching {
             val db = zim.find(zim.articleNamespace, "database.js")?.let { zim.resolve(it) }
-            if (db == null) emptyList() else parseDocs(zim.content(db, 4 * 1024 * 1024).decodeToString())
+            if (db == null) ZimGutenberg.docs(zim) else parseDocs(zim.content(db, 4 * 1024 * 1024).decodeToString())
         }.getOrElse { emptyList() }
         zimLocked(lock) {
             cache[key] = docs

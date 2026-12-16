@@ -136,6 +136,10 @@ data class KitRequest(
             return lang == "mul" || languages.isEmpty() || lang in languages.map { it.lowercase() }
         }
 
+        /** The whole English Wikipedia (full text or summaries), offered next to Completo when English is chosen. */
+        fun englishWikipedia(catalog: KitCatalog, languages: Set<String>): List<CatalogItem> =
+            listOf("wikipedia_en_nopic", "wikipedia_en_mini").mapNotNull { catalog.item(it) }.filter { languages.isNotEmpty() && inLanguages(it, languages) }
+
         /**
          * A translator added by hand is kept whatever the languages: its language is the one spoken by the
          * people you talk to (Ukrainian, Arabic…), not one you read.

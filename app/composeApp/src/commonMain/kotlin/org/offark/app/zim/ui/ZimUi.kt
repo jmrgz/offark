@@ -137,7 +137,7 @@ fun LibraryTitleHits(query: String, onOpen: (bookId: String, path: String) -> Un
 }
 
 @Composable
-private fun HealthWarningRow() {
+internal fun HealthWarningRow() {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
             .background(MaterialTheme.colorScheme.tertiaryContainer)
@@ -156,7 +156,7 @@ private fun HealthWarningRow() {
 
 /** A passage inside a library article: same look as a guide passage, with "Abrir artículo". */
 @Composable
-private fun LibraryPassageCard(p: ZimPassage, onOpen: () -> Unit) {
+internal fun LibraryPassageCard(p: ZimPassage, onOpen: () -> Unit) {
     Card(
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -357,6 +357,8 @@ object ZimViewerBack {
 object ZimNav {
     /** (bookId, path): an empty path is the library's home page. */
     var open: (String, String) -> Unit = { _, _ -> }
+    /** The library's home, going back to it when it is already behind this article. */
+    var home: (String) -> Unit = { open(it, "") }
     /** Packs (the AI sheet's "Ir a Packs" when the phone has no model). */
     var kit: () -> Unit = {}
 }
@@ -372,6 +374,8 @@ fun ZimArticleScreen(bookId: String, path: String) {
         value = true to ZimLibrary.book(bookId)
     }
     val (loaded, book) = state
+    // No article asked for: the library's home (search, topics, A–Z), ZimHomeUi.kt.
+    if (path.isEmpty() && book != null && ZimPlatform.supported) return ZimLibraryHome(book)
     if (!ZimPlatform.supported || (loaded && book == null)) {
         Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
             Text(
@@ -413,7 +417,8 @@ fun ZimArticleScreen(bookId: String, path: String) {
     // The page on screen (links change it), for "Preguntar o resumir con IA".
     var page by remember(book, articlePath) { mutableStateOf(articlePath) }
     var aiOpen by remember(book) { mutableStateOf(false) }
-    Box(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize()) {
+        ZimReaderBar(book, onAi = if (org.offark.app.llm.LocalLlm.supported) ({ aiOpen = true }) else null)
         ZimWebView(
             book = book,
             url = ZimUrls.url(book.id, articlePath, anchor),
@@ -421,17 +426,9 @@ fun ZimArticleScreen(bookId: String, path: String) {
             textZoom = zoom,
             background = colors.background,
             externalLinkMessage = stringResource(Res.string.zim_external_link),
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.weight(1f).fillMaxWidth(),
             onPage = { page = it },
         )
-        if (org.offark.app.llm.LocalLlm.supported) {
-            androidx.compose.material3.ExtendedFloatingActionButton(
-                onClick = { aiOpen = true },
-                icon = { Icon(painterResource(Res.drawable.ic_bot), null) },
-                text = { Text(stringResource(Res.string.llm_text_fab)) },
-                modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-            )
-        }
     }
     if (aiOpen) {
         val lang = AppSettings.effectiveLanguage
@@ -466,14 +463,36 @@ expect fun ZimWebView(
 
 private fun Color.css(): String = "#" + (toArgb() and 0xFFFFFF).toString(16).padStart(6, '0')
 
+/**
+ * Pages made for a computer screen, on a phone (tester feedback, 16 dec 2026: Vikidia): fixed widths and
+ * floats are dropped, tables scroll sideways inside the page and rows of boxes wrap. Project Gutenberg's
+ * header (filters that need JavaScript) is hidden.
+ */
+private const val READER_CSS =
+    "img{max-width:100%;height:auto}" +
+        ".pure-skin-gutenberg header,.pure-skin-gutenberg .l10nselector,#spinner,.zim_epub{display:none!important}" +
+        "@media(max-width:720px){" +
+        "html,body{max-width:100%;overflow-wrap:break-word}" +
+        ".mw-body,#content,#bodyContent{margin-left:0!important;margin-right:0!important;border:0!important}" +
+        ".mw-body{padding:12px!important}" +
+        ".mw-parser-output div,.mw-parser-output section,.mw-parser-output figure{max-width:100%!important;box-sizing:border-box}" +
+        ".mw-parser-output table{display:block;width:auto!important;max-width:100%!important;overflow-x:auto;float:none!important;margin-left:0!important;margin-right:0!important}" +
+        ".mw-parser-output [style*=\"display: flex\"],.mw-parser-output [style*=\"display:flex\"]{flex-wrap:wrap}" +
+        ".mw-parser-output [class^=\"portal-boton\"]{width:50%!important;border-radius:0!important}" +
+        "pre{white-space:pre-wrap}" +
+        "}"
+
 /** Light: the library's own look. Dark and night (red on black): forced colours, dimmed images. */
 internal fun themeCss(theme: AppTheme, bg: Color, fg: Color, link: Color, outline: Color): String {
-    val base = "img{max-width:100%;height:auto}"
-    if (theme == AppTheme.LIGHT) return base
+    if (theme == AppTheme.LIGHT) return READER_CSS
     val img = if (theme == AppTheme.NIGHT) "img{filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3) brightness(.5)}"
     else "img{opacity:.85}"
-    return base +
+    return READER_CSS +
         "html,body{background:${bg.css()}!important;color:${fg.css()}!important}" +
-        "*{background-color:transparent!important;color:inherit!important;border-color:${outline.css()}!important;box-shadow:none!important}" +
-        "a,a *{color:${link.css()}!important}" + img
+        "*{background-color:transparent!important;background-image:none!important;color:inherit!important;border-color:${outline.css()}!important;box-shadow:none!important;text-shadow:none!important}" +
+        "a,a *{color:${link.css()}!important}" +
+        // Titles over a photo (iFixit's categories): light letters on a white photo could not be read.
+        ".categoryListCell h5.title,.blurbListCell h5.title,.featured-category-title{background-color:${bg.css()}!important}" +
+        ".featured-category-item{position:relative}.featured-category-title{position:absolute!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;" +
+        "width:auto!important;height:auto!important;margin:0!important;padding:6px 4px!important;line-height:1.2!important;transform:none!important}" + img
 }

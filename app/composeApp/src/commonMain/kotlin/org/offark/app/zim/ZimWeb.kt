@@ -136,6 +136,10 @@ object ZimServer {
             val pdf = if (link != null) ZimPdfDoc(target, title, pages.isNotEmpty()) else null
             return ZimResponse.Content("text/html", ZimHtml.inject(html, style.css, style.footer(title)).encodeToByteArray(), "utf-8", pdf)
         }
+        // Project Gutenberg's author pages are built by JavaScript too: the author's books, from the same data.
+        if (mainFrame && style != null) ZimGutenberg.authorHtml(zim, target)?.let { html ->
+            return ZimResponse.Content("text/html", ZimHtml.inject(html, style.css, style.footer(target.title)).encodeToByteArray(), "utf-8")
+        }
         // The home page of a nautilus collection is built by JavaScript (blank here): our own list instead.
         if (mainFrame && style != null && ZimHome.isNautilusHome(zim, target)) {
             val html = ZimHome.html(zim, style)
@@ -148,7 +152,7 @@ object ZimServer {
         val bytes = runCatching { zim.content(target, max) }.getOrElse { return notFound(style) }
         val base = mime.substringBefore(';').trim().lowercase()
         if (base == "text/html" && style != null) {
-            val html = ZimHtml.decode(bytes, mime)
+            val html = ZimHtml.decode(bytes, mime).let { if (mainFrame && target.index == zim.mainEntry()?.index) ZimHtml.withoutKiwixSection(it) else it }
             val out = ZimHtml.inject(html, style.css, style.footer(target.title))
             return ZimResponse.Content("text/html", out.encodeToByteArray(), "utf-8")
         }
@@ -176,6 +180,11 @@ object ZimHtml {
             buildString(bytes.size) { bytes.forEach { append((it.toInt() and 0xFF).toChar()) } }
         } else bytes.decodeToString()
     }
+
+    private val kiwixSection = Regex("<section[^>]*aria-labelledby=\"Kiwix\"[^>]*>.*?</section>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
+
+    /** Wikipedia's offline home page has a section about the Kiwix app, which OffArk does not use. */
+    fun withoutKiwixSection(html: String): String = kiwixSection.replace(html, "")
 
     /** Adds the theme CSS at the end of <head> and the footer at the end of <body>. */
     fun inject(html: String, css: String, footer: String): String {
@@ -213,9 +222,13 @@ object ZimHome {
         return homeLike && ZimDocTitles.docs(zim).isNotEmpty()
     }
 
+    /** Longest list on the page (the app's own home screen of the library has them all). */
+    private const val MAX_LISTED = 1500
+
     /** Our home page, or null when no listed document is in the file. */
     fun html(zim: ZimFile, style: ZimPageStyle): String? {
         val ns = zim.articleNamespace
+        val gutenberg = ZimGutenberg.isGutenberg(zim)
         val docs = ZimDocTitles.docs(zim).mapNotNull { d ->
             val e = runCatching { zim.find(ns, d.path)?.let { zim.resolve(it) } }.getOrNull() ?: return@mapNotNull null
             d to e
@@ -237,10 +250,10 @@ object ZimHome {
         if (description.isNotBlank()) sb.append("<p>").append(esc(description)).append("</p>")
         if (style.homeIntro.isNotBlank()) sb.append("<p class=\"offark-meta\">").append(esc(style.homeIntro.replace("%N%", docs.size.toString()))).append("</p>")
         sb.append("<ul class=\"offark-docs\">")
-        for ((d, e) in docs) {
+        for ((d, e) in docs.take(MAX_LISTED)) {
             val mime = zim.mimeType(e)
             val readable = ZimPdfText.isPdf(mime) || ZimDocText.isHtml(mime)
-            val ext = d.path.substringAfterLast('.', "").uppercase().take(6)
+            val ext = if (gutenberg) "" else d.path.substringAfterLast('.', "").uppercase().take(6)
             sb.append("<li>")
             if (readable) sb.append("<a href=\"/").append(ZimUrls.encodePath(ZimUrls.urlPath(zim, e))).append("\">").append(esc(d.title)).append("</a>")
             else sb.append("<strong>").append(esc(d.title)).append("</strong>")

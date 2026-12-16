@@ -53,4 +53,15 @@ Cela prendra environ %3$d minutes et utilisera à peu près %4$d % de batterie. 
     <string name="zim_text_paused">En pause (%1$d %). Elle ne reprend que si vous touchez Continuer.</string>
     <string name="zim_text_auto_note">Si l’app se ferme ou si le téléphone s’éteint, elle reprendra toute seule ensuite.</string>
     <string name="zim_text_dialog_auto">Si elle s’interrompt (app fermée, téléphone éteint, sans chargeur ou sans clé USB), elle reprendra toute seule dès que possible. « Pause » l’arrête jusqu’à ce que vous touchiez Continuer.</string>
+    <string name="zim_nav_search">Chercher dans cette bibliothèque</string>
+    <string name="zim_nav_search_books">Chercher par titre ou auteur</string>
+    <string name="zim_nav_bar">Recherche et index</string>
+    <string name="zim_nav_none">Rien trouvé pour « %1$s ». Essayez un autre mot ou regardez l’index.</string>
+    <string name="zim_nav_titles_only">Seuls les titres sont cherchés. Pour chercher aussi dans les articles, préparez la bibliothèque une fois.</string>
+    <string name="zim_nav_front">Page d’accueil</string>
+    <string name="zim_nav_random">Au hasard</string>
+    <string name="zim_nav_topics">Thèmes</string>
+    <string name="zim_nav_all_topics">Voir les %1$d thèmes</string>
+    <string name="zim_nav_az">Index A–Z</string>
+    <string name="zim_nav_books">Livres et documents (%1$d)</string>
 </resources>

@@ -410,4 +410,6 @@
     <string name="privacy_text">O OffArk não coleta, não envia e não vende nenhum dado. O que você salva fica neste celular.</string>
     <string name="privacy_open">Ler a política de privacidade (internet)</string>
     <string name="privacy_url">https://jmrgz.github.io/offark/privacidade.html</string>
+    <string name="usb_outside_title">Tudo fora do celular</string>
+    <string name="usb_outside_text">Guarde seus pacotes em um pen drive ou cartão de memória: bibliotecas, tradutores e mapas ficam ali, não no celular. Em uma emergência, pegue o pen drive e conecte-o a qualquer celular Android: ele também leva o OffArk, pronto para instalar.\n\nAs bibliotecas são lidas direto dele. Os mapas, a IA e cada idioma do tradutor são copiados para o celular quando você os usa.</string>
 </resources>

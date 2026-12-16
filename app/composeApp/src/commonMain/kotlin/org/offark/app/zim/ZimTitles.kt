@@ -78,15 +78,17 @@ class ZimTitleSearch(private val zim: ZimFile) {
         val listed = ZimDocTitles.docs(zim)
         if (listed.isEmpty()) return@runCatching emptyList()
         val ns = zim.articleNamespace
+        val gutenberg = ZimGutenberg.isGutenberg(zim)
         val out = ArrayList<DocTitle>()
         val seen = HashSet<Int>()
         for (d in listed) {
             val e = zim.find(ns, d.path) ?: continue
-            val dsc = d.description.takeIf { it.isNotBlank() && it != d.title }.orEmpty()
+            // No description (Project Gutenberg): the author, so "galdós" finds Galdós's books.
+            val dsc = d.description.takeIf { it.isNotBlank() && it != d.title } ?: if (gutenberg) d.author else ""
             if (seen.add(e.index)) out += DocTitle(ZimText.normalize(d.title), d.title, e.index, ZimText.normalize(dsc), dsc)
         }
         // PDFs the database leaves out: by their file name (small collections only: every entry is read).
-        if (zim.header.entryCount <= MAX_SCAN_ENTRIES) {
+        if (zim.header.entryCount <= MAX_SCAN_ENTRIES && !gutenberg) {
             for (i in 0 until zim.header.entryCount) {
                 val e = runCatching { zim.entry(i) }.getOrNull() ?: continue
                 if (e.kind != ZimEntryKind.CONTENT || e.namespace != ns || i in seen || !ZimPdfText.isPdf(zim.mimeType(e))) continue
@@ -123,12 +125,16 @@ class ZimTitleSearch(private val zim: ZimFile) {
             if (candidates.size >= limit * 4) break
             scanPrefix(idx, v, q, limit * 4 - candidates.size, candidates)
         }
+        // Words inside the title ("bomba de agua" for "agua"), when the titles that start with it are few.
+        if (c != null && candidates.size < limit) candidates += c.inside(q, limit * 4)
         for (i in candidates) {
             val e = runCatching { zim.entry(i) }.getOrNull() ?: continue
             val target = runCatching { zim.resolve(e) }.getOrNull() ?: continue
+            if (ZimGutenberg.isCover(target.path)) continue // the book itself is already in [docs]
             val nt = ZimText.normalize(e.title)
-            if (!nt.startsWith(q)) continue
-            val hit = ZimTitleHit(i, e.title, target, nt == q)
+            val start = nt.startsWith(q)
+            if (!start && " $q" !in nt) continue
+            val hit = ZimTitleHit(i, e.title, target, nt == q, inside = !start)
             val prev = byTarget[target.index]
             if (prev == null || rank(hit) < rank(prev)) byTarget[target.index] = hit
         }
@@ -208,6 +214,40 @@ class ZimTitleCache private constructor(private val entries: IntArray, private v
         val out = ArrayList<Int>()
         var i = lo
         while (i < count && out.size < max && startsWith(i, q)) { out += entries[i]; i++ }
+        return out
+    }
+
+    /** Entry index of the [i]-th title in folded order (A–Z list of the library's home). */
+    fun entryAt(i: Int): Int = entries[i]
+
+    /** Position of the first folded title >= [normalized]. */
+    fun lowerBound(normalized: String): Int {
+        val q = normalized.encodeToByteArray()
+        var lo = 0
+        var hi = count
+        while (lo < hi) { val m = (lo + hi) ushr 1; if (cmp(m, q) < 0) lo = m + 1 else hi = m }
+        return lo
+    }
+
+    /** Entries with a word, not the first one, starting with [normalizedQuery] ("agua" → "bomba de agua"); at most [max]. */
+    fun inside(normalizedQuery: String, max: Int): List<Int> {
+        val q = " $normalizedQuery".encodeToByteArray()
+        val out = ArrayList<Int>()
+        if (q.size < 4) return out // one or two letters: far too many
+        var i = 0
+        while (i < count && out.size < max) {
+            val end = offs[i + 1] - q.size
+            var a = offs[i]
+            scan@ while (a <= end) {
+                if (keys[a] == q[0]) {
+                    var k = 1
+                    while (k < q.size && keys[a + k] == q[k]) k++
+                    if (k == q.size) { out += entries[i]; break@scan }
+                }
+                a++
+            }
+            i++
+        }
         return out
     }
 

@@ -94,4 +94,5 @@
     <string name="ready_hide_steps">Hide the steps</string>
     <string name="home_outages_title">No power, water, internet or payments?</string>
     <string name="home_outages_sub">What to do now, or before an outage you were warned about</string>
+    <string name="packs_maps_waiting">%1$d zones in your packs: copy them to use them on the map</string>
 </resources>

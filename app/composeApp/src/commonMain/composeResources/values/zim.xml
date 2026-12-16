@@ -53,4 +53,15 @@ It takes about %3$d minutes and uses roughly %4$d % of the battery. You can keep
     <string name="zim_text_paused">Paused (%1$d %). It only carries on if you tap Continue.</string>
     <string name="zim_text_auto_note">If the app closes or the phone turns off, it will carry on by itself later.</string>
     <string name="zim_text_dialog_auto">If it is interrupted (app closed, phone off, charger or USB drive unplugged), it carries on by itself when it can. “Pause” stops it until you tap Continue.</string>
+    <string name="zim_nav_search">Search this library</string>
+    <string name="zim_nav_search_books">Search by title or author</string>
+    <string name="zim_nav_bar">Search and index</string>
+    <string name="zim_nav_none">Nothing found for “%1$s”. Try another word or look in the index.</string>
+    <string name="zim_nav_titles_only">Only titles are searched. To search inside the articles too, prepare the library once.</string>
+    <string name="zim_nav_front">Front page</string>
+    <string name="zim_nav_random">Random</string>
+    <string name="zim_nav_topics">Topics</string>
+    <string name="zim_nav_all_topics">See all %1$d topics</string>
+    <string name="zim_nav_az">Index A–Z</string>
+    <string name="zim_nav_books">Books and documents (%1$d)</string>
 </resources>

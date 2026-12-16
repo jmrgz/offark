@@ -1,0 +1,6 @@
+• Cada biblioteca tiene buscador, índice A-Z y temas, sin depender de la IA.
+• Project Gutenberg: lista de libros y búsqueda por título y autor.
+• iFixit se lee bien con el tema oscuro y Vikidia se adapta al móvil.
+• El traductor usa los idiomas de tu tarjeta o pendrive sin volver a instalarlos.
+• Packs explica cómo llevarlo todo en un pendrive.
+• Más bibliotecas: Wikipedia entera en inglés e iFixit en inglés, francés y portugués.

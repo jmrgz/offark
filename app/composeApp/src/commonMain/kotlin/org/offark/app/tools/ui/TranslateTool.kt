@@ -118,7 +118,13 @@ fun TranslateTool(params: Map<String, String> = emptyMap(), onOpenPhrases: () ->
     var showBig by remember { mutableStateOf(false) }
     var removeAsk by remember { mutableStateOf<Pair<String, String>?>(null) }
 
-    val dirs = installed
+    // Languages in the packs (card or USB drive) count as available: the first translation copies what it
+    // needs to the phone by itself (tester feedback, 16 dec 2026: "pone que está instalado y me vuelve a pedir instalar").
+    val packItems = if (DriveState.live) DriveState.manifest?.items.orEmpty().filter { it.type == "mt" } else emptyList()
+    val packDirs = remember(packItems) { MtModels.directions(packItems.map { it.path }) }
+    val dirs = installed?.let { i -> MtModels.withPacks(i, packDirs) }
+    var copying by remember { mutableStateOf<Float?>(null) }
+    var copyError by remember { mutableStateOf<String?>(null) }
     // Choose the pair once the installed models are known (deep link, then the last one used, then the app's language).
     LaunchedEffect(dirs) {
         if (dirs == null) return@LaunchedEffect
@@ -168,8 +174,18 @@ fun TranslateTool(params: Map<String, String> = emptyMap(), onOpenPhrases: () ->
                     stringResource(if (busy) Res.string.tr_working else Res.string.tr_translate),
                     onClick = {
                         busy = true
+                        copyError = null
                         scope.launch {
-                            outcome = Translator.translate(p.first, p.second, text)
+                            val here = installed.orEmpty().map { it.key }.toSet()
+                            val need = MtModels.route(dirs, p.first, p.second).orEmpty().filter { it.key !in here }
+                                .flatMap { d -> packItems.filter { MtModels.split(it.path)?.first == d.key } }
+                            if (need.isNotEmpty()) {
+                                copying = 0f
+                                copyError = install(need) { copying = it }
+                                copying = null
+                                version++
+                            }
+                            if (copyError == null) outcome = Translator.translate(p.first, p.second, text)
                             busy = false
                         }
                     },
@@ -181,7 +197,12 @@ fun TranslateTool(params: Map<String, String> = emptyMap(), onOpenPhrases: () ->
                     Text(stringResource(Res.string.tr_clear))
                 }
             }
-            if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+            val c = copying
+            if (c != null) {
+                LinearProgressIndicator(progress = { c }, modifier = Modifier.fillMaxWidth())
+                Text(stringResource(Res.string.tr_first_copy, "${(c * 100).toInt()} %"), style = MaterialTheme.typography.bodySmall)
+            } else if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+            copyError?.let { NoteCard(it, warning = true) }
             when (val o = outcome) {
                 is TranslateOutcome.Done -> ResultCard(o, to, onShow = { showBig = true })
                 TranslateOutcome.NotInstalled -> NoteCard(stringResource(Res.string.tr_not_installed, from.name, to.name), warning = true) {
@@ -193,8 +214,8 @@ fun TranslateTool(params: Map<String, String> = emptyMap(), onOpenPhrases: () ->
             }
         }
 
-        KitPacks(dirs, ::langOf, onInstalled = { version++ })
-        InstalledPairs(dirs, ::langOf, onRemove = { removeAsk = it })
+        KitPacks(installed.orEmpty(), ::langOf, onInstalled = { version++ })
+        InstalledPairs(installed.orEmpty(), ::langOf, onRemove = { removeAsk = it })
     }
 
     val p = pair

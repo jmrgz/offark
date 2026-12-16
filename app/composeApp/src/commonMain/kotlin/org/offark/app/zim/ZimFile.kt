@@ -239,6 +239,17 @@ class ZimFile private constructor(private val src: ZimSource, private val codecs
     /** Index of the entry [ns]/[path] (binary search on the path pointer list), or -1. */
     fun findIndex(ns: Char, path: String): Int = zimLocked(lock) {
         val key = path.encodeToByteArray()
+        val lo = lowerBound(ns, path)
+        if (lo < header.entryCount) {
+            val (n, p) = pathKey(lo)
+            if (n == (ns.code and 0xFF) && p.contentEquals(key)) return@zimLocked lo
+        }
+        -1
+    }
+
+    /** Index of the first entry at or after [ns]/[path] (entries are sorted by path). */
+    fun lowerBound(ns: Char, path: String): Int = zimLocked(lock) {
+        val key = path.encodeToByteArray()
         val nsb = ns.code and 0xFF
         var lo = 0
         var hi = header.entryCount
@@ -248,11 +259,7 @@ class ZimFile private constructor(private val src: ZimSource, private val codecs
             val c = if (n != nsb) n.compareTo(nsb) else compareBytes(p, key)
             if (c < 0) lo = mid + 1 else hi = mid
         }
-        if (lo < header.entryCount) {
-            val (n, p) = pathKey(lo)
-            if (n == nsb && p.contentEquals(key)) return@zimLocked lo
-        }
-        -1
+        lo
     }
 
     fun find(ns: Char, path: String): ZimEntry? = findIndex(ns, path).takeIf { it >= 0 }?.let { entry(it) }

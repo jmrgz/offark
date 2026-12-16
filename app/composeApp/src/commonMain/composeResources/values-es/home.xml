@@ -94,4 +94,5 @@
     <string name="ready_hide_steps">Ocultar los pasos</string>
     <string name="home_outages_title">¿Sin luz, agua, internet o pagos?</string>
     <string name="home_outages_sub">Qué hacer ahora, o antes si te han avisado de un corte</string>
+    <string name="packs_maps_waiting">%1$d zonas en tus packs: cópialas para usarlas en el mapa</string>
 </resources>

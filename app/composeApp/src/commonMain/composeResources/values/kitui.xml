@@ -44,7 +44,7 @@
     <string name="kitui_profile_esencial">Essential</string>
     <string name="kitui_profile_esencial_text">Medicine: the medical Wikipedia, the offline translator (each other language you tick ↔ English) and a copy of OffArk to pass on to other phones.</string>
     <string name="kitui_profile_completo">Complete</string>
-    <string name="kitui_profile_completo_text">Essential plus a whole Wikipedia (no pictures), repair manuals, farming books, children’s encyclopedias and the offline translator for every language (Spanish, French, Portuguese, Ukrainian, Arabic ↔ English).</string>
+    <string name="kitui_profile_completo_text">Essential plus a whole Wikipedia (no pictures; the English one, very big, is ticked below), repair manuals, farming books, children’s encyclopedias and the offline translator for every language (Spanish, French, Portuguese, Ukrainian, Arabic ↔ English).</string>
     <string name="kitui_about">About %1$s</string>
     <string name="kitui_fits">Fits</string>
     <string name="kitui_not_fits">Only %1$s free</string>
@@ -56,6 +56,8 @@
     <string name="kitui_languages_note">Libraries come only in the languages you tick, and so does the translator in Essential (Complete brings every translator). Maps, AI and the OffArk copy work for everyone.</string>
     <string name="kitui_languages_en_tip">English has much more medicine and manuals.</string>
     <string name="kitui_languages_few">There are few libraries in your language yet: English is added. Untick it if you do not read it.</string>
+    <string name="kitui_enwiki_title">The whole English Wikipedia</string>
+    <string name="kitui_enwiki_text">It is very big, so you decide: full text or only summaries. Tick one if it fits on your drive.</string>
     <string name="kitui_advanced">Advanced: choose one by one</string>
     <string name="kitui_group_libraries">Libraries</string>
     <string name="kitui_group_maps">Maps</string>

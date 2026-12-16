@@ -179,6 +179,12 @@ class Nav : AppNav {
     override fun openShareApp() { if (current != Screen.ShareApp) push(Screen.ShareApp) }
     override fun openProtect() { if (current != Screen.Protect) push(Screen.Protect) }
     fun openZimArticle(bookId: String, path: String) = push(Screen.ZimArticle(bookId, path))
+    /** The library's home: back to it if it is already in the stack, so "back" never goes round in circles. */
+    fun openZimHome(bookId: String) {
+        val home = Screen.ZimArticle(bookId, "")
+        val at = stack.lastIndexOf(home)
+        if (at < 0) push(home) else while (stack.lastIndex > at) stack.removeAt(stack.lastIndex)
+    }
 }
 
 /**
@@ -233,6 +239,7 @@ private fun AppRoot(lang: String) {
         org.offark.app.maps.ui.MapNav.open = { nav.openTool(it) }; org.offark.app.maps.ui.MapNav.back = { nav.back() }
         org.offark.app.maps.ui.MapNav.openKitPrep = { nav.openKitPrep() }
         org.offark.app.zim.ui.ZimNav.open = { b, p -> nav.openZimArticle(b, p) }
+        org.offark.app.zim.ui.ZimNav.home = { b -> nav.openZimHome(b) }
         org.offark.app.zim.ui.ZimNav.kit = { nav.openUsb() }
     }
     val incoming = IncomingLinks.pending

@@ -23,6 +23,13 @@ data class DriveManifest(
     val sections: List<Pair<DriveSection, List<DriveItem>>>
         get() = DriveSection.entries.mapNotNull { s -> items.filter { it.section == s }.takeIf { it.isNotEmpty() }?.let { s to it } }
 
+    /**
+     * What the person sees as one thing: a translator is six files (both directions) with the same title
+     * and shows as one card, with the size of them all. Each group starts with the item that stands for it.
+     */
+    fun groups(of: List<DriveItem> = items): List<List<DriveItem>> =
+        of.groupBy { if (it.type == "mt" && it.title.isNotBlank()) "mt:" + it.title else "id:" + it.id + ":" + it.path }.values.toList()
+
     val totalBytes: Long get() = items.sumOf { it.size }
 
     /**
@@ -103,7 +110,7 @@ data class DriveItem(
 
 /** How the Pendrive tab groups content. */
 enum class DriveSection {
-    LIBRARIES, MAPS, AI, APPS, DOCS, OTHER;
+    LIBRARIES, TRANSLATE, MAPS, AI, APPS, DOCS, OTHER;
 
     companion object {
         fun of(type: String) = when (type) {
@@ -111,7 +118,8 @@ enum class DriveSection {
             "obf", "gpx", "kml", "pmtiles" -> MAPS
             "gguf" -> AI
             "apk" -> APPS
-            "pdf", "doc", "lang", "mt" -> DOCS
+            "mt" -> TRANSLATE
+            "pdf", "doc", "lang" -> DOCS
             else -> OTHER
         }
     }

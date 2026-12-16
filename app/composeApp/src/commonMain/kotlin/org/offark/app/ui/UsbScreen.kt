@@ -90,6 +90,7 @@ private val OWN_TYPES = setOf("gguf", "zim", "pmtiles", "mt")
 
 private fun sectionTitle(s: DriveSection): StringResource = when (s) {
     DriveSection.LIBRARIES -> Res.string.usb_section_libraries
+    DriveSection.TRANSLATE -> Res.string.packs_translate
     DriveSection.MAPS -> Res.string.usb_section_maps
     DriveSection.AI -> Res.string.usb_section_ai
     DriveSection.APPS -> Res.string.usb_section_apps
@@ -230,6 +231,9 @@ private fun DriveDialog(title: String?, text: String, onDismiss: () -> Unit, con
 // ---------------------------------------------------------------------------
 // Mi kit tab (was "Pendrive"): the OffArk folder on a USB drive, a card or the phone storage
 // ---------------------------------------------------------------------------
+/** Kept while a library is open: coming back does not jump to the top of the list. */
+private val packsList = androidx.compose.foundation.lazy.LazyListState()
+
 @Composable
 fun UsbScreen(onPrepare: () -> Unit = {}, onShare: (() -> Unit)? = null) {
     val scope = rememberCoroutineScope()
@@ -249,6 +253,7 @@ fun UsbScreen(onPrepare: () -> Unit = {}, onShare: (() -> Unit)? = null) {
 
     Centered {
         LazyColumn(
+            state = packsList,
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.fillMaxSize(),
@@ -266,6 +271,11 @@ fun UsbScreen(onPrepare: () -> Unit = {}, onShare: (() -> Unit)? = null) {
             // "Preparar Mi kit" (F4b): the main way to fill the kit, also to update or extend it.
             if (status != DriveStatus.LOADING) item(key = "prepare") {
                 KitPrepEntry(hasKit = status == DriveStatus.READY || status == DriveStatus.DEMO, onOpen = onPrepare)
+            }
+            // Everything outside the phone (tester feedback, 16 dec 2026): what a USB drive or a card is good for.
+            // Once there are packs it goes after them.
+            if (status != DriveStatus.READY) item(key = "outside") {
+                NoteCard(stringResource(Res.string.usb_outside_text), title = stringResource(Res.string.usb_outside_title), icon = Res.drawable.ic_drive)
             }
             // F36: "Compartir OffArk" (the app itself, phone to phone or onto the kit)
             if (onShare != null) item(key = "share") { org.offark.app.share.ShareAppEntry(onShare) }
@@ -308,7 +318,10 @@ fun UsbScreen(onPrepare: () -> Unit = {}, onShare: (() -> Unit)? = null) {
             if (manifest != null && (status == DriveStatus.READY || status == DriveStatus.DEMO)) {
                 manifest.sections.forEach { (section, items) ->
                     item(key = "s_" + section.name) { SectionTitle(stringResource(sectionTitle(section))) }
-                    items.forEach { it -> item(key = "i_" + it.id) { ItemCard(it, open) } }
+                    manifest.groups(items).forEach { g -> item(key = "i_" + g.first().id) { ItemCard(g.first(), open, g) } }
+                }
+                if (status == DriveStatus.READY) item(key = "outside") {
+                    NoteCard(stringResource(Res.string.usb_outside_text), title = stringResource(Res.string.usb_outside_title), icon = Res.drawable.ic_drive)
                 }
             } else if (localItems.isNotEmpty()) {
                 val local = localItems
@@ -319,7 +332,7 @@ fun UsbScreen(onPrepare: () -> Unit = {}, onShare: (() -> Unit)? = null) {
                             Text(stringResource(Res.string.usb_offline_copies_text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    local.forEach { it -> item(key = "l_" + it.id) { ItemCard(it, open) } }
+                    (manifest?.groups(local) ?: local.map { listOf(it) }).forEach { g -> item(key = "l_" + g.first().id) { ItemCard(g.first(), open, g) } }
                 }
             }
         }
@@ -389,7 +402,7 @@ private fun Summary(m: DriveManifest) {
             Column {
                 Text(DriveState.folderName, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
                 Text(
-                    stringResource(Res.string.usb_summary, m.items.size, formatBytes(m.totalBytes, lang)) +
+                    stringResource(Res.string.usb_summary, m.groups().size, formatBytes(m.totalBytes, lang)) +
                         (if (m.profile.isNotBlank() && m.profile != "custom") " · " + stringResource(Res.string.usb_profile, m.profile) else ""),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
@@ -416,12 +429,13 @@ private fun Chip(text: String, strong: Boolean = false) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit) {
+private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit, group: List<DriveItem> = listOf(item)) {
     val lang = AppSettings.effectiveLanguage
     val demo = DriveState.status == DriveStatus.DEMO
     val live = DriveState.live
     @Suppress("UNUSED_VARIABLE") val v = DriveState.localVersion // re-read local copies when they change
-    val local = !demo && UsbDrive.hasLocalCopy(item)
+    val local = !demo && group.all { UsbDrive.hasLocalCopy(it) }
+    val single = group.size == 1
     val installed = !demo && item.type == "apk" && item.packageName.isNotBlank() && UsbDrive.isInstalled(item.packageName)
     var expanded by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
@@ -445,7 +459,7 @@ private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit) {
                 Column(Modifier.weight(1f)) {
                     Text(item.displayTitle, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     val meta = listOfNotNull(
-                        formatBytes(item.size, lang),
+                        formatBytes(group.sumOf { it.size }, lang),
                         item.lang.takeIf { it.isNotBlank() }?.uppercase(),
                         item.versionName.takeIf { it.isNotBlank() },
                         externalApp(item),
@@ -487,16 +501,16 @@ private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit) {
             }
             if (expanded) {
                 HorizontalDivider()
-                Text(stringResource(Res.string.usb_path, "OffArk/" + item.path), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                item.sha256?.let { Text(stringResource(Res.string.usb_checksum, it.take(16)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                Text(stringResource(Res.string.usb_path, "OffArk/" + if (single) item.path else item.path.substringBefore('/') + "/"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (single) item.sha256?.let { Text(stringResource(Res.string.usb_checksum, it.take(16)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 if (item.license.isNotBlank()) Text(item.license, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (demo) Text(stringResource(Res.string.usb_demo_disabled), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
                 else FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (item.sha256 != null && verifying == null && (live || local)) OutlinedButton(onClick = { DriveState.verify(item) }) {
+                    if (single && item.sha256 != null && verifying == null && (live || local)) OutlinedButton(onClick = { DriveState.verify(item) }) {
                         Icon(painterResource(Res.drawable.ic_shield_check), null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
                         Text(stringResource(Res.string.usb_verify))
                     }
-                    if (item.critical && !local && live && copying == null) OutlinedButton(onClick = {
+                    if (single && item.critical && !local && live && copying == null) OutlinedButton(onClick = {
                         message = null; noSpace = null; detail = null
                         DriveState.copy(item) { r ->
                             scope.launch {
@@ -516,7 +530,7 @@ private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit) {
                         Icon(painterResource(Res.drawable.ic_download), null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
                         Text(stringResource(Res.string.usb_copy))
                     }
-                    if (local) TextButton(onClick = { DriveState.deleteCopy(item); message = null }) { Text(stringResource(Res.string.usb_delete_copy)) }
+                    if (local) TextButton(onClick = { group.forEach { DriveState.deleteCopy(it) }; message = null }) { Text(stringResource(Res.string.usb_delete_copy)) }
                     // "Quitar de mis packs" (owner, 29 nov 2026): only with the folder connected; asks first.
                     if (live && copying == null && verifying == null && !removing) TextButton(onClick = { confirmRemove = true }) {
                         Text(stringResource(Res.string.usb_remove), color = MaterialTheme.colorScheme.error)

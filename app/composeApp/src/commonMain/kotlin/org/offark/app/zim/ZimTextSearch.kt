@@ -220,14 +220,14 @@ object ZimTextSearch {
      * Passages for [question] in every library with an index: libraries in the app language first,
      * then by score. At most [limit] in total.
      */
-    suspend fun search(question: String, appLang: String, limit: Int = 5): List<ZimPassage> {
+    suspend fun search(question: String, appLang: String, limit: Int = 5, onlyBook: String? = null): List<ZimPassage> {
         if (!ZimTextPlatform.supported || question.trim().length < 3) return emptyList()
         val books = ZimLibrary.books()
         if (infoView.isEmpty() && statusView.isEmpty()) refresh(books)
         val synApp = synonyms(appLang)
         return searchMutex.withLock { withContext(Dispatchers.Default) {
             val job = coroutineContext[Job]
-            val ready = mutex.withLock { books.mapNotNull { b -> loaded[b.id]?.let { b to it.index } } }
+            val ready = mutex.withLock { books.filter { onlyBook == null || it.id == onlyBook }.mapNotNull { b -> loaded[b.id]?.let { b to it.index } } }
             val out = ArrayList<Pair<Boolean, ZimPassage>>()
             for ((b, idx) in ready) {
                 ensureActive()

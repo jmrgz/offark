@@ -43,7 +43,7 @@
     <string name="kitui_profile_esencial">Essentiel</string>
     <string name="kitui_profile_esencial_text">Médecine : la Wikipédia médicale, le traducteur hors ligne (votre langue ↔ anglais) et une copie d’OffArk à passer à d’autres téléphones.</string>
     <string name="kitui_profile_completo">Complet</string>
-    <string name="kitui_profile_completo_text">L’essentiel plus une Wikipédia entière (sans images), des manuels de réparation, des livres d’agriculture, des encyclopédies pour enfants et le traducteur hors ligne de toutes les langues (espagnol, français, portugais, ukrainien, arabe ↔ anglais).</string>
+    <string name="kitui_profile_completo_text">L’essentiel plus une Wikipédia entière (sans images; celle en anglais, très lourde, se coche à part), des manuels de réparation, des livres d’agriculture, des encyclopédies pour enfants et le traducteur hors ligne de toutes les langues (espagnol, français, portugais, ukrainien, arabe ↔ anglais).</string>
     <string name="kitui_about">Environ %1$s</string>
     <string name="kitui_fits">Ça tient</string>
     <string name="kitui_not_fits">Seulement %1$s libres</string>
@@ -55,6 +55,8 @@
     <string name="kitui_languages_note">Les bibliothèques ne viennent que dans les langues cochées, tout comme le traducteur dans Essentiel (Complet apporte tous les traducteurs). Les cartes, l’IA et la copie d’OffArk servent à tous.</string>
     <string name="kitui_languages_en_tip">En anglais, il y a bien plus de médecine et de manuels. Cochez-le seulement si vous le lisez.</string>
     <string name="kitui_languages_few">Il y a encore peu de bibliothèques dans votre langue : l’anglais est ajouté. Décochez-le si vous ne le lisez pas.</string>
+    <string name="kitui_enwiki_title">Toute la Wikipédia en anglais</string>
+    <string name="kitui_enwiki_text">Elle est très lourde, à vous de choisir : texte complet ou résumés seulement. Cochez-en une si vous avez la place.</string>
     <string name="kitui_advanced">Avancé : choisir un par un</string>
     <string name="kitui_group_libraries">Bibliothèques</string>
     <string name="kitui_group_maps">Cartes</string>

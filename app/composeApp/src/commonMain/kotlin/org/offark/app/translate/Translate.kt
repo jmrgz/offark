@@ -70,6 +70,10 @@ object MtModels {
         }.sortedBy { it.key }
     }
 
+    /** [installed] plus the directions that are only in the packs (copied to the phone when first used). */
+    fun withPacks(installed: List<MtDirection>, packs: List<MtDirection>): List<MtDirection> =
+        installed + packs.filter { p -> installed.none { it.key == p.key } }
+
     /** The models to use for [from] -> [to]: the direct one, or two through English; null if not installed. */
     fun route(dirs: List<MtDirection>, from: String, to: String): List<MtDirection>? {
         if (from == to) return null

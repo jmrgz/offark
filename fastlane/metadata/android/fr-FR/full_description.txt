@@ -29,6 +29,7 @@ MESSAGES SANS RÉSEAU
 
 PACKS OPTIONNELS : LE SAVOIR DU MONDE, HORS LIGNE
 Sur le téléphone, une carte SD ou une clé USB ; ils se préparent aussi depuis un PC :
+• Une ou plusieurs langues : français, anglais, espagnol, portugais.
 • Wikipédia complète et Wikipédia médecine, MDWiki, Wikilivres, Vikidia.
 • Manuels de réparation iFixit, Appropedia, conserves maison (USDA), livres d’agriculture et des milliers de livres du Projet Gutenberg.
 • Traducteurs hors ligne : espagnol, français, portugais, ukrainien et arabe ↔ anglais.

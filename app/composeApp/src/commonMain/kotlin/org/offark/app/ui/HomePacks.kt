@@ -59,13 +59,18 @@ internal fun PacksSection(nav: AppNav) {
             PacksInstalled(
                 libraries = ZimLibrary.books().size,
                 aiModels = if (LocalLlm.supported) org.offark.app.llm.LlmSources.available(specs).size else 0,
-                translateDirections = if (Translator.supported) Translator.installed().size else 0,
+                translateDirections = if (Translator.supported) org.offark.app.translate.MtModels.withPacks(
+                    Translator.installed(),
+                    org.offark.app.translate.MtModels.directions(if (DriveState.live) DriveState.manifest?.items.orEmpty().filter { it.type == "mt" }.map { it.path } else emptyList()),
+                ).map { org.offark.app.translate.MtKit.pairKey(it.from, it.to) }.distinct().size else 0,
             )
         }.getOrDefault(PacksInstalled(0, 0, 0))
     }
     val p = installed ?: PacksInstalled(0, 0, 0)
     val zones = MapZones.zones.size
     val relief = MapZones.relief.isNotEmpty()
+    // Zones in the packs that the map does not have yet (the basic world map comes with the app).
+    val zonesInPacks = if (!DriveState.live) 0 else DriveState.manifest?.items.orEmpty().count { it.type == "pmtiles" }
 
     val cs = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(20.dp)
@@ -84,6 +89,7 @@ internal fun PacksSection(nav: AppNav) {
             when {
                 zones > 0 && relief -> stringResource(Res.string.packs_maps_relief)
                 zones > 0 -> stringResource(Res.string.packs_maps_on)
+                zonesInPacks > 0 -> stringResource(Res.string.packs_maps_waiting, zonesInPacks)
                 else -> stringResource(Res.string.packs_maps_off)
             },
             zones > 0,

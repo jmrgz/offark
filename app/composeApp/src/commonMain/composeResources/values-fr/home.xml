@@ -96,4 +96,5 @@
     <string name="ready_hide_steps">Masquer les étapes</string>
     <string name="home_outages_title">Sans électricité, eau, internet ou paiements ?</string>
     <string name="home_outages_sub">Que faire maintenant, ou avant une coupure annoncée</string>
+    <string name="packs_maps_waiting">%1$d zones dans vos packs : copiez-les pour les utiliser sur la carte</string>
 </resources>

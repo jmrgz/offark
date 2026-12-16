@@ -720,6 +720,17 @@ private fun WhatStep(catalog: KitCatalog, request: KitRequest, plan: KitPlan, fr
         }
     }
 
+    // The English Wikipedia is too big to come on its own with Completo (53 GB): an explicit choice, in sight.
+    val englishWikipedia = remember(catalog, request.languages) { KitRequest.englishWikipedia(catalog, request.languages) }
+    if (w.profile == "completo" && englishWikipedia.isNotEmpty()) {
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(Res.string.kitui_enwiki_title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(Res.string.kitui_enwiki_text), style = MaterialTheme.typography.bodyMedium)
+                for (it in englishWikipedia) AdvancedRow(catalog, it)
+            }
+        }
+    }
 
     // ---- Leisure: a separate pack of free books and novels, on top of any pack
     val leisureItems = remember(catalog, request.languages) {

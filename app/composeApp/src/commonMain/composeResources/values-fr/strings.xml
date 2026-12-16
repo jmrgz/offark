@@ -411,4 +411,6 @@
     <string name="privacy_text">OffArk ne collecte, n’envoie et ne vend aucune donnée. Ce que vous enregistrez reste sur ce téléphone.</string>
     <string name="privacy_open">Lire la politique de confidentialité (internet)</string>
     <string name="privacy_url">https://jmrgz.github.io/offark/confidentialite.html</string>
+    <string name="usb_outside_title">Tout hors du téléphone</string>
+    <string name="usb_outside_text">Gardez vos packs sur une clé USB ou une carte mémoire : bibliothèques, traducteurs et cartes y sont rangés, pas dans le téléphone. En cas d’urgence, prenez la clé et branchez-la sur n’importe quel téléphone Android : elle contient aussi OffArk, prête à installer.\n\nLes bibliothèques se lisent directement depuis la clé. Les cartes, l’IA et chaque langue du traducteur sont copiées sur le téléphone quand vous les utilisez.</string>
 </resources>

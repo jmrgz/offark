@@ -70,11 +70,48 @@ SHOTS = {
     ],
 }
 
+# Cartel de la biblioteca (2.ª imagen): lo que cabe en un pendrive. Solo nombres, sin logotipos de terceros, y solo lo que
+# el catálogo ofrece en ese idioma (catalog/manifest.yaml).
+LIBRARY = {
+    "es-ES": ("Toda la Wikipedia,\nsin internet", "Y mucho más, en un pendrive, una tarjeta o el móvil", [
+        ("W", "Wikipedia entera", "Más de dos millones de artículos, sin fotos", "13 GB"),
+        ("+", "Wikipedia de medicina", "Salud y enfermedades, con imágenes", "0,5 GB"),
+        ("R", "Manuales de iFixit", "Repara móviles, aparatos y coches", "3,7 GB"),
+        ("L", "Project Gutenberg", "Cientos de libros clásicos", "1,8 GB"),
+        ("V", "Vikidia y Wikilibros", "Para niños y para estudiar", "0,4 GB")],
+        "Coge el pendrive y llévatelo todo", "Packs opcionales y gratuitos"),
+    "en-US": ("All of Wikipedia,\nno internet", "And much more, on a USB drive, a card or your phone", [
+        ("W", "Full Wikipedia", "Over seven million articles, no pictures", "53 GB"),
+        ("+", "Wikipedia medicine", "Health and illness, with pictures", "1.9 GB"),
+        ("R", "iFixit manuals", "Repair phones, appliances and cars", "4.3 GB"),
+        ("L", "Project Gutenberg fiction", "Classic novels and children’s books", "19 GB"),
+        ("V", "Vikidia", "Encyclopedia for children", "0.1 GB")],
+        "Grab the drive, take it all with you", "Optional, free packs"),
+    "fr-FR": ("Toute Wikipédia,\nsans internet", "Et bien plus, sur clé USB, carte mémoire ou téléphone", [
+        ("W", "Wikipédia complète", "Plus de deux millions d’articles, sans photos", "13 Go"),
+        ("+", "Wikipédia médecine", "Santé et maladies, avec images", "0,9 Go"),
+        ("R", "Manuels iFixit", "Réparez téléphones, appareils et voitures", "3,7 Go"),
+        ("L", "Project Gutenberg", "Des milliers de livres classiques", "10,5 Go"),
+        ("V", "Vikidia et Wikilivres", "Pour les enfants et pour apprendre", "2,6 Go")],
+        "Prenez la clé, emportez tout", "Packs optionnels et gratuits"),
+    "pt-BR": ("Toda a Wikipédia,\nsem internet", "E muito mais, no pen drive, no cartão ou no celular", [
+        ("W", "Wikipédia inteira", "Mais de um milhão de artigos, sem fotos", "7 GB"),
+        ("+", "Wikipédia de medicina", "Saúde e doenças, com imagens", "0,3 GB"),
+        ("R", "Manuais do iFixit", "Conserte celulares, aparelhos e carros", "3,7 GB"),
+        ("L", "Project Gutenberg", "Centenas de livros clássicos", "0,5 GB"),
+        ("V", "Vikidia e Wikilivros", "Para crianças e para estudar", "0,2 GB")],
+        "Pegue o pen drive e leve tudo", "Pacotes opcionais e gratuitos"),
+}
+# El idioma de la ficha va primero y marcado.
+PICK = {"es-ES": "Elige uno o varios idiomas", "en-US": "Choose one or more languages", "fr-FR": "Choisissez une ou plusieurs langues", "pt-BR": "Escolha um ou mais idiomas"}
+PICK_LANGS = {"es-ES": "Español", "en-US": "English", "fr-FR": "Français", "pt-BR": "Português"}
+TINTS = {"W": (92, 196, 204), "+": (255, 138, 128), "R": (242, 184, 75), "L": (150, 190, 255), "V": (186, 160, 255), "A": (150, 210, 130), "E": (150, 210, 130)}
+
 FEATURE = {
-    "es-ES": ("Cuando todo caiga,\nsigue funcionando.", "Guías · Mapas · Herramientas · Mensajes · IA\nTodo sin internet"),
-    "en-US": ("When everything fails,\nit keeps working.", "Guides · Maps · Tools · Messages · AI\nAll without internet"),
-    "fr-FR": ("Quand tout s’arrête,\nelle fonctionne.", "Guides · Cartes · Outils · Messages · IA\nTout sans internet"),
-    "pt-BR": ("Quando tudo cair,\nele continua funcionando.", "Guias · Mapas · Ferramentas · Mensagens · IA\nTudo sem internet"),
+    "es-ES": ("Cuando todo caiga,\nsigue funcionando.", "Wikipedia · Guías · Mapas · Medicina · IA\nTodo sin internet"),
+    "en-US": ("When everything fails,\nit keeps working.", "Wikipedia · Guides · Maps · Medicine · AI\nAll without internet"),
+    "fr-FR": ("Quand tout s’arrête,\nelle fonctionne.", "Wikipédia · Guides · Cartes · Médecine · IA\nTout sans internet"),
+    "pt-BR": ("Quando tudo cair,\nele continua funcionando.", "Wikipédia · Guias · Mapas · Medicina · IA\nTudo sem internet"),
 }
 
 TOOLS_COUNT = "26"  # herramientas de la pestaña Herramientas sin contar Juegos; cambia con --tools N
@@ -148,6 +185,62 @@ def screenshot(lang, raw_name, title, sub, out):
     canvas.convert("RGB").save(out, quality=92)
 
 
+def library(lang, out):
+    """Cartel: titular, las bibliotecas como tarjetas y un pendrive del que salen."""
+    W, H = 1080, 2160
+    canvas = gradient(W, H).convert("RGBA")
+    d = ImageDraw.Draw(canvas)
+    title, sub, cards, foot, note = LIBRARY[lang]
+    lines = title.split("\n")
+    f_title = fit_font(d, lines, BOLD, 116, W - 120)
+    y = 110
+    for i, line in enumerate(lines):
+        d.text((W / 2, y), line, font=f_title, fill=TEXT if i == 0 else ACCENT, anchor="ma")
+        y += round(f_title.size * 1.12)
+    d.text((W / 2, y + 24), sub, font=fit_font(d, [sub], REG, 46, W - 120, 30), fill=MUTED, anchor="ma")
+    y += 130
+    for key, name, text, size in cards:
+        tint = TINTS[key]
+        d.rounded_rectangle([60, y, W - 60, y + 190], 44, fill=(24, 34, 39), outline=(52, 72, 78), width=3)
+        d.ellipse([92, y + 35, 212, y + 155], fill=tuple(round(c * .28) for c in tint))
+        if key == "+":
+            d.rounded_rectangle([143, y + 65, 161, y + 125], 6, fill=tint)
+            d.rounded_rectangle([122, y + 86, 182, y + 104], 6, fill=tint)
+        else:                       # un libro abierto, igual para todas
+            for side in (-1, 1):
+                d.polygon([(152, y + 76), (152 + side * 36, y + 66), (152 + side * 36, y + 116), (152, y + 126)], outline=tint, width=6)
+        f_size = ImageFont.truetype(BOLD, 40)
+        w_size = d.textlength(size, font=f_size)
+        d.text((W - 96, y + 58), size, font=f_size, fill=tint, anchor="rm")
+        d.text((244, y + 60), name, font=fit_font(d, [name], BOLD, 54, W - 96 - 244 - w_size - 24, 34), fill=TEXT, anchor="lm")
+        d.text((244, y + 128), text, font=fit_font(d, [text], REG, 42, W - 96 - 244, 28), fill=MUTED, anchor="lm")
+        y += 208
+    # idiomas
+    y += 12
+    d.text((W / 2, y), PICK[lang], font=ImageFont.truetype(BOLD, 42), fill=TEXT, anchor="ma")
+    y += 68
+    names = [PICK_LANGS[lang]] + [n for k, n in PICK_LANGS.items() if k != lang]
+    f_l = ImageFont.truetype(BOLD, 36)
+    widths = [d.textlength(n, font=f_l) + 60 for n in names]
+    x = (W - sum(widths) - 18 * 3) / 2
+    for i, (n, w) in enumerate(zip(names, widths)):
+        d.rounded_rectangle([x, y, x + w, y + 70], 35, fill=TINTS["W"] if i == 0 else (24, 34, 39), outline=TINTS["W"], width=3)
+        d.text((x + w / 2, y + 35), n, font=f_l, fill=(16, 24, 27) if i == 0 else TEXT, anchor="mm")
+        x += w + 18
+    # pendrive
+    y += 70 + 44
+    d.rounded_rectangle([250, y, 700, y + 170], 40, fill=ACCENT)
+    d.rectangle([700, y + 28, 840, y + 142], fill=(205, 214, 216))
+    for k in (50, 96):
+        d.rectangle([752, y + k, 788, y + k + 26], fill=(60, 74, 80))
+    canvas.alpha_composite(dark_logo(116), (290, y + 27))
+    d.text((430, y + 85), "OffArk", font=ImageFont.truetype(BOLD, 66), fill=(16, 24, 27), anchor="lm")
+    y += 170
+    d.text((W / 2, y + 44), foot, font=fit_font(d, [foot], BOLD, 54, W - 120), fill=TEXT, anchor="ma")
+    d.text((W / 2, y + 122), note, font=ImageFont.truetype(REG, 38), fill=MUTED, anchor="ma")
+    canvas.convert("RGB").save(out, quality=92)
+
+
 def dark_logo(size):
     """El símbolo de OffArk sobre círculo oscuro (geometría de icon.svg, viewBox 48), dibujado a 4x."""
     S = size * 4
@@ -208,8 +301,11 @@ def main(argv):
         out_dir.mkdir(parents=True, exist_ok=True)
         for old in out_dir.glob("*.jpg"):
             old.unlink()
-        for raw_name, title, sub in SHOTS[lang]:
-            screenshot(lang, raw_name, title, sub, out_dir / f"{raw_name}.jpg")
+        # Play las ordena por nombre: portada, biblioteca y el resto de capturas.
+        shots = SHOTS[lang]
+        library(lang, out_dir / "2_biblioteca.jpg")
+        for i, (raw_name, title, sub) in enumerate(shots):
+            screenshot(lang, raw_name, title, sub, out_dir / f"{i + 1 if i == 0 else i + 2}_{raw_name.split('_', 1)[1]}.jpg")
         feature(lang, META / lang / "images" / "featureGraphic.png")
         print(lang, "ok")
 
