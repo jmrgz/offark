@@ -53,7 +53,7 @@ servicios de emergencia caídos**. Por eso:
 | 🪢 | `nudos` | **Nudos y cuerdas** | ✅ 10 nudos + elegir nudo | P1 |
 | 📡 | `senales` | **Comunicación y señales** | ✅ SOS y señales, radio básica | P0 |
 | 🔧 | `reparaciones` | **Herramientas y reparaciones** | Kit básico, reparaciones de emergencia | P2 |
-| 🌱 | `huerto_animales` | **Huerto y animales** | ✅ 21 guías: huerto, suelo, patatas, cereales, plagas, riego, semillas, gallinas y pollitos, conejos, cabras, ovejas, cerdos, abejas, forraje, animales enfermos | P2 |
+| 🌱 | `huerto_animales` | **Agricultura y ganadería** | ✅ 21 guías: huerto, suelo, patatas, cereales, plagas, riego, semillas, gallinas y pollitos, conejos, cabras, ovejas, cerdos, abejas, forraje, animales enfermos | P2 |
 | 🐾 | `mascotas` | **Mascotas** | Botiquín y evacuación con mascotas | P2 |
 | 🛡️ | `seguridad` | **Seguridad** | Rebajar tensiones, estafas tras desastres, seguridad en casa (sin armas) | P2 |
 | 🤝 | `comunidad` | **Comunidad** | Organizar a los vecinos, turnos, trueque y efectivo | P2 |

@@ -504,4 +504,13 @@ class KitPlanAndSourcesTest {
         val general = catalog.items.filter { it.profiles.isNotEmpty() && KitSizes.groupOf(it) == KitSizes.Group.KNOWLEDGE }.map { it.id }.toSet()
         assertEquals(setOf("wikipedia_es_nopic", "wikibooks_es", "wikipedia_en_simple", "wikipedia_fr_nopic", "wikipedia_pt_nopic", "wikibooks_fr", "wikibooks_pt"), general)
     }
+
+    @Test fun farmingLibrariesCanBeAddedInAnyLanguage() {
+        val farm = KitRequest.farmingItems(catalog).map { it.id }
+        assertTrue("gutenberg_en_agri" in farm && "gardening_en" in farm)
+        val none = KitPlanner.plan(catalog, KitRequest("completo", setOf("es"))).tasks.map { it.catalogId }
+        assertTrue(farm.none { it in none }) // English books never come unasked
+        val added = KitPlanner.plan(catalog, KitRequest("esencial", setOf("es"), include = setOf("gardening_en"))).tasks.map { it.catalogId }
+        assertTrue("gardening_en" in added)
+    }
 }

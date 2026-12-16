@@ -144,7 +144,15 @@ data class KitRequest(
          * A translator added by hand is kept whatever the languages: its language is the one spoken by the
          * people you talk to (Ukrainian, Arabic…), not one you read.
          */
-        fun keptByHand(item: CatalogItem, include: Set<String>): Boolean = item.type == "mt" && item.id in include
+        fun keptByHand(item: CatalogItem, include: Set<String>): Boolean = (item.type == "mt" || isFarming(item)) && item.id in include
+
+        /**
+         * Farming and livestock libraries (owner, 16 dec 2026): offered in every language, since the best ones
+         * exist only in English and are worth having anyway.
+         */
+        fun isFarming(item: CatalogItem): Boolean = item.category == "cultivar" && item.type == "zim" && !item.thirdParty
+
+        fun farmingItems(catalog: KitCatalog): List<CatalogItem> = catalog.items.filter { isFarming(it) }
 
         /**
          * [item] comes with [profile] whatever the languages: its type is in the profile's `any_language`

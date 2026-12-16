@@ -215,7 +215,8 @@
     <string name="kitui_g_ai">Local AI</string>
     <string name="kitui_g_maps">Maps</string>
     <string name="kitui_g_water_food">Water and food</string>
-    <string name="kitui_g_grow">Growing and raising animals</string>
+    <string name="kitui_g_grow">Farming and livestock</string>
+    <string name="kitui_farming_text">OffArk already has 21 guides on crops and animals, with nothing to download. These libraries go much deeper.</string>
     <string name="kitui_g_repair">Repair, build and energy</string>
     <string name="kitui_g_kids">Children</string>
     <string name="kitui_g_translate">Translator</string>

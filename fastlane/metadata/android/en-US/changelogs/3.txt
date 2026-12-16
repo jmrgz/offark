@@ -1,5 +1,5 @@
 • Every library now has search, an A-Z index and topics, with no need for AI.
-• 9 new farming and livestock guides.
+• Farming and livestock: 9 new guides and their own book section.
 • Project Gutenberg: book list and search by title and author.
 • iFixit is readable in the dark theme and Vikidia fits your phone.
 • The translator uses the languages on your card or USB drive without installing them again.

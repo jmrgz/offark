@@ -15,7 +15,7 @@ orientacion:       { icon: "🧭", name: "Orientação" }
 nudos:             { icon: "🪢", name: "Nós e cordas" }
 senales:           { icon: "📡", name: "Comunicação e sinais" }
 reparaciones:      { icon: "🔧", name: "Ferramentas e reparos" }
-huerto_animales:   { icon: "🌱", name: "Horta e animais" }
+huerto_animales:   { icon: "🌱", name: "Agricultura e criação" }
 mascotas:          { icon: "🐾", name: "Animais de estimação" }
 seguridad:         { icon: "🛡️", name: "Segurança" }
 ocio:              { icon: "🎲", name: "Lazer e jogos" }

@@ -1,5 +1,5 @@
 • Cada biblioteca tem busca, índice A-Z e temas, sem depender da IA.
-• 9 guias novos de agricultura e criação de animais.
+• Agricultura e criação: 9 guias novos e uma seção de livros.
 • Project Gutenberg: lista de livros e busca por título e autor.
 • iFixit fica legível no tema escuro e a Vikidia se adapta ao celular.
 • O tradutor usa os idiomas do seu cartão ou pen drive sem instalar de novo.

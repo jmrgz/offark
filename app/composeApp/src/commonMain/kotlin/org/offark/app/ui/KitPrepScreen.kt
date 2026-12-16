@@ -732,6 +732,18 @@ private fun WhatStep(catalog: KitCatalog, request: KitRequest, plan: KitPlan, fr
         }
     }
 
+    // ---- Farming and livestock: its own section, whatever the language and the pack
+    val farming = remember(catalog) { KitRequest.farmingItems(catalog) }
+    if (farming.isNotEmpty()) {
+        Text(stringResource(Res.string.kitui_g_grow), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 8.dp))
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(Res.string.kitui_farming_text), style = MaterialTheme.typography.bodyMedium)
+                for (it in farming) AdvancedRow(catalog, it)
+            }
+        }
+    }
+
     // ---- Leisure: a separate pack of free books and novels, on top of any pack
     val leisureItems = remember(catalog, request.languages) {
         KitRequest.leisureItems(catalog).filter { KitRequest.inLanguages(it, request.languages) }
@@ -919,7 +931,7 @@ private fun AdvancedList(catalog: KitCatalog, request: KitRequest) {
     // Maps have their own section and step; planned items (F22) cannot be downloaded yet. Translators are
     // offered in every language: they are for talking to people who speak it.
     val shown = catalog.items.filter { !it.perRegion && !it.planned && groupOf(it.type) != null }
-        .filter { it.type == "mt" || KitRequest.inLanguages(it, langs) }
+        .filter { it.type == "mt" || KitRequest.isFarming(it) || KitRequest.inLanguages(it, langs) }
     // Grouped by need, like the pack cards.
     for (g in KitSizes.Group.entries) {
         val items = shown.filter { !it.thirdParty && KitSizes.groupOf(it) == g }

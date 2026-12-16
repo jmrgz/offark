@@ -24,7 +24,7 @@
     <string name="block_agua_comida">Water &amp; food</string>
     <string name="block_refugio">Shelter, fire &amp; energy</string>
     <string name="block_comunicar">Communication &amp; community</string>
-    <string name="block_largo_plazo">Long-term living</string>
+    <string name="block_largo_plazo">Farming and the long term</string>
     <string name="block_prepararse">Getting ready</string>
     <!-- My kit status (OffArk folder on a USB drive, card or phone storage) -->
     <string name="kit_ready">Packs ready · %1$s · %2$s</string>

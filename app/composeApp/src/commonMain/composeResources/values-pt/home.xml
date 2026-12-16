@@ -24,7 +24,7 @@
     <string name="block_agua_comida">Água e comida</string>
     <string name="block_refugio">Abrigo, fogo e energia</string>
     <string name="block_comunicar">Comunicar e comunidade</string>
-    <string name="block_largo_plazo">Viver a longo prazo</string>
+    <string name="block_largo_plazo">Campo e longo prazo</string>
     <string name="block_prepararse">Preparar-se</string>
     <!-- Estado de Mi kit (carpeta OffArk en pendrive, tarjeta o memoria del móvil) -->
     <string name="kit_ready">Pacotes prontos · %1$s · %2$s</string>
