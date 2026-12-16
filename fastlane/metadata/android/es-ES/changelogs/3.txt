@@ -1,4 +1,5 @@
 • Cada biblioteca tiene buscador, índice A-Z y temas, sin depender de la IA.
+• 9 guías nuevas de agricultura y ganadería.
 • Project Gutenberg: lista de libros y búsqueda por título y autor.
 • iFixit se lee bien con el tema oscuro y Vikidia se adapta al móvil.
 • El traductor usa los idiomas de tu tarjeta o pendrive sin volver a instalarlos.

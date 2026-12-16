@@ -74,7 +74,7 @@ El estiércol de conejo es un **abono excelente** ([Compost](compost.md)).
 - Comer **casi solo** carne de conejo durante semanas: tiene muy poca grasa y
   te faltará energía. Añade grasa (aceite, frutos secos) y otros alimentos.
 
-Más: [Sacrificio higiénico de aves](sacrificio-higienico-aves.md) (pasos de
+Más: [Alimentar animales sin pienso](alimentar-animales.md) · [Animales enfermos](animales-enfermos.md) · [Sacrificio higiénico de aves](sacrificio-higienico-aves.md) (pasos de
 higiene parecidos) · [Gallinas, lo básico](gallinas-basico.md).
 
 ➕ Más información en Packs: *Appropedia*.

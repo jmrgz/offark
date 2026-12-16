@@ -102,6 +102,6 @@ Es **mucho terreno** y mucho trabajo. Empieza pequeño y ve ampliando.
   arruinarla. Mantén la despensa.
 - Comer judías secas **crudas o poco cocidas**: hiérvelas bien.
 
-Más: [Empezar un huerto](empezar-huerto.md) · [Raciones](../comida/raciones.md).
+Más: [Cultivar patatas](patatas.md) · [Trigo y otros cereales](trigo-y-cereales.md) · [Empezar un huerto](empezar-huerto.md) · [Raciones](../comida/raciones.md).
 
 ➕ Más información en Packs: *Appropedia*.

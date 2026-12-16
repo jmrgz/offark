@@ -75,7 +75,7 @@ the garden gives **much less** each year.
 - Add **diseased** plants or weeds **with seeds**.
 - Add treated or painted wood, or ash from coal or plastics.
 
-More: [Starting a vegetable garden](empezar-huerto.md) ·
+More: [Fertile soil](suelo-fertil.md) · [Starting a vegetable garden](empezar-huerto.md) ·
 [Crops that give calories](cultivos-caloricos.md).
 
 ➕ More in Packs: *Appropedia*.

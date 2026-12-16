@@ -70,6 +70,6 @@ Se ficarem presas por muito tempo, o dobro.
 - Colocar aves novas junto com as suas sem mantê-las **pelo menos 30 dias**
   à parte (e vigiá-las todo dia).
 
-Mais: [Começar uma horta](empezar-huerto.md).
+Mais: [Criar pintinhos](criar-pollitos.md) · [Alimentar animais sem ração](alimentar-animales.md) · [Começar uma horta](empezar-huerto.md).
 
 ➕ Mais informações nos Pacotes: *Appropedia*.

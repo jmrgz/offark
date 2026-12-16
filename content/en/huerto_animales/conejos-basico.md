@@ -74,7 +74,7 @@ Rabbit manure is an **excellent fertiliser** ([Compost](compost.md)).
 - Live **almost only** on rabbit meat for weeks: it has very little fat and
   you'll run short of energy. Add fat (oil, nuts) and other foods.
 
-More: [Slaughtering and dressing a bird](sacrificio-higienico-aves.md) (similar
+More: [Feeding animals without bought feed](alimentar-animales.md) · [Sick animals](animales-enfermos.md) · [Slaughtering and dressing a bird](sacrificio-higienico-aves.md) (similar
 hygiene steps) · [Chickens, the basics](gallinas-basico.md).
 
 ➕ More in Packs: *Appropedia*.

@@ -74,7 +74,7 @@ Le fumier de lapin est un **excellent engrais** ([Compost](compost.md)).
 - Manger **presque uniquement** de la viande de lapin pendant des semaines : elle contient très peu de graisse et
   vous manquerez d'énergie. Ajoutez de la graisse (huile, fruits à coque) et d'autres aliments.
 
-Voir aussi : [Abattage hygiénique des volailles](sacrificio-higienico-aves.md) (étapes
+Voir aussi : [Nourrir les animaux sans aliments achetés](alimentar-animales.md) · [Animaux malades](animales-enfermos.md) · [Abattage hygiénique des volailles](sacrificio-higienico-aves.md) (étapes
 d'hygiène similaires) · [Poules, les bases](gallinas-basico.md).
 
 ➕ Plus d'infos dans Packs : *Appropedia*.

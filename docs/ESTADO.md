@@ -20,6 +20,7 @@ la versión de Play y todos los packs en la SD:
 - **Catálogo**: nuevas `wikipedia_en_nopic` (53 GB) y `wikipedia_en_mini` (14 GB), opcionales, e `ifixit_en/fr/pt` en Completo. La ficha las
   anuncia: **no subirla antes que la 0.1.1**. Estas cinco no se han abierto aún en la app.
 - Probado en emulador y, el 16 dic, en el móvil del dueño con los packs en la SD (instalada encima de la de Play).
+- **Agricultura y ganadería**: 9 guías nuevas en 4 idiomas (192 en total), `review: sourced`. Sin revisar por un agricultor o veterinario.
 - **Siguiente**: mapas leídos directamente de los packs (hoy hay que copiarlos); subir a Play la 0.1.1 (versionCode 3, AAB compilado; novedades en `changelogs/3.txt`) junto con la ficha.
 
 ## ▶ Retomar aquí (12 dic): ficha de Google Play rehecha, falta subirla

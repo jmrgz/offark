@@ -75,7 +75,7 @@ Ce sont des délais moyens : ils varient selon la variété et le climat. Plus d
 - Utiliser pour arroser de l'eau avec du savon fort, de l'eau de Javel ou des produits chimiques.
 - Manger les parties **vertes** de la pomme de terre ni ses feuilles ou ses fruits : ils sont toxiques.
 
-Voir aussi : [Conserver la récolte](conservar-cosecha.md) ·
+Voir aussi : [Un sol fertile](suelo-fertil.md) · [Ravageurs du potager](plagas-huerto.md) · [Cultiver des pommes de terre](patatas.md) · [Conserver la récolte](conservar-cosecha.md) ·
 [Garde-manger de base](../comida/despensa-basica.md).
 
 ➕ Plus d'infos dans Packs : *Appropedia*.

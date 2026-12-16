@@ -74,7 +74,7 @@ O esterco de coelho é um **excelente adubo** ([Composto](compost.md)).
 - Comer **quase só** carne de coelho durante semanas: tem muito pouca gordura e
   vai faltar energia. Acrescente gordura (óleo, castanhas) e outros alimentos.
 
-Mais: [Abate higiênico de aves](sacrificio-higienico-aves.md) (passos de
+Mais: [Alimentar animais sem ração](alimentar-animales.md) · [Animais doentes](animales-enfermos.md) · [Abate higiênico de aves](sacrificio-higienico-aves.md) (passos de
 higiene parecidos) · [Galinhas, o básico](gallinas-basico.md).
 
 ➕ Mais informações nos Pacotes: *Appropedia*.

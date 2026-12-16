@@ -71,6 +71,6 @@ Double it if they'll be shut in for long periods.
 - Add new birds to your flock without keeping them apart for **at least 30
   days** first (checking them daily).
 
-More: [Starting a vegetable garden](empezar-huerto.md).
+More: [Raising chicks](criar-pollitos.md) · [Feeding animals without bought feed](alimentar-animales.md) · [Starting a vegetable garden](empezar-huerto.md).
 
 ➕ More in Packs: *Appropedia*.

@@ -75,7 +75,7 @@ These are average times: they vary with variety and climate. More in
 - Eat the **green** parts of potatoes, or their leaves or berries: they're
   toxic.
 
-More: [Storing the harvest](conservar-cosecha.md) ·
+More: [Fertile soil](suelo-fertil.md) · [Garden pests](plagas-huerto.md) · [Growing potatoes](patatas.md) · [Storing the harvest](conservar-cosecha.md) ·
 [Basic pantry](../comida/despensa-basica.md).
 
 ➕ More in Packs: *Appropedia*.

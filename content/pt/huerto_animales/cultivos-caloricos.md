@@ -102,6 +102,6 @@ A conta: **2.100 kcal × 365 dias** por pessoa (norma Esfera), uma colheita por 
   arruiná-la. Mantenha a despensa.
 - Comer feijão seco **cru ou mal cozido**: ferva-o bem.
 
-Mais: [Começar uma horta](empezar-huerto.md) · [Rações](../comida/raciones.md).
+Mais: [Cultivar batatas](patatas.md) · [Trigo e outros cereais](trigo-y-cereales.md) · [Começar uma horta](empezar-huerto.md) · [Rações](../comida/raciones.md).
 
 ➕ Mais informações nos Pacotes: *Appropedia*.

@@ -92,7 +92,7 @@ se pudren antes.
 - Atarlas sin vigilancia: se enredan y se ahorcan. Si no hay más remedio,
   poco tiempo, con **giratorio** en la cadena y lejos de obstáculos.
 
-Más: [Sacrificio higiénico de aves](sacrificio-higienico-aves.md) ·
+Más: [Alimentar animales sin pienso](alimentar-animales.md) · [Animales enfermos](animales-enfermos.md) · [Sacrificio higiénico de aves](sacrificio-higienico-aves.md) ·
 [Compost](compost.md) · [Conservar sin nevera](../comida/conservar-sin-nevera.md).
 
 ➕ Más información en Packs: *Appropedia*.

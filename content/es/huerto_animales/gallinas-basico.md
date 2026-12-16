@@ -70,6 +70,6 @@ Si van a estar encerradas mucho tiempo, el doble.
 - Meter aves nuevas con las tuyas sin tenerlas **al menos 30 días** aparte
   (y vigilarlas cada día).
 
-Más: [Empezar un huerto](empezar-huerto.md).
+Más: [Criar pollitos](criar-pollitos.md) · [Alimentar animales sin pienso](alimentar-animales.md) · [Empezar un huerto](empezar-huerto.md).
 
 ➕ Más información en Packs: *Appropedia*.

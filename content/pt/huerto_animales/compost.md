@@ -75,7 +75,7 @@ adubo, a horta rende **muito menos** a cada ano.
 - Colocar plantas **doentes** nem ervas daninhas **com semente**.
 - Colocar madeira tratada ou pintada, cinza de carvão ou de plásticos.
 
-Mais: [Começar uma horta](empezar-huerto.md) ·
+Mais: [Terra fértil](suelo-fertil.md) · [Começar uma horta](empezar-huerto.md) ·
 [Cultivos que dão calorias](cultivos-caloricos.md).
 
 ➕ Mais informações nos Pacotes: *Appropedia*.

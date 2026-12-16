@@ -75,7 +75,7 @@ Son plazos medios: varían según variedad y clima. Más en
 - Usar para regar agua con jabón fuerte, lejía o químicos.
 - Comer las partes **verdes** de la patata ni sus hojas o frutos: son tóxicos.
 
-Más: [Conservar la cosecha](conservar-cosecha.md) ·
+Más: [Tierra fértil](suelo-fertil.md) · [Plagas del huerto](plagas-huerto.md) · [Cultivar patatas](patatas.md) · [Conservar la cosecha](conservar-cosecha.md) ·
 [Despensa básica](../comida/despensa-basica.md).
 
 ➕ Más información en Packs: *Appropedia*.

@@ -90,7 +90,7 @@ rot. In mud they rot sooner.
 - Leave them tethered unattended: they get tangled and can strangle. If you
   must, only briefly, with a **swivel** on the chain and away from obstacles.
 
-More: [Slaughtering and dressing a bird](sacrificio-higienico-aves.md) ·
+More: [Feeding animals without bought feed](alimentar-animales.md) · [Sick animals](animales-enfermos.md) · [Slaughtering and dressing a bird](sacrificio-higienico-aves.md) ·
 [Compost](compost.md) · [Food without a fridge](../comida/conservar-sin-nevera.md).
 
 ➕ More in Packs: *Appropedia*.

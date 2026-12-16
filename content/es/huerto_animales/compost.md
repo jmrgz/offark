@@ -75,7 +75,7 @@ abono, el huerto da **mucho menos** cada año.
 - Plantas **enfermas** ni malas hierbas **con semilla**.
 - Madera tratada o pintada, ceniza de carbón o de plásticos.
 
-Más: [Empezar un huerto](empezar-huerto.md) ·
+Más: [Tierra fértil](suelo-fertil.md) · [Empezar un huerto](empezar-huerto.md) ·
 [Cultivos que dan calorías](cultivos-caloricos.md).
 
 ➕ Más información en Packs: *Appropedia*.

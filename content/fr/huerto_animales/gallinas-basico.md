@@ -70,6 +70,6 @@ Si elles doivent rester enfermées longtemps, le double.
 - Mettre de nouvelles volailles avec les vôtres sans les avoir gardées **au moins 30 jours** à
   part (et les surveiller chaque jour).
 
-Voir aussi : [Démarrer un potager](empezar-huerto.md).
+Voir aussi : [Élever des poussins](criar-pollitos.md) · [Nourrir les animaux sans aliments achetés](alimentar-animales.md) · [Démarrer un potager](empezar-huerto.md).
 
 ➕ Plus d'infos dans Packs : *Appropedia*.

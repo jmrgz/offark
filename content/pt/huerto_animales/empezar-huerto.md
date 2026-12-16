@@ -75,7 +75,7 @@ São prazos médios: variam conforme a variedade e o clima. Mais em
 - Usar para regar água com sabão forte, água sanitária ou produtos químicos.
 - Comer as partes **verdes** da batata nem suas folhas ou frutos: são tóxicos.
 
-Mais: [Conservar a colheita](conservar-cosecha.md) ·
+Mais: [Terra fértil](suelo-fertil.md) · [Pragas da horta](plagas-huerto.md) · [Cultivar batatas](patatas.md) · [Conservar a colheita](conservar-cosecha.md) ·
 [Despensa básica](../comida/despensa-basica.md).
 
 ➕ Mais informações nos Pacotes: *Appropedia*.

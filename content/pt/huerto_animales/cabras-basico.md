@@ -92,7 +92,7 @@ apodrecem mais rápido.
 - Amarrá-las sem vigilância: elas se enroscam e se enforcam. Se não houver outro
   jeito, por pouco tempo, com **destorcedor** na corrente e longe de obstáculos.
 
-Mais: [Abate higiênico de aves](sacrificio-higienico-aves.md) ·
+Mais: [Alimentar animais sem ração](alimentar-animales.md) · [Animais doentes](animales-enfermos.md) · [Abate higiênico de aves](sacrificio-higienico-aves.md) ·
 [Composto](compost.md) · [Conservar sem geladeira](../comida/conservar-sin-nevera.md).
 
 ➕ Mais informações nos Pacotes: *Appropedia*.

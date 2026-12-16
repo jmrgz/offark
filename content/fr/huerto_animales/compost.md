@@ -75,7 +75,7 @@ Sans engrais, le potager produit **beaucoup moins** chaque année.
 - Mettre des plantes **malades** ni des mauvaises herbes **montées en graine**.
 - Mettre du bois traité ou peint, des cendres de charbon ou de plastiques.
 
-Voir aussi : [Démarrer un potager](empezar-huerto.md) ·
+Voir aussi : [Un sol fertile](suelo-fertil.md) · [Démarrer un potager](empezar-huerto.md) ·
 [Cultures qui apportent des calories](cultivos-caloricos.md).
 
 ➕ Plus d'infos dans Packs : *Appropedia*.
