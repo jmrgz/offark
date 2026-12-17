@@ -160,6 +160,10 @@ internal fun ZimLibraryHome(book: ZimBook) {
                 OutlinedButton(onClick = {
                     scope.launch { withContext(Dispatchers.Default) { runCatching { ZimBrowse.random(book) }.getOrNull() }?.let(::open) }
                 }) { Text(stringResource(Res.string.zim_nav_random)) }
+                // Our own libraries (tools/campo) carry each document's licence and attribution on this page
+                book.file.find(book.file.articleNamespace, "creditos.html")?.let { c ->
+                    OutlinedButton(onClick = { open(ZimUrls.urlPath(book.file, c)) }) { Text(stringResource(Res.string.zim_nav_credits)) }
+                }
             }
         }
         if (d.docs.isNotEmpty()) {

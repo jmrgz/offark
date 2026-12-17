@@ -59,6 +59,7 @@ Tardará unos %3$d minutos y gastará más o menos un %4$d % de batería. Puedes
     <string name="zim_nav_none">No hay nada con «%1$s». Prueba otra palabra o mira en el índice.</string>
     <string name="zim_nav_titles_only">Solo se buscan títulos. Para buscar también dentro de los artículos, prepara la biblioteca una vez.</string>
     <string name="zim_nav_front">Portada</string>
+    <string name="zim_nav_credits">Créditos y licencias</string>
     <string name="zim_nav_random">Al azar</string>
     <string name="zim_nav_topics">Temas</string>
     <string name="zim_nav_all_topics">Ver los %1$d temas</string>

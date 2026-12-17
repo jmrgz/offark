@@ -733,7 +733,8 @@ private fun WhatStep(catalog: KitCatalog, request: KitRequest, plan: KitPlan, fr
     }
 
     // ---- Farming and livestock: its own section, whatever the language and the pack
-    val farming = remember(catalog) { KitRequest.farmingItems(catalog) }
+    // The reader's language first, and our own manuals before the big third-party libraries
+    val farming = remember(catalog, lang) { KitRequest.farmingItems(catalog).sortedWith(compareBy({ it.lang != lang }, { it.source != "pinned" })) }
     if (farming.isNotEmpty()) {
         Text(stringResource(Res.string.kitui_g_grow), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 8.dp))
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {

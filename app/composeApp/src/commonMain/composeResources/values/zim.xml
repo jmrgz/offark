@@ -59,6 +59,7 @@ It takes about %3$d minutes and uses roughly %4$d % of the battery. You can keep
     <string name="zim_nav_none">Nothing found for “%1$s”. Try another word or look in the index.</string>
     <string name="zim_nav_titles_only">Only titles are searched. To search inside the articles too, prepare the library once.</string>
     <string name="zim_nav_front">Front page</string>
+    <string name="zim_nav_credits">Credits and licences</string>
     <string name="zim_nav_random">Random</string>
     <string name="zim_nav_topics">Topics</string>
     <string name="zim_nav_all_topics">See all %1$d topics</string>

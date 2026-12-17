@@ -32,22 +32,28 @@ TEXTS = {
            "license": "Licencia", "source": "Fuente", "docs": "{n} manuales",
            "note": "Copias sin cambios de los originales. Cada uno conserva su licencia y su autoría; "
                    "OffArk no es su autor ni está asociado a sus editores, que no respaldan este producto.",
-           "credits": "Créditos y licencias", "where": "Dónde consta",
+           "credits": "Créditos y licencias", "old_short": "⚠ antiguo: revisa dosis y prácticas", "warn_short": "⚠ nombra productos prohibidos en algunos países", "where": "Dónde consta",
            "historic": "Publicación antigua: los datos generales sirven, pero las dosis de productos, las razas y algunas prácticas pueden estar superadas. Ante la duda, sigue las guías de OffArk."},
     "en": {"intro": "Practical manuals to grow food, raise animals and preserve food. They work offline.",
            "license": "Licence", "source": "Source", "docs": "{n} manuals",
            "note": "Unchanged copies of the originals. Each keeps its licence and authorship; "
                    "OffArk is not their author and is not affiliated with their publishers, who do not endorse this product.",
-           "credits": "Credits and licences", "where": "Stated in",
+           "credits": "Credits and licences", "old_short": "⚠ old: check doses and practices", "warn_short": "⚠ names chemicals banned in some countries", "where": "Stated in",
            "historic": "Old publication: the general advice holds, but product doses, breeds and some practices may be outdated. When in doubt, follow OffArk's guides."},
     "fr": {"intro": "Manuels pratiques pour cultiver, élever des animaux et conserver la nourriture. Sans internet.",
            "license": "Licence", "source": "Source", "docs": "{n} manuels",
            "note": "Copies inchangées des originaux. Chacun garde sa licence et ses auteurs ; "
-                   "OffArk n’en est pas l’auteur et n’est pas lié à leurs éditeurs."},
+                   "OffArk n’en est pas l’auteur et n’est pas lié à leurs éditeurs.",
+           "credits": "Crédits et licences", "where": "Indiqué dans", "old_short": "⚠ ancien : vérifiez doses et pratiques",
+           "warn_short": "⚠ cite des produits interdits dans certains pays",
+           "historic": "Publication ancienne : les conseils généraux restent valables, mais doses, races et certaines pratiques peuvent être dépassées. En cas de doute, suivez les guides d’OffArk."},
     "pt": {"intro": "Manuais práticos para plantar, criar animais e conservar alimentos. Funcionam sem internet.",
            "license": "Licença", "source": "Fonte", "docs": "{n} manuais",
            "note": "Cópias sem alterações dos originais. Cada um mantém sua licença e autoria; "
-                   "o OffArk não é seu autor nem está associado aos seus editores."},
+                   "o OffArk não é seu autor nem está associado aos seus editores.",
+           "credits": "Créditos e licenças", "where": "Consta em", "old_short": "⚠ antigo: confira doses e práticas",
+           "warn_short": "⚠ cita produtos proibidos em alguns países",
+           "historic": "Publicação antiga: os conselhos gerais valem, mas doses, raças e algumas práticas podem estar superadas. Na dúvida, siga os guias do OffArk."},
 }
 ISO3 = {"es": "spa", "en": "eng", "fr": "fra", "pt": "por"}
 
@@ -91,7 +97,9 @@ def main(list_file):
         found[d["id"]] = (sha, size)
         entries.append({"path": f"files/{d['id']}.pdf", "title": d["title"], "mime": "application/pdf", "file": str(src)})
         db.append({"ti": d["title"], "dsc": f"{d['topic']} · {d.get('description', '')}".strip(" ·"),
-                   "aut": d.get("author") or d["publisher"], "fp": [f"{d['id']}.pdf"]})
+                   "aut": " · ".join(x for x in [d.get("author") or d["publisher"], str(d.get("year", "")),
+                                                  t["old_short"] if d.get("historic") else "", t["warn_short"] if d.get("warning") else ""] if x),
+                   "fp": [f"{d['id']}.pdf"]})
     # Portada: por temas, en el orden de la lista; cada documento con su licencia y su fuente.
     e = html.escape
     parts = [f"<!DOCTYPE html><html lang=\"{lang}\"><head><meta charset=\"utf-8\">"
