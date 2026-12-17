@@ -34,6 +34,12 @@ object WatchState {
     const val ARMED = "armed"
     fun arming(left: Int) = "arming:$left"
     fun isOn(s: String?) = s == ARMED || s?.startsWith("arming") == true
+
+    /**
+     * The guard's view: a sentinel that was fully armed and now says disarmed, without the guard having asked,
+     * is worth an alarm (its app restarted, or someone pressed "Disarm" on it). A countdown cancelled is not.
+     */
+    fun unexpectedOff(before: String?, now: String, ordered: Boolean) = before == ARMED && !isOn(now) && !ordered
 }
 
 /**
@@ -140,8 +146,11 @@ object SentinelGuard {
     var unanswered by mutableStateOf<String?>(null); private set
     private var orderJob: Job? = null
 
-    fun arm() = order("ARM") { WatchState.isOn(it) }
-    fun disarm() { order("DISARM") { !WatchState.isOn(it) }; silence() }
+    /** The guard asked to disarm (so the sentinel showing up disarmed is no surprise); cleared on arming. */
+    private var disarmOrdered = false
+
+    fun arm() { disarmOrdered = false; order("ARM") { WatchState.isOn(it) } }
+    fun disarm() { disarmOrdered = true; order("DISARM") { !WatchState.isOn(it) }; silence() }
 
     /** Sends [type] and checks the sentinel's state follows within 4 s; up to 3 tries. */
     private fun order(type: String, done: (String) -> Boolean) {
@@ -173,6 +182,9 @@ object SentinelGuard {
         // The newest sentinel connection replaces the old one (it reconnected)
         link?.takeIf { it !== l }?.close()
         link = l; channel = ch
+        // What it was before this connection (it may have restarted meanwhile); the first state tells
+        var before: String? = peer?.state
+        var fresh = true
         peer = Peer(hello.body.ifBlank { "?" }.take(40), l.remote, true, nowMillis(), WatchState.DISARMED)
         val pinger = scope.launch {
             while (isActive) { delay(SentinelWatch.BEAT_MS); if (!ch.sendOn(l, "PING", nowMillis().toString())) break }
@@ -184,7 +196,15 @@ object SentinelGuard {
             when (f.type) {
                 "BEAT", "STATE" -> {
                     peer = p.copy(connected = true, lastHeard = nowMillis(), state = f.body)
-                    if (!WatchState.isOn(f.body) && alarm?.event == null) silence()
+                    if (WatchState.unexpectedOff(before, f.body, disarmOrdered)) {
+                        SentinelPlatform.log("guard: ${p.name} disarmed unexpectedly (restart=$fresh)")
+                        val e = SentinelEvent(if (fresh) "off_restart" else "off_local", "", nowMillis())
+                        events.add(0, p.name to e)
+                        if (events.size > 50) events.removeAt(events.lastIndex)
+                        raise(Alarm(e, p.name))
+                    } else if (!WatchState.isOn(f.body) && alarm?.event == null) silence()
+                    before = f.body
+                    fresh = false
                 }
                 "EVENT" -> {
                     peer = p.copy(connected = true, lastHeard = nowMillis())
@@ -210,15 +230,14 @@ object SentinelGuard {
     private var sounding = false
 
     private fun raise(a: Alarm) {
-        val fresh = alarm == null
         alarm = a
-        // Also as a notification: seen on the lock screen with the screen off
-        if (fresh) scope.launch {
+        // Also as a notification: seen on the lock screen with the screen off (updated by each new alarm)
+        scope.launch {
             val e = a.event
-            val kind = when (e?.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "motion" -> getString(Res.string.sen_kind_motion); else -> e?.kind.orEmpty() }
+            val kind = when (e?.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "motion" -> getString(Res.string.sen_kind_motion); "off_restart" -> getString(Res.string.sen_kind_off_restart); "off_local" -> getString(Res.string.sen_kind_off_local); else -> e?.kind.orEmpty() }
             SentinelPlatform.alarmNotice(
                 getString(Res.string.sen_alarm_title),
-                if (e == null) getString(Res.string.sen_alarm_silent, a.from) else getString(Res.string.sen_alarm_event, a.from, "$kind ${e.detail}", formatTime(e.at, AppSettings.effectiveLanguage)),
+                if (e == null) getString(Res.string.sen_alarm_silent, a.from) else getString(Res.string.sen_alarm_event, a.from, "$kind ${e.detail}".trim(), formatTime(e.at, AppSettings.effectiveLanguage)),
             )
         }
         if (siren?.isActive == true) return

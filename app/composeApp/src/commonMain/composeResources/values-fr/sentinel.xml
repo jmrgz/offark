@@ -82,4 +82,6 @@
     <string name="sen_w_cam_allow">Autoriser la caméra</string>
     <string name="sen_w_cam_denied">Pas d’autorisation pour la caméra. Vous pouvez la donner dans Paramètres > Applis > OffArk > Autorisations.</string>
     <string name="sen_w_cam_note">Posez le téléphone, caméra arrière tournée vers la porte ou le couloir. La caméra continue écran éteint. Aucune image n’est affichée ni enregistrée : elle est seulement comparée, et le changement signalé.</string>
+    <string name="sen_kind_off_restart">a redémarré et est désarmée</string>
+    <string name="sen_kind_off_local">désarmée depuis son écran</string>
 </resources>

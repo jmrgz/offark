@@ -103,6 +103,8 @@ private fun kindText(kind: String) = when (kind) {
     "noise" -> stringResource(Res.string.sen_kind_noise)
     "knock" -> stringResource(Res.string.sen_kind_knock)
     "motion" -> stringResource(Res.string.sen_kind_motion)
+    "off_restart" -> stringResource(Res.string.sen_kind_off_restart)
+    "off_local" -> stringResource(Res.string.sen_kind_off_local)
     else -> kind
 }
 
@@ -154,7 +156,7 @@ private fun GuardScreen(onStop: () -> Unit) {
                     val e = alarm.event
                     Text(
                         if (e == null) stringResource(Res.string.sen_alarm_silent, alarm.from)
-                        else stringResource(Res.string.sen_alarm_event, alarm.from, kindText(e.kind) + " " + e.detail, formatTime(e.at, lang)),
+                        else stringResource(Res.string.sen_alarm_event, alarm.from, (kindText(e.kind) + " " + e.detail).trim(), formatTime(e.at, lang)),
                         style = MaterialTheme.typography.titleLarge,
                     )
                     BigButton(stringResource(Res.string.sen_silence), onClick = { SentinelGuard.silence() }, modifier = Modifier.fillMaxWidth().height(72.dp))

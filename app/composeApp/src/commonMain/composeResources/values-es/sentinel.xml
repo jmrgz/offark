@@ -82,4 +82,6 @@
     <string name="sen_w_cam_allow">Permitir la cámara</string>
     <string name="sen_w_cam_denied">Sin permiso para la cámara. Puedes darlo en Ajustes del sistema > Apps > OffArk > Permisos.</string>
     <string name="sen_w_cam_note">Apoya el móvil con la cámara de atrás mirando a la puerta o al pasillo. La cámara funciona aunque se apague la pantalla. No se ve ni se guarda ninguna imagen: solo se compara y se avisa del cambio.</string>
+    <string name="sen_kind_off_restart">se reinició y está desarmado</string>
+    <string name="sen_kind_off_local">desarmado desde su pantalla</string>
 </resources>

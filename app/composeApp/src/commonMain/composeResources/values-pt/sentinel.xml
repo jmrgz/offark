@@ -82,4 +82,6 @@
     <string name="sen_w_cam_allow">Permitir a câmera</string>
     <string name="sen_w_cam_denied">Sem permissão para a câmera. Você pode dar em Configurações > Apps > OffArk > Permissões.</string>
     <string name="sen_w_cam_note">Apoie o celular com a câmera traseira virada para a porta ou o corredor. A câmera continua com a tela apagada. Nenhuma imagem é mostrada nem salva: só é comparada, e a mudança avisada.</string>
+    <string name="sen_kind_off_restart">reiniciou e está desarmada</string>
+    <string name="sen_kind_off_local">desarmada na própria tela</string>
 </resources>

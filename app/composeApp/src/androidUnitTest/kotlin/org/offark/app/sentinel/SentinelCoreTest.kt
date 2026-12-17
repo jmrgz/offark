@@ -150,4 +150,12 @@ class SentinelCoreTest {
         assertTrue(highFired)
         assertTrue(!lowFired)
     }
+
+    @Test fun guardNoticesASentinelThatTurnsOffByItself() {
+        assertTrue(WatchState.unexpectedOff(WatchState.ARMED, WatchState.DISARMED, ordered = false)) // restarted, or disarmed on it
+        assertTrue(!WatchState.unexpectedOff(WatchState.ARMED, WatchState.DISARMED, ordered = true)) // the guard asked
+        assertTrue(!WatchState.unexpectedOff(WatchState.arming(5), WatchState.DISARMED, ordered = false)) // a countdown cancelled
+        assertTrue(!WatchState.unexpectedOff(null, WatchState.DISARMED, ordered = false)) // first time seen
+        assertTrue(!WatchState.unexpectedOff(WatchState.ARMED, WatchState.ARMED, ordered = false))
+    }
 }
