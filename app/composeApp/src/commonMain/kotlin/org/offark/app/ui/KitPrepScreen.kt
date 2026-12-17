@@ -174,7 +174,20 @@ object KitWizard {
 
     fun defaultLanguages(): Set<String> = KitRequest.defaultLanguages(AppSettings.effectiveLanguage)
 
-    fun selectProfile(p: String) { profile = p; exclude = emptySet(); include = emptySet() }
+    fun selectProfile(p: String) { profile = p; exclude = emptySet(); include = onDrive }
+
+    /** Libraries and translators already in the packs folder: ticked, so the wizard shows them and keeps them up to date. */
+    private var onDrive by mutableStateOf(emptySet<String>())
+    private var seededFrom: String? = null
+
+    /** Ticks what the folder's manifest [m] already holds (once per manifest; AI, apps and maps have their own steps). */
+    fun seedFromDrive(catalog: KitCatalog, m: org.offark.app.data.DriveManifest?) {
+        if (m == null || seededFrom == m.generated) return
+        seededFrom = m.generated
+        onDrive = m.items.mapNotNull { catalog.item(it.id) }.filter { it.type !in setOf("gguf", "apk", "pmtiles") }.map { it.id }.toSet()
+        include = include + onDrive
+        exclude = exclude - onDrive
+    }
 
     /** Ticked in "Avanzado": what the plan takes, the Leisure switch and the AI card included. */
     fun selected(catalog: KitCatalog, item: CatalogItem): Boolean = KitRequest.picked(item, profile, languages,
@@ -439,6 +452,7 @@ private fun Wizard(catalog: KitCatalog) {
     var folder by remember { mutableStateOf<KitFolder?>(null) }
     val reload: () -> Unit = { scope.launch { folder = KitEngine.folder() } }
     LaunchedEffect(Unit) { folder = KitEngine.folder() }
+    LaunchedEffect(DriveState.manifest) { w.seedFromDrive(catalog, DriveState.manifest) }
     ObserveDriveChanges(reload)
     val pick = rememberKitFolderPicker { chosen -> if (chosen) { reload(); scope.launch { DriveState.refresh() } } }
     PlatformBackHandler(enabled = w.step > 0) { w.back() }
