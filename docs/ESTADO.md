@@ -15,7 +15,7 @@ la versión de Play y todos los packs en la SD:
 - **Lector**: tema oscuro legible en iFixit, páginas de wiki adaptadas al móvil (Vikidia), fuera el apartado de Kiwix de Wikipedia.
 - **Traductor**: los idiomas de los packs cuentan como disponibles; se copian solos la primera vez. Packs: una tarjeta por traductor.
 - **Pendrive**: tarjeta «Todo fuera del móvil» en Packs.
-- **Ficha de Play** (local, **sin subir**): cartel de la biblioteca como 2.ª imagen (`library()` en `make_store_images.py`), solo con
+- **Ficha de Play** (enviada a revisión el 17 dic): cartel de la biblioteca como 2.ª imagen (`library()` en `make_store_images.py`), solo con
   lo que el catálogo tiene en cada idioma; gráfico destacado; «elige tus idiomas»; textos al día.
 - **Catálogo**: nuevas `wikipedia_en_nopic` (53 GB) y `wikipedia_en_mini` (14 GB), opcionales, e `ifixit_en/fr/pt` en Completo. La ficha las
   anuncia: **no subirla antes que la 0.1.1**. Estas cinco no se han abierto aún en la app.
@@ -27,7 +27,7 @@ la versión de Play y todos los packs en la SD:
 - **0.1.2, «Biblioteca del campo»**: manuales de INTA, FAO y boletines antiguos del USDA, primero en español. Revisar la licencia de cada uno:
   los NC no pueden ir en pendrives que se vendan; CD3WD, sin licencia clara.
 - **Bibliotecas sin desplazamiento lateral** (17 dic 2026): `READER_CSS` y `READER_HOME_CSS` (portadas: las tablas que solo colocan cajas van una debajo de otra) en `ZimUi.kt`. Medido a 392 px con 250 páginas por biblioteca: portadas 0; quedan unos pocos libros antiguos de Gutenberg y páginas sueltas. Las tablas de datos anchas se deslizan solas, a propósito. Gutenberg: 12 de 801 libros aún se salen. Las fotos con pie van encima del texto, no al lado. Probado en el móvil con las 7 bibliotecas.
-- **Siguiente**: mapas leídos directamente de los packs (hoy hay que copiarlos); subir a Play la 0.1.1 (versionCode 3, AAB compilado; novedades en `changelogs/3.txt`) junto con la ficha.
+- **Siguiente**: mapas leídos directamente de los packs (hoy hay que copiarlos). La 0.1.1 (versionCode 3) y la ficha nueva en 4 idiomas se **enviaron a revisión en Google Play el 17 dic 2026**; sin publicación gestionada: si la aprueban, sale sola. Imágenes declaradas como «no etiquetar» (IA), decisión del dueño.
 
 ## ▶ Retomar aquí (12 dic): ficha de Google Play rehecha, falta subirla
 
