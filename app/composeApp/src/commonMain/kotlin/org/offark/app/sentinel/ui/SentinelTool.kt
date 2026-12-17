@@ -85,6 +85,7 @@ fun SentinelTool() {
         "watch" -> WatchScreen(onStop = { SentinelWatch.stop(); choose(null) })
         else -> ToolColumn {
             Text(stringResource(Res.string.sen_intro), style = MaterialTheme.typography.bodyLarge)
+            NoteCard(stringResource(Res.string.sen_beta_note), warning = true)
             RoleCard(stringResource(Res.string.sen_role_watch), stringResource(Res.string.sen_role_watch_sub)) { choose("watch") }
             RoleCard(stringResource(Res.string.sen_role_guard), stringResource(Res.string.sen_role_guard_sub)) { choose("guard") }
             NoteCard(stringResource(Res.string.sen_keep_open))

@@ -153,13 +153,16 @@ object ToolLink {
 
 /** Sections of the Tools tab, in order. Every [ToolId] is in exactly one (checked by ToolGroupsTest). */
 enum class ToolGroup(val title: StringResource, val tools: List<ToolId>) {
-    EMERGENCY(Res.string.tools_group_emergency, listOf(ToolId.CPR, ToolId.SIGNALS, ToolId.FLASHLIGHT, ToolId.WHISTLE, ToolId.TOURNIQUET, ToolId.SENTINEL)),
+    EMERGENCY(Res.string.tools_group_emergency, listOf(ToolId.CPR, ToolId.SIGNALS, ToolId.FLASHLIGHT, ToolId.WHISTLE, ToolId.TOURNIQUET)),
     ORIENTATION(Res.string.tools_group_orient, listOf(ToolId.COMPASS, ToolId.GPS, ToolId.MAP, ToolId.BAROMETER, ToolId.SUN_MOON, ToolId.STARS)),
     MEASURE(Res.string.tools_group_measure, listOf(ToolId.LEVEL, ToolId.PEDOMETER, ToolId.LIGHT_ALARM, ToolId.CALCULATORS)),
     ORGANISE(Res.string.tools_group_org, listOf(ToolId.TIMERS, ToolId.MEDS, ToolId.PANTRY, ToolId.DIARY)),
     COMMUNICATE(Res.string.tools_group_comm, listOf(ToolId.MESSAGES, ToolId.BOARD, ToolId.RADIO, ToolId.PHRASES, ToolId.TRANSLATE, ToolId.PICTOS, ToolId.WHITEBOARD)),
     LEISURE(Res.string.tools_group_leisure, listOf(ToolId.GAMES)),
 }
+
+/** Tools shown as a card of their own (Home and the top of Tools), in no group: the sentinel (owner, 17 dec 2026). */
+val FeaturedTools = listOf(ToolId.SENTINEL)
 
 // ---------------------------------------------------------------------------
 // Tab root: grid of tools, in sections
@@ -186,6 +189,10 @@ fun ToolsScreen(onAsk: () -> Unit = {}, onTool: (ToolId) -> Unit) {
                 }
             }
             item(span = { GridItemSpan(maxLineSpan) }) { AskToolCard(onAsk) }
+            // The sentinel is a feature of its own, not one more emergency tool (owner, 17 dec 2026)
+            if (Device.isAndroid) item(span = { GridItemSpan(maxLineSpan) }) {
+                org.offark.app.sentinel.ui.SentinelFeatureCard(onClick = { onTool(ToolId.SENTINEL) })
+            }
             if (!Device.isAndroid) item(span = { GridItemSpan(maxLineSpan) }) { OnlyAndroidCard(stringResource(Res.string.tools_web_note)) }
             ToolGroup.entries.forEach { g ->
                 item(span = { GridItemSpan(maxLineSpan) }, key = "group-" + g.name) {

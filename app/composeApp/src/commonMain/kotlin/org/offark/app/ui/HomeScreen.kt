@@ -1,5 +1,6 @@
 package org.offark.app.ui
 
+import org.offark.app.tools.Device
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -214,6 +215,10 @@ fun HomeScreen(library: Library, nav: AppNav, onOpenTools: () -> Unit) {
                             )
                         }
                     }
+                }
+                // The sentinel (owner, 17 dec 2026): its own card under the map and messages (Android: it needs the sensors)
+                if (Device.isAndroid) item(key = "sentinel") {
+                    Section { org.offark.app.sentinel.ui.SentinelFeatureCard(onClick = { nav.openTool("tool:centinela") }) }
                 }
                 if (lastGuide != null) item(key = "continue") {
                     Section { ContinueCard(lastGuide, library) { nav.openGuide(lastGuide.id) } }

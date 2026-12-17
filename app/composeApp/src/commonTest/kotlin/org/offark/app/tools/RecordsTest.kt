@@ -131,7 +131,7 @@ class ToolsPackLinksTest {
 
     @Test
     fun everyToolInExactlyOneGroup() {
-        val all = ToolGroup.entries.flatMap { it.tools }
+        val all = ToolGroup.entries.flatMap { it.tools } + org.offark.app.tools.ui.FeaturedTools
         assertEquals(ToolId.entries.size, all.size)
         assertEquals(ToolId.entries.toSet(), all.toSet())
     }

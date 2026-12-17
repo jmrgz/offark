@@ -4,7 +4,7 @@
     <string name="tool_sentinel">Sentinel</string>
     <string name="tool_sentinel_sub">One phone watches and alerts another</string>
     <string name="sen_web">Sentinel mode works in the Android app.</string>
-    <string name="sen_intro">One phone stays on watch (noise, knocks) and alerts another over the Wi-Fi or a phone\'s hotspot. No internet needed.</string>
+    <string name="sen_intro">One phone stays on watch (noise, knocks and movement with the camera) and alerts another over Wi-Fi, the guard\'s hotspot or OffArk\'s offline network.</string>
     <string name="sen_role_watch">This phone watches</string>
     <string name="sen_role_watch_sub">Leave it plugged in by the door, window or hallway</string>
     <string name="sen_role_guard">This phone gets the alerts</string>
@@ -104,4 +104,9 @@
     <string name="sen_mesh_off_guard">Tip: turn on the no-internet network in Messages on both phones; if the Wi-Fi fails, the sentinel will warn you that way.</string>
     <string name="sen_mesh_off_watch">Turn on the no-internet network in Messages so the alarm also arrives if the Wi-Fi fails.</string>
     <string name="sen_mesh_sent">Alarm sent by the no-internet network at %1$s (the guard was out of reach).</string>
+
+    <string name="sen_feature_title">Sentinel mode</string>
+    <string name="sen_beta">BETA</string>
+    <string name="sen_feature_sub">A phone watches your home (noise, knocks, movement) and alerts another phone. No internet.</string>
+    <string name="sen_beta_note">In testing (beta): it works on one phone, but between two phones it has had little testing. Try it before you rely on it.</string>
 </resources>

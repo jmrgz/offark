@@ -4,7 +4,7 @@
     <string name="tool_sentinel">Centinela</string>
     <string name="tool_sentinel_sub">Un móvil vigila y avisa a otro</string>
     <string name="sen_web">El modo centinela funciona en la app de Android.</string>
-    <string name="sen_intro">Un móvil se queda vigilando (ruido, golpes) y avisa a otro por la wifi o el punto de acceso de un móvil. No hace falta internet.</string>
+    <string name="sen_intro">Un móvil se queda vigilando (ruido, golpes y movimiento con la cámara) y avisa a otro por la wifi, el punto de acceso del guardia o la red sin internet de OffArk.</string>
     <string name="sen_role_watch">Este móvil vigila</string>
     <string name="sen_role_watch_sub">Déjalo enchufado junto a la puerta, la ventana o el pasillo</string>
     <string name="sen_role_guard">Este móvil recibe los avisos</string>
@@ -104,4 +104,9 @@
     <string name="sen_mesh_off_guard">Consejo: activa la red sin internet en Mensajes en los dos móviles; si falla la wifi, el centinela te avisará por ahí.</string>
     <string name="sen_mesh_off_watch">Activa la red sin internet en Mensajes para que la alarma llegue también si falla la wifi.</string>
     <string name="sen_mesh_sent">Alarma enviada por la red sin internet a las %1$s (el guardia no estaba a tiro).</string>
+
+    <string name="sen_feature_title">Modo centinela</string>
+    <string name="sen_beta">BETA</string>
+    <string name="sen_feature_sub">Un móvil vigila tu casa (ruido, golpes, movimiento) y avisa a otro móvil. Sin internet.</string>
+    <string name="sen_beta_note">En pruebas (beta): funciona en un móvil, pero entre dos móviles se ha probado poco. Haz una prueba antes de confiar en él.</string>
 </resources>

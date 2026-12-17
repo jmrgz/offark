@@ -4,7 +4,7 @@
     <string name="tool_sentinel">Sentinelle</string>
     <string name="tool_sentinel_sub">Un téléphone surveille et en alerte un autre</string>
     <string name="sen_web">Le mode sentinelle fonctionne dans l’appli Android.</string>
-    <string name="sen_intro">Un téléphone reste en surveillance (bruit, coups) et en alerte un autre par le Wi-Fi ou le partage de connexion d’un téléphone. Sans internet.</string>
+    <string name="sen_intro">Un téléphone reste en veille (bruit, coups et mouvement avec la caméra) et prévient un autre par le wifi, le point d’accès du gardien ou le réseau hors ligne d’OffArk.</string>
     <string name="sen_role_watch">Ce téléphone surveille</string>
     <string name="sen_role_watch_sub">Laissez-le branché près de la porte, de la fenêtre ou du couloir</string>
     <string name="sen_role_guard">Ce téléphone reçoit les alertes</string>
@@ -104,4 +104,9 @@
     <string name="sen_mesh_off_guard">Conseil : activez le réseau sans internet dans Messages sur les deux téléphones ; si le Wi-Fi tombe, la sentinelle vous préviendra par là.</string>
     <string name="sen_mesh_off_watch">Activez le réseau sans internet dans Messages pour que l’alarme arrive aussi si le Wi-Fi tombe.</string>
     <string name="sen_mesh_sent">Alarme envoyée par le réseau sans internet à %1$s (le gardien était hors de portée).</string>
+
+    <string name="sen_feature_title">Mode sentinelle</string>
+    <string name="sen_beta">BÊTA</string>
+    <string name="sen_feature_sub">Un téléphone surveille votre maison (bruit, coups, mouvement) et prévient un autre téléphone. Sans internet.</string>
+    <string name="sen_beta_note">En test (bêta) : il fonctionne sur un téléphone, mais entre deux téléphones il a été peu testé. Faites un essai avant de vous y fier.</string>
 </resources>

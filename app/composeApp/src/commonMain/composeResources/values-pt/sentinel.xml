@@ -4,7 +4,7 @@
     <string name="tool_sentinel">Sentinela</string>
     <string name="tool_sentinel_sub">Um celular vigia e avisa outro</string>
     <string name="sen_web">O modo sentinela funciona no app Android.</string>
-    <string name="sen_intro">Um celular fica vigiando (ruído, batidas) e avisa outro pelo Wi-Fi ou pelo ponto de acesso de um celular. Não precisa de internet.</string>
+    <string name="sen_intro">Um celular fica vigiando (ruído, batidas e movimento com a câmera) e avisa outro pelo wi-fi, o ponto de acesso do guarda ou a rede sem internet do OffArk.</string>
     <string name="sen_role_watch">Este celular vigia</string>
     <string name="sen_role_watch_sub">Deixe-o carregando perto da porta, da janela ou do corredor</string>
     <string name="sen_role_guard">Este celular recebe os avisos</string>
@@ -104,4 +104,9 @@
     <string name="sen_mesh_off_guard">Dica: ative a rede sem internet em Mensagens nos dois celulares; se o Wi-Fi falhar, a sentinela avisará por lá.</string>
     <string name="sen_mesh_off_watch">Ative a rede sem internet em Mensagens para o alarme chegar também se o Wi-Fi falhar.</string>
     <string name="sen_mesh_sent">Alarme enviado pela rede sem internet às %1$s (o guarda estava fora de alcance).</string>
+
+    <string name="sen_feature_title">Modo sentinela</string>
+    <string name="sen_beta">BETA</string>
+    <string name="sen_feature_sub">Um celular vigia sua casa (ruído, batidas, movimento) e avisa outro celular. Sem internet.</string>
+    <string name="sen_beta_note">Em teste (beta): funciona em um celular, mas entre dois celulares foi pouco testado. Faça um teste antes de confiar nele.</string>
 </resources>
