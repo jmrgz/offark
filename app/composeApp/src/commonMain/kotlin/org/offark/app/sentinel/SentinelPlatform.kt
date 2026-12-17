@@ -37,7 +37,7 @@ expect object SentinelPlatform {
      * nothing is saved or sent. Ends if the camera is lost.
      */
     fun cameraFrames(): Flow<ByteArray>
-    /** Degrees (0, 90, 180, 270) to turn those pictures clockwise to see them upright on a phone held upright. */
+    /** Degrees (0, 90, 180, 270) to turn those pictures clockwise to see them upright on the screen as it is turned now. */
     fun cameraRotation(): Int
     /** Raw acceleration (m/s², gravity included), ~50 a second. */
     fun acceleration(): Flow<Vec3>

@@ -114,7 +114,17 @@ actual object SentinelPlatform {
     }
 
     actual fun hasCamera(): Boolean = SentinelCamera.hasCamera(ctx)
-    actual fun cameraRotation(): Int = SentinelCamera.rotation(ctx)
+    // The sensor's angle minus the screen's turn: a phone in landscape sees the picture upright too
+    actual fun cameraRotation(): Int {
+        @Suppress("DEPRECATION")
+        val screen = when (ctx.getSystemService(android.view.WindowManager::class.java)?.defaultDisplay?.rotation) {
+            android.view.Surface.ROTATION_90 -> 90
+            android.view.Surface.ROTATION_180 -> 180
+            android.view.Surface.ROTATION_270 -> 270
+            else -> 0
+        }
+        return ((SentinelCamera.rotation(ctx) - screen) % 360 + 360) % 360
+    }
 
     actual fun notificationsBlocked(): Boolean = !androidx.core.app.NotificationManagerCompat.from(ctx).areNotificationsEnabled()
 

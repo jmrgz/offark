@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.pointer.pointerInput
@@ -91,7 +92,10 @@ private fun ZoneEditor(px: ByteArray) {
     val w = MotionDetector.W
     val h = MotionDetector.H
     if (px.size != w * h) return
-    val rot = remember { SentinelPlatform.cameraRotation().let { ((it % 360) + 360) % 360 } }
+    // Again when the phone is turned: the picture must stay upright in landscape too
+    val window = LocalWindowInfo.current.containerSize
+    val rot = remember(window) { SentinelPlatform.cameraRotation().let { ((it % 360) + 360) % 360 } }
+    val maxHeight = with(LocalDensity.current) { (window.height * 0.6f).toDp() }
     val turned = rot == 90 || rot == 270
     val dw = if (turned) h else w
     val dh = if (turned) w else h
@@ -110,7 +114,7 @@ private fun ZoneEditor(px: ByteArray) {
     SectionTitle(stringResource(Res.string.sen_w_zone))
     Text(stringResource(Res.string.sen_w_zone_help), style = MaterialTheme.typography.bodyMedium)
     Canvas(
-        Modifier.fillMaxWidth(if (turned) 0.6f else 1f).aspectRatio(dw.toFloat() / dh)
+        Modifier.widthIn(max = maxHeight * dw / dh).fillMaxWidth(if (turned) 0.6f else 1f).aspectRatio(dw.toFloat() / dh)
             .pointerInput(rot) {
                 detectTapGestures { o ->
                     val dx = (o.x / size.width * dw).toInt().coerceIn(0, dw - 1)
