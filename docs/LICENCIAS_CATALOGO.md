@@ -117,6 +117,30 @@ Notas:
   2023 y enormes. Kolibri no tiene ZIM: necesitaría su propia app (descartado
   por ahora).
 
+## Supervivencia libre (17 dic 2026)
+
+Biblioteca nuestra en varios idiomas (`supervivencia_mul`, `lang: mul`: entra con cualquier idioma elegido;
+perfiles Esencial y Completo). Se monta con `python -I tools/campo/build.py tools/campo/supervivencia.json`:
+PDF sin cambios, cada uno con su licencia, dónde consta y su crédito (página «Créditos y licencias»).
+
+| Obra | Idioma | Licencia | Dónde consta |
+|---|---|---|---|
+| FEMA «¿Está preparado?» / «Are You Ready?» (P-2064, 2020) | ES / EN | Dominio público (obra federal) | fema.gov, Website Information |
+| FM 21-76 Survival (1992, edición MCRP 3-02F) | EN | Dominio público (obra federal) | §105; esta copia no trae la hoja de distribución |
+| FM 21-76-1 Survival, Evasion and Recovery (1999) | EN | Dominio público, difusión pública | portada |
+| AFH 10-644 SERE Operations (2017) | EN | Dominio público, sin restricciones | p. 1 |
+| FM 4-25.11 First Aid (2002, C1 2004) | EN | Dominio público, difusión pública | p. 1 |
+| FM 5-125 Rigging (1995, C1 2001) | EN | Dominio público, difusión pública | p. 1 |
+| Kephart, Camping and Woodcraft 1-2 (1916-17) | EN | Dominio público (EE. UU. y UE: autor † 1931) | fecha y autor |
+
+Rechazadas: FM 3-05.70 (2002, distribución restringida), AFM 64-5 (copias con material con copyright),
+OMS/OPS (no comercial), Practical Action (todos los derechos reservados). Sin verificar: guías de
+México, Chile, Colombia y Uruguay. Las copias de irp.fas.org piden un reto de Cloudflare: se usan las
+mismas ediciones de archive.org (sha256 fijado en la lista).
+
+El traductor de la app traduce el texto de estos PDF al leerlos: en una biblioteca `mul`, cada documento
+lleva su idioma en `database.js` (`"lg": "spa" | "eng"`).
+
 ## Música y audio libres (propuesta, F28)
 
 Kiwix no publica ZIM de música. Fuentes que podrían ir en Mi kit como carpeta

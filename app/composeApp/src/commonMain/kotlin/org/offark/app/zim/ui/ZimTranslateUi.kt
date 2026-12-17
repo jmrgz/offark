@@ -33,6 +33,7 @@ import org.offark.app.translate.MtModels
 import org.offark.app.translate.TranslateOutcome
 import org.offark.app.translate.Translator
 import org.offark.app.zim.ZimBook
+import org.offark.app.zim.ZimDocTitles
 import org.offark.app.zim.ZimPageStyle
 import org.offark.app.zim.ZimResponse
 import org.offark.app.zim.ZimServer
@@ -44,10 +45,27 @@ class ZimTranslation internal constructor(
     private val book: ZimBook,
     private val style: ZimPageStyle,
     private val scope: CoroutineScope,
-    /** (from, to): the library's language and the app's; null when the page is not offered for translation. */
-    val offer: Pair<String, String>?,
+    /** The library's language (ISO 639-1); null when unknown or several ("mul"). */
+    private val bookFrom: String?,
+    /** The app's language. */
+    private val to: String,
     val labels: ZimTranslate.Labels,
 ) {
+    /** A library in several languages ("mul", our survival library): each document's own, from its "database.js". */
+    private val docLangs: Map<String, String> by lazy {
+        if (bookFrom != null) emptyMap()
+        else runCatching { ZimDocTitles.docs(book.file) }.getOrDefault(emptyList())
+            .mapNotNull { d -> ZimTranslate.langOf(d.lang)?.let { d.path to it } }.toMap()
+    }
+
+    /** (from, to) for this page; null when it is not offered for translation (already in the app's language, unknown…). */
+    fun offerFor(page: String): Pair<String, String>? {
+        if (!Translator.supported) return null
+        val clean = page.substringBefore('#').substringBefore('?')
+        val from = bookFrom ?: docLangs.entries.firstOrNull { clean == it.key || clean.endsWith("/" + it.key) }?.value ?: return null
+        return if (from != to) from to to else null
+    }
+
     /** The page on screen is the translated one. */
     var shown by mutableStateOf(false)
     /** (counter, url) for the viewer to load. */
@@ -63,7 +81,7 @@ class ZimTranslation internal constructor(
 
     /** The bar's button: translate the page, or back to the original when it is the translated one. */
     fun toggle(page: String) {
-        val (_, to) = offer ?: return
+        val (_, to) = offerFor(page) ?: return
         if (shown) { go(ZimUrls.url(book.id, page)); return }
         if ((ZimTranslate.remaining(book.id, page, to) ?: -1) >= 0 && job?.isActive != true) {
             // Already (partly) translated: show it at once
@@ -78,7 +96,7 @@ class ZimTranslation internal constructor(
     private fun translatedUrl(page: String, to: String) = ZimUrls.url(book.id, page) + "?" + ZimTranslate.QUERY + "=" + to
 
     private fun run(page: String, landAtNew: Boolean = false) {
-        val (from, to) = offer ?: return
+        val (from, to) = offerFor(page) ?: return
         if (job?.isActive == true) return
         message = null
         used = true
@@ -151,8 +169,7 @@ internal fun rememberZimTranslation(book: ZimBook, style: ZimPageStyle): ZimTran
         stringResource(Res.string.zim_tr_rest), stringResource(Res.string.zim_tr_more),
     )
     val t = remember(book, style, to, labels.notice) {
-        val from = ZimTranslate.langOf(book.language)
-        ZimTranslation(book, style, scope, if (Translator.supported && from != null && from != to) from to to else null, labels)
+        ZimTranslation(book, style, scope, ZimTranslate.langOf(book.language), to, labels)
     }
     // The models take 40–80 MB of RAM: freed when leaving the page
     DisposableEffect(t) { onDispose { if (t.used) Translator.release() } }

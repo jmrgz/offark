@@ -62,7 +62,8 @@ class ZimBook internal constructor(val location: ZimLocation, val file: ZimFile)
 
     fun matchesLanguage(appLang: String): Boolean {
         val want = ZimLibrary.iso3(appLang)
-        return language.split(',', ' ').any { it.trim() == want || it.trim() == appLang }
+        // "mul": several languages (our survival library, Spanish and English), counted as the reader's own
+        return language.split(',', ' ').any { it.trim() == want || it.trim() == appLang || it.trim() == "mul" }
     }
 }
 

@@ -53,7 +53,7 @@
     <string name="kitui_lang_fr">Français</string>
     <string name="kitui_lang_pt">Portugais</string>
     <string name="kitui_languages_note">Les bibliothèques ne viennent que dans les langues cochées, tout comme le traducteur dans Essentiel (Complet apporte tous les traducteurs). Les cartes, l’IA et la copie d’OffArk servent à tous.</string>
-    <string name="kitui_languages_en_tip">En anglais, il y a bien plus de médecine, d’agriculture, d’élevage et de manuels. Cochez-le seulement si vous le lisez.</string>
+    <string name="kitui_languages_en_tip">En anglais, il y a bien plus de médecine, d’agriculture, d’élevage et de manuels. Cochez-le même si vous ne le lisez pas : le traducteur d’OffArk met ses pages dans votre langue pendant la lecture, sans internet.</string>
     <string name="kitui_languages_few">Il y a encore peu de bibliothèques dans votre langue : l’anglais est ajouté. Décochez-le si vous ne le lisez pas.</string>
     <string name="kitui_enwiki_title">Toute la Wikipédia en anglais</string>
     <string name="kitui_enwiki_text">Elle est très lourde, à vous de choisir : texte complet ou résumés seulement. Cochez-en une si vous avez la place.</string>

@@ -468,6 +468,8 @@ class ZimDoc(
     val title: String,
     val description: String,
     val author: String,
+    /** Its language when the collection has several ("lg": "es"); empty otherwise. */
+    val lang: String = "",
 )
 
 /**
@@ -481,6 +483,7 @@ object ZimDocTitles {
     private val description = field("dsc")
     private val author = field("aut")
     private val file = field("fp")
+    private val language = field("lg")
 
     private val lock = Any()
     /** Last files read (ZimFile key -> documents): a few, they are small. */
@@ -516,7 +519,7 @@ object ZimDocTitles {
             val t = get(title)
             val f = get(file)
             if (t.isEmpty() || f.isEmpty() || !seen.add(f)) continue
-            out += ZimDoc("files/$f", t, get(description), get(author))
+            out += ZimDoc("files/$f", t, get(description), get(author), get(language))
         }
         return out
     }

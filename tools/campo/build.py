@@ -54,8 +54,19 @@ TEXTS = {
            "credits": "Créditos e licenças", "where": "Consta em", "old_short": "⚠ antigo: confira doses e práticas",
            "warn_short": "⚠ cita produtos proibidos em alguns países",
            "historic": "Publicação antiga: os conselhos gerais valem, mas doses, raças e algumas práticas podem estar superadas. Na dúvida, siga os guias do OffArk."},
+    # Varios idiomas: la portada va en español e inglés, y cada documento lleva su idioma ("lang").
+    "mul": {"intro": "Manuales completos para sobrevivir, curar, orientarse y prepararse, sin internet. "
+                     "Complete manuals to survive, treat injuries, find your way and prepare, offline.",
+            "license": "Licencia · Licence", "source": "Fuente · Source", "docs": "{n} manuales · manuals",
+            "note": "Copias sin cambios de los originales. Cada uno conserva su licencia y su autoría; OffArk no es su autor "
+                    "ni está asociado a sus editores, que no respaldan este producto. · Unchanged copies of the originals; "
+                    "each keeps its licence and authorship. OffArk is not affiliated with their publishers, who do not endorse this product.",
+            "credits": "Créditos y licencias · Credits and licences", "where": "Dónde consta · Stated in",
+            "old_short": "⚠ antiguo · old", "warn_short": "⚠ en parte antiguo · partly outdated",
+            "historic": "Publicación antigua: revisa lo que diga de salud y seguridad. · Old publication: check what it says about health and safety."},
 }
-ISO3 = {"es": "spa", "en": "eng", "fr": "fra", "pt": "por"}
+ISO3 = {"es": "spa", "en": "eng", "fr": "fra", "pt": "por", "mul": "mul"}
+LANG_TAG = {"es": "ES", "en": "EN", "fr": "FR", "pt": "PT"}
 
 
 def fetch(doc):
@@ -99,13 +110,14 @@ def main(list_file):
         db.append({"ti": d["title"], "dsc": f"{d['topic']} · {d.get('description', '')}".strip(" ·"),
                    "aut": " · ".join(x for x in [d.get("author") or d["publisher"], str(d.get("year", "")),
                                                   t["old_short"] if d.get("historic") else "", t["warn_short"] if d.get("warning") else ""] if x),
-                   "fp": [f"{d['id']}.pdf"]})
+                   "fp": [f"{d['id']}.pdf"], **({"lg": ISO3[d["lang"]]} if lang == "mul" and d.get("lang") else {})})
     # Portada: por temas, en el orden de la lista; cada documento con su licencia y su fuente.
     e = html.escape
     parts = [f"<!DOCTYPE html><html lang=\"{lang}\"><head><meta charset=\"utf-8\">"
              "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
              f"<title>{e(col['title'])}</title><style>body{{font-family:sans-serif;max-width:48em;margin:0 auto;"
-             "padding:0 16px 2em;line-height:1.45}li{margin:.7em 0}.m{font-size:.85em;opacity:.75}</style></head><body>",
+             "padding:0 16px 2em;line-height:1.45}li{margin:.7em 0}.m{font-size:.85em;opacity:.75}"
+             ".t{font-size:.75em;font-weight:bold;border:1px solid;border-radius:4px;padding:0 4px;opacity:.7}</style></head><body>",
              f"<h1>{e(col['title'])}</h1><p>{e(t['intro'])}</p><p class=\"m\">{e(t['docs'].format(n=len(docs)))}</p>"]
     topics = list(dict.fromkeys(d["topic"] for d in docs))
     for topic in topics:
@@ -114,7 +126,8 @@ def main(list_file):
             who = ", ".join(x for x in [d.get("author"), d["publisher"], str(d.get("year", ""))] if x)
             old = f"<br><i>⚠ {e(t['historic'])}</i>" if d.get("historic") else ""
             if d.get("warning"): old += f"<br><i>⚠ {e(d['warning'])}</i>"
-            parts.append(f"<li><a href=\"files/{d['id']}.pdf\"><b>{e(d['title'])}</b></a>"
+            tag = f" <span class=\"t\">{LANG_TAG.get(d.get('lang', ''), '')}</span>" if lang == "mul" and d.get("lang") else ""
+            parts.append(f"<li><a href=\"files/{d['id']}.pdf\"><b>{e(d['title'])}</b></a>{tag}"
                          f"<br><span class=\"m\">{e(who)} · {e(mb(found[d['id']][1]))}<br>"
                          f"{e(t['license'])}: {e(d['license'])}{old}</span></li>")
         parts.append("</ul>")
@@ -144,7 +157,7 @@ def main(list_file):
             "Name": col["name"], "Title": col["title"], "Description": col["description"][:80],
             "LongDescription": col.get("long_description", col["description"]), "Language": ISO3[lang],
             "Creator": "; ".join(dict.fromkeys(d["publisher"] for d in docs)), "Publisher": "OffArk",
-            "Date": col["date"], "Tags": "_category:other;agriculture;farming;offark", "License": "; ".join(licenses),
+            "Date": col["date"], "Tags": col.get("tags", "_category:other;agriculture;farming;offark"), "License": "; ".join(licenses),
             "Source": "https://github.com/jmrgz/offark/tree/main/tools/campo",
         },
         "metadataFiles": {"Illustration_48x48@1": str(out / "icon48.png")},

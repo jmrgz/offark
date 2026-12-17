@@ -259,6 +259,17 @@ class ZimDocTextTest {
         assertEquals("files/a.pdf", docs[0].path)
         assertEquals("For 'sailors'", docs[0].description)
         assertEquals("Various", docs[0].author)
+        assertEquals("", docs[0].lang)
+    }
+
+    @Test
+    fun aLibraryInSeveralLanguagesGivesEachDocumentItsOwn() {
+        // tools/campo/build.py writes "lg" (ISO 639-3) for the survival library ("mul"): the translator reads it per page
+        val docs = ZimDocTitles.parseDocs(
+            "var DATABASE = [{\"ti\": \"¿Está preparado?\", \"fp\": [\"fema-es.pdf\"], \"lg\": \"spa\"},\n{\"ti\": \"Survival\", \"fp\": [\"fm.pdf\"], \"lg\": \"eng\"}];",
+        )
+        assertEquals(listOf("spa", "eng"), docs.map { it.lang })
+        assertEquals(listOf("es", "en"), docs.map { ZimTranslate.langOf(it.lang) })
     }
 
     @Test

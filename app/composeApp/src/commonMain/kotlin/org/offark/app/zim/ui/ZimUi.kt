@@ -421,7 +421,7 @@ fun ZimArticleScreen(bookId: String, path: String) {
     val tr = rememberZimTranslation(book, style)
     Column(Modifier.fillMaxSize()) {
         ZimReaderBar(book, onAi = if (org.offark.app.llm.LocalLlm.supported) ({ aiOpen = true }) else null,
-            onTranslate = tr.offer?.let { { tr.toggle(page) } }, translated = tr.shown)
+            onTranslate = tr.offerFor(page)?.let { { tr.toggle(page) } }, translated = tr.shown)
         tr.Status()
         ZimWebView(
             book = book,
