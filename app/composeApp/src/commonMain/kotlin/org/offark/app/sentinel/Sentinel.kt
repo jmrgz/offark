@@ -128,6 +128,7 @@ object SentinelGuard {
         if (!running) return
         running = false
         SentinelPlatform.keepRunning(null)
+        stopHotspot()
         watchdog?.cancel()
         link?.close(); link = null; channel = null
         SentinelPlatform.stopListening()
@@ -145,6 +146,35 @@ object SentinelGuard {
     /** The last order not obeyed after its retries ("ARM"/"DISARM"), for the screen; null when fine. */
     var unanswered by mutableStateOf<String?>(null); private set
     private var orderJob: Job? = null
+
+    /** The Wi-Fi made by this phone for the sentinel (no router around); null when off. */
+    class Hotspot(val ssid: String, val password: String?)
+    var hotspot by mutableStateOf<Hotspot?>(null); private set
+    var hotspotBusy by mutableStateOf(false); private set
+    /** The last attempt failed: true = the phone can't now (another hotspot on), false = other error; null = fine. */
+    var hotspotFailed by mutableStateOf<Boolean?>(null); private set
+
+    fun startHotspot() {
+        if (hotspotBusy || hotspot != null) return
+        hotspotBusy = true; hotspotFailed = null
+        SentinelPlatform.startHotspot(
+            onStarted = { ssid, pass ->
+                hotspotBusy = false
+                hotspot = Hotspot(ssid, pass)
+                SentinelPlatform.log("guard hotspot on")
+                // Its address comes a moment later: the code must carry it
+                scope.launch { delay(1_500); refresh(); delay(3_000); refresh() }
+            },
+            onFailed = { incompatible -> hotspotBusy = false; hotspot = null; hotspotFailed = incompatible },
+            onStopped = { hotspotBusy = false; hotspot = null; refresh() },
+        )
+    }
+
+    fun stopHotspot() {
+        SentinelPlatform.stopHotspot()
+        hotspot = null; hotspotBusy = false
+        refresh()
+    }
 
     /** The guard asked to disarm (so the sentinel showing up disarmed is no surprise); cleared on arming. */
     private var disarmOrdered = false

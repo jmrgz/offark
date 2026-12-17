@@ -84,4 +84,12 @@
     <string name="sen_w_cam_note">Lean the phone with its back camera facing the door or the hallway. The camera keeps working with the screen off. No picture is shown or saved: it is only compared, and the change reported.</string>
     <string name="sen_kind_off_restart">restarted and is disarmed</string>
     <string name="sen_kind_off_local">disarmed from its own screen</string>
+    <string name="sen_g_hotspot_make">No Wi-Fi: make a network with this phone</string>
+    <string name="sen_g_hotspot_sub">Makes a Wi-Fi without internet just for these phones. No router or data needed.</string>
+    <string name="sen_g_hotspot_busy">Making the network…</string>
+    <string name="sen_g_hotspot_on">Network “%1$s” · password %2$s</string>
+    <string name="sen_g_hotspot_steps">1. On the phone that watches, scan this QR with the camera (or find the network in Settings > Wi-Fi) to join.\n2. Then, in OffArk, scan the sentinel code below.</string>
+    <string name="sen_g_hotspot_off">Turn the network off</string>
+    <string name="sen_g_hotspot_failed">The network could not be made. Turn this phone’s Wi-Fi on and try again, or turn its hotspot on in Settings.</string>
+    <string name="sen_g_hotspot_incompatible">This phone can’t make the network now: is its hotspot or “Share OffArk” on? Turn it off and try again.</string>
 </resources>

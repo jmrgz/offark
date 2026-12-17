@@ -275,3 +275,12 @@ enum class Coverage {
         }
     }
 }
+
+/**
+ * The standard Wi-Fi QR ("WIFI:T:WPA;S:<name>;P:<password>;;") that a phone's own camera reads to join a
+ * network. Backslash, ';', ',', ':' and '"' are escaped. No password: an open network.
+ */
+fun wifiQr(ssid: String, password: String?): String {
+    fun esc(v: String) = buildString { v.forEach { c -> if (c in "\\;,:\"") append('\\'); append(c) } }
+    return if (password.isNullOrEmpty()) "WIFI:T:nopass;S:${esc(ssid)};;" else "WIFI:T:WPA;S:${esc(ssid)};P:${esc(password)};;"
+}

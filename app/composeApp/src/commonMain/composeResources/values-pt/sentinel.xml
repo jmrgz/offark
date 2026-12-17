@@ -84,4 +84,12 @@
     <string name="sen_w_cam_note">Apoie o celular com a câmera traseira virada para a porta ou o corredor. A câmera continua com a tela apagada. Nenhuma imagem é mostrada nem salva: só é comparada, e a mudança avisada.</string>
     <string name="sen_kind_off_restart">reiniciou e está desarmada</string>
     <string name="sen_kind_off_local">desarmada na própria tela</string>
+    <string name="sen_g_hotspot_make">Sem Wi-Fi: criar uma rede com este celular</string>
+    <string name="sen_g_hotspot_sub">Cria um Wi-Fi sem internet só para estes celulares. Sem roteador nem dados.</string>
+    <string name="sen_g_hotspot_busy">Criando a rede…</string>
+    <string name="sen_g_hotspot_on">Rede “%1$s” · senha %2$s</string>
+    <string name="sen_g_hotspot_steps">1. No celular que vigia, escaneie este QR com a câmera (ou procure a rede em Configurações > Wi-Fi) para entrar.\n2. Depois, no OffArk, escaneie o código de sentinela abaixo.</string>
+    <string name="sen_g_hotspot_off">Desligar a rede</string>
+    <string name="sen_g_hotspot_failed">Não foi possível criar a rede. Ligue o Wi-Fi deste celular e tente de novo, ou ligue o roteador portátil nas Configurações.</string>
+    <string name="sen_g_hotspot_incompatible">Este celular não pode criar a rede agora: o roteador portátil ou “Compartilhar OffArk” está ligado? Desligue e tente de novo.</string>
 </resources>

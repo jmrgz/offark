@@ -136,6 +136,30 @@ private fun CoverageLine(c: Coverage, rtt: Long?) {
     )
 }
 
+/** No router around: this phone makes the Wi-Fi, and its QR lets the sentinel's camera join it. */
+@Composable
+private fun HotspotSection() {
+    val ask = org.offark.app.share.LocalShare.rememberHotspotPermission { granted -> if (granted) SentinelGuard.startHotspot() }
+    val h = SentinelGuard.hotspot
+    if (h == null) {
+        OutlinedButton(onClick = ask, enabled = !SentinelGuard.hotspotBusy) {
+            Text(stringResource(if (SentinelGuard.hotspotBusy) Res.string.sen_g_hotspot_busy else Res.string.sen_g_hotspot_make))
+        }
+        Text(stringResource(Res.string.sen_g_hotspot_sub), style = MaterialTheme.typography.bodyMedium)
+        SentinelGuard.hotspotFailed?.let {
+            Text(stringResource(if (it) Res.string.sen_g_hotspot_incompatible else Res.string.sen_g_hotspot_failed), color = MaterialTheme.colorScheme.error)
+        }
+    } else {
+        Text(stringResource(Res.string.sen_g_hotspot_steps), style = MaterialTheme.typography.bodyLarge)
+        QrBox(org.offark.app.sentinel.wifiQr(h.ssid, h.password))
+        SelectionContainer {
+            Text(stringResource(Res.string.sen_g_hotspot_on, h.ssid, h.password ?: "—"), style = MaterialTheme.typography.titleMedium)
+        }
+        TextButton(onClick = { SentinelGuard.stopHotspot() }) { Text(stringResource(Res.string.sen_g_hotspot_off)) }
+        HorizontalDivider()
+    }
+}
+
 @Composable
 private fun GuardScreen(onStop: () -> Unit) {
     // Goes on with the screen off or the app closed (SentinelService) until "Detener"
@@ -188,6 +212,7 @@ private fun GuardScreen(onStop: () -> Unit) {
         }
         val code = SentinelGuard.code
         if (peer == null || showCode) {
+            HotspotSection()
             if (code == null) NoteCard(stringResource(Res.string.sen_g_nonet), warning = true)
             else {
                 Text(stringResource(Res.string.sen_g_scan), style = MaterialTheme.typography.bodyLarge)

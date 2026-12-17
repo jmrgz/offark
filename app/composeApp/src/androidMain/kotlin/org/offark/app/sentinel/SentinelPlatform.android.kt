@@ -120,5 +120,20 @@ actual object SentinelPlatform {
 
     actual fun cameraFrames(): Flow<ByteArray> = if (cameraPermission()) SentinelCamera.frames(ctx) else kotlinx.coroutines.flow.emptyFlow()
 
+    private var hotspot: org.offark.app.kit.share.LocalHotspot? = null
+
+    actual fun startHotspot(onStarted: (ssid: String, password: String?) -> Unit, onFailed: (incompatible: Boolean) -> Unit, onStopped: () -> Unit) {
+        val h = hotspot ?: org.offark.app.kit.share.LocalHotspot(ctx).also { hotspot = it }
+        h.start { ev ->
+            when (ev) {
+                is org.offark.app.kit.share.LocalHotspot.Event.Started -> onStarted(ev.ssid, ev.passphrase)
+                is org.offark.app.kit.share.LocalHotspot.Event.Failed -> { hotspot = null; onFailed(ev.incompatible) }
+                org.offark.app.kit.share.LocalHotspot.Event.Stopped -> { hotspot = null; onStopped() }
+            }
+        }
+    }
+
+    actual fun stopHotspot() { hotspot?.stop(); hotspot = null }
+
     actual fun log(msg: String) { android.util.Log.i("OffArkSentinel", msg) }
 }

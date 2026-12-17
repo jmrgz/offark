@@ -84,4 +84,12 @@
     <string name="sen_w_cam_note">Apoya el móvil con la cámara de atrás mirando a la puerta o al pasillo. La cámara funciona aunque se apague la pantalla. No se ve ni se guarda ninguna imagen: solo se compara y se avisa del cambio.</string>
     <string name="sen_kind_off_restart">se reinició y está desarmado</string>
     <string name="sen_kind_off_local">desarmado desde su pantalla</string>
+    <string name="sen_g_hotspot_make">Sin wifi: crear una red con este móvil</string>
+    <string name="sen_g_hotspot_sub">Crea una wifi sin internet solo para estos móviles. No hace falta router ni datos.</string>
+    <string name="sen_g_hotspot_busy">Creando la red…</string>
+    <string name="sen_g_hotspot_on">Red «%1$s» · clave %2$s</string>
+    <string name="sen_g_hotspot_steps">1. En el móvil que vigila, escanea este QR con la cámara (o busca la red en Ajustes > Wifi) para unirte.\n2. Después, en OffArk, escanea el código de centinela de abajo.</string>
+    <string name="sen_g_hotspot_off">Apagar la red</string>
+    <string name="sen_g_hotspot_failed">No se pudo crear la red. Enciende la wifi de este móvil y prueba otra vez, o enciende su punto de acceso desde Ajustes.</string>
+    <string name="sen_g_hotspot_incompatible">Este móvil no puede crear la red ahora: ¿está encendido su punto de acceso o «Compartir OffArk»? Apágalo y prueba otra vez.</string>
 </resources>

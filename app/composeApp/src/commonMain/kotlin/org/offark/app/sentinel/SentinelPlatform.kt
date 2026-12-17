@@ -57,6 +57,12 @@ expect object SentinelPlatform {
      * it at strength 0. Used for the guard's silent alarm.
      */
     fun alarmVibrate(ms: Long)
+    /**
+     * Guard: a Wi-Fi network made by this phone, without internet, for the sentinel to join where there is no
+     * router (Android "local-only hotspot"; the system picks name and password). Needs the hotspot permission.
+     */
+    fun startHotspot(onStarted: (ssid: String, password: String?) -> Unit, onFailed: (incompatible: Boolean) -> Unit, onStopped: () -> Unit)
+    fun stopHotspot()
     /** A line in the system log (Android: tag OffArkSentinel), for field diagnosis. */
     fun log(msg: String)
 }

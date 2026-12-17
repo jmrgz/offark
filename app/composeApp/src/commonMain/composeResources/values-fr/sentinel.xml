@@ -84,4 +84,12 @@
     <string name="sen_w_cam_note">Posez le téléphone, caméra arrière tournée vers la porte ou le couloir. La caméra continue écran éteint. Aucune image n’est affichée ni enregistrée : elle est seulement comparée, et le changement signalé.</string>
     <string name="sen_kind_off_restart">a redémarré et est désarmée</string>
     <string name="sen_kind_off_local">désarmée depuis son écran</string>
+    <string name="sen_g_hotspot_make">Pas de Wi-Fi : créer un réseau avec ce téléphone</string>
+    <string name="sen_g_hotspot_sub">Crée un Wi-Fi sans internet rien que pour ces téléphones. Ni box ni données.</string>
+    <string name="sen_g_hotspot_busy">Création du réseau…</string>
+    <string name="sen_g_hotspot_on">Réseau « %1$s » · mot de passe %2$s</string>
+    <string name="sen_g_hotspot_steps">1. Sur le téléphone qui surveille, scannez ce QR avec l’appareil photo (ou cherchez le réseau dans Paramètres > Wi-Fi) pour le rejoindre.\n2. Puis, dans OffArk, scannez le code de sentinelle ci-dessous.</string>
+    <string name="sen_g_hotspot_off">Éteindre le réseau</string>
+    <string name="sen_g_hotspot_failed">Impossible de créer le réseau. Activez le Wi-Fi de ce téléphone et réessayez, ou activez son point d’accès dans les Paramètres.</string>
+    <string name="sen_g_hotspot_incompatible">Ce téléphone ne peut pas créer le réseau maintenant : son point d’accès ou « Partager OffArk » est-il actif ? Éteignez-le et réessayez.</string>
 </resources>

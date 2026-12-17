@@ -158,4 +158,10 @@ class SentinelCoreTest {
         assertTrue(!WatchState.unexpectedOff(null, WatchState.DISARMED, ordered = false)) // first time seen
         assertTrue(!WatchState.unexpectedOff(WatchState.ARMED, WatchState.ARMED, ordered = false))
     }
+
+    @Test fun wifiQrIsTheStandardFormatEscaped() {
+        assertEquals("WIFI:T:WPA;S:AndroidShare_1234;P:abc12345;;", wifiQr("AndroidShare_1234", "abc12345"))
+        assertEquals("WIFI:T:WPA;S:Mi\\;red\\:1;P:a\\,b\\\\c\\\"d;;", wifiQr("Mi;red:1", "a,b\\c\"d"))
+        assertEquals("WIFI:T:nopass;S:Abierta;;", wifiQr("Abierta", null))
+    }
 }
