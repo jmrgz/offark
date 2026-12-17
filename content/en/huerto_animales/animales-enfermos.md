@@ -15,6 +15,7 @@ sources:
   - "WHO — Brucellosis (accessed 2026)"
   - "WOAH — Anthrax (accessed 2026)"
 usb:
+  - zim: offark_farm_en#files/pc-m0011-poultry.pdf
   - zim: appropedia_en_all_maxi
 ---
 

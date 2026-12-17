@@ -14,6 +14,7 @@ sources:
   - USDA FSIS — Danger Zone (40 °F–140 °F) (consulté en 2026)
   - Journal of Applied Poultry Research (2023) — étude sur la saignée chez les poulets (valide 90 s de saignée)
 usb:
+  - zim: offark_farm_en#files/pc-m0011-poultry.pdf
   - zim: appropedia_en_all_maxi
 ---
 

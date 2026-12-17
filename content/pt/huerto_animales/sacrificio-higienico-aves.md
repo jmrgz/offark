@@ -14,6 +14,7 @@ sources:
   - USDA FSIS — Danger Zone (40 °F–140 °F) (consultado em 2026)
   - Journal of Applied Poultry Research (2023) — estudo de sangria em frangos (valida 90 s de sangria)
 usb:
+  - zim: offark_farm_en#files/pc-m0011-poultry.pdf
   - zim: appropedia_en_all_maxi
 ---
 

@@ -14,6 +14,7 @@ sources:
   - CDC — Backyard poultry and Salmonella (2026)
   - "USDA APHIS — Defend the Flock: biosecurity checklist (isolar aves novas por 30 dias), consultado em 2026"
 usb:
+  - zim: offark_farm_en#files/pc-m0011-poultry.pdf
   - zim: appropedia_en_all_maxi
 ---
 

@@ -15,6 +15,7 @@ sources:
 usb:
   - zim: offark_campo_es#files/mapa-hd-1978-22-colmena.pdf
   - zim: offark_campo_es#files/mapa-hd-1987-11-abejas-frutales.pdf
+  - zim: offark_farm_en#files/pc-t0029-beekeeping.pdf
   - zim: appropedia_en_all_maxi
 ---
 

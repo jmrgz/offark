@@ -15,6 +15,7 @@ sources:
   - Journal of Applied Poultry Research (2023) — estudio de desangrado en pollos (valida 90 s de sangrado)
 usb:
   - zim: offark_campo_es#files/catie-aves-patio.pdf
+  - zim: offark_farm_en#files/pc-m0011-poultry.pdf
   - zim: appropedia_en_all_maxi
 ---
 

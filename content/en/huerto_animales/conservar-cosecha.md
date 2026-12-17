@@ -14,6 +14,8 @@ sources:
   - CDC — Home-canned foods and botulism (accessed 2026)
   - USDA — Complete Guide to Home Canning (rev. 2015)
 usb:
+  - zim: offark_farm_en#files/usda-canning-intro.pdf
+  - zim: offark_farm_en#files/usda-canning-guide01.pdf
   - zim: appropedia_en_all_maxi
 ---
 

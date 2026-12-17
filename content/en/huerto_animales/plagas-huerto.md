@@ -12,6 +12,7 @@ sources:
   - "NC State Extension — Insecticidal soaps for garden pest control (accessed 2026)"
   - "RHS — Slugs and snails (accessed 2026)"
 usb:
+  - zim: offark_farm_en#files/pc-r0025-vegetable-gardening.pdf
   - zim: appropedia_en_all_maxi
 ---
 

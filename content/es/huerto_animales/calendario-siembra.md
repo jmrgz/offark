@@ -13,6 +13,7 @@ sources:
   - UC Master Gardeners of San Diego County — Vegetable Garden Planting Guide (clima mediterráneo, consultado 2026)
 usb:
   - zim: offark_campo_es#files/inta-manual-cultivos.pdf
+  - zim: offark_farm_en#files/pc-r0025-vegetable-gardening.pdf
   - zim: appropedia_en_all_maxi
 ---
 

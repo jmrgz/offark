@@ -105,6 +105,7 @@ def main(list_file):
         for d in [x for x in docs if x["topic"] == topic]:
             who = ", ".join(x for x in [d.get("author"), d["publisher"], str(d.get("year", ""))] if x)
             old = f"<br><i>⚠ {e(t['historic'])}</i>" if d.get("historic") else ""
+            if d.get("warning"): old += f"<br><i>⚠ {e(d['warning'])}</i>"
             parts.append(f"<li><a href=\"files/{d['id']}.pdf\"><b>{e(d['title'])}</b></a>"
                          f"<br><span class=\"m\">{e(who)} · {e(mb(found[d['id']][1]))}<br>"
                          f"{e(t['license'])}: {e(d['license'])}{old}</span></li>")

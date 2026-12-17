@@ -18,6 +18,7 @@ sources:
 usb:
   - zim: offark_campo_es#files/inta-huerta-sin-morir.pdf
   - zim: offark_campo_es#files/inta-huerta-organica.pdf
+  - zim: offark_farm_en#files/pc-r0025-vegetable-gardening.pdf
   - zim: appropedia_en_all_maxi
 ---
 

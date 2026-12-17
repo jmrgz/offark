@@ -14,6 +14,7 @@ sources:
   - "Penn State Extension — Plant Rotation in the Garden Based on Plant Families (accessed 2026)"
   - "University of Maryland Extension — Cover Crops for Gardens (accessed 2026)"
 usb:
+  - zim: offark_farm_en#files/pc-r0062-hillside-farms.pdf
   - zim: appropedia_en_all_maxi
 ---
 

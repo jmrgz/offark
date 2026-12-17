@@ -12,6 +12,7 @@ sources:
   - University of Minnesota Extension — Watering the vegetable garden (consulté en 2026)
   - "OMS — Guidelines for the safe use of wastewater, excreta and greywater, vol. 4 (2006)"
 usb:
+  - zim: offark_farm_en#files/pc-r0010-irrigation.pdf
   - zim: appropedia_en_all_maxi
 card:
   - "Arrosez **au pied**, jamais les feuilles ; **à l'aube** ou au crépuscule"

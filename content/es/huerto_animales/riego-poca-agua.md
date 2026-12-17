@@ -14,6 +14,7 @@ sources:
 usb:
   - zim: offark_campo_es#files/mapa-hd-1977-11-12-riego-goteo.pdf
   - zim: offark_campo_es#files/inta-huerta-sin-morir.pdf
+  - zim: offark_farm_en#files/pc-r0010-irrigation.pdf
   - zim: appropedia_en_all_maxi
 card:
   - "Riega **al pie**, nunca las hojas; **al amanecer** o al anochecer"

@@ -14,6 +14,7 @@ sources:
   - RSPCA (Reino Unido) — How to hold a rabbit (consultado em 2026)
   - USDA — FoodData Central (carne de coelho, gordura por 100 g)
 usb:
+  - zim: offark_farm_en#files/pc-r0041-rabbits.pdf
   - zim: appropedia_en_all_maxi
 ---
 

@@ -16,6 +16,7 @@ sources:
   - Iowa State University Extension — All About Beans (consultado em 2026)
   - Michigan State University Extension — Are we interpreting corn hybrid maturity ratings correctly? (consultado em 2026)
 usb:
+  - zim: offark_farm_en#files/pc-r0025-vegetable-gardening.pdf
   - zim: appropedia_en_all_maxi
 ---
 

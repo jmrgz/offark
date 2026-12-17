@@ -53,7 +53,7 @@
     <string name="kitui_lang_fr">Francés</string>
     <string name="kitui_lang_pt">Portugués</string>
     <string name="kitui_languages_note">Las bibliotecas vienen solo en los idiomas que marques, y el traductor también en Esencial (Completo trae todos los traductores). Los mapas, la IA y la copia de OffArk sirven para todos.</string>
-    <string name="kitui_languages_en_tip">En inglés hay mucha más medicina y manuales. Márcalo solo si lo lees.</string>
+    <string name="kitui_languages_en_tip">En inglés hay mucha más medicina, agricultura, ganadería y manuales. Márcalo solo si lo lees.</string>
     <string name="kitui_languages_few">En tu idioma aún hay pocas bibliotecas: hemos añadido el inglés. Quítalo si no lo lees.</string>
     <string name="kitui_enwiki_title">La Wikipedia entera en inglés</string>
     <string name="kitui_enwiki_text">Ocupa mucho, así que decides tú: texto completo o solo resúmenes. Marca una si te cabe.</string>

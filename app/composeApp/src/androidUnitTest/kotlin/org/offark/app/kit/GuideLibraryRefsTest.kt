@@ -30,7 +30,7 @@ class GuideLibraryRefsTest {
             File(content, lang).walkTopDown().filter { it.isFile && it.extension == "md" }.forEach { f ->
                 for ((kind, ref) in usbRefs(f)) {
                     refs++
-                    if (KitTestSupport.catalog.suggestion(kind, ref, lang) == null)
+                    if (KitTestSupport.catalog.suggestion(kind, org.offark.app.data.UsbRef(kind, ref).library, lang) == null)
                         problems += "$lang/${f.relativeTo(File(content, lang)).invariantSeparatorsPath}: $kind: $ref"
                 }
             }

@@ -15,6 +15,7 @@ sources:
   - USDA — FoodData Central (carne de conejo, grasa por 100 g)
 usb:
   - zim: offark_campo_es#files/mapa-hd-1986-09-conejos.pdf
+  - zim: offark_farm_en#files/pc-r0041-rabbits.pdf
   - zim: appropedia_en_all_maxi
 ---
 

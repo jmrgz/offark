@@ -12,6 +12,7 @@ sources:
   - University of Minnesota Extension — Watering the vegetable garden (consultado em 2026)
   - "OMS — Guidelines for the safe use of wastewater, excreta and greywater, vol. 4 (2006)"
 usb:
+  - zim: offark_farm_en#files/pc-r0010-irrigation.pdf
   - zim: appropedia_en_all_maxi
 card:
   - "Regue **ao pé**, nunca as folhas; **ao amanhecer** ou ao anoitecer"

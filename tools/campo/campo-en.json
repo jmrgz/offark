@@ -1,0 +1,226 @@
+{
+ "collection": {
+  "name": "offark_farm_en",
+  "lang": "en",
+  "title": "Farm Library",
+  "description": "Practical manuals on vegetables, soil, irrigation, pruning, poultry, rabbits, bees and safe home canning",
+  "long_description": "Practical manuals to grow food, raise animals and preserve the harvest, from the US Peace Corps, the USDA and the USDA Forest Service. Unchanged copies, each with its licence.",
+  "date": "2026-12-17"
+ },
+ "documents": [
+  {
+   "id": "pc-r0025-vegetable-gardening",
+   "topic": "Vegetable garden",
+   "title": "Intensive Vegetable Gardening",
+   "description": "Raised beds, soil, sowing, watering and growing vegetables in small spaces",
+   "publisher": "U.S. Peace Corps",
+   "year": 2014,
+   "url": "https://files.peacecorps.gov/documents/R0025-Intensive-Vegetable-Gardening.pdf",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "obra del Gobierno federal de EE. UU. (17 U.S.C. §105); el PDF no lleva aviso de copyright",
+   "credit": "U.S. Peace Corps, Intensive Vegetable Gardening, Publication R0025 (2014)."
+  },
+  {
+   "id": "pc-r0062-hillside-farms",
+   "topic": "Soil and water",
+   "title": "Soil Conservation Techniques for Hillside Farms",
+   "description": "Terraces, contour barriers and keeping soil on slopes",
+   "publisher": "U.S. Peace Corps",
+   "year": 2014,
+   "url": "https://files.peacecorps.gov/documents/R0062_Conservation-Techniques-for-Hillside-Farms.pdf",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "obra del Gobierno federal de EE. UU. (17 U.S.C. §105); el PDF no lleva aviso de copyright",
+   "credit": "U.S. Peace Corps, Soil Conservation Techniques for Hillside Farms, Publication R0062 (2014)."
+  },
+  {
+   "id": "pc-r0010-irrigation",
+   "topic": "Soil and water",
+   "title": "Small Scale Irrigation Systems",
+   "description": "Planning and building simple irrigation for small plots",
+   "publisher": "Peace Corps Information Collection & Exchange",
+   "year": 1983,
+   "historic": true,
+   "url": "https://files.peacecorps.gov/documents/R0010_Small_Scale_Irrigation_Systems.pdf",
+   "license": "Reproduction permitted with acknowledgment",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "in the PDF, p. 2: “This manual may be reproduced and/or translated in part or in full without payment or royalty. Please give standard acknowledgment.”",
+   "credit": "Peace Corps Information Collection & Exchange, Small Scale Irrigation Systems, R0010 (1983)."
+  },
+  {
+   "id": "usfs-how-to-prune-trees",
+   "topic": "Fruit trees",
+   "title": "How to Prune Trees",
+   "description": "When and how to prune, with clear drawings",
+   "publisher": "USDA Forest Service",
+   "year": 2012,
+   "url": "https://www.iowadnr.gov/media/657/download",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "obra del Gobierno federal de EE. UU.; el PDF no lleva aviso de copyright (copia publicada por el Iowa DNR)",
+   "credit": "P. Bedker et al., USDA Forest Service, How to Prune Trees, NA-FR-01-95 (rev. 2012)."
+  },
+  {
+   "id": "pc-m0011-poultry",
+   "topic": "Poultry",
+   "title": "Practical Poultry Raising",
+   "description": "Housing, feeding, laying, chicks and poultry health",
+   "publisher": "U.S. Peace Corps",
+   "year": 2015,
+   "url": "https://files.peacecorps.gov/documents/M0011-Practical-Poultry-Raising.pdf",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "obra del Gobierno federal de EE. UU. (17 U.S.C. §105); el PDF no lleva aviso de copyright",
+   "credit": "U.S. Peace Corps, Practical Poultry Raising, Publication M0011 (2015).",
+   "warning": "Some chemicals and medicines it names (for example nicotine sulfate) are banned or restricted in many countries: check local rules before using any."
+  },
+  {
+   "id": "pc-r0041-rabbits",
+   "topic": "Rabbits",
+   "title": "Complete Handbook on Backyard and Commercial Rabbit Production",
+   "description": "Hutches, breeding, feeding and rabbit health",
+   "publisher": "U.S. Peace Corps",
+   "year": 2014,
+   "url": "https://files.peacecorps.gov/documents/R0041-Complete-Handbook-Backyard-Rabbit-Production.pdf",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "obra del Gobierno federal de EE. UU. (17 U.S.C. §105); el PDF no lleva aviso de copyright",
+   "credit": "U.S. Peace Corps, Complete Handbook on Backyard and Commercial Rabbit Production, Publication R0041 (2014)."
+  },
+  {
+   "id": "pc-t0029-beekeeping",
+   "topic": "Bees",
+   "title": "Manual for Trainers of Small-Scale Beekeeping Development Workers",
+   "description": "Hives, colonies, honey harvest and teaching beekeeping step by step",
+   "publisher": "U.S. Peace Corps",
+   "year": 2015,
+   "url": "https://files.peacecorps.gov/documents/T0029_Manual_for_Trainers_Small-Scale_Beekeeping_Development_Worker.pdf",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "obra del Gobierno federal de EE. UU. (17 U.S.C. §105); el PDF no lleva aviso de copyright",
+   "credit": "U.S. Peace Corps, Manual for Trainers of Small-Scale Beekeeping Development Workers, Publication T0029 (2015)."
+  },
+  {
+   "id": "usda-canning-intro",
+   "topic": "Food preservation",
+   "title": "Complete Guide to Home Canning: Introduction and index",
+   "description": "USDA's tested, current safe canning method",
+   "publisher": "USDA National Institute of Food and Agriculture",
+   "year": 2015,
+   "url": "https://nchfp.uga.edu/papers/guide/INTRO_HomeCanrev0715.pdf",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "publicación del USDA (Agriculture Information Bulletin 539); el PDF no lleva aviso de copyright (copia del National Center for Home Food Preservation, Univ. of Georgia)",
+   "credit": "USDA NIFA, Complete Guide to Home Canning, Agriculture Information Bulletin No. 539 (rev. 2015)."
+  },
+  {
+   "id": "usda-canning-guide01",
+   "topic": "Food preservation",
+   "title": "Complete Guide to Home Canning: 1. Principles of home canning",
+   "description": "",
+   "publisher": "USDA National Institute of Food and Agriculture",
+   "year": 2015,
+   "url": "https://nchfp.uga.edu/papers/guide/GUIDE01_HomeCan_rev0715.pdf",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "publicación del USDA (Agriculture Information Bulletin 539); el PDF no lleva aviso de copyright (copia del National Center for Home Food Preservation, Univ. of Georgia)",
+   "credit": "USDA NIFA, Complete Guide to Home Canning, Agriculture Information Bulletin No. 539 (rev. 2015)."
+  },
+  {
+   "id": "usda-canning-guide02",
+   "topic": "Food preservation",
+   "title": "Complete Guide to Home Canning: 2. Fruit and fruit products",
+   "description": "",
+   "publisher": "USDA National Institute of Food and Agriculture",
+   "year": 2015,
+   "url": "https://nchfp.uga.edu/papers/guide/GUIDE02_HomeCan_rev0715.pdf",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "publicación del USDA (Agriculture Information Bulletin 539); el PDF no lleva aviso de copyright (copia del National Center for Home Food Preservation, Univ. of Georgia)",
+   "credit": "USDA NIFA, Complete Guide to Home Canning, Agriculture Information Bulletin No. 539 (rev. 2015)."
+  },
+  {
+   "id": "usda-canning-guide03",
+   "topic": "Food preservation",
+   "title": "Complete Guide to Home Canning: 3. Tomatoes and tomato products",
+   "description": "",
+   "publisher": "USDA National Institute of Food and Agriculture",
+   "year": 2015,
+   "url": "https://nchfp.uga.edu/papers/guide/GUIDE03_HomeCan_rev0715.pdf",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "publicación del USDA (Agriculture Information Bulletin 539); el PDF no lleva aviso de copyright (copia del National Center for Home Food Preservation, Univ. of Georgia)",
+   "credit": "USDA NIFA, Complete Guide to Home Canning, Agriculture Information Bulletin No. 539 (rev. 2015)."
+  },
+  {
+   "id": "usda-canning-guide04",
+   "topic": "Food preservation",
+   "title": "Complete Guide to Home Canning: 4. Vegetables and vegetable products",
+   "description": "",
+   "publisher": "USDA National Institute of Food and Agriculture",
+   "year": 2015,
+   "url": "https://nchfp.uga.edu/papers/guide/GUIDE04_HomeCan_rev0715.pdf",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "publicación del USDA (Agriculture Information Bulletin 539); el PDF no lleva aviso de copyright (copia del National Center for Home Food Preservation, Univ. of Georgia)",
+   "credit": "USDA NIFA, Complete Guide to Home Canning, Agriculture Information Bulletin No. 539 (rev. 2015)."
+  },
+  {
+   "id": "usda-canning-guide05",
+   "topic": "Food preservation",
+   "title": "Complete Guide to Home Canning: 5. Poultry, red meats and seafoods",
+   "description": "",
+   "publisher": "USDA National Institute of Food and Agriculture",
+   "year": 2015,
+   "url": "https://nchfp.uga.edu/papers/guide/GUIDE05_HomeCan_rev0715.pdf",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "publicación del USDA (Agriculture Information Bulletin 539); el PDF no lleva aviso de copyright (copia del National Center for Home Food Preservation, Univ. of Georgia)",
+   "credit": "USDA NIFA, Complete Guide to Home Canning, Agriculture Information Bulletin No. 539 (rev. 2015)."
+  },
+  {
+   "id": "usda-canning-guide06",
+   "topic": "Food preservation",
+   "title": "Complete Guide to Home Canning: 6. Fermented foods and pickled vegetables",
+   "description": "",
+   "publisher": "USDA National Institute of Food and Agriculture",
+   "year": 2015,
+   "url": "https://nchfp.uga.edu/papers/guide/GUIDE06_HomeCan_rev0715.pdf",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "publicación del USDA (Agriculture Information Bulletin 539); el PDF no lleva aviso de copyright (copia del National Center for Home Food Preservation, Univ. of Georgia)",
+   "credit": "USDA NIFA, Complete Guide to Home Canning, Agriculture Information Bulletin No. 539 (rev. 2015)."
+  },
+  {
+   "id": "usda-canning-guide07",
+   "topic": "Food preservation",
+   "title": "Complete Guide to Home Canning: 7. Jams and jellies",
+   "description": "",
+   "publisher": "USDA National Institute of Food and Agriculture",
+   "year": 2015,
+   "url": "https://nchfp.uga.edu/papers/guide/GUIDE07_HomeCan_rev0715.pdf",
+   "license": "Public domain (US federal work)",
+   "license_url": "https://www.usa.gov/government-copyright",
+   "license_where": "publicación del USDA (Agriculture Information Bulletin 539); el PDF no lleva aviso de copyright (copia del National Center for Home Food Preservation, Univ. of Georgia)",
+   "credit": "USDA NIFA, Complete Guide to Home Canning, Agriculture Information Bulletin No. 539 (rev. 2015)."
+  }
+ ],
+ "excluded": [
+  {
+   "id": "pc-m0013-field-crops",
+   "url": "https://files.peacecorps.gov/documents/M0013_Traditional-Field-Crops.pdf",
+   "why": "recomienda DDT, aldrin, parathion y otros plaguicidas prohibidos; ilustraciones de terceros"
+  },
+  {
+   "id": "pc-m0017-beekeeping",
+   "url": "https://files.peacecorps.gov/documents/M0017-Small-Scale-Beekeeping-compressed.pdf",
+   "why": "no se descarga (respuesta de error); revisar"
+  },
+  {
+   "id": "pc-r0084-soil-water",
+   "url": "https://files.peacecorps.gov/documents/R0084-Soil-Water-Conservation-Small-Farm-Development-Tropics.pdf",
+   "why": "incluye una tabla de terceros 'used with permission' (Sanchez 1976): el permiso es para Peace Corps"
+  }
+ ]
+}

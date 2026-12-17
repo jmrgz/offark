@@ -14,6 +14,7 @@ sources:
   - RSPCA (UK) — How to hold a rabbit (accessed 2026)
   - USDA — FoodData Central (rabbit meat, fat per 100 g)
 usb:
+  - zim: offark_farm_en#files/pc-r0041-rabbits.pdf
   - zim: appropedia_en_all_maxi
 ---
 

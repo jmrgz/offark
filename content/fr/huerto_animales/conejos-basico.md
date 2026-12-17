@@ -14,6 +14,7 @@ sources:
   - RSPCA (Royaume-Uni) — How to hold a rabbit (consulté en 2026)
   - USDA — FoodData Central (viande de lapin, graisse pour 100 g)
 usb:
+  - zim: offark_farm_en#files/pc-r0041-rabbits.pdf
   - zim: appropedia_en_all_maxi
 ---
 

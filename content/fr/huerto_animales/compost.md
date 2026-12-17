@@ -14,6 +14,7 @@ sources:
   - North Dakota State University Extension — compostage à haute température (consulté en 2026)
   - "Penn State Extension — Home Composting: A Guide for Home Gardeners (consulté en 2026)"
 usb:
+  - zim: offark_farm_en#files/pc-r0025-vegetable-gardening.pdf
   - zim: appropedia_en_all_maxi
 ---
 

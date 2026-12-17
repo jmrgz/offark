@@ -11,6 +11,7 @@ sources:
   - "University of Maryland Extension — Growing Potatoes in a Home Garden (consultado 2026)"
 usb:
   - zim: offark_campo_es#files/inta-manual-cultivos.pdf
+  - zim: offark_farm_en#files/pc-r0025-vegetable-gardening.pdf
   - zim: appropedia_en_all_maxi
 ---
 

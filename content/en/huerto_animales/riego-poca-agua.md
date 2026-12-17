@@ -12,6 +12,7 @@ sources:
   - University of Minnesota Extension — Watering the vegetable garden (accessed 2026)
   - "WHO — Guidelines for the safe use of wastewater, excreta and greywater, vol. 4 (2006)"
 usb:
+  - zim: offark_farm_en#files/pc-r0010-irrigation.pdf
   - zim: appropedia_en_all_maxi
 card:
   - "Water **at the base**, never the leaves; **at dawn** or dusk"

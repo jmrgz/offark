@@ -537,7 +537,8 @@ class KitPlanAndSourcesTest {
         val farm = KitRequest.farmingItems(catalog).map { it.id }
         assertTrue("gutenberg_en_agri" in farm && "gardening_en" in farm)
         val none = KitPlanner.plan(catalog, KitRequest("completo", setOf("es"))).tasks.map { it.catalogId }
-        assertTrue(farm.none { it in none }) // English books never come unasked
+        assertTrue(farm.filter { catalog.item(it)?.lang == "en" }.none { it in none }) // English books never come unasked
+        assertTrue("campo_es" in none) // our Spanish farm library comes with Completo
         val added = KitPlanner.plan(catalog, KitRequest("esencial", setOf("es"), include = setOf("gardening_en"))).tasks.map { it.catalogId }
         assertTrue("gardening_en" in added)
     }

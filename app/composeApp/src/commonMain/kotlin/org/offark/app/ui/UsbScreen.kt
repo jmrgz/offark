@@ -592,7 +592,8 @@ internal fun UsbFooter(guide: Guide, onSetup: () -> Unit) {
         val item = manifest?.find(u.kind, u.library)
         val offered = catalog?.suggestion(u.kind, u.library, lang)
         if (item != null || offered != null) Triple(u, item, offered) else null
-    }.distinctBy { (u, item, offered) -> (item?.id ?: offered?.id ?: u.library) + "#" + u.doc }
+    }.distinctBy { (u, item, offered) -> if (item != null) item.id + "#" + u.doc else offered?.id ?: u.library } // one offer per library not on the drive
+        .take(3) // a short card: the guide lists the most useful first
     // Titles of the documents the guide names, read from the libraries the packs have ("files/x.pdf" -> title).
     val docTitles by produceState(emptyMap<String, String>(), rows) {
         val wanted = rows.filter { it.first.doc.isNotEmpty() && it.second != null }

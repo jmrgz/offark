@@ -13,6 +13,7 @@ sources:
   - CDC — Infant botulism (consultado em 2026)
   - "Universidade da Califórnia Riverside (Entomologia) — Bee sting removal: speed matters, method doesn't (consultado em 2026)"
 usb:
+  - zim: offark_farm_en#files/pc-t0029-beekeeping.pdf
   - zim: appropedia_en_all_maxi
 ---
 

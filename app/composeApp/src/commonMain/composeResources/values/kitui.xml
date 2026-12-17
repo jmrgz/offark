@@ -54,7 +54,7 @@
     <string name="kitui_lang_fr">French</string>
     <string name="kitui_lang_pt">Portuguese</string>
     <string name="kitui_languages_note">Libraries come only in the languages you tick, and so does the translator in Essential (Complete brings every translator). Maps, AI and the OffArk copy work for everyone.</string>
-    <string name="kitui_languages_en_tip">English has much more medicine and manuals.</string>
+    <string name="kitui_languages_en_tip">English has much more medicine, farming, livestock and manuals.</string>
     <string name="kitui_languages_few">There are few libraries in your language yet: English is added. Untick it if you do not read it.</string>
     <string name="kitui_enwiki_title">The whole English Wikipedia</string>
     <string name="kitui_enwiki_text">It is very big, so you decide: full text or only summaries. Tick one if it fits on your drive.</string>

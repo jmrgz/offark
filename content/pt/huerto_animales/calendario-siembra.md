@@ -12,6 +12,7 @@ sources:
   - University of Wisconsin–Madison Extension — When is the right time to plant vegetable seeds? Check soil temperature (consultado em 2026)
   - UC Master Gardeners of San Diego County — Vegetable Garden Planting Guide (clima mediterrâneo, consultado em 2026)
 usb:
+  - zim: offark_farm_en#files/pc-r0025-vegetable-gardening.pdf
   - zim: appropedia_en_all_maxi
 ---
 

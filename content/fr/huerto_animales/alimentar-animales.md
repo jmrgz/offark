@@ -15,6 +15,8 @@ sources:
   - "Merck Veterinary Manual — Grain Overload in Ruminants (consulté en 2026)"
   - "WHO — Mycotoxins (consulté en 2026)"
 usb:
+  - zim: offark_farm_en#files/pc-m0011-poultry.pdf
+  - zim: offark_farm_en#files/pc-r0041-rabbits.pdf
   - zim: appropedia_en_all_maxi
 ---
 

@@ -12,6 +12,7 @@ sources:
   - "University of Maine Cooperative Extension — Bulletin 2219, Giving Chicks a Good Start (consultado em 2026)"
   - "University of New Hampshire Extension — Brooding and Caring for Chicks (consultado em 2026)"
 usb:
+  - zim: offark_farm_en#files/pc-m0011-poultry.pdf
   - zim: appropedia_en_all_maxi
 ---
 
