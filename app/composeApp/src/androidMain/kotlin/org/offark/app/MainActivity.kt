@@ -39,6 +39,7 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         org.offark.app.lock.AppLock.onForeground() // F38: auto-lock after some minutes in the background
         MeshPlatform.onAppVisible(true)
+        org.offark.app.sentinel.SentinelWatch.onAppVisible(true)
         // The mesh is on but its service is not running (stopped from the task manager, a refused restart…): resume it.
         if (MeshPrefs.enabled && MeshPlatform.permissionsGranted()) MeshPlatform.start()
         // F44: a library index build left half done (app closed, phone restarted…) continues by itself.
@@ -57,6 +58,7 @@ class MainActivity : ComponentActivity() {
         org.offark.app.voice.VoiceRecognizer.release() // F21: never listen from the background
         org.offark.app.lock.AppLock.onBackground()
         MeshPlatform.onAppVisible(false)
+        org.offark.app.sentinel.SentinelWatch.onAppVisible(false)
         org.offark.app.zim.ZimTextAutoResume.onAppVisible(false)
     }
 

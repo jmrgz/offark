@@ -42,6 +42,8 @@ import androidx.compose.ui.platform.LocalDensity
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import org.offark.app.data.AppSettings
+import org.offark.app.kit.rememberNotificationPermissionRequest
+import org.offark.app.kit.KitEngine
 import org.offark.app.generated.resources.*
 import org.offark.app.messages.QrScan
 import org.offark.app.mesh.MeshPrefs
@@ -74,6 +76,10 @@ fun SentinelTool() {
     if (!SentinelPlatform.supported) { ToolColumn { OnlyAndroidCard(stringResource(Res.string.sen_web)) }; return }
     var role by remember { mutableStateOf(KeyValueStore.get(K_ROLE)) }
     fun choose(r: String?) { role = r; KeyValueStore.put(K_ROLE, r) }
+    // Both roles run a service whose notification is the way to see it and stop it from outside the app:
+    // Android 13+ hides it until this permission is given (a fresh install has not got it)
+    val askNotif = rememberNotificationPermissionRequest { }
+    LaunchedEffect(role) { if (role != null && KitEngine.notificationPermissionNeeded() != null) askNotif() }
     when (role) {
         "guard" -> GuardScreen(onStop = { SentinelGuard.stop(); choose(null) })
         "watch" -> WatchScreen(onStop = { SentinelWatch.stop(); choose(null) })
@@ -83,6 +89,24 @@ fun SentinelTool() {
             RoleCard(stringResource(Res.string.sen_role_guard), stringResource(Res.string.sen_role_guard_sub)) { choose("guard") }
             NoteCard(stringResource(Res.string.sen_keep_open))
         }
+    }
+}
+
+/** When the system hides OffArk's notifications: says what is lost ([text]) and asks again or opens the settings. */
+@Composable
+private fun NotificationsWarning(text: String) {
+    // Checked again while the screen is open: the user may come back from the system settings
+    var blocked by remember { mutableStateOf(SentinelPlatform.notificationsBlocked()) }
+    LaunchedEffect(Unit) { while (true) { delay(2_000); blocked = SentinelPlatform.notificationsBlocked() } }
+    // Asked first; once refused for good Android does not show the dialog again: then its settings
+    val ask = rememberNotificationPermissionRequest { granted ->
+        blocked = SentinelPlatform.notificationsBlocked()
+        if (!granted && blocked) SentinelPlatform.openNotificationSettings()
+    }
+    if (!blocked) return
+    NoteCard(text, warning = true)
+    OutlinedButton(onClick = { if (KitEngine.notificationPermissionNeeded() != null) ask() else SentinelPlatform.openNotificationSettings() }) {
+        Text(stringResource(Res.string.sen_g_notif_open))
     }
 }
 
@@ -244,15 +268,8 @@ private fun GuardScreen(onStop: () -> Unit) {
     val alarm = SentinelGuard.alarm
     var showCode by remember { mutableStateOf(false) }
     val lang = AppSettings.effectiveLanguage
-    // Checked again while the screen is open: the user may come back from the system settings
-    val notifBlocked by produceState(SentinelPlatform.notificationsBlocked()) {
-        while (true) { delay(2_000); value = SentinelPlatform.notificationsBlocked() }
-    }
     ToolColumn {
-        if (notifBlocked) {
-            NoteCard(stringResource(Res.string.sen_g_notif_blocked), warning = true)
-            OutlinedButton(onClick = { SentinelPlatform.openNotificationSettings() }) { Text(stringResource(Res.string.sen_g_notif_open)) }
-        }
+        NotificationsWarning(stringResource(Res.string.sen_g_notif_blocked))
         if (alarm != null) {
             Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFB00020), contentColor = Color.White), modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -356,13 +373,16 @@ private fun WatchScreen(onStop: () -> Unit) {
     val micNow = SentinelPlatform.micPermission()
     // Started (or the service redone with the microphone once allowed); goes on with the screen off until "Detener"
     // Again when a permission arrives or the camera is switched: the service declares what it uses
-    LaunchedEffect(micNow, camNow, SentinelWatch.cameraOn) {
+    LaunchedEffect(micNow, camNow, SentinelWatch.cameraOn, SentinelWatch.stoppedInBackground) {
+        // Stopped in the background (disarmed, no guard): not again until the app is in front
+        if (SentinelWatch.stoppedInBackground) return@LaunchedEffect
         SentinelWatch.start()
         if (micNow && SentinelWatch.level == null) SentinelWatch.restartMic()
         SentinelPlatform.keepRunning("watch", title, text, stop)
     }
     val state = SentinelWatch.state
     ToolColumn {
+        NotificationsWarning(stringResource(Res.string.sen_w_notif_blocked))
         // Arm / disarm and where it stands
         // Lying sideways (landscape, plugged in) the screen is short: state and button on one row, smaller
         val short = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < 520.dp

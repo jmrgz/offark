@@ -425,6 +425,22 @@ object SentinelWatch {
     fun clearZone() { zone = emptySet(); sight.zone = zone; KeyValueStore.put(K_ZONE, "") }
     fun updateDelay(s: Int) { exitDelay = s; KeyValueStore.put(K_DELAY, s.toString()) }
 
+    /** True after [onAppVisible] stopped everything; back to false when the app is in front again (the screen restarts it). */
+    var stoppedInBackground by mutableStateOf(false); private set
+
+    /**
+     * The app went to the background or came back (MainActivity). Disarmed and with no guard on the line there is
+     * nothing to watch for nor anyone to arm it from afar: stop, so the camera and the microphone are not left on.
+     */
+    fun onAppVisible(visible: Boolean) {
+        if (visible) { stoppedInBackground = false; return }
+        if (running && !WatchState.isOn(state) && link != Link.CONNECTED) {
+            SentinelPlatform.log("watch stopped in the background: disarmed, no guard")
+            stop()
+            stoppedInBackground = true
+        }
+    }
+
     /** Starts watching and the link (the screen is open). Detection counts only while armed. */
     fun start() {
         if (running) return

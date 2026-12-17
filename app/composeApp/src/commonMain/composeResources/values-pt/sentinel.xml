@@ -99,6 +99,7 @@
     <string name="sen_kind_mesh">(pela rede sem internet)</string>
     <string name="sen_mesh_on">Se o Wi-Fi falhar, o alarme vai também pela rede sem internet de Mensagens (Bluetooth, de celular a celular).</string>
     <string name="sen_g_notif_blocked">As notificações do OffArk estão desativadas neste celular: com a tela apagada você não verá o alarme. Ative-as.</string>
+    <string name="sen_w_notif_blocked">As notificações do OffArk estão desativadas: você não verá que a sentinela continua vigiando em segundo plano nem poderá pará-la pela barra de notificações. Ative-as.</string>
     <string name="sen_g_notif_open">Ativar notificações</string>
     <string name="sen_mesh_off_guard">Dica: ative a rede sem internet em Mensagens nos dois celulares; se o Wi-Fi falhar, a sentinela avisará por lá.</string>
     <string name="sen_mesh_off_watch">Ative a rede sem internet em Mensagens para o alarme chegar também se o Wi-Fi falhar.</string>
