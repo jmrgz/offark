@@ -246,8 +246,10 @@ private fun PdfPages(doc: ZimPdfRender, onShowText: (() -> Unit)?, startPage: In
                     detectTapGestures(onDoubleTap = { at -> if (scale > 1.01f) { scale = 1f; offset = Offset.Zero } else zoomTo(2.5f, at) })
                 },
         ) {
-            // The "read as text" button is the first item: page N is item N (or N - 1 without it)
-            val list = rememberLazyListState(initialFirstVisibleItemIndex = (startPage - 1).coerceIn(0, doc.pageCount - 1) + if (onShowText != null) 1 else 0)
+            // The "read as text" button is the first item, seen when opening at the start; page N > 1 is item N (N - 1 without it)
+            val list = rememberLazyListState(
+                initialFirstVisibleItemIndex = if (startPage <= 1) 0 else (startPage - 1).coerceIn(0, doc.pageCount - 1) + if (onShowText != null) 1 else 0,
+            )
             LazyColumn(
                 Modifier.fillMaxSize().graphicsLayer {
                     scaleX = scale; scaleY = scale
