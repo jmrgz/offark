@@ -64,10 +64,11 @@ data class KitCatalog(
 
     /**
      * The item a guide may suggest when the packs do not have it: one a pack (or the Leisure pack) offers,
-     * in [lang] or English. Removed items and third-party content are never suggested.
+     * in [lang] or English, or one of the optional farming libraries (Packs → Agricultura y ganadería).
+     * Removed items and third-party content are never suggested.
      */
     fun suggestion(kind: String, ref: String, lang: String): CatalogItem? = forRef(kind, ref)
-        ?.takeIf { it.profiles.isNotEmpty() && !it.thirdParty && KitRequest.inLanguages(it, setOf(lang, "en")) }
+        ?.takeIf { (it.profiles.isNotEmpty() || KitRequest.isFarming(it)) && !it.thirdParty && KitRequest.inLanguages(it, setOf(lang, "en")) }
 
     /** Licence note shown to the user in [lang]; the internal Spanish `license_note` only to Spanish readers. */
     fun licenseText(item: CatalogItem, lang: String): String? =

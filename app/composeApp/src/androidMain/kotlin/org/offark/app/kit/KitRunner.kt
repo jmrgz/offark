@@ -293,7 +293,12 @@ class KitRunner(
                 val name = s.file.substringAfterLast('/')
                 res(KitSourceParsers.huggingFaceUrl(s.repo, s.revision, s.file), "ai/$name", s.bytes ?: -1, s.sha256, s.revision.take(7), emptyList())
             }
-            is KitSource.Pinned -> res(s.url, s.path, s.bytes, s.sha256, s.version, emptyList())
+            is KitSource.Pinned -> {
+                // A library of ours replaces its older editions ("campo_es_2026-12.zim" -> "campo_es_2027-03.zim").
+                val stem = if (s.path.startsWith("zim/")) ZIM_DATE.replace(s.path.substringAfterLast('/'), "") else null
+                res(s.url, s.path, s.bytes, s.sha256, s.version,
+                    if (stem.isNullOrEmpty()) emptyList() else others(s.path) { ZIM_DATE.replace(it, "") == stem })
+            }
             is KitSource.Self -> {
                 val apk = platform.selfApk() ?: throw FileNotFoundException("installed APK not readable")
                 val dest = "apk/offark-${platform.appVersionName}.apk"

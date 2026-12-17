@@ -14,7 +14,12 @@ import org.offark.app.generated.resources.Res
 data class Category(val id: String, val icon: String = "", val name: String = id)
 
 @Serializable
-data class UsbRef(val kind: String = "", val ref: String = "")
+data class UsbRef(val kind: String = "", val ref: String = "") {
+    /** The library ("campo_es" in "campo_es#files/inta-gallinas.pdf"). */
+    val library: String get() = ref.substringBefore('#').trim()
+    /** A document inside it ("files/inta-gallinas.pdf"), or "" for the whole library. */
+    val doc: String get() = ref.substringAfter('#', "").trim()
+}
 
 @Serializable
 data class Guide(

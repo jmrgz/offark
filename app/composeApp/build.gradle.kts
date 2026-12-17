@@ -371,6 +371,21 @@ val zimTextIndex by tasks.registering(JavaExec::class) {
 }
 
 // ---------------------------------------------------------------------------
+// Writer of our own ZIM libraries (Biblioteca del campo, org.offark.app.zim.pc.PcZimWriterCli), written from
+// the openZIM specification (no libzim). The spec JSON is made by tools/campo:
+//   ./gradlew :composeApp:zimWrite --args="C:/ruta/spec.json"
+// ---------------------------------------------------------------------------
+val zimWrite by tasks.registering(JavaExec::class) {
+    group = "offark"
+    description = "Writes a ZIM file from a JSON spec (see PcZimWriterCli)"
+    val unitTest = tasks.named<Test>("testDebugUnitTest")
+    dependsOn("compileDebugUnitTestKotlinAndroid")
+    classpath = files(unitTest.map { it.classpath })
+    mainClass.set("org.offark.app.zim.pc.PcZimWriterCli")
+    maxHeapSize = "1g"
+}
+
+// ---------------------------------------------------------------------------
 // "Preparar el pendrive desde el PC" (F4/F37, builder/README.md): the phone's kit engine
 // (org.offark.app.kit: plan, sources, mirrors, Range resume, SHA-256 and APK signer checks,
 // manifest, PMTiles extracts) plus the ZIM full-text index builder, run on the JVM by

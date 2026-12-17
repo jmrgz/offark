@@ -235,6 +235,9 @@ sealed interface KitSource {
     data object Self : KitSource
 }
 
+/** Edition date at the end of our own libraries' file names ("campo_es_2026-12.zim" -> 2026-12). */
+internal val ZIM_DATE = Regex("_(\\d{4}-\\d{2})\\.zim$")
+
 /** One file the kit should have. */
 @Serializable
 data class KitTask(
@@ -389,6 +392,9 @@ object KitPlanner {
     private fun sourceOf(catalog: KitCatalog, it: CatalogItem): KitSource? = when {
         it.type == "zim" && it.kiwixDir != null && it.name != null -> KitSource.Kiwix(it.kiwixDir, it.name)
         it.source == "self" -> KitSource.Self
+        // Our own libraries (Biblioteca del campo): one file at a fixed URL, pinned by size and SHA-256.
+        it.type == "zim" && it.source == "pinned" && it.url != null && it.file != null && it.bytes != null && it.sha256 != null ->
+            KitSource.Pinned(it.url, "zim/" + it.file, it.bytes, it.sha256.lowercase(), ZIM_DATE.find(it.file)?.groupValues?.get(1).orEmpty())
         it.source in setOf("github", "fdroid", "fdroid_api", "listing") ->
             sourceFrom(it.source, it.type, it.repo, it.asset, it.packageName, it.url, it.pattern)
         it.source == "hf" && it.repo != null && it.file != null && it.revision != null ->

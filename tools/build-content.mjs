@@ -50,11 +50,13 @@ const catalogItems = (() => {
 })();
 function checkUsbRef(where, lang, { kind, ref }) {
   if (!catalogItems) return;
-  const r = ref.trim().toLowerCase();
+  // "campo_es#files/inta-gallinas.pdf": a document inside a library
+  const r = ref.split("#")[0].trim().toLowerCase();
   const item = catalogItems.find((it) => (!kind || String(it.type) === kind.toLowerCase()) &&
     (String(it.name ?? "").toLowerCase() === r || String(it.id) === r));
   if (!item) return fail(`${where}: usb '${kind ? kind + ": " : ""}${ref}' is not in catalog/manifest.yaml`);
-  if (!asList(item.profiles).length || item.third_party === true)
+  const farming = item.category === "cultivar" && item.type === "zim"; // optional, in Packs → Agricultura y ganadería
+  if ((!asList(item.profiles).length && !farming) || item.third_party === true)
     return fail(`${where}: usb '${ref}' (${item.id}) is in no pack${item.third_party === true ? " (third-party)" : ""}: use a library a pack offers, or remove it`);
   const il = String(item.lang ?? "").toLowerCase();
   if (il && il !== "mul" && il !== lang && il !== "en")

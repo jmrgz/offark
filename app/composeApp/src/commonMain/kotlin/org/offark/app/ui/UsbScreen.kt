@@ -121,7 +121,7 @@ private sealed interface OpenDialog {
 
 /** Returns (item) -> Unit that opens an item following docs/DISENO_PENDRIVE.md §4–§5, and renders the dialogs it needs. */
 @Composable
-private fun rememberOpener(): (DriveItem) -> Unit {
+private fun rememberOpener(): (DriveItem, String) -> Unit {
     var dialog by remember { mutableStateOf<OpenDialog?>(null) }
     val scope = rememberCoroutineScope()
     val lang = AppSettings.effectiveLanguage
@@ -136,7 +136,8 @@ private fun rememberOpener(): (DriveItem) -> Unit {
         }
     }
 
-    val open: (DriveItem) -> Unit = { item ->
+    // [doc]: a page or document inside a library ("files/x.pdf"), "" for its home page.
+    val open: (DriveItem, String) -> Unit = { item, doc ->
         if (item.type == "pmtiles") {
             // OffArk's own map zones: copy into the app's map (USB -> phone), then show the zone list.
             org.offark.app.maps.MapZones.importFromDrive(item)
@@ -145,10 +146,10 @@ private fun rememberOpener(): (DriveItem) -> Unit {
             // Translation models are not opened by another app: Traducir installs and uses them.
             org.offark.app.maps.ui.MapNav.open("tool:traducir")
         } else if (opensInOffArk(item)) {
-            // Libraries open in OffArk's own reader, at their home page.
+            // Libraries open in OffArk's own reader, at their home page or at the document a guide names.
             scope.launch {
                 val book = org.offark.app.zim.ZimLibrary.books().firstOrNull { it.location.item?.path == item.path }
-                if (book != null) org.offark.app.zim.ui.ZimNav.open(book.id, "")
+                if (book != null) org.offark.app.zim.ui.ZimNav.open(book.id, doc)
                 else dialog = OpenDialog.Message(getString(Res.string.usb_not_found))
             }
         } else if (item.type == "gguf") {
@@ -318,7 +319,7 @@ fun UsbScreen(onPrepare: () -> Unit = {}, onShare: (() -> Unit)? = null) {
             if (manifest != null && (status == DriveStatus.READY || status == DriveStatus.DEMO)) {
                 manifest.sections.forEach { (section, items) ->
                     item(key = "s_" + section.name) { SectionTitle(stringResource(sectionTitle(section))) }
-                    manifest.groups(items).forEach { g -> item(key = "i_" + g.first().id) { ItemCard(g.first(), open, g) } }
+                    manifest.groups(items).forEach { g -> item(key = "i_" + g.first().id) { ItemCard(g.first(), { open(it, "") }, g) } }
                 }
                 if (status == DriveStatus.READY) item(key = "outside") {
                     NoteCard(stringResource(Res.string.usb_outside_text), title = stringResource(Res.string.usb_outside_title), icon = Res.drawable.ic_drive)
@@ -332,7 +333,7 @@ fun UsbScreen(onPrepare: () -> Unit = {}, onShare: (() -> Unit)? = null) {
                             Text(stringResource(Res.string.usb_offline_copies_text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    (manifest?.groups(local) ?: local.map { listOf(it) }).forEach { g -> item(key = "l_" + g.first().id) { ItemCard(g.first(), open, g) } }
+                    (manifest?.groups(local) ?: local.map { listOf(it) }).forEach { g -> item(key = "l_" + g.first().id) { ItemCard(g.first(), { open(it, "") }, g) } }
                 }
             }
         }
@@ -588,10 +589,22 @@ internal fun UsbFooter(guide: Guide, onSetup: () -> Unit) {
     // What the packs have, plus what a pack offers in this language; never removed or third-party libraries
     // (old guide references), which no pack can give.
     val rows = guide.usb.mapNotNull { u ->
-        val item = manifest?.find(u.kind, u.ref)
-        val offered = catalog?.suggestion(u.kind, u.ref, lang)
+        val item = manifest?.find(u.kind, u.library)
+        val offered = catalog?.suggestion(u.kind, u.library, lang)
         if (item != null || offered != null) Triple(u, item, offered) else null
-    }.distinctBy { (u, item, offered) -> item?.id ?: offered?.id ?: u.ref }
+    }.distinctBy { (u, item, offered) -> (item?.id ?: offered?.id ?: u.library) + "#" + u.doc }
+    // Titles of the documents the guide names, read from the libraries the packs have ("files/x.pdf" -> title).
+    val docTitles by produceState(emptyMap<String, String>(), rows) {
+        val wanted = rows.filter { it.first.doc.isNotEmpty() && it.second != null }
+        if (wanted.isEmpty()) return@produceState
+        value = runCatching {
+            val books = org.offark.app.zim.ZimLibrary.books()
+            wanted.mapNotNull { (u, item, _) ->
+                val book = books.firstOrNull { it.location.item?.path == item?.path } ?: return@mapNotNull null
+                org.offark.app.zim.ZimDocTitles.docs(book.file).firstOrNull { it.path == u.doc }?.let { u.ref to it.title }
+            }.toMap()
+        }.getOrDefault(emptyMap())
+    }
     if (rows.isEmpty()) return
 
     Card(
@@ -608,9 +621,11 @@ internal fun UsbFooter(guide: Guide, onSetup: () -> Unit) {
                 val canOpen = item != null && !demo && (DriveState.live || UsbDrive.hasLocalCopy(item))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        val title = item?.displayTitle ?: offered?.let { catalog?.title(it, lang) } ?: u.ref
+                        val library = item?.displayTitle ?: offered?.let { catalog?.title(it, lang) } ?: u.library
+                        val title = docTitles[u.ref] ?: library
                         Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         val sub = when {
+                            item != null && docTitles[u.ref] != null -> library
                             item != null -> formatBytes(item.size, lang) + (externalApp(item)?.let { " · $it" } ?: "")
                             manifest != null -> stringResource(Res.string.usb_not_on_drive)
                             else -> offered?.estimatedBytes?.let { formatBytes(it, lang) } ?: ""
@@ -619,7 +634,7 @@ internal fun UsbFooter(guide: Guide, onSetup: () -> Unit) {
                     }
                     if (item != null) {
                         Spacer(Modifier.width(8.dp))
-                        OutlinedButton(onClick = { open(item) }, enabled = canOpen) { Text(stringResource(Res.string.usb_open)) }
+                        OutlinedButton(onClick = { open(item, u.doc) }, enabled = canOpen) { Text(stringResource(Res.string.usb_open)) }
                     }
                 }
             }

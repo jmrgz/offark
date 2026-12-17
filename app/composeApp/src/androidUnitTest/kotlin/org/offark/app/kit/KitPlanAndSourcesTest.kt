@@ -282,6 +282,34 @@ class KitPlanAndSourcesTest {
     }
 
     @Test
+    fun ourOwnLibrariesArePinnedZimFiles() {
+        val cat = KitCatalog.parse(
+            """{"items":[{"id":"campo_es","type":"zim","lang":"es","category":"cultivar","size_gb":0.4,"profiles":[],
+            "optional":true,"title":"Biblioteca del campo","license":"CC-BY-SA-4.0","source":"pinned",
+            "url":"https://example.org/campo_es_2026-12.zim","file":"campo_es_2026-12.zim","bytes":400000000,
+            "sha256":"${"AB".repeat(32)}"}]}""",
+        )
+        val item = cat.items.single()
+        assertTrue(KitRequest.isFarming(item), "listed with the farming libraries")
+        val task = KitPlanner.plan(cat, KitRequest("none", emptySet(), include = setOf("campo_es"))).tasks.single()
+        val s = task.source as KitSource.Pinned
+        assertEquals("zim/campo_es_2026-12.zim", s.path)
+        assertEquals(400_000_000L, s.bytes)
+        assertEquals("ab".repeat(32), s.sha256)
+        assertEquals("2026-12", s.version)
+        // Same library, other edition: same stem
+        assertEquals("campo_es", ZIM_DATE.replace("campo_es_2027-03.zim", ""))
+        assertEquals("campo_es_2026-12.zim.part", ZIM_DATE.replace("campo_es_2026-12.zim.part", ""))
+        // Guides may point at one of its documents; optional farming libraries are suggested anyway
+        val ref = org.offark.app.data.UsbRef("zim", "campo_es#files/inta-gallinas.pdf")
+        assertEquals("campo_es", ref.library)
+        assertEquals("files/inta-gallinas.pdf", ref.doc)
+        assertEquals("", org.offark.app.data.UsbRef("zim", "campo_es").doc)
+        assertEquals("campo_es", cat.suggestion(ref.kind, ref.library, "es")?.id)
+        assertNull(cat.suggestion(ref.kind, ref.library, "fr"), "Spanish library, French reader")
+    }
+
+    @Test
     fun customZoneValidation() {
         assertNotNull(KitZone.custom("pueblo", listOf(-4.10, 40.60, -3.90, 40.75)))
         assertNull(KitZone.custom("Bad Name", listOf(-4.1, 40.6, -3.9, 40.75)))
