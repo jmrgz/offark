@@ -24,6 +24,7 @@ actual object SentinelPlatform {
     actual fun startHotspot(onStarted: (ssid: String, password: String?) -> Unit, onFailed: (incompatible: Boolean) -> Unit, onStopped: () -> Unit) = onFailed(false)
     actual fun stopHotspot() {}
     actual fun hasCamera(): Boolean = false
+    actual fun cameraRotation(): Int = 0
     actual fun cameraPermission(): Boolean = false
     actual fun cameraFrames(): Flow<ByteArray> = kotlinx.coroutines.flow.emptyFlow()
     actual fun alarmVibrate(ms: Long) {}

@@ -312,6 +312,7 @@ object SentinelWatch {
     private const val K_KNOCK = "sentinel.watch.knock"
     private const val K_CAMERA = "sentinel.watch.camera"
     private const val K_SENS = "sentinel.watch.sens"
+    private const val K_ZONE = "sentinel.watch.zone"
     private const val K_DELAY = "sentinel.watch.delay"
     val DELAYS = listOf(0, 10, 30, 60)
 
@@ -337,11 +338,15 @@ object SentinelWatch {
     var jolt by mutableStateOf(0.0); private set
     /** Share of the picture changing now (0..1); null while the camera is off or not started. */
     var motion by mutableStateOf<Double?>(null); private set
+    /** The last camera picture (MotionDetector.W x H, grey), to choose the zone; null while the camera is off. */
+    var picture by mutableStateOf<ByteArray?>(null); private set
+    /** Zone cells watched by the camera; empty = all of the picture. */
+    var zone by mutableStateOf(MotionDetector.parseZone(KeyValueStore.get(K_ZONE))); private set
     val events = mutableStateListOf<SentinelEvent>()
 
     private val noise = NoiseDetector(sensitivity)
     private val knock = KnockDetector(sensitivity)
-    private val sight = MotionDetector(sensitivity)
+    private val sight = MotionDetector(sensitivity).also { it.zone = zone }
     private var camJob: Job? = null
     private var running = false
     private var jobs = emptyList<Job>()
@@ -361,6 +366,12 @@ object SentinelWatch {
     fun updateKnock(on: Boolean) { knockOn = on; KeyValueStore.put(K_KNOCK, if (on) "1" else "0") }
     fun updateCamera(on: Boolean) { cameraOn = on; KeyValueStore.put(K_CAMERA, if (on) "1" else "0"); restartCamera() }
     fun updateSensitivity(s: Sensitivity) { sensitivity = s; noise.sensitivity = s; knock.sensitivity = s; sight.sensitivity = s; KeyValueStore.put(K_SENS, s.key) }
+    fun toggleZoneCell(c: Int) {
+        zone = if (c in zone) zone - c else zone + c
+        sight.zone = zone
+        KeyValueStore.put(K_ZONE, MotionDetector.zoneCode(zone))
+    }
+    fun clearZone() { zone = emptySet(); sight.zone = zone; KeyValueStore.put(K_ZONE, "") }
     fun updateDelay(s: Int) { exitDelay = s; KeyValueStore.put(K_DELAY, s.toString()) }
 
     /** Starts watching and the link (the screen is open). Detection counts only while armed. */
@@ -398,7 +409,7 @@ object SentinelWatch {
     /** The camera again (permission just granted, or switched on/off); reopened if another app took it. */
     fun restartCamera() {
         camJob?.cancel(); camJob = null
-        motion = null
+        motion = null; picture = null
         if (!running || !cameraOn || !SentinelPlatform.cameraPermission()) return
         camJob = scope.launch {
             var wait = 5_000L
@@ -408,9 +419,10 @@ object SentinelWatch {
                     got = true
                     val m = sight.feed(px, nowMillis())
                     motion = sight.last
+                    picture = px
                     if (m != null) trip("motion", "${(m * 100).toInt()} %")
                 }
-                motion = null
+                motion = null; picture = null
                 // Taken by another app: back soon. Failing without a single frame: ever more slowly (up to 2 min)
                 wait = if (got) 5_000L else minOf(wait * 2, 120_000L)
                 SentinelPlatform.log("watch camera ended (frames=$got), retry in ${wait / 1000} s")

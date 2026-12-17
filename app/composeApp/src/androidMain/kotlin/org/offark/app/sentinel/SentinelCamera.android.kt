@@ -42,6 +42,14 @@ internal object SentinelCamera {
     fun hasCamera(ctx: Context): Boolean =
         runCatching { ctx.getSystemService(CameraManager::class.java)?.cameraIdList?.isNotEmpty() == true }.getOrDefault(false)
 
+    /** The back camera's sensor orientation (the same camera [frames] opens). */
+    fun rotation(ctx: Context): Int = runCatching {
+        val cm = ctx.getSystemService(CameraManager::class.java)!!
+        val ids = cm.cameraIdList.toList()
+        val id = ids.firstOrNull { cm.getCameraCharacteristics(it).get(CameraCharacteristics.LENS_FACING) == CameraCharacteristics.LENS_FACING_BACK } ?: ids.first()
+        cm.getCameraCharacteristics(id).get(CameraCharacteristics.SENSOR_ORIENTATION) ?: 0
+    }.getOrDefault(0)
+
     @SuppressLint("MissingPermission") // checked by the caller (SentinelPlatform.cameraPermission)
     fun frames(ctx: Context): Flow<ByteArray> = callbackFlow {
         val cm = ctx.getSystemService(CameraManager::class.java)

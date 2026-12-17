@@ -73,6 +73,8 @@ class NoiseDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
  * more than [Sensitivity.motion] of the picture changed in 2 frames in a row. Nothing is kept but the background.
  */
 class MotionDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
+    /** Cells watched (ZONE_COLS x ZONE_ROWS over the picture, row by row); empty = the whole picture. */
+    var zone: Set<Int> = emptySet()
     private var bg: FloatArray? = null
     private var frames = 0
     private var moving = 0
@@ -91,11 +93,15 @@ class MotionDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
         for (i in 0 until n) mean += (px[i].toInt() and 0xFF) - b[i]
         mean /= n
         var changed = 0
+        var counted = 0
+        val z = zone.takeIf { it.isNotEmpty() && n == W * H }
         for (i in 0 until n) {
+            if (z != null && cellOf(i) !in z) continue
+            counted++
             val d = (px[i].toInt() and 0xFF) - b[i] - mean
             if (d > PIXEL_DIFF || d < -PIXEL_DIFF) changed++
         }
-        val share = changed.toDouble() / n
+        val share = if (counted == 0) 0.0 else changed.toDouble() / counted
         last = share
         val moved = share >= sensitivity.motion
         // Still: the background catches up quickly (light drifting); moving: slowly (a person standing still is
@@ -116,6 +122,15 @@ class MotionDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
         const val PIXEL_DIFF = 25f
         const val WARMUP_FRAMES = 6
         const val COOLDOWN_MS = 5_000L
+        const val ZONE_COLS = 4
+        const val ZONE_ROWS = 3
+
+        /** The zone cell of pixel [i] of a W x H picture. */
+        fun cellOf(i: Int): Int = ((i / W) * ZONE_ROWS / H) * ZONE_COLS + (i % W) * ZONE_COLS / W
+
+        fun zoneCode(z: Set<Int>): String = z.sorted().joinToString(",")
+        fun parseZone(s: String?): Set<Int> =
+            s.orEmpty().split(',').mapNotNull { it.trim().toIntOrNull() }.filter { it in 0 until ZONE_COLS * ZONE_ROWS }.toSet()
     }
 }
 

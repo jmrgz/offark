@@ -133,6 +133,24 @@ class SentinelCoreTest {
         assertNull(feed(frame(150, patch = 30, x0 = 24, w = 10))) // cooling down
     }
 
+    @Test fun motionOnlyCountsInTheChosenZone() {
+        // A figure moving in the left quarter of the picture (zone column 0: cells 0, 4, 8)
+        fun run(zone: Set<Int>): Boolean {
+            val d = MotionDetector(Sensitivity.MEDIUM).also { it.zone = zone }
+            var t = 0L
+            repeat(10) { d.feed(frame(90), t); t += 500 }
+            var fired = false
+            for (x in listOf(2, 4, 6)) { if (d.feed(frame(90, patch = 20, x0 = x, w = 8), t) != null) fired = true; t += 500 }
+            return fired
+        }
+        assertTrue(!run(setOf(3, 7, 11))) // only the right side watched (the window is on the left)
+        assertTrue(run(setOf(0, 4, 8)))
+        assertTrue(run(emptySet())) // no zone: everything
+        assertEquals(setOf(0, 4, 8), MotionDetector.parseZone(MotionDetector.zoneCode(setOf(8, 0, 4))))
+        assertEquals(emptySet(), MotionDetector.parseZone("x,99,"))
+        assertEquals(11, MotionDetector.cellOf(MotionDetector.W * MotionDetector.H - 1))
+    }
+
     @Test fun motionWaitsForTheWarmUpAndFollowsSensitivity() {
         val low = MotionDetector(Sensitivity.LOW)
         val high = MotionDetector(Sensitivity.HIGH)

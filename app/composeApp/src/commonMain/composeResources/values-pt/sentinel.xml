@@ -92,4 +92,7 @@
     <string name="sen_g_hotspot_off">Desligar a rede</string>
     <string name="sen_g_hotspot_failed">Não foi possível criar a rede. Ligue o Wi-Fi deste celular e tente de novo, ou ligue o roteador portátil nas Configurações.</string>
     <string name="sen_g_hotspot_incompatible">Este celular não pode criar a rede agora: o roteador portátil ou “Compartilhar OffArk” está ligado? Desligue e tente de novo.</string>
+    <string name="sen_w_zone">Zona vigiada</string>
+    <string name="sen_w_zone_help">Toque nas partes da imagem que quer vigiar; o resto é ignorado (uma janela, uma cortina, a TV). Sem nenhuma marcada, vigia-se a imagem toda.</string>
+    <string name="sen_w_zone_all">Vigiar a imagem toda</string>
 </resources>

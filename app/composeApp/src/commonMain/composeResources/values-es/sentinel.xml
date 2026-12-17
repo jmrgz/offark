@@ -92,4 +92,7 @@
     <string name="sen_g_hotspot_off">Apagar la red</string>
     <string name="sen_g_hotspot_failed">No se pudo crear la red. Enciende la wifi de este móvil y prueba otra vez, o enciende su punto de acceso desde Ajustes.</string>
     <string name="sen_g_hotspot_incompatible">Este móvil no puede crear la red ahora: ¿está encendido su punto de acceso o «Compartir OffArk»? Apágalo y prueba otra vez.</string>
+    <string name="sen_w_zone">Zona vigilada</string>
+    <string name="sen_w_zone_help">Toca las partes de la imagen que quieres vigilar; el resto se ignora (una ventana, una cortina, la tele). Sin ninguna marcada, se vigila toda.</string>
+    <string name="sen_w_zone_all">Vigilar toda la imagen</string>
 </resources>

@@ -114,6 +114,7 @@ actual object SentinelPlatform {
     }
 
     actual fun hasCamera(): Boolean = SentinelCamera.hasCamera(ctx)
+    actual fun cameraRotation(): Int = SentinelCamera.rotation(ctx)
 
     actual fun cameraPermission(): Boolean =
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED

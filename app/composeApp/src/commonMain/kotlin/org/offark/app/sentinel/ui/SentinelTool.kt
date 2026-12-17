@@ -1,6 +1,13 @@
 package org.offark.app.sentinel.ui
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.input.pointer.pointerInput
+import org.offark.app.sentinel.MotionDetector
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -75,6 +82,62 @@ fun SentinelTool() {
             NoteCard(stringResource(Res.string.sen_keep_open))
         }
     }
+}
+
+/** The camera's tiny picture, upright, with the zone grid: tap a cell to watch it or not. */
+@Composable
+private fun ZoneEditor(px: ByteArray) {
+    val w = MotionDetector.W
+    val h = MotionDetector.H
+    if (px.size != w * h) return
+    val rot = remember { SentinelPlatform.cameraRotation().let { ((it % 360) + 360) % 360 } }
+    val turned = rot == 90 || rot == 270
+    val dw = if (turned) h else w
+    val dh = if (turned) w else h
+    // Display pixel -> picture pixel (the picture turned clockwise by rot)
+    fun frameIndex(dx: Int, dy: Int): Int {
+        val (fx, fy) = when (rot) {
+            90 -> dy to (h - 1 - dx)
+            180 -> (w - 1 - dx) to (h - 1 - dy)
+            270 -> (w - 1 - dy) to dx
+            else -> dx to dy
+        }
+        return fy * w + fx
+    }
+    val zone = SentinelWatch.zone
+    val line = MaterialTheme.colorScheme.primary
+    SectionTitle(stringResource(Res.string.sen_w_zone))
+    Text(stringResource(Res.string.sen_w_zone_help), style = MaterialTheme.typography.bodyMedium)
+    Canvas(
+        Modifier.fillMaxWidth(if (turned) 0.6f else 1f).aspectRatio(dw.toFloat() / dh)
+            .pointerInput(rot) {
+                detectTapGestures { o ->
+                    val dx = (o.x / size.width * dw).toInt().coerceIn(0, dw - 1)
+                    val dy = (o.y / size.height * dh).toInt().coerceIn(0, dh - 1)
+                    SentinelWatch.toggleZoneCell(MotionDetector.cellOf(frameIndex(dx, dy)))
+                }
+            },
+    ) {
+        val cw = size.width / dw
+        val ch = size.height / dh
+        for (dy in 0 until dh) for (dx in 0 until dw) {
+            val i = frameIndex(dx, dy)
+            var v = (px[i].toInt() and 0xFF) / 255f
+            if (zone.isNotEmpty() && MotionDetector.cellOf(i) !in zone) v *= 0.3f
+            drawRect(Color(v, v, v), Offset(dx * cw, dy * ch), Size(cw + 0.5f, ch + 0.5f))
+        }
+        // Cell borders: where the cell changes from one display pixel to the next
+        for (dx in 1 until dw) if (MotionDetector.cellOf(frameIndex(dx, 0)) != MotionDetector.cellOf(frameIndex(dx - 1, 0)))
+            drawLine(line, Offset(dx * cw, 0f), Offset(dx * cw, size.height), 2f)
+        for (dy in 1 until dh) if (MotionDetector.cellOf(frameIndex(0, dy)) != MotionDetector.cellOf(frameIndex(0, dy - 1)))
+            drawLine(line, Offset(0f, dy * ch), Offset(size.width, dy * ch), 2f)
+        if (zone.isNotEmpty()) for (dy in 0 until dh) for (dx in 0 until dw) {
+            val c = MotionDetector.cellOf(frameIndex(dx, dy))
+            if (c in zone && (dx == 0 || MotionDetector.cellOf(frameIndex(dx - 1, dy)) != c) && (dy == 0 || MotionDetector.cellOf(frameIndex(dx, dy - 1)) != c))
+                drawCircle(line, minOf(cw, ch) * 1.6f, Offset((dx + 2) * cw, (dy + 2) * ch))
+        }
+    }
+    if (zone.isNotEmpty()) TextButton(onClick = { SentinelWatch.clearZone() }) { Text(stringResource(Res.string.sen_w_zone_all)) }
 }
 
 @Composable
@@ -373,6 +436,7 @@ private fun WatchScreen(onStop: () -> Unit) {
                         style = MaterialTheme.typography.bodyLarge,
                     )
                     Text(stringResource(Res.string.sen_w_cam_note), style = MaterialTheme.typography.bodyMedium)
+                    SentinelWatch.picture?.let { ZoneEditor(it) }
                 }
             }
         }

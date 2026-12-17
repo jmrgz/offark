@@ -33,9 +33,12 @@ expect object SentinelPlatform {
     fun cameraPermission(): Boolean
     /**
      * Tiny greyscale frames from the back camera ([MotionDetector.W] x [MotionDetector.H], ~2 a second) while
-     * collected (needs [cameraPermission]). No preview; nothing is saved or sent. Ends if the camera is lost.
+     * collected (needs [cameraPermission]). Only that tiny picture is shown, on this screen, to choose the zone;
+     * nothing is saved or sent. Ends if the camera is lost.
      */
     fun cameraFrames(): Flow<ByteArray>
+    /** Degrees (0, 90, 180, 270) to turn those pictures clockwise to see them upright on a phone held upright. */
+    fun cameraRotation(): Int
     /** Raw acceleration (m/s², gravity included), ~50 a second. */
     fun acceleration(): Flow<Vec3>
     /** The private IPv4 addresses of this phone (hotspot first, then Wi-Fi). */
