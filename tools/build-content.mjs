@@ -58,6 +58,15 @@ function checkUsbRef(where, lang, { kind, ref }) {
   const farming = item.category === "cultivar" && item.type === "zim"; // optional, in Packs → Agricultura y ganadería
   if ((!asList(item.profiles).length && !farming) || item.third_party === true)
     return fail(`${where}: usb '${ref}' (${item.id}) is in no pack${item.third_party === true ? " (third-party)" : ""}: use a library a pack offers, or remove it`);
+  // A document inside one of our own libraries must be in its list (tools/campo/<lang>.json)
+  const doc = ref.includes("#") ? ref.slice(ref.indexOf("#") + 1).trim() : "";
+  if (doc && item.source === "pinned") {
+    const lists = fs.readdirSync(path.join(repo, "tools", "campo")).filter((f) => f.endsWith(".json"))
+      .map((f) => JSON.parse(fs.readFileSync(path.join(repo, "tools", "campo", f), "utf8")));
+    const list = lists.find((l) => l.collection?.name === item.name);
+    if (!list) return fail(`${where}: no tools/campo list builds '${item.name}'`);
+    if (!list.documents.some((d) => `files/${d.id}.pdf` === doc)) return fail(`${where}: '${doc}' is not in the '${item.name}' list`);
+  }
   const il = String(item.lang ?? "").toLowerCase();
   if (il && il !== "mul" && il !== lang && il !== "en")
     fail(`${where}: usb '${ref}' is in '${il}', not offered to '${lang}' readers: use one in ${lang}, English or mul`);

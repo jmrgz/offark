@@ -12,6 +12,8 @@ sources:
   - University of Minnesota Extension — Watering the vegetable garden (consultado 2026)
   - "OMS — Guidelines for the safe use of wastewater, excreta and greywater, vol. 4 (2006)"
 usb:
+  - zim: offark_campo_es#files/mapa-hd-1977-11-12-riego-goteo.pdf
+  - zim: offark_campo_es#files/inta-huerta-sin-morir.pdf
   - zim: appropedia_en_all_maxi
 card:
   - "Riega **al pie**, nunca las hojas; **al amanecer** o al anochecer"

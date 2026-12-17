@@ -31,11 +31,15 @@ TEXTS = {
     "es": {"intro": "Manuales prácticos para cultivar, criar animales y conservar la comida. Funcionan sin internet.",
            "license": "Licencia", "source": "Fuente", "docs": "{n} manuales",
            "note": "Copias sin cambios de los originales. Cada uno conserva su licencia y su autoría; "
-                   "OffArk no es su autor ni está asociado a sus editores."},
+                   "OffArk no es su autor ni está asociado a sus editores, que no respaldan este producto.",
+           "credits": "Créditos y licencias", "where": "Dónde consta",
+           "historic": "Publicación antigua: los datos generales sirven, pero las dosis de productos, las razas y algunas prácticas pueden estar superadas. Ante la duda, sigue las guías de OffArk."},
     "en": {"intro": "Practical manuals to grow food, raise animals and preserve food. They work offline.",
            "license": "Licence", "source": "Source", "docs": "{n} manuals",
            "note": "Unchanged copies of the originals. Each keeps its licence and authorship; "
-                   "OffArk is not their author and is not affiliated with their publishers."},
+                   "OffArk is not their author and is not affiliated with their publishers, who do not endorse this product.",
+           "credits": "Credits and licences", "where": "Stated in",
+           "historic": "Old publication: the general advice holds, but product doses, breeds and some practices may be outdated. When in doubt, follow OffArk's guides."},
     "fr": {"intro": "Manuels pratiques pour cultiver, élever des animaux et conserver la nourriture. Sans internet.",
            "license": "Licence", "source": "Source", "docs": "{n} manuels",
            "note": "Copies inchangées des originaux. Chacun garde sa licence et ses auteurs ; "
@@ -76,7 +80,7 @@ def main(list_file):
     col, docs, lang = spec["collection"], spec["documents"], spec["collection"]["lang"]
     t = TEXTS[lang]
     for d in docs:
-        if not d.get("license") or not d.get("license_url"):
+        if not all(d.get(k) for k in ("license", "license_url", "license_where", "credit")):
             raise SystemExit(f"{d['id']}: falta la licencia comprobada")
     out = BUILD / col["name"]
     out.mkdir(parents=True, exist_ok=True)
@@ -100,12 +104,24 @@ def main(list_file):
         parts.append(f"<h2>{e(topic)}</h2><ul>")
         for d in [x for x in docs if x["topic"] == topic]:
             who = ", ".join(x for x in [d.get("author"), d["publisher"], str(d.get("year", ""))] if x)
+            old = f"<br><i>⚠ {e(t['historic'])}</i>" if d.get("historic") else ""
             parts.append(f"<li><a href=\"files/{d['id']}.pdf\"><b>{e(d['title'])}</b></a>"
                          f"<br><span class=\"m\">{e(who)} · {e(mb(found[d['id']][1]))}<br>"
-                         f"{e(t['license'])}: {e(d['license'])} · {e(t['source'])}: {e(d['source_page'] if d.get('source_page') else d['url'])}</span></li>")
+                         f"{e(t['license'])}: {e(d['license'])}{old}</span></li>")
         parts.append("</ul>")
-    parts.append(f"<p class=\"m\">{e(t['note'])}</p></body></html>")
+    parts.append(f"<p class=\"m\">{e(t['note'])}</p><p><a href=\"creditos.html\">{e(t['credits'])}</a></p></body></html>")
     (out / "home.html").write_text("".join(parts), encoding="utf-8")
+    # Créditos y licencias: una fila por documento con la cita que pide cada licencia.
+    cr = [f"<!DOCTYPE html><html lang=\"{lang}\"><head><meta charset=\"utf-8\">"
+          "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+          f"<title>{e(t['credits'])}</title><style>body{{font-family:sans-serif;max-width:48em;margin:0 auto;"
+          "padding:0 16px 2em;line-height:1.45}li{margin:.9em 0}.m{font-size:.85em;opacity:.8}</style></head><body>",
+          f"<h1>{e(t['credits'])}</h1><p>{e(t['note'])}</p><ul>"]
+    for d in docs:
+        cr.append(f"<li><b>{e(d['title'])}</b><br>{e(d['credit'])}<br><span class=\"m\">{e(t['license'])}: {e(d['license'])} "
+                  f"({e(d['license_url'])}) · {e(t['where'])}: {e(d['license_where'])}<br>{e(t['source'])}: {e(d['url'])}</span></li>")
+    cr.append("</ul></body></html>")
+    (out / "creditos.html").write_text("".join(cr), encoding="utf-8")
     (out / "database.js").write_text("var DATABASE = " + json.dumps(db, ensure_ascii=False, indent=0) + ";\n", encoding="utf-8")
     Image.open(ICON).convert("RGBA").resize((48, 48), Image.LANCZOS).save(out / "icon48.png")
     licenses = sorted({d["license"] for d in docs})
@@ -124,6 +140,7 @@ def main(list_file):
         },
         "metadataFiles": {"Illustration_48x48@1": str(out / "icon48.png")},
         "entries": [{"path": "home.html", "title": col["title"], "mime": "text/html", "file": str(out / "home.html"), "front": True},
+                    {"path": "creditos.html", "title": t["credits"], "mime": "text/html", "file": str(out / "creditos.html")},
                     {"path": "database.js", "mime": "application/javascript", "file": str(out / "database.js")}] + entries,
     }
     spec_file = out / "spec.json"

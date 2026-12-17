@@ -17,6 +17,7 @@ sources:
   - Merck Veterinary Manual — Houseplants and ornamentals (plantas tóxicas, consultado 2026)
   - SPCA Nueva Zelanda — Tethered goats (consultado 2026)
 usb:
+  - zim: offark_campo_es#files/mapa-hd-1976-02-03-cabras.pdf
   - zim: appropedia_en_all_maxi
 ---
 

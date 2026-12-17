@@ -15,6 +15,8 @@ sources:
   - "Merck Veterinary Manual — Grain Overload in Ruminants (consultado 2026)"
   - "WHO — Mycotoxins (consultado 2026)"
 usb:
+  - zim: offark_campo_es#files/inta-cria-gallinas.pdf
+  - zim: offark_campo_es#files/mapa-hd-1976-02-03-cabras.pdf
   - zim: appropedia_en_all_maxi
 ---
 

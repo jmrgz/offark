@@ -14,6 +14,7 @@ sources:
   - "Penn State Extension — Plant Rotation in the Garden Based on Plant Families (consultado 2026)"
   - "University of Maryland Extension — Cover Crops for Gardens (consultado 2026)"
 usb:
+  - zim: offark_campo_es#files/inta-huerta-organica.pdf
   - zim: appropedia_en_all_maxi
 ---
 

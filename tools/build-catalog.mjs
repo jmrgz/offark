@@ -35,7 +35,7 @@ const catalog = {
   mirrors: y.mirrors ?? {},
 };
 const HEX64 = /^[0-9a-f]{64}$/;
-const SOURCES = new Set(["mapterhorn", "self", "github", "fdroid", "fdroid_api", "listing", "hf", "protomaps", "mozilla"]);
+const SOURCES = new Set(["mapterhorn", "self", "github", "fdroid", "fdroid_api", "listing", "hf", "protomaps", "mozilla", "pinned"]);
 const httpsUrl = (u) => typeof u === "string" && /^https:\/\/[^/\s]+\/\S*$/.test(u);
 for (const [prefix, list] of Object.entries(catalog.mirrors)) {
   if (!httpsUrl(prefix) || !prefix.endsWith("/")) throw new Error(`mirror prefix must be an https URL ending in /: ${prefix}`);
@@ -112,6 +112,10 @@ for (const it of catalog.items) {
     tiers.set(it.tier, it.id);
     if (typeof it.ram_gb !== "number" || it.ram_gb <= 0) throw new Error(`${it.id}: ram_gb missing`);
   }
+  // Our own libraries (Biblioteca del campo): one pinned file with https url, exact size, SHA-256 and a dated name.
+  if (it.source === "pinned" && (it.type !== "zim" || !/^https:\/\//.test(String(it.url ?? "")) ||
+      !/^[a-z0-9_.-]+_\d{4}-\d{2}\.zim$/.test(String(it.file ?? "")) || !Number.isInteger(it.bytes) || !HEX64.test(String(it.sha256 ?? ""))))
+    throw new Error(`${it.id}: pinned library needs type zim, https url, file <name>_YYYY-MM.zim, bytes and sha256`);
   // Every model is pinned: commit, exact size and SHA-256 (Hugging Face files can be replaced).
   if (it.type === "gguf" && (it.source !== "hf" || !it.repo || !it.file || !/^[0-9a-f]{40}$/.test(String(it.revision ?? "")) ||
       !Number.isInteger(it.bytes) || !HEX64.test(String(it.sha256 ?? ""))))

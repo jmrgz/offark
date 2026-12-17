@@ -16,6 +16,7 @@ sources:
   - USDA — FoodData Central (kcal por 100 g en crudo)
   - "Proyecto Esfera — Manual Esfera (2018): 2.100 kcal por persona y día"
 usb:
+  - zim: offark_campo_es#files/inta-manual-cultivos.pdf
   - zim: appropedia_en_all_maxi
 ---
 

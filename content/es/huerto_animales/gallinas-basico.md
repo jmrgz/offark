@@ -14,6 +14,8 @@ sources:
   - CDC — Backyard poultry and Salmonella (2026)
   - "USDA APHIS — Defend the Flock: biosecurity checklist (aislar aves nuevas 30 días), consultado 2026"
 usb:
+  - zim: offark_campo_es#files/inta-cria-gallinas.pdf
+  - zim: offark_campo_es#files/catie-aves-patio.pdf
   - zim: appropedia_en_all_maxi
 ---
 

@@ -11,6 +11,7 @@ sources:
   - Penn State Extension — Seed Saving Basics (consultado 2026)
   - Oregon State University Extension — A step-by-step guide to saving seeds (consultado 2026)
 usb:
+  - zim: offark_campo_es#files/inta-semillas.pdf
   - zim: appropedia_en_all_maxi
 ---
 

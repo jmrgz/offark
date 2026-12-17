@@ -14,6 +14,7 @@ sources:
   - RSPCA (Reino Unido) — How to hold a rabbit (consultado 2026)
   - USDA — FoodData Central (carne de conejo, grasa por 100 g)
 usb:
+  - zim: offark_campo_es#files/mapa-hd-1986-09-conejos.pdf
   - zim: appropedia_en_all_maxi
 ---
 

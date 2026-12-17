@@ -1,0 +1,197 @@
+{
+ "collection": {
+  "name": "offark_campo_es",
+  "lang": "es",
+  "title": "Biblioteca del campo",
+  "description": "Manuales prácticos de huerta, frutales, aves, conejos, cabras y abejas",
+  "long_description": "Manuales prácticos para cultivar, criar animales y cuidar el suelo, de INTA ProHuerta (Argentina), el Ministerio de Agricultura de España (Hojas divulgadoras) y CATIE (Costa Rica). Copias sin modificar, cada una con su licencia.",
+  "date": "2026-12-17"
+ },
+ "documents": [
+  {
+   "id": "inta-huerta-organica",
+   "topic": "Huerta",
+   "title": "La huerta orgánica",
+   "description": "Planificar la huerta, suelo, compost, siembra, asociaciones y semillas",
+   "author": "R. Cittadini (coord.)",
+   "publisher": "INTA ProHuerta",
+   "year": 2008,
+   "url": "https://www.argentina.gob.ar/sites/default/files/2023/08/script-tmp-huerta_organica.pdf",
+   "license": "CC BY-SA 2.5 AR",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5/ar/",
+   "license_where": "en el propio PDF, p. 2",
+   "credit": "La Huerta Orgánica, INTA ProHuerta, 2008. Licencia CC BY-SA 2.5 Argentina."
+  },
+  {
+   "id": "inta-manual-cultivos",
+   "topic": "Huerta",
+   "title": "Manual de cultivos para la huerta orgánica familiar",
+   "description": "Fichas de cada hortaliza: siembra, cuidados y cosecha",
+   "author": "E. D. Goites",
+   "publisher": "INTA",
+   "year": 2008,
+   "url": "https://www.argentina.gob.ar/sites/default/files/2023/08/script-tmp-manual_de_cultivos_para_la_huerta_organica_familiar_-.pdf",
+   "license": "CC BY 4.0",
+   "license_url": "https://www.argentina.gob.ar/terminos-y-condiciones",
+   "license_where": "licencia del sitio argentina.gob.ar (el PDF no dice otra cosa)",
+   "credit": "INTA, Manual de cultivos para la huerta orgánica familiar. Fuente: argentina.gob.ar. CC BY 4.0."
+  },
+  {
+   "id": "inta-huerta-sin-morir",
+   "topic": "Huerta",
+   "title": "Cómo hacer mi huerta sin morir en el intento",
+   "description": "Huerta básica en zonas secas: agua, suelo y primeros cultivos",
+   "publisher": "INTA ProHuerta",
+   "url": "https://www.argentina.gob.ar/sites/default/files/2023/08/como_hacer_mi_huerta.pdf",
+   "license": "CC BY 4.0",
+   "license_url": "https://www.argentina.gob.ar/terminos-y-condiciones",
+   "license_where": "licencia del sitio argentina.gob.ar (el PDF no dice otra cosa)",
+   "credit": "INTA ProHuerta, Cómo hacer mi huerta sin morir en el intento. Fuente: argentina.gob.ar. CC BY 4.0."
+  },
+  {
+   "id": "inta-semillas",
+   "topic": "Huerta",
+   "title": "Producción de semillas",
+   "description": "Sacar y guardar semilla propia de la huerta",
+   "publisher": "INTA ProHuerta Salta",
+   "url": "https://www.argentina.gob.ar/sites/default/files/2023/08/script-tmp-produccion_de_semillas_-_salta.pdf",
+   "license": "CC BY 4.0",
+   "license_url": "https://www.argentina.gob.ar/terminos-y-condiciones",
+   "license_where": "licencia del sitio argentina.gob.ar (el PDF no dice otra cosa)",
+   "credit": "INTA ProHuerta Salta, Producción de semillas. Fuente: argentina.gob.ar. CC BY 4.0."
+  },
+  {
+   "id": "inta-plagas",
+   "topic": "Huerta",
+   "title": "Control de plagas en la huerta",
+   "description": "Reconocer plagas y controlarlas sin venenos",
+   "author": "J. L. Zampini",
+   "publisher": "INTA",
+   "url": "https://www.argentina.gob.ar/sites/default/files/2023/08/inta_control_de_plagas_en_la_huerta.pdf",
+   "license": "CC BY 4.0",
+   "license_url": "https://www.argentina.gob.ar/terminos-y-condiciones",
+   "license_where": "licencia del sitio argentina.gob.ar (el PDF no dice otra cosa)",
+   "credit": "J. L. Zampini, INTA, Control de plagas en la huerta. Fuente: argentina.gob.ar. CC BY 4.0."
+  },
+  {
+   "id": "mapa-hd-1977-11-12-riego-goteo",
+   "topic": "Suelo y riego",
+   "title": "El riego por goteo",
+   "description": "Hoja divulgadora 11-12/77: montaje y manejo del goteo",
+   "publisher": "Ministerio de Agricultura",
+   "year": 1977,
+   "historic": true,
+   "url": "https://www.mapa.gob.es/ministerio/pags/biblioteca/hojas/hd_1977_11-12.pdf",
+   "license": "Reproducción íntegra autorizada citando el origen",
+   "license_url": "https://www.mapa.gob.es/es/atencion-al-ciudadano/aviso-legal",
+   "license_where": "en el propio PDF",
+   "credit": "Hojas Divulgadoras del Ministerio de Agricultura, nº 11-12/77."
+  },
+  {
+   "id": "inta-monte-frutal",
+   "topic": "Frutales",
+   "title": "Monte frutal familiar: cuidados y manejo",
+   "description": "Plantar, podar, regar y cuidar frutales en casa",
+   "publisher": "INTA",
+   "year": 2024,
+   "url": "https://www.argentina.gob.ar/sites/default/files/2024/10/monte_frutal_familiar._cuidados_y_manejo.pdf",
+   "license": "Reproducción autorizada citando la fuente y el año",
+   "license_url": "https://www.argentina.gob.ar/sites/default/files/2024/10/monte_frutal_familiar._cuidados_y_manejo.pdf",
+   "license_where": "en el propio PDF",
+   "credit": "INTA, Monte frutal familiar. Cuidados y manejo, 2024."
+  },
+  {
+   "id": "inta-cria-gallinas",
+   "topic": "Gallinas y aves",
+   "title": "La cría casera de gallinas",
+   "description": "Gallinero, alimentación, puesta y sanidad básica",
+   "publisher": "INTA ProHuerta",
+   "year": 2005,
+   "url": "https://www.argentina.gob.ar/sites/default/files/2023/08/script-tmp-la_cria_casera_de_gallinas.pdf",
+   "license": "CC BY 4.0",
+   "license_url": "https://www.argentina.gob.ar/terminos-y-condiciones",
+   "license_where": "licencia del sitio argentina.gob.ar (el PDF no dice otra cosa)",
+   "credit": "INTA ProHuerta, La cría casera de gallinas, 2005. Fuente: argentina.gob.ar. CC BY 4.0."
+  },
+  {
+   "id": "catie-aves-patio",
+   "topic": "Gallinas y aves",
+   "title": "Manual de producción y manejo de aves de patio",
+   "description": "Gallinas, patos y pavos en el patio: instalaciones, comida y salud",
+   "publisher": "CATIE",
+   "year": 2015,
+   "url": "https://repositorio.catie.ac.cr/bitstream/handle/11554/8001/Manual_de_producion_manejo_aves_de_patio.pdf?sequence=1",
+   "license": "Reproducción autorizada citando la fuente",
+   "license_url": "https://repositorio.catie.ac.cr/handle/11554/8001",
+   "license_where": "en el propio PDF",
+   "credit": "© CATIE, 2015. Manual de producción y manejo de aves de patio. Manual técnico nº 128."
+  },
+  {
+   "id": "mapa-hd-1986-09-conejos",
+   "topic": "Conejos y cabras",
+   "title": "Material para la crianza de conejos",
+   "description": "Hoja divulgadora 9/86: jaulas, nidales y comederos",
+   "author": "M. Cruz Mira",
+   "publisher": "Ministerio de Agricultura, Pesca y Alimentación",
+   "year": 1986,
+   "url": "https://www.mapa.gob.es/ministerio/pags/biblioteca/hojas/hd_1986_09.pdf",
+   "license": "Reproducción íntegra autorizada citando el origen",
+   "license_url": "https://www.mapa.gob.es/es/atencion-al-ciudadano/aviso-legal",
+   "license_where": "en el propio PDF",
+   "credit": "Hojas Divulgadoras del Ministerio de Agricultura, Pesca y Alimentación, nº 9/86."
+  },
+  {
+   "id": "mapa-hd-1976-02-03-cabras",
+   "topic": "Conejos y cabras",
+   "title": "Alimentación del ganado cabrío",
+   "description": "Hoja divulgadora 2-3/76: qué y cuánto comen las cabras",
+   "publisher": "Ministerio de Agricultura",
+   "year": 1976,
+   "historic": true,
+   "url": "https://www.mapa.gob.es/ministerio/pags/biblioteca/hojas/hd_1976_02-03.pdf",
+   "license": "Reproducción íntegra autorizada citando el origen",
+   "license_url": "https://www.mapa.gob.es/es/atencion-al-ciudadano/aviso-legal",
+   "license_where": "en el propio PDF",
+   "credit": "Hojas Divulgadoras del Ministerio de Agricultura, nº 2-3/76."
+  },
+  {
+   "id": "mapa-hd-1978-22-colmena",
+   "topic": "Abejas",
+   "title": "La colmena como complemento de la explotación agraria",
+   "description": "Hoja divulgadora 22/78: empezar con colmenas",
+   "publisher": "Ministerio de Agricultura",
+   "year": 1978,
+   "historic": true,
+   "url": "https://www.mapa.gob.es/ministerio/pags/biblioteca/hojas/hd_1978_22.pdf",
+   "license": "Reproducción íntegra autorizada citando el origen",
+   "license_url": "https://www.mapa.gob.es/es/atencion-al-ciudadano/aviso-legal",
+   "license_where": "en el propio PDF",
+   "credit": "Hojas Divulgadoras del Ministerio de Agricultura, nº 22/78."
+  },
+  {
+   "id": "mapa-hd-1987-11-abejas-frutales",
+   "topic": "Abejas",
+   "title": "Las abejas y la polinización de los frutales",
+   "description": "Hoja divulgadora 11/87: colmenas para mejorar la cosecha de fruta",
+   "publisher": "Ministerio de Agricultura, Pesca y Alimentación",
+   "year": 1987,
+   "url": "https://www.mapa.gob.es/ministerio/pags/biblioteca/hojas/hd_1987_11.pdf",
+   "license": "Reproducción íntegra autorizada citando el origen",
+   "license_url": "https://www.mapa.gob.es/es/atencion-al-ciudadano/aviso-legal",
+   "license_where": "en el propio PDF",
+   "credit": "Hojas Divulgadoras del Ministerio de Agricultura, Pesca y Alimentación, nº 11/87."
+  }
+ ],
+ "excluded": [
+  {
+   "id": "mapa-hd-1993-03-materia-organica",
+   "url": "https://www.mapa.gob.es/ministerio/pags/biblioteca/hojas/hd_1993_03.pdf",
+   "why": "sin aviso de reproducción en el PDF (revisado página a página, 17 dic 2026)"
+  },
+  {
+   "id": "mapa-hd-1990-17-goteo",
+   "url": "https://www.mapa.gob.es/ministerio/pags/biblioteca/hojas/hd_1990_17.pdf",
+   "why": "sin aviso de reproducción en el PDF (revisado página a página, 17 dic 2026)"
+  }
+ ]
+}

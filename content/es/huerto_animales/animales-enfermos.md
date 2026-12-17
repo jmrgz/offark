@@ -15,6 +15,7 @@ sources:
   - "WHO — Brucellosis (consultado 2026)"
   - "WOAH — Anthrax (consultado 2026)"
 usb:
+  - zim: offark_campo_es#files/catie-aves-patio.pdf
   - zim: appropedia_en_all_maxi
 ---
 

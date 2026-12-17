@@ -14,6 +14,7 @@ sources:
   - USDA FSIS — Danger Zone (40 °F–140 °F) (consultado 2026)
   - Journal of Applied Poultry Research (2023) — estudio de desangrado en pollos (valida 90 s de sangrado)
 usb:
+  - zim: offark_campo_es#files/catie-aves-patio.pdf
   - zim: appropedia_en_all_maxi
 ---
 
