@@ -26,7 +26,7 @@ W, H, FPS, TOTAL = 1920, 1080, 30, 30.0
 OUT = Path(os.environ.get("OFFARK_STORE_VIDEO") or S.REPO.parent / "entrega-video")
 KIT = dict(gradient=S.gradient, fit=S.fit_font, logo=S.dark_logo, bold=S.BOLD, reg=S.REG, text=S.TEXT, muted=S.MUTED, accent=S.ACCENT)
 # escena: (nombre, inicio, fin)
-SCENES = [("home", 0, 3.6), ("library", 3.6, 8.4), ("guides", 8.4, 12.2), ("farm", 12.2, 16.0), ("map", 16.0, 18.6),
+SCENES = [("home", 0, 3.6), ("library", 3.6, 8.4), ("guides", 8.4, 12.2), ("sentinel", 12.2, 16.0), ("map", 16.0, 18.6),
           ("tools", 18.6, 21.8), ("ai", 21.8, 24.2), ("drive", 24.2, 27.6), ("end", 27.6, TOTAL)]
 # pantalla que enseña el móvil y cuándo entra deslizándose: dos tramos con móvil
 PHONE = [(0, 3.6, [("1_home", 0)]),
@@ -124,12 +124,15 @@ class Video:
         self.lang = lang
         self.bg = np.asarray(S.gradient(W, H)).astype(np.float32)
         shots = {raw: (t, s) for raw, t, s in S.SHOTS[lang]}
-        lib, farm, drive = P.LIBRARY[lang], P.FARM[lang], P.DRIVE[lang]
+        lib, sen, drive = P.LIBRARY[lang], P.SENTINEL[lang], P.DRIVE[lang]
         self.texts = {"home": text_block(*shots["1_home"], 940), "library": text_block(lib[0], lib[1], 740),
-                      "guides": text_block(*shots["3_guia"], 940), "farm": text_block(farm[0], farm[1], 740),
+                      "guides": text_block(*shots["3_guia"], 940), "sentinel": text_block(sen[0], sen[1], 740),
                       "map": text_block(*shots["4_mapa"], 940), "tools": text_block(*shots["5_herramientas"], 940),
                       "ai": text_block(*shots["7_traducir"], 940), "drive": text_block(drive[0], drive[1], 740)}
-        self.library, self.farm, self.steps = card_layers(lib[2]), card_layers(farm[2]), step_layers(drive[2])
+        self.library, self.steps = card_layers(lib[2]), step_layers(drive[2])
+        # 0.1.3: the sentinel instead of the farm; its two phones, the guard's waiting and then in alarm
+        pair = lambda alarm: layer(P.sentinel_pair(KIT, lang, alarm).resize((900, round(900 * P.sentinel_pair(KIT, lang).height / 1080)), Image.LANCZOS))
+        self.sen_wait, self.sen_alarm = pair(False), pair(True)
         self.usb = layer(with_shadow(P.usb(KIT, 720, S.BOLD).rotate(5, resample=Image.BICUBIC, expand=True), 16))
         self.screens = {}
         for raw in {r for _, _, seq in PHONE for r, _ in seq}:
@@ -207,8 +210,12 @@ class Video:
                 put(f, lay, PX + 140 * (1 - enter), PY + 10, z, enter * (1 - leave))
         if name == "library":
             self.stack(f, self.library, t, dur, 168, 186)
-        elif name == "farm":
-            self.stack(f, self.farm, t, dur, 168, 186)
+        elif name == "sentinel":
+            p = ease(t / .6) * (1 - smooth((t - dur + .3) / .3))
+            x = 1370 + 120 * (1 - ease(t / .6))
+            alarm = smooth((t - 1.3) / .25)
+            put(f, self.sen_wait, x, 560, 1, p * (1 - alarm))
+            put(f, self.sen_alarm, x, 560, 1 + .02 * alarm, p * alarm)
         elif name == "drive":
             p = ease(t / .6)
             put(f, self.usb, 1370 + 300 * (1 - p), 225, 1, p * (1 - smooth((t - dur + .3) / .3)))

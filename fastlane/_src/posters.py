@@ -324,11 +324,11 @@ def _mini_phone(k, w, h, bg, draw):
     return im
 
 
-def sentinel(k, lang, out):
-    title, sub, watch, guard, cards, badge = SENTINEL[lang]
-    canvas, d, y = _head(k, title, sub)
+def sentinel_pair(k, lang, alarm=True):
+    """The two drawn phones of the sentinel: the one on watch and the guard's, in alarm or still waiting; with the waves
+    between them when [alarm]. Also a scene of the store video."""
+    _, _, watch, guard, _, _ = SENTINEL[lang]
     W, pw, ph = 1080, 330, 600
-    y += 60
 
     def watch_screen(d, x0, y0, x1, y1):
         cx = (x0 + x1) / 2
@@ -340,6 +340,9 @@ def sentinel(k, lang, out):
 
     def guard_screen(d, x0, y0, x1, y1):
         cx = (x0 + x1) / 2
+        if not alarm:
+            d.ellipse([cx - 14, y0 + 170, cx + 14, y0 + 198], fill=TINTS["G"])
+            return
         d.ellipse([cx - 80, y0 + 90, cx + 80, y0 + 250], fill=(255, 255, 255))
         d.rounded_rectangle([cx - 11, y0 + 120, cx + 11, y0 + 196], 8, fill=ALARM)
         d.ellipse([cx - 12, y0 + 208, cx + 12, y0 + 232], fill=ALARM)
@@ -347,15 +350,27 @@ def sentinel(k, lang, out):
         d.text((cx, y0 + 366), guard[1], font=k["fit"](d, [guard[1]], k["reg"], 34, x1 - x0 - 30, 22), fill=(255, 235, 230), anchor="ma")
 
     left = _mini_phone(k, pw, ph, (14, 21, 24, 255), watch_screen).rotate(-6, resample=Image.BICUBIC, expand=True)
-    right = _mini_phone(k, pw, ph, ALARM + (255,), guard_screen).rotate(6, resample=Image.BICUBIC, expand=True)
-    _place(canvas, left, 80, y)
-    _place(canvas, right, W - 80 - right.width, y)
+    right = _mini_phone(k, pw, ph, (ALARM if alarm else (14, 21, 24)) + (255,), guard_screen).rotate(6, resample=Image.BICUBIC, expand=True)
+    h = max(left.height, right.height) + 60
+    im = Image.new("RGBA", (W, h), (0, 0, 0, 0))
+    _place(im, left, 80, 10)
+    _place(im, right, W - 80 - right.width, 10)
+    if alarm:
+        d = ImageDraw.Draw(im)
+        cy = 10 + ph // 2
+        for i, r in enumerate((40, 80, 120)):
+            d.arc([W / 2 - 40 - r, cy - r, W / 2 - 40 + r, cy + r], -40, 40, fill=k["accent"], width=10 - i * 2)
+    return im
+
+
+def sentinel(k, lang, out):
+    title, sub, watch, guard, cards, badge = SENTINEL[lang]
+    canvas, d, y = _head(k, title, sub)
+    W = 1080
+    pair = sentinel_pair(k, lang)
+    canvas.alpha_composite(pair, (0, y + 50))
     d = ImageDraw.Draw(canvas)
-    # The alert travels from one phone to the other
-    cy = y + ph // 2
-    for i, r in enumerate((40, 80, 120)):
-        d.arc([W / 2 - 40 - r, cy - r, W / 2 - 40 + r, cy + r], -40, 40, fill=k["accent"], width=10 - i * 2)
-    y += max(left.height, right.height) + 70
+    y += 50 + pair.height + 10
     y = _cards(k, d, [c + ("",) for c in cards], y, 216) + 40
     f = _font(k["bold"], 44)
     bw = d.textlength(badge, font=f) + 80
