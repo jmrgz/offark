@@ -1,0 +1,5 @@
+• Novo modo sentinela (beta): um celular vigia sua casa com o microfone, os sensores e a câmera, e avisa outro celular sem internet.
+• Novas bibliotecas: manuais de sobrevivência (FEMA, Exército dos EUA, SERE) e de campo.
+• Traduza sem internet as páginas e os PDF em inglês das bibliotecas.
+• Os manuais em PDF abrem com suas páginas e desenhos.
+• Ao preparar seu kit, o que você já tem não é baixado de novo.

@@ -1,6 +1,10 @@
 Quando a rede, a luz ou tudo de uma vez cair, o OffArk continua funcionando. Um kit de sobrevivência completo no seu celular: sem internet, sem sinal, sem servidores, sem contas e sem anúncios.
 
-Feito para o pior: apagões em massa ou globais, guerras, queda da internet e dos pagamentos, catástrofes, pandemias ou semanas em um abrigo ou bunker. Tudo o que é preciso saber e usar, no seu bolso antes de precisar.
+Feito para o pior: apagões, guerras, queda da internet e dos pagamentos, catástrofes ou semanas em um abrigo. Tudo no seu bolso antes de precisar.
+
+MODO SENTINELA (BETA)
+• Deixe um celular antigo vigiando sua casa, seu comércio ou seu acampamento: ouve ruídos e batidas e vê movimento com a câmera, na área que você escolher.
+• Avisa seu celular na hora pelo Wi-Fi, pelo próprio ponto de acesso ou pela rede sem internet do OffArk, mesmo com a tela apagada.
 
 192 GUIAS PASSO A PASSO
 • O que fazer agora: decisões guiadas para apagão, sem água, sem internet ou sem pagamentos.
@@ -13,7 +17,7 @@ Feito para o pior: apagões em massa ou globais, guerras, queda da internet e do
 
 26 FERRAMENTAS SEM REDE
 • Emergência: metrônomo de RCP, SOS e Morse, lanterna, apito e alarme, registro de torniquete.
-• Orientação e clima: bússola com norte verdadeiro, GPS (decimal, GMS, UTM) com "voltar ao ponto", barômetro e altímetro, sol e lua, mapa de estrelas.
+• Orientação e clima: bússola com norte verdadeiro, GPS com "voltar ao ponto", barômetro e altímetro, sol e lua, mapa de estrelas.
 • Medir e calcular: nível e inclinômetro, pedômetro, luxímetro, calculadoras de água sanitária, rações, baterias e unidades.
 • Organizar: temporizadores, medicação, despensa com validades, diário.
 • Comunicar: mensagens, mural de avisos, rádio de emergência de 34 países, frases de emergência em 12 idiomas, tradutor, 99 pictogramas, quadro branco.
@@ -26,16 +30,14 @@ MAPAS SEM CONEXÃO
 MENSAGENS SEM SINAL
 • Rede entre celulares por Bluetooth: as mensagens pulam de bolso em bolso até chegar, criptografadas para que só o destinatário as leia.
 • "Estou bem" e "SOS com localização", mensagens em QR de papel e mural de avisos próximos.
-• Compatível com a rede Reticulum (Sideband, MeshChat).
 
 PACOTES OPCIONAIS: O CONHECIMENTO DO MUNDO, OFFLINE
-No celular, num cartão SD ou num pen drive; também podem ser preparados no PC:
+No celular, num cartão SD ou num pen drive:
 • Escolha um ou mais idiomas: português, inglês, espanhol e francês.
 • Wikipédia inteira e Wikipédia de medicina, MDWiki, Wikilivros, Vikidia.
-• Manuais de conserto iFixit, Appropedia, conservas caseiras (USDA), livros de agricultura e milhares de livros do Projeto Gutenberg.
+• Manuais de sobrevivência e de campo (FEMA, Exército dos EUA, horta e animais), iFixit, Appropedia, conservas caseiras (USDA), livros de agricultura e milhares de livros do Projeto Gutenberg.
 • Tradutores sem internet: espanhol, francês, português, ucraniano e árabe ↔ inglês.
 • IA no próprio celular, em três níveis conforme o aparelho: converse, resuma ou pergunte sobre um guia ou artigo. Nada sai do celular.
-• Mapas detalhados e relevo da sua região.
 
 COMPARTILHE SEM INTERNET
 Passe o OffArk, mapas e pacotes para outros celulares pelo próprio Wi-Fi com um QR, Quick Share, Bluetooth ou pen drive. Uma pessoa preparada pode preparar todo o seu grupo.
@@ -46,8 +48,7 @@ PRIVACIDADE E SEGURANÇA
 • PIN ou digital, PIN de pânico que apaga seus dados e apagamento de emergência.
 • Modo noite vermelho para preservar a visão noturna.
 
-PARA AS HORAS LONGAS
-28 jogos, sozinho ou entre vários celulares sem internet: xadrez, damas, cartas, dominó, sudoku…
+E para as horas longas, 28 jogos sozinho ou entre vários celulares: xadrez, cartas, sudoku…
 
 Em português, espanhol, inglês e francês.
 

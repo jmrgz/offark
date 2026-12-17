@@ -87,8 +87,20 @@ cifrados de extremo a extremo y no pasan por servidores. Sin analítica, sin inf
 | `RECORD_AUDIO` | Preguntar hablando a las guías, solo al pulsar el micrófono; reconocimiento en el dispositivo. |
 | `ACTIVITY_RECOGNITION` | Podómetro. |
 | Bluetooth / `NEARBY_WIFI_DEVICES` | Mensajes, juegos y compartir la app entre móviles cercanos sin internet. |
+| `CAMERA` (0.1.3) | Modo centinela: el móvil que vigila compara imágenes diminutas (64×48, en gris) para notar movimiento en la zona que elige el usuario. Nunca se guardan ni se envían fotos o vídeo. |
+| `FOREGROUND_SERVICE_CAMERA` y `FOREGROUND_SERVICE_MICROPHONE` (0.1.3) | Modo centinela, que el usuario activa a mano: el móvil sigue vigilando ruido y movimiento con la pantalla apagada, con notificación fija y botón «Detener». Se para solo si está desarmado y sin guardia al salir de la app. |
 
 Sin `ACCESS_BACKGROUND_LOCATION`, sin `REQUEST_INSTALL_PACKAGES`, sin acceso a SMS, contactos ni almacenamiento.
+
+## 4b. Declaración de servicios en primer plano (0.1.3)
+
+Play Console → Contenido de la app → Permisos de servicios en primer plano. Tipos **camera** y **microphone**:
+
+```text
+Modo centinela (función iniciada por el usuario). El usuario deja un móvil vigilando una habitación y lo arma a mano; el móvil avisa a otro móvil suyo (guardia) por la red local si oye ruido o golpes o ve movimiento. Mientras está armado debe seguir funcionando con la pantalla apagada, por eso usa un servicio en primer plano con notificación visible y botón «Detener». El audio solo se mide (nivel en dB) y la imagen solo se compara en miniatura (64x48 en gris); no se graba, guarda ni envía audio, foto ni vídeo. Desarmado y sin guardia, el servicio se detiene al salir de la app.
+```
+
+Vídeo de demostración: abrir Herramientas → Modo centinela → Centinela, armar, apagar la pantalla, dar una palmada y ver el aviso en el guardia; mostrar la notificación con «Detener».
 
 ## 5. Antes de subir
 

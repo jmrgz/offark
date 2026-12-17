@@ -1,0 +1,5 @@
+• New sentinel mode (beta): one phone watches your home with its microphone, sensors and camera, and alerts another phone without internet.
+• New libraries: Free Survival Library (FEMA, US Army manuals, SERE) and Farm Library.
+• Translate library pages and PDFs offline.
+• PDF manuals open with their pages and drawings.
+• When you prepare your kit, what you already have is not downloaded again.

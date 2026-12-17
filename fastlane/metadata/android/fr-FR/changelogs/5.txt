@@ -1,0 +1,5 @@
+• Nouveau mode sentinelle (bêta) : un téléphone surveille votre maison avec son micro, ses capteurs et sa caméra, et prévient un autre téléphone sans internet.
+• Nouvelles bibliothèques : manuels de survie (FEMA, armée américaine, SERE) et d’agriculture.
+• Traduisez hors ligne les pages et PDF en anglais des bibliothèques.
+• Les manuels PDF s’ouvrent avec leurs pages et dessins.
+• En préparant votre kit, ce que vous avez déjà n’est pas retéléchargé.

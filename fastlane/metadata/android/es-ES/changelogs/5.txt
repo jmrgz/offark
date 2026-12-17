@@ -1,0 +1,5 @@
+• Nuevo modo centinela (beta): un móvil vigila tu casa con el micrófono, los sensores y la cámara, y avisa a otro móvil sin internet.
+• Nuevas bibliotecas: Supervivencia libre (FEMA, manuales del Ejército de EE. UU., SERE) y Biblioteca del campo.
+• Traduce sin internet las páginas y los PDF en inglés de las bibliotecas.
+• Los manuales en PDF se abren con sus páginas y dibujos.
+• Al preparar tu kit, lo que ya tienes no se vuelve a bajar.

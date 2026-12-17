@@ -1,6 +1,10 @@
 When the network, the power or everything at once goes down, OffArk keeps working. A complete survival kit on your phone: no internet, no signal, no servers, no accounts and no ads.
 
-Built for the worst: massive or global blackouts, wars, the internet and payments going down, disasters, pandemics, or weeks in a shelter or a bunker. Everything you need to know and use, in your pocket before you need it.
+Built for the worst: blackouts, wars, the internet and payments going down, disasters or weeks in a shelter. All in your pocket before you need it.
+
+SENTINEL MODE (BETA)
+• Leave an old phone watching your home, your shop or your camp: it hears noises and knocks and sees movement with the camera, in the area you choose.
+• It alerts your phone at once over Wi-Fi, its own hotspot or OffArk's offline network, even with the screen off.
 
 192 STEP-BY-STEP GUIDES
 • What to do now: guided decisions for blackouts, no water, no internet or no payments.
@@ -13,7 +17,7 @@ Built for the worst: massive or global blackouts, wars, the internet and payment
 
 26 TOOLS THAT NEED NO NETWORK
 • Emergency: CPR metronome, SOS and Morse, flashlight, whistle and alarm, tourniquet log.
-• Navigation and weather: compass with true north, GPS (decimal, DMS, UTM) with "back to point", barometer and altimeter, sun and moon, star map.
+• Navigation and weather: compass with true north, GPS with "back to point", barometer and altimeter, sun and moon, star map.
 • Measure and calculate: level and inclinometer, pedometer, light meter, calculators for bleach, rations, batteries and units.
 • Organise: timers, medication, pantry with expiry dates, diary.
 • Communicate: messages, notice board, emergency radio for 34 countries, emergency phrases in 12 languages, translator, 99 pictograms, whiteboard.
@@ -26,16 +30,14 @@ OFFLINE MAPS
 MESSAGES WITHOUT SIGNAL
 • Phone-to-phone network over Bluetooth: messages hop from pocket to pocket until they arrive, encrypted so only the recipient can read them.
 • "I'm OK" and "SOS with location", paper QR messages and a board for nearby notices.
-• Compatible with the Reticulum network (Sideband, MeshChat).
 
 OPTIONAL PACKS: THE WORLD'S KNOWLEDGE, OFFLINE
-On your phone, an SD card or a USB drive; they can also be prepared from a PC:
+On your phone, an SD card or a USB drive:
 • Choose one or more languages: English, Spanish, French and Portuguese.
 • Full Wikipedia and Wikipedia medicine, MDWiki, Simple English Wikipedia, Vikidia.
-• iFixit repair manuals, Appropedia, home canning (USDA), farming books and thousands of Project Gutenberg books.
+• Survival and farm manuals (FEMA, US Army, vegetables and animals), iFixit repair manuals, Appropedia, home canning (USDA), farming books and thousands of Project Gutenberg books.
 • Offline translators: Spanish, French, Portuguese, Ukrainian and Arabic ↔ English.
 • AI on the phone itself, in three levels to fit your device: chat, summarise or ask about a guide or an article. Nothing leaves your phone.
-• Detailed maps and terrain for your area.
 
 SHARE WITHOUT INTERNET
 Pass OffArk, maps and packs to other phones over its own Wi-Fi with a QR code, Quick Share, Bluetooth or a USB drive. One prepared person can prepare their whole group.
@@ -46,8 +48,7 @@ PRIVACY AND SECURITY
 • PIN or fingerprint, a panic PIN that wipes your data and emergency wipe.
 • Red night mode to keep your night vision.
 
-FOR THE LONG HOURS
-28 games, alone or across several phones without internet: chess, draughts, cards, dominoes, sudoku…
+And for the long hours, 28 games alone or across several phones: chess, cards, dominoes, sudoku…
 
 In English, Spanish, French and Portuguese.
 
