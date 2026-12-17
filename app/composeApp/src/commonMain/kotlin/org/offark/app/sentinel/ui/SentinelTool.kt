@@ -92,12 +92,17 @@ fun SentinelTool() {
     }
 }
 
-/** When the system hides OffArk's notifications: says what is lost ([text]) and asks again or opens the settings. */
+/**
+ * When the system hides OffArk's notifications: says what is lost ([text]) and asks again or opens the settings.
+ * [onAllowed] runs when they are let through again: the service's notification, posted while hidden, is not shown by itself.
+ */
 @Composable
-private fun NotificationsWarning(text: String) {
+private fun NotificationsWarning(text: String, onAllowed: () -> Unit) {
     // Checked again while the screen is open: the user may come back from the system settings
     var blocked by remember { mutableStateOf(SentinelPlatform.notificationsBlocked()) }
     LaunchedEffect(Unit) { while (true) { delay(2_000); blocked = SentinelPlatform.notificationsBlocked() } }
+    var wasBlocked by remember { mutableStateOf(blocked) }
+    LaunchedEffect(blocked) { if (wasBlocked && !blocked) onAllowed(); wasBlocked = blocked }
     // Asked first; once refused for good Android does not show the dialog again: then its settings
     val ask = rememberNotificationPermissionRequest { granted ->
         blocked = SentinelPlatform.notificationsBlocked()
@@ -269,7 +274,7 @@ private fun GuardScreen(onStop: () -> Unit) {
     var showCode by remember { mutableStateOf(false) }
     val lang = AppSettings.effectiveLanguage
     ToolColumn {
-        NotificationsWarning(stringResource(Res.string.sen_g_notif_blocked))
+        NotificationsWarning(stringResource(Res.string.sen_g_notif_blocked)) { if (SentinelGuard.running) SentinelPlatform.keepRunning("guard", title, text, stop) }
         if (alarm != null) {
             Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFB00020), contentColor = Color.White), modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -382,7 +387,7 @@ private fun WatchScreen(onStop: () -> Unit) {
     }
     val state = SentinelWatch.state
     ToolColumn {
-        NotificationsWarning(stringResource(Res.string.sen_w_notif_blocked))
+        NotificationsWarning(stringResource(Res.string.sen_w_notif_blocked)) { SentinelPlatform.keepRunning("watch", title, text, stop) }
         // Arm / disarm and where it stands
         // Lying sideways (landscape, plugged in) the screen is short: state and button on one row, smaller
         val short = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < 520.dp
