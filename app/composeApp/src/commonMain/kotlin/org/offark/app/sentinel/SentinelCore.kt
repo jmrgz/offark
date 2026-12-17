@@ -105,10 +105,16 @@ class Pairing(val key: ByteArray, val hosts: List<String>, val port: Int) {
             if (parts.size != 3) return null
             val key = hexToBytes(parts[0])?.takeIf { it.size == 16 } ?: return null
             val hosts = parts[1].split(',').filter { it.isNotBlank() }.takeIf { it.isNotEmpty() && it.size <= 4 } ?: return null
-            if (!hosts.all { isPrivateIpv4(it) }) return null
+            if (!hosts.all { isAllowedHost(it) }) return null
             val port = parts[2].toIntOrNull()?.takeIf { it in 1024..65535 } ?: return null
             return Pairing(key, hosts, port)
         }
+
+        /**
+         * Where the sentinel may connect: a private LAN address, or this same phone (127.0.0.1: the USB test
+         * bridge, `adb reverse`; nothing outside the phone can be reached that way).
+         */
+        fun isAllowedHost(s: String): Boolean = s == "127.0.0.1" || isPrivateIpv4(s)
 
         /** Dotted IPv4 in 10/8, 172.16/12 or 192.168/16: the only places the sentinel may connect to. */
         fun isPrivateIpv4(s: String): Boolean {

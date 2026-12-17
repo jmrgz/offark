@@ -73,7 +73,7 @@ internal object SentinelLink {
 
     suspend fun connect(hosts: List<String>, port: Int): LineLink? = withContext(Dispatchers.IO) {
         for (h in hosts) {
-            if (!Pairing.isPrivateIpv4(h)) continue
+            if (!Pairing.isAllowedHost(h)) continue
             val ip = h.split('.').map { it.toInt().toByte() }.toByteArray()
             val addr = InetAddress.getByAddress(ip)
             if (!isLocal(addr)) throw SecurityException("not a local address")

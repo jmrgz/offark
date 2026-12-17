@@ -58,6 +58,8 @@ class SentinelCoreTest {
         assertNull(Pairing.parse(p.code().replace("192.168.1.34", "8.8.8.8")))
         assertNull(Pairing.parse(p.code().replace("192.168.1.34", "example.com")))
         assertNull(Pairing.parse("offark-centinela:1:00:192.168.1.2:47630"))
+        assertNotNull(Pairing.parse(p.code().replace("192.168.1.34,10.0.0.2", "127.0.0.1")))
+        assertNull(Pairing.parse(p.code().replace("192.168.1.34", "127.0.0.2")))
         assertTrue(Pairing.isPrivateIpv4("172.20.1.1"))
         assertFalse(Pairing.isPrivateIpv4("172.32.1.1"))
         assertFalse(Pairing.isPrivateIpv4("192.168.01.1"))

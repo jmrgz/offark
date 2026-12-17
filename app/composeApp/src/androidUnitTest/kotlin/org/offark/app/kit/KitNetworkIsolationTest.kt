@@ -117,7 +117,7 @@ class KitNetworkIsolationTest {
         val offenders = link.lines().mapIndexedNotNull { i, l -> if (banned.containsMatchIn(l.substringBefore("//"))) "${i + 1}: ${l.trim()}" else null }
         assertTrue(offenders.isEmpty(), "sentinel network code beyond the LAN:\n" + offenders.joinToString("\n"))
         assertTrue("InetAddress.getByAddress(ip)" in link, "literal address, no name lookup")
-        val check = link.indexOf("if (!Pairing.isPrivateIpv4(h)) continue")
+        val check = link.indexOf("if (!Pairing.isAllowedHost(h)) continue")
         assertTrue(check > 0 && check < link.indexOf("s.connect("), "the address is checked before connecting")
         assertTrue("if (!isLocal(c.inetAddress) || (!fromHere && c.localAddress?.hostAddress !in lanAddresses()))" in link, "the listener drops clients from outside the local network")
         // The rest of the sentinel code has no network APIs at all
