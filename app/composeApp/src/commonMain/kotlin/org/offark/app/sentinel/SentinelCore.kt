@@ -1,0 +1,183 @@
+package org.offark.app.sentinel
+
+import kotlin.io.encoding.Base64
+import kotlin.io.encoding.ExperimentalEncodingApi
+import kotlin.math.sqrt
+import org.offark.app.messages.LxCrypto
+import org.offark.app.messages.hexToBytes
+import org.offark.app.messages.toHex
+
+/**
+ * Sentinel mode (F45): an old phone watches (noise, knocks) and tells a "guard" phone over the local
+ * Wi-Fi or hotspot. This file is the platform-free part: the detectors, the pairing code and the
+ * signed channel. docs/BACKLOG.md F45.
+ */
+
+/** How easily a trigger fires: dB over the background noise, and m/s² of shaking. */
+enum class Sensitivity(val key: String, val noiseDb: Double, val knock: Double) {
+    LOW("low", 22.0, 1.5),
+    MEDIUM("medium", 15.0, 0.6),
+    HIGH("high", 10.0, 0.25);
+
+    companion object { fun of(key: String?) = entries.firstOrNull { it.key == key } ?: MEDIUM }
+}
+
+/**
+ * Noise above the background. Fed one level (dBFS) every ~100 ms. The background follows quiet
+ * moments quickly and loud ones very slowly, so a new steady noise (rain, a generator) stops firing
+ * after a few minutes while a door or voices fire at once. Two loud windows in a row (~200 ms) are
+ * needed, so a single click does not.
+ */
+class NoiseDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
+    var background: Double? = null
+        private set
+    private var windows = 0
+    private var loud = 0
+    private var quietUntil = 0L
+
+    /** dB over the background when it fires, else null. */
+    fun feed(levelDb: Double, nowMs: Long): Double? {
+        windows++
+        val bg = background ?: levelDb.also { background = it }
+        val over = levelDb - bg
+        if (over < sensitivity.noiseDb || levelDb < FLOOR_DB) {
+            background = bg + (if (levelDb < bg) 0.2 else 0.02) * (levelDb - bg)
+            loud = 0
+            return null
+        }
+        background = bg + 0.003 * (levelDb - bg)
+        loud++
+        if (windows < WARMUP_WINDOWS || loud < 2 || nowMs < quietUntil) return null
+        quietUntil = nowMs + COOLDOWN_MS
+        return over
+    }
+
+    companion object {
+        /** Below this nothing counts (the microphone's own hiss in a silent room). */
+        const val FLOOR_DB = -70.0
+        const val WARMUP_WINDOWS = 30
+        const val COOLDOWN_MS = 5_000L
+    }
+}
+
+/**
+ * Knocks and shaking: the phone stuck to a door, window or table. Fed raw accelerometer samples
+ * (m/s², ~50 a second); gravity is followed slowly and what is left is the jolt.
+ */
+class KnockDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
+    private var g: DoubleArray? = null
+    private var samples = 0
+    private var quietUntil = 0L
+    /** The last jolt, m/s², for the live meter. */
+    var last = 0.0
+        private set
+
+    fun feed(x: Double, y: Double, z: Double, nowMs: Long): Double? {
+        val p = g ?: doubleArrayOf(x, y, z).also { g = it }
+        val dx = x - p[0]; val dy = y - p[1]; val dz = z - p[2]
+        val jolt = sqrt(dx * dx + dy * dy + dz * dz)
+        p[0] += 0.1 * dx; p[1] += 0.1 * dy; p[2] += 0.1 * dz
+        samples++
+        last = jolt
+        if (samples < WARMUP_SAMPLES || jolt < sensitivity.knock || nowMs < quietUntil) return null
+        quietUntil = nowMs + COOLDOWN_MS
+        return jolt
+    }
+
+    companion object {
+        const val WARMUP_SAMPLES = 25
+        const val COOLDOWN_MS = 3_000L
+    }
+}
+
+/** What the guard's QR carries: the shared key and where the guard listens. */
+class Pairing(val key: ByteArray, val hosts: List<String>, val port: Int) {
+    fun code(): String = PREFIX + key.toHex() + ":" + hosts.joinToString(",") + ":" + port
+
+    companion object {
+        const val PREFIX = "offark-centinela:1:"
+
+        /** The guard's code (from its QR or typed), or null if it is not one or names a non-LAN address. */
+        fun parse(text: String): Pairing? {
+            val t = text.trim()
+            if (!t.startsWith(PREFIX, ignoreCase = true) || t.length > 300) return null
+            val parts = t.substring(PREFIX.length).split(':')
+            if (parts.size != 3) return null
+            val key = hexToBytes(parts[0])?.takeIf { it.size == 16 } ?: return null
+            val hosts = parts[1].split(',').filter { it.isNotBlank() }.takeIf { it.isNotEmpty() && it.size <= 4 } ?: return null
+            if (!hosts.all { isPrivateIpv4(it) }) return null
+            val port = parts[2].toIntOrNull()?.takeIf { it in 1024..65535 } ?: return null
+            return Pairing(key, hosts, port)
+        }
+
+        /** Dotted IPv4 in 10/8, 172.16/12 or 192.168/16: the only places the sentinel may connect to. */
+        fun isPrivateIpv4(s: String): Boolean {
+            val p = s.split('.')
+            if (p.size != 4) return false
+            val n = p.map { part -> part.takeIf { it.isNotEmpty() && it.length <= 3 && it.all(Char::isDigit) && (it.length == 1 || it[0] != '0') }?.toInt() ?: return false }
+            if (n.any { it > 255 }) return false
+            return n[0] == 10 || (n[0] == 172 && n[1] in 16..31) || (n[0] == 192 && n[1] == 168)
+        }
+    }
+}
+
+/** One message on the link: a sequence number, a type and a short text. */
+class Frame(val seq: Long, val type: String, val body: String)
+
+/**
+ * The signed channel over one connection. Each side sends a random nonce first (plain line "N <hex>");
+ * every later line is "<seq> <type> <body base64> <mac>", the mac being HMAC-SHA256 (first 16 bytes)
+ * with the paired key over both nonces, the sender's role, the sequence and the content. A neighbour
+ * without the key can neither fake an alarm nor disarm; an old recording does not play back (new nonces,
+ * rising sequence). Not encrypted: what travels ("ruido 14:32") is not secret, only who may say it.
+ */
+@OptIn(ExperimentalEncodingApi::class)
+class SignedChannel(private val key: ByteArray, private val role: Char, nonce: ByteArray = LxCrypto.randomBytes(16)) {
+    private val mine = nonce.toHex()
+    private var theirs: String? = null
+    private var sent = 0L
+    private var received = 0L
+    val ready: Boolean get() = theirs != null
+
+    fun hello(): String = "N $mine"
+
+    /** Takes the other side's "N" line. False if it is not one. */
+    fun takeHello(line: String): Boolean {
+        val n = line.trim().removePrefix("N ").takeIf { line.startsWith("N ") && it.length == 32 && hexToBytes(it) != null } ?: return false
+        theirs = n
+        return true
+    }
+
+    fun seal(type: String, body: String = ""): String {
+        check(ready)
+        sent++
+        val b = Base64.UrlSafe.encode(body.encodeToByteArray())
+        return "$sent $type $b ${mac(role, sent, type, b)}"
+    }
+
+    /** The frame if the line is well signed by the other side and newer than the last one; else null. */
+    fun open(line: String): Frame? {
+        if (!ready) return null
+        val p = line.trim().split(' ')
+        if (p.size != 4) return null
+        val seq = p[0].toLongOrNull() ?: return null
+        if (seq <= received) return null
+        val other = if (role == 'g') 's' else 'g'
+        if (!sameText(mac(other, seq, p[1], p[2]), p[3])) return null
+        val body = runCatching { Base64.UrlSafe.decode(p[2]).decodeToString() }.getOrNull() ?: return null
+        received = seq
+        return Frame(seq, p[1], body)
+    }
+
+    private fun mac(from: Char, seq: Long, type: String, b64: String): String {
+        val (g, s) = if (role == 'g') mine to theirs!! else theirs!! to mine
+        return LxCrypto.hmacSha256(key, "$g|$s|$from|$seq|$type|$b64".encodeToByteArray()).copyOf(16).toHex()
+    }
+
+    private fun sameText(a: String, b: String): Boolean {
+        if (a.length != b.length) return false
+        var d = 0
+        for (i in a.indices) d = d or (a[i].code xor b[i].code)
+        return d == 0
+    }
+}

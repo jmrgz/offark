@@ -1,0 +1,297 @@
+package org.offark.app.sentinel.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.stringResource
+import org.offark.app.data.AppSettings
+import org.offark.app.generated.resources.*
+import org.offark.app.messages.QrScan
+import org.offark.app.messages.rememberQrReader
+import org.offark.app.messages.ui.QrBox
+import org.offark.app.platform.KeyValueStore
+import org.offark.app.platform.formatTime
+import org.offark.app.platform.nowMillis
+import org.offark.app.sentinel.Pairing
+import org.offark.app.sentinel.SentinelEvent
+import org.offark.app.sentinel.SentinelGuard
+import org.offark.app.sentinel.SentinelPlatform
+import org.offark.app.sentinel.SentinelWatch
+import org.offark.app.sentinel.Sensitivity
+import org.offark.app.sentinel.WatchState
+import org.offark.app.tools.KeepScreenOn
+import org.offark.app.tools.ui.BigButton
+import org.offark.app.tools.ui.NoteCard
+import org.offark.app.tools.ui.OnlyAndroidCard
+import org.offark.app.tools.ui.SectionTitle
+import org.offark.app.tools.ui.ToolColumn
+import org.offark.app.voice.rememberMicPermissionRequest
+
+private const val K_ROLE = "sentinel.role"
+
+/** Tools > Centinela (F45): one phone watches, another gets the alarm. */
+@Composable
+fun SentinelTool() {
+    if (!SentinelPlatform.supported) { ToolColumn { OnlyAndroidCard(stringResource(Res.string.sen_web)) }; return }
+    var role by remember { mutableStateOf(KeyValueStore.get(K_ROLE)) }
+    fun choose(r: String?) { role = r; KeyValueStore.put(K_ROLE, r) }
+    when (role) {
+        "guard" -> GuardScreen(onChangeRole = { choose(null) })
+        "watch" -> WatchScreen(onChangeRole = { choose(null) })
+        else -> ToolColumn {
+            Text(stringResource(Res.string.sen_intro), style = MaterialTheme.typography.bodyLarge)
+            RoleCard(stringResource(Res.string.sen_role_watch), stringResource(Res.string.sen_role_watch_sub)) { choose("watch") }
+            RoleCard(stringResource(Res.string.sen_role_guard), stringResource(Res.string.sen_role_guard_sub)) { choose("guard") }
+            NoteCard(stringResource(Res.string.sen_keep_open))
+        }
+    }
+}
+
+@Composable
+private fun RoleCard(title: String, sub: String, onClick: () -> Unit) {
+    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(title, style = MaterialTheme.typography.titleLarge)
+            Text(sub, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+/** Seconds ticking, for "last heard N s ago" and the like. */
+@Composable
+private fun rememberNow() = produceState(nowMillis()) { while (true) { delay(1_000); value = nowMillis() } }.value
+
+@Composable
+private fun stateText(s: String?): String = when {
+    s == WatchState.ARMED -> stringResource(Res.string.sen_state_armed)
+    s?.startsWith("arming:") == true -> stringResource(Res.string.sen_state_arming, s.substringAfter(':').toIntOrNull() ?: 0)
+    else -> stringResource(Res.string.sen_state_disarmed)
+}
+
+@Composable
+private fun kindText(kind: String) = when (kind) {
+    "noise" -> stringResource(Res.string.sen_kind_noise)
+    "knock" -> stringResource(Res.string.sen_kind_knock)
+    else -> kind
+}
+
+@Composable
+private fun EventList(events: List<Pair<String?, SentinelEvent>>) {
+    SectionTitle(stringResource(Res.string.sen_events))
+    if (events.isEmpty()) Text(stringResource(Res.string.sen_no_events), style = MaterialTheme.typography.bodyMedium)
+    val lang = AppSettings.effectiveLanguage
+    events.take(20).forEach { (who, e) ->
+        Text(
+            formatTime(e.at, lang) + " · " + listOfNotNull(who, kindText(e.kind), e.detail.ifBlank { null }).joinToString(" · "),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+    }
+}
+
+@Composable
+private fun GuardScreen(onChangeRole: () -> Unit) {
+    KeepScreenOn()
+    DisposableEffect(Unit) { SentinelGuard.start(); onDispose { SentinelGuard.stop() } }
+    val now = rememberNow()
+    val peer = SentinelGuard.peer
+    val alarm = SentinelGuard.alarm
+    var showCode by remember { mutableStateOf(false) }
+    val lang = AppSettings.effectiveLanguage
+    ToolColumn {
+        if (alarm != null) {
+            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFB00020), contentColor = Color.White), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(Res.string.sen_alarm_title), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
+                    val e = alarm.event
+                    Text(
+                        if (e == null) stringResource(Res.string.sen_alarm_silent, alarm.from)
+                        else stringResource(Res.string.sen_alarm_event, alarm.from, kindText(e.kind) + " " + e.detail, formatTime(e.at, lang)),
+                        style = MaterialTheme.typography.titleLarge,
+                    )
+                    BigButton(stringResource(Res.string.sen_silence), onClick = { SentinelGuard.silence() }, modifier = Modifier.fillMaxWidth().height(72.dp))
+                }
+            }
+        }
+        if (peer != null) {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        stringResource(if (peer.connected) Res.string.sen_g_connected else Res.string.sen_g_lost, peer.name),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = if (peer.connected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
+                    )
+                    Text(stateText(peer.state), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(Res.string.sen_g_heard, ((now - peer.lastHeard) / 1000).coerceAtLeast(0).toInt()), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                BigButton(stringResource(Res.string.sen_arm), onClick = { SentinelGuard.arm() }, modifier = Modifier.weight(1f).height(72.dp),
+                    enabled = peer.connected && !WatchState.isOn(peer.state))
+                BigButton(stringResource(Res.string.sen_disarm), onClick = { SentinelGuard.disarm() }, modifier = Modifier.weight(1f).height(72.dp),
+                    enabled = peer.connected && WatchState.isOn(peer.state), emergency = true)
+            }
+        } else {
+            SectionTitle(stringResource(Res.string.sen_g_waiting))
+        }
+        val code = SentinelGuard.code
+        if (peer == null || showCode) {
+            if (code == null) NoteCard(stringResource(Res.string.sen_g_nonet), warning = true)
+            else {
+                Text(stringResource(Res.string.sen_g_scan), style = MaterialTheme.typography.bodyLarge)
+                QrBox(code)
+                SelectionContainer { Text(code, style = MaterialTheme.typography.bodySmall) }
+            }
+            TextButton(onClick = { SentinelGuard.refresh() }) { Text(stringResource(Res.string.sen_g_refresh)) }
+        } else {
+            TextButton(onClick = { showCode = true }) { Text(stringResource(Res.string.sen_g_show_code)) }
+        }
+        HorizontalDivider()
+        SectionTitle(stringResource(Res.string.sen_g_mode))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SentinelGuard.Mode.entries.forEach { m ->
+                FilterChip(SentinelGuard.mode == m, { SentinelGuard.updateMode(m) }, label = {
+                    Text(stringResource(when (m) { SentinelGuard.Mode.VIBRATE -> Res.string.sen_mode_vibrate; SentinelGuard.Mode.SCREEN -> Res.string.sen_mode_screen; SentinelGuard.Mode.SIREN -> Res.string.sen_mode_siren }))
+                })
+            }
+        }
+        Text(stringResource(when (SentinelGuard.mode) {
+            SentinelGuard.Mode.VIBRATE -> Res.string.sen_mode_vibrate_sub; SentinelGuard.Mode.SCREEN -> Res.string.sen_mode_screen_sub; SentinelGuard.Mode.SIREN -> Res.string.sen_mode_siren_sub
+        }), style = MaterialTheme.typography.bodyMedium)
+        HorizontalDivider()
+        EventList(SentinelGuard.events.map { (who, e) -> who to e })
+        NoteCard(stringResource(Res.string.sen_keep_open))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = onChangeRole) { Text(stringResource(Res.string.sen_change_role)) }
+            TextButton(onClick = { SentinelGuard.forget() }) { Text(stringResource(Res.string.sen_g_forget)) }
+        }
+    }
+}
+
+@Composable
+private fun WatchScreen(onChangeRole: () -> Unit) {
+    KeepScreenOn()
+    DisposableEffect(Unit) { SentinelWatch.start(); onDispose { SentinelWatch.stop() } }
+    var error by remember { mutableStateOf<String?>(null) }
+    var typed by remember { mutableStateOf("") }
+    val bad = stringResource(Res.string.sen_w_bad)
+    fun take(text: String) {
+        val p = Pairing.parse(text)
+        if (p == null) error = bad else { error = null; typed = ""; SentinelWatch.pairWith(p) }
+    }
+    val reader = rememberQrReader { scan ->
+        when (scan) {
+            is QrScan.Found -> take(scan.text)
+            QrScan.NotFound -> error = bad
+            else -> {}
+        }
+    }
+    var micDenied by remember { mutableStateOf(false) }
+    val askMic = rememberMicPermissionRequest { granted, _ -> micDenied = !granted; if (granted) SentinelWatch.restartMic() }
+    // Permission given outside the dialog (the app's settings): pick it up when back on screen
+    val micNow = SentinelPlatform.micPermission()
+    androidx.compose.runtime.LaunchedEffect(micNow) { if (micNow && SentinelWatch.level == null) SentinelWatch.restartMic() }
+    val state = SentinelWatch.state
+    ToolColumn {
+        // Arm / disarm and where it stands
+        Text(stateText(state), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
+            color = if (WatchState.isOn(state)) Color(0xFFB00020) else MaterialTheme.colorScheme.onSurface)
+        if (WatchState.isOn(state)) BigButton(stringResource(Res.string.sen_disarm), onClick = { SentinelWatch.disarm() }, modifier = Modifier.fillMaxWidth().height(80.dp), emergency = true)
+        else BigButton(stringResource(Res.string.sen_arm), onClick = { SentinelWatch.arm() }, modifier = Modifier.fillMaxWidth().height(80.dp))
+
+        // The guard
+        val pairing = SentinelWatch.pairing
+        if (pairing == null) {
+            SectionTitle(stringResource(Res.string.sen_w_pair))
+            if (reader.available) BigButton(stringResource(Res.string.sen_w_scan), onClick = reader.takePhoto, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(typed, { typed = it }, label = { Text(stringResource(Res.string.sen_w_type)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            if (typed.isNotBlank()) OutlinedButton(onClick = { take(typed) }) { Text(stringResource(Res.string.sen_w_use)) }
+            error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        } else {
+            Text(
+                when (SentinelWatch.link) {
+                    SentinelWatch.Link.CONNECTED -> stringResource(Res.string.sen_w_connected)
+                    SentinelWatch.Link.FAILED -> stringResource(Res.string.sen_w_failed)
+                    else -> stringResource(Res.string.sen_w_connecting)
+                },
+                style = MaterialTheme.typography.titleMedium,
+                color = if (SentinelWatch.link == SentinelWatch.Link.FAILED) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+            )
+        }
+        OutlinedTextField(
+            SentinelWatch.name, { SentinelWatch.updateName(it) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+            label = { Text(stringResource(Res.string.sen_w_name)) }, placeholder = { Text(stringResource(Res.string.sen_w_name_hint)) },
+        )
+
+        HorizontalDivider()
+        // Triggers, with live meters to test them
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(Res.string.sen_w_noise), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Switch(SentinelWatch.noiseOn, { SentinelWatch.updateNoise(it); if (it && !SentinelPlatform.micPermission()) askMic() })
+        }
+        if (SentinelWatch.noiseOn) {
+            if (!SentinelPlatform.micPermission()) {
+                Text(stringResource(Res.string.sen_w_mic_needed), style = MaterialTheme.typography.bodyMedium)
+                OutlinedButton(onClick = askMic) { Text(stringResource(Res.string.sen_w_mic_allow)) }
+                if (micDenied) Text(stringResource(Res.string.sen_w_mic_denied), color = MaterialTheme.colorScheme.error)
+            } else {
+                val l = SentinelWatch.level
+                val b = SentinelWatch.background
+                if (l != null && b != null) Text(stringResource(Res.string.sen_w_noise_level, l.toInt(), b.toInt()), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(Res.string.sen_w_knock), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Switch(SentinelWatch.knockOn, { SentinelWatch.updateKnock(it) })
+        }
+        if (SentinelWatch.knockOn) Text(stringResource(Res.string.sen_w_knock_level, ((SentinelWatch.jolt * 100).toInt() / 100.0).toString()), style = MaterialTheme.typography.bodyLarge)
+        SectionTitle(stringResource(Res.string.sen_w_sens))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Sensitivity.entries.forEach { s ->
+                FilterChip(SentinelWatch.sensitivity == s, { SentinelWatch.updateSensitivity(s) }, label = {
+                    Text(stringResource(when (s) { Sensitivity.LOW -> Res.string.sen_sens_low; Sensitivity.MEDIUM -> Res.string.sen_sens_medium; Sensitivity.HIGH -> Res.string.sen_sens_high }))
+                })
+            }
+        }
+        SectionTitle(stringResource(Res.string.sen_w_delay))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SentinelWatch.DELAYS.forEach { d ->
+                FilterChip(SentinelWatch.exitDelay == d, { SentinelWatch.updateDelay(d) }, label = { Text(stringResource(Res.string.sen_w_delay_n, d)) })
+            }
+        }
+        NoteCard(stringResource(Res.string.sen_w_tip))
+        HorizontalDivider()
+        EventList(SentinelWatch.events.map { null to it })
+        NoteCard(stringResource(Res.string.sen_keep_open))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = onChangeRole) { Text(stringResource(Res.string.sen_change_role)) }
+            if (pairing != null) TextButton(onClick = { SentinelWatch.pairWith(null) }) { Text(stringResource(Res.string.sen_w_forget)) }
+        }
+    }
+}

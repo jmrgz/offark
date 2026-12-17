@@ -1,0 +1,37 @@
+package org.offark.app.sentinel
+
+import kotlinx.coroutines.flow.Flow
+import org.offark.app.tools.algo.Vec3
+
+/** One open connection, line by line (UTF-8, '\n'). */
+interface LineLink {
+    /** The other side's address, for the screen. */
+    val remote: String
+    /** Next line, or null when the connection is closed. Blocking: call it off the main thread. */
+    suspend fun readLine(): String?
+    /** False if the connection is gone. */
+    suspend fun send(line: String): Boolean
+    fun close()
+}
+
+/**
+ * The phone side of sentinel mode. Android: AudioRecord and the accelerometer; a TCP link only on the
+ * local network (SentinelLink.android.kt, checked by KitNetworkIsolationTest.sentinelStaysOnTheLan).
+ * Browser preview: not supported.
+ */
+expect object SentinelPlatform {
+    val supported: Boolean
+    fun hasMicrophone(): Boolean
+    fun micPermission(): Boolean
+    /** Sound level in dBFS every ~100 ms while collected (needs [micPermission]). Nothing is recorded. */
+    fun noiseLevels(): Flow<Double>
+    /** Raw acceleration (m/s², gravity included), ~50 a second. */
+    fun acceleration(): Flow<Vec3>
+    /** The private IPv4 addresses of this phone (hotspot first, then Wi-Fi). */
+    fun lanAddresses(): List<String>
+    /** Guard: listens on [port] (any free one if taken); returns the port, or -1. Each connection goes to [onLink]. */
+    fun listen(port: Int, onLink: (LineLink) -> Unit): Int
+    fun stopListening()
+    /** Sentinel: connects to the first of [hosts] that answers (private addresses only), or null. */
+    suspend fun connect(hosts: List<String>, port: Int): LineLink?
+}

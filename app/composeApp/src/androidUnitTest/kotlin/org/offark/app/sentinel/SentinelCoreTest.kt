@@ -1,0 +1,89 @@
+package org.offark.app.sentinel
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class SentinelCoreTest {
+    @Test fun noiseFiresOnALoudSoundNotOnAClickOrTheRoom() {
+        val d = NoiseDetector(Sensitivity.MEDIUM)
+        var t = 0L
+        fun feed(db: Double) = d.feed(db, t).also { t += 100 }
+        repeat(50) { assertNull(feed(-55.0 + (it % 3))) } // a quiet room with a little variation
+        assertNull(feed(-30.0)) // one click: a single window
+        repeat(5) { feed(-55.0) }
+        assertNull(feed(-30.0))
+        val over = assertNotNull(feed(-30.0)) // a voice or a door: two windows
+        assertTrue(over > 20)
+        assertNull(feed(-30.0)) // cooling down
+    }
+
+    @Test fun noiseIgnoresTheWarmUpAndSilence() {
+        val d = NoiseDetector(Sensitivity.HIGH)
+        assertNull(d.feed(-40.0, 0)); assertNull(d.feed(-10.0, 100)); assertNull(d.feed(-10.0, 200)) // warming up
+        val q = NoiseDetector(Sensitivity.HIGH)
+        repeat(40) { q.feed(-95.0, it * 100L) }
+        assertNull(q.feed(-80.0, 4100)); assertNull(q.feed(-80.0, 4200)) // still under the floor
+    }
+
+    @Test fun aSteadyNewNoiseStopsFiring() {
+        val d = NoiseDetector(Sensitivity.MEDIUM)
+        var t = 0L
+        repeat(40) { d.feed(-55.0, t); t += 100 }
+        var fired = 0
+        repeat(6000) { if (d.feed(-35.0, t) != null) fired++; t += 100 } // ten minutes of rain
+        assertTrue(fired in 1..40, "fired $fired times")
+        assertNull(d.feed(-35.0, t + 100))
+    }
+
+    @Test fun knockFiresOnAJoltNotOnStillnessOrSlowTilt() {
+        val k = KnockDetector(Sensitivity.MEDIUM)
+        var t = 0L
+        repeat(100) { assertNull(k.feed(0.01 * (it % 2), 0.0, 9.81, t)); t += 20 }
+        repeat(100) { assertNull(k.feed(0.002 * it, 0.0, 9.81, t)); t += 20 } // slowly tilting
+        assertNotNull(k.feed(0.2, 1.5, 9.81, t)); t += 20
+        assertNull(k.feed(0.2, -1.5, 9.81, t)) // cooling down
+        assertNull(KnockDetector(Sensitivity.LOW).apply { repeat(30) { feed(0.0, 0.0, 9.81, it * 20L) } }.feed(0.0, 1.0, 9.81, 700))
+    }
+
+    @Test fun pairingCodeRoundTripAndOnlyLanAddresses() {
+        val p = Pairing(ByteArray(16) { it.toByte() }, listOf("192.168.1.34", "10.0.0.2"), 47630)
+        val back = assertNotNull(Pairing.parse(p.code()))
+        assertEquals(listOf("192.168.1.34", "10.0.0.2"), back.hosts)
+        assertEquals(47630, back.port)
+        assertTrue(back.key.contentEquals(p.key))
+        assertNull(Pairing.parse(p.code().replace("192.168.1.34", "8.8.8.8")))
+        assertNull(Pairing.parse(p.code().replace("192.168.1.34", "example.com")))
+        assertNull(Pairing.parse("offark-centinela:1:00:192.168.1.2:47630"))
+        assertTrue(Pairing.isPrivateIpv4("172.20.1.1"))
+        assertFalse(Pairing.isPrivateIpv4("172.32.1.1"))
+        assertFalse(Pairing.isPrivateIpv4("192.168.01.1"))
+    }
+
+    @Test fun signedChannelAcceptsOnlyTheRightKeyOnceAndInOrder() {
+        val key = ByteArray(16) { 7 }
+        val g = SignedChannel(key, 'g', ByteArray(16) { 1 })
+        val s = SignedChannel(key, 's', ByteArray(16) { 2 })
+        assertTrue(s.takeHello(g.hello()) && g.takeHello(s.hello()))
+        val a = s.seal("EVENT", "noise|+18 dB|14:32")
+        val f = assertNotNull(g.open(a))
+        assertEquals("EVENT", f.type); assertEquals("noise|+18 dB|14:32", f.body)
+        assertNull(g.open(a), "replayed")
+        assertNotNull(s.open(g.seal("ARM")))
+        assertNull(s.open(s.seal("ARM").also { }), "own line echoed back")
+        // A neighbour with another key
+        val evil = SignedChannel(ByteArray(16) { 9 }, 's', ByteArray(16) { 2 })
+        evil.takeHello(g.hello())
+        assertNull(g.open(evil.seal("DISARM").replace(Regex("^\\d+"), "99")))
+        // Tampered body
+        val b = s.seal("EVENT", "knock").split(' ').toMutableList()
+        b[2] = b[2].reversed()
+        assertNull(g.open(b.joinToString(" ")))
+        // A recording from an earlier connection (other nonces)
+        val g2 = SignedChannel(key, 'g', ByteArray(16) { 3 }); g2.takeHello(s.hello())
+        assertNull(g2.open(s.seal("DISARM")))
+    }
+}

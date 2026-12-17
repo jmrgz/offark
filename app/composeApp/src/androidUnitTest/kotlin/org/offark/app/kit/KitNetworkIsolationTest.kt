@@ -28,6 +28,8 @@ class KitNetworkIsolationTest {
                 .filterNot { it.invariantSeparatorsPath.endsWith("/org/offark/app/rns/RnsWifi.android.kt") }
                 // Owner, 21 nov 2026: games between phones on the same Wi-Fi. Link-local only: gamesStayLocal.
                 .filterNot { it.invariantSeparatorsPath.endsWith("/org/offark/app/games/net/GameLink.android.kt") }
+                // Owner, 17 dic 2026: sentinel mode, a phone alerts another on the same Wi-Fi. Private LAN only: sentinelStaysOnTheLan.
+                .filterNot { it.invariantSeparatorsPath.endsWith("/org/offark/app/sentinel/SentinelLink.android.kt") }
                 .flatMap { f -> f.readLines().mapIndexedNotNull { i, l ->
                     val code = l.substringBefore("//")
                     if (network.containsMatchIn(code)) "${f.relativeTo(src).invariantSeparatorsPath}:${i + 1}: ${l.trim()}" else null
@@ -101,6 +103,29 @@ class KitNetworkIsolationTest {
      * LanHttpClient, which takes literal private addresses (no DNS, no URLs, no HTTP libraries) and
      * checks them again right before connecting.
      */
+    /**
+     * Sentinel mode (F45): one TCP listener that drops non-local clients and a client that connects only
+     * to literal private IPv4 addresses from the guard's code. No DNS, no URLs, no HTTP, no UDP.
+     */
+    @Test
+    fun sentinelStaysOnTheLan() {
+        val dir = File(KitTestSupport.moduleDir, "src/androidMain/kotlin/org/offark/app/sentinel")
+        val link = File(dir, "SentinelLink.android.kt").readText()
+        val banned = Regex(
+            """\b(HttpURLConnection|HttpsURLConnection|URLConnection|java\.net\.URL\b|URL\(|URI\(|openConnection|openStream\(|SocketChannel|DatagramSocket|DatagramChannel|getByName|getAllByName|getLocalHost|InetSocketAddress\("|okhttp3|ktor|WebView|DownloadManager|HttpClient)"""
+        )
+        val offenders = link.lines().mapIndexedNotNull { i, l -> if (banned.containsMatchIn(l.substringBefore("//"))) "${i + 1}: ${l.trim()}" else null }
+        assertTrue(offenders.isEmpty(), "sentinel network code beyond the LAN:\n" + offenders.joinToString("\n"))
+        assertTrue("InetAddress.getByAddress(ip)" in link, "literal address, no name lookup")
+        val check = link.indexOf("if (!Pairing.isPrivateIpv4(h)) continue")
+        assertTrue(check > 0 && check < link.indexOf("s.connect("), "the address is checked before connecting")
+        assertTrue("if (!isLocal(c.inetAddress) || (!fromHere && c.localAddress?.hostAddress !in lanAddresses()))" in link, "the listener drops clients from outside the local network")
+        // The rest of the sentinel code has no network APIs at all
+        val others = dir.walkTopDown().filter { it.isFile && it.extension == "kt" && it.name != "SentinelLink.android.kt" }
+            .filter { f -> Regex("""\bSocket\b|ServerSocket|InetAddress|java\.net""").containsMatchIn(f.readText()) }.map { it.name }.toList()
+        assertTrue(others.isEmpty(), "network code outside SentinelLink.android.kt: $others")
+    }
+
     @Test
     fun receiverOnlyTalksToPrivateLanAddresses() {
         val dir = File(KitTestSupport.moduleDir, "src/androidMain/kotlin/org/offark/app/kit/receive")

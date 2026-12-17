@@ -1,0 +1,18 @@
+package org.offark.app.sentinel
+
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
+import org.offark.app.tools.algo.Vec3
+
+/** Browser preview: no sentinel mode (the tool says so). */
+actual object SentinelPlatform {
+    actual val supported: Boolean = false
+    actual fun hasMicrophone(): Boolean = false
+    actual fun micPermission(): Boolean = false
+    actual fun noiseLevels(): Flow<Double> = emptyFlow()
+    actual fun acceleration(): Flow<Vec3> = emptyFlow()
+    actual fun lanAddresses(): List<String> = emptyList()
+    actual fun listen(port: Int, onLink: (LineLink) -> Unit): Int = -1
+    actual fun stopListening() {}
+    actual suspend fun connect(hosts: List<String>, port: Int): LineLink? = null
+}

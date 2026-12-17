@@ -98,6 +98,7 @@ enum class ToolId(
     STARS("estrellas", setOf("stars", "star", "estrella", "polar", "polaris", "cruz-del-sur", "southern-cross", "constelaciones", "constellations", "cielo", "sky", "mapa-estelar", "star-map"), Res.string.tool_stars, Res.string.tool_stars_sub, Res.drawable.tool_stars),
     LEVEL("nivel", setOf("level", "inclinometro", "inclinometer", "pendiente", "slope", "altura", "height"), Res.string.tool_level, Res.string.tool_level_sub, Res.drawable.tool_level),
     PEDOMETER("podometro", setOf("pedometer", "pasos", "steps", "distancia"), Res.string.tool_steps, Res.string.tool_steps_sub, Res.drawable.tool_steps),
+    SENTINEL("centinela", setOf("sentinel", "sentinelle", "sentinela", "vigilancia", "guardia", "guard", "alarma-puerta", "intruso"), Res.string.tool_sentinel, Res.string.tool_sentinel_sub, Res.drawable.tool_sentinel),
     LIGHT_ALARM("luz-alarma", setOf("luxometro", "lux", "light-meter", "alarma-fuerte", "loud-alarm"), Res.string.tool_lightalarm, Res.string.tool_lightalarm_sub, Res.drawable.tool_lightalarm),
     CALCULATORS("calculadoras", setOf("calculadora", "calculators", "calculator", "calc", "unidades", "units", "raciones", "rations", "bateria", "battery"), Res.string.tool_calcs, Res.string.tool_calcs_sub, Res.drawable.ic_calculator),
     PANTRY("despensa", setOf("pantry", "inventario", "inventory", "caducidades", "expiry"), Res.string.tool_pantry, Res.string.tool_pantry_sub, Res.drawable.tool_pantry),
@@ -152,7 +153,7 @@ object ToolLink {
 
 /** Sections of the Tools tab, in order. Every [ToolId] is in exactly one (checked by ToolGroupsTest). */
 enum class ToolGroup(val title: StringResource, val tools: List<ToolId>) {
-    EMERGENCY(Res.string.tools_group_emergency, listOf(ToolId.CPR, ToolId.SIGNALS, ToolId.FLASHLIGHT, ToolId.WHISTLE, ToolId.TOURNIQUET)),
+    EMERGENCY(Res.string.tools_group_emergency, listOf(ToolId.CPR, ToolId.SIGNALS, ToolId.FLASHLIGHT, ToolId.WHISTLE, ToolId.TOURNIQUET, ToolId.SENTINEL)),
     ORIENTATION(Res.string.tools_group_orient, listOf(ToolId.COMPASS, ToolId.GPS, ToolId.MAP, ToolId.BAROMETER, ToolId.SUN_MOON, ToolId.STARS)),
     MEASURE(Res.string.tools_group_measure, listOf(ToolId.LEVEL, ToolId.PEDOMETER, ToolId.LIGHT_ALARM, ToolId.CALCULATORS)),
     ORGANISE(Res.string.tools_group_org, listOf(ToolId.TIMERS, ToolId.MEDS, ToolId.PANTRY, ToolId.DIARY)),
@@ -278,6 +279,7 @@ fun ToolScreen(id: ToolId, params: Map<String, String>, onLink: (String) -> Unit
         ToolId.STARS -> StarsTool(onTool)
         ToolId.LEVEL -> LevelTool(params["v"], onTool)
         ToolId.PEDOMETER -> PedometerTool()
+        ToolId.SENTINEL -> org.offark.app.sentinel.ui.SentinelTool()
         ToolId.LIGHT_ALARM -> LightAlarmTool()
         ToolId.CALCULATORS -> CalculatorsTool(params["v"], onLink)
         ToolId.PANTRY -> PantryTool()
