@@ -5,6 +5,9 @@ import kotlinx.coroutines.flow.emptyFlow
 import org.offark.app.tools.algo.Vec3
 
 /** Browser preview: no sentinel mode (the tool says so). */
+@androidx.compose.runtime.Composable
+actual fun rememberCameraPermissionRequest(onResult: (Boolean) -> Unit): () -> Unit = { onResult(false) }
+
 actual object SentinelPlatform {
     actual val supported: Boolean = false
     actual fun hasMicrophone(): Boolean = false
@@ -18,5 +21,8 @@ actual object SentinelPlatform {
     actual fun keepRunning(role: String?, title: String, text: String, stopLabel: String) {}
     actual fun alarmNotice(title: String?, text: String) {}
     actual fun log(msg: String) {}
+    actual fun hasCamera(): Boolean = false
+    actual fun cameraPermission(): Boolean = false
+    actual fun cameraFrames(): Flow<ByteArray> = kotlinx.coroutines.flow.emptyFlow()
     actual fun alarmVibrate(ms: Long) {}
 }

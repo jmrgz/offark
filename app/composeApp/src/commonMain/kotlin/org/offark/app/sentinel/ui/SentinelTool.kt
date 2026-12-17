@@ -100,6 +100,7 @@ private fun stateText(s: String?): String = when {
 private fun kindText(kind: String) = when (kind) {
     "noise" -> stringResource(Res.string.sen_kind_noise)
     "knock" -> stringResource(Res.string.sen_kind_knock)
+    "motion" -> stringResource(Res.string.sen_kind_motion)
     else -> kind
 }
 
@@ -236,10 +237,14 @@ private fun WatchScreen(onStop: () -> Unit) {
     }
     var micDenied by remember { mutableStateOf(false) }
     val askMic = rememberMicPermissionRequest { granted, _ -> micDenied = !granted; if (granted) SentinelWatch.restartMic() }
+    var camDenied by remember { mutableStateOf(false) }
+    val askCam = org.offark.app.sentinel.rememberCameraPermissionRequest { granted -> camDenied = !granted; if (granted) SentinelWatch.restartCamera() }
+    val camNow = SentinelPlatform.cameraPermission()
     // Permission given outside the dialog (the app's settings): pick it up when back on screen
     val micNow = SentinelPlatform.micPermission()
     // Started (or the service redone with the microphone once allowed); goes on with the screen off until "Detener"
-    LaunchedEffect(micNow) {
+    // Again when a permission arrives or the camera is switched: the service declares what it uses
+    LaunchedEffect(micNow, camNow, SentinelWatch.cameraOn) {
         SentinelWatch.start()
         if (micNow && SentinelWatch.level == null) SentinelWatch.restartMic()
         SentinelPlatform.keepRunning("watch", title, text, stop)
@@ -302,6 +307,26 @@ private fun WatchScreen(onStop: () -> Unit) {
             Switch(SentinelWatch.knockOn, { SentinelWatch.updateKnock(it) })
         }
         if (SentinelWatch.knockOn) Text(stringResource(Res.string.sen_w_knock_level, ((SentinelWatch.jolt * 100).toInt() / 100.0).toString()), style = MaterialTheme.typography.bodyLarge)
+        if (SentinelPlatform.hasCamera()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(Res.string.sen_w_motion), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Switch(SentinelWatch.cameraOn, { SentinelWatch.updateCamera(it); if (it && !camNow) askCam() })
+            }
+            if (SentinelWatch.cameraOn) {
+                if (!camNow) {
+                    Text(stringResource(Res.string.sen_w_cam_needed), style = MaterialTheme.typography.bodyMedium)
+                    OutlinedButton(onClick = askCam) { Text(stringResource(Res.string.sen_w_cam_allow)) }
+                    if (camDenied) Text(stringResource(Res.string.sen_w_cam_denied), color = MaterialTheme.colorScheme.error)
+                } else {
+                    val m = SentinelWatch.motion
+                    Text(
+                        stringResource(Res.string.sen_w_motion_level, if (m == null) "…" else "${(m * 100).toInt()} %", "${(SentinelWatch.sensitivity.motion * 100).let { if (it < 10) ((it * 10).toInt() / 10.0).toString() else it.toInt().toString() }} %"),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                    Text(stringResource(Res.string.sen_w_cam_note), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
         SectionTitle(stringResource(Res.string.sen_w_sens))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Sensitivity.entries.forEach { s ->

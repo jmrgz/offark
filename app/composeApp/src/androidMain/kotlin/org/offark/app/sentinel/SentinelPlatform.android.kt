@@ -95,8 +95,8 @@ actual object SentinelPlatform {
 
     actual fun keepRunning(role: String?, title: String, text: String, stopLabel: String) {
         if (role == null) SentinelService.stop(ctx)
-        // A microphone service needs the permission already granted (Android 14); without it, the link only
-        else SentinelService.start(ctx, if (role == "watch" && micPermission()) "watch" else "link", title, text, stopLabel)
+        // A microphone or camera service needs that permission already granted (Android 14); without, the link only
+        else SentinelService.start(ctx, role == "watch" && micPermission(), role == "watch" && SentinelWatch.cameraOn && cameraPermission(), title, text, stopLabel)
     }
 
     actual fun alarmNotice(title: String?, text: String) = SentinelService.alarm(ctx, title, text)
@@ -112,6 +112,13 @@ actual object SentinelPlatform {
             else @Suppress("DEPRECATION") v.vibrate(effect, android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_ALARM).build())
         }
     }
+
+    actual fun hasCamera(): Boolean = SentinelCamera.hasCamera(ctx)
+
+    actual fun cameraPermission(): Boolean =
+        ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+
+    actual fun cameraFrames(): Flow<ByteArray> = if (cameraPermission()) SentinelCamera.frames(ctx) else kotlinx.coroutines.flow.emptyFlow()
 
     actual fun log(msg: String) { android.util.Log.i("OffArkSentinel", msg) }
 }

@@ -8,7 +8,7 @@
     <string name="sen_role_watch">Ce téléphone surveille</string>
     <string name="sen_role_watch_sub">Laissez-le branché près de la porte, de la fenêtre ou du couloir</string>
     <string name="sen_role_guard">Ce téléphone reçoit les alertes</string>
-    <string name="sen_role_guard_sub">Sonne fort même en silencieux</string>
+    <string name="sen_role_guard_sub">Vibre, s’allume ou sonne : vous choisissez</string>
     <string name="sen_keep_open">Continue écran éteint et appli en arrière-plan (une notification s’affiche). Pour l’arrêter : « Arrêter », ici ou dans la notification. Laissez-le branché : il consomme de la batterie.</string>
     <string name="sen_change_role">Changer de rôle</string>
     <string name="sen_state_disarmed">Désarmé</string>
@@ -75,4 +75,11 @@
     <string name="sen_notif_watch_text">Surveille « %1$s ». Touchez pour ouvrir.</string>
     <string name="sen_g_unanswered">La sentinelle n’a pas suivi l’ordre. Regardez son écran ou réessayez.</string>
     <string name="sen_w_sens_detail">Se déclenche si le bruit monte de %1$d dB au-dessus du fond un instant, ou de %2$d dB s’il est sec (un claquement, une porte). Plus sensible : moins de dB. Regardez « Maintenant » plus haut pour choisir.</string>
+    <string name="sen_kind_motion">mouvement</string>
+    <string name="sen_w_motion">Mouvement (caméra)</string>
+    <string name="sen_w_motion_level">Changement de l’image : %1$s · se déclenche à %2$s</string>
+    <string name="sen_w_cam_needed">Pour voir le mouvement, il faut l’autorisation de la caméra.</string>
+    <string name="sen_w_cam_allow">Autoriser la caméra</string>
+    <string name="sen_w_cam_denied">Pas d’autorisation pour la caméra. Vous pouvez la donner dans Paramètres > Applis > OffArk > Autorisations.</string>
+    <string name="sen_w_cam_note">Posez le téléphone, caméra arrière tournée vers la porte ou le couloir. La caméra continue écran éteint. Aucune image n’est affichée ni enregistrée : elle est seulement comparée, et le changement signalé.</string>
 </resources>

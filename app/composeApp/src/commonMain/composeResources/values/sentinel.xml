@@ -8,7 +8,7 @@
     <string name="sen_role_watch">This phone watches</string>
     <string name="sen_role_watch_sub">Leave it plugged in by the door, window or hallway</string>
     <string name="sen_role_guard">This phone gets the alerts</string>
-    <string name="sen_role_guard_sub">Sounds loud even when on silent</string>
+    <string name="sen_role_guard_sub">Vibrates, lights up or sounds: you choose</string>
     <string name="sen_keep_open">It keeps working with the screen off and the app in the background (you’ll see a notification). To end it: “Stop”, here or in the notification. Keep it plugged in: it uses battery.</string>
     <string name="sen_change_role">Change role</string>
     <string name="sen_state_disarmed">Disarmed</string>
@@ -75,4 +75,11 @@
     <string name="sen_notif_watch_text">Watching “%1$s”. Tap to open.</string>
     <string name="sen_g_unanswered">The sentinel did not follow the order. Check its screen or try again.</string>
     <string name="sen_w_sens_detail">It goes off when the noise rises %1$d dB over the background for a moment, or %2$d dB if sharp (a clap, a slammed door). More sensitive: fewer dB. Watch “Now” above to choose.</string>
+    <string name="sen_kind_motion">motion</string>
+    <string name="sen_w_motion">Motion (camera)</string>
+    <string name="sen_w_motion_level">Picture change: %1$s · goes off at %2$s</string>
+    <string name="sen_w_cam_needed">Seeing motion needs permission for the camera.</string>
+    <string name="sen_w_cam_allow">Allow the camera</string>
+    <string name="sen_w_cam_denied">No camera permission. You can give it in system Settings > Apps > OffArk > Permissions.</string>
+    <string name="sen_w_cam_note">Lean the phone with its back camera facing the door or the hallway. The camera keeps working with the screen off. No picture is shown or saved: it is only compared, and the change reported.</string>
 </resources>

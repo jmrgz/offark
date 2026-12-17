@@ -8,7 +8,7 @@
     <string name="sen_role_watch">Este celular vigia</string>
     <string name="sen_role_watch_sub">Deixe-o carregando perto da porta, da janela ou do corredor</string>
     <string name="sen_role_guard">Este celular recebe os avisos</string>
-    <string name="sen_role_guard_sub">Toca alto mesmo no silencioso</string>
+    <string name="sen_role_guard_sub">Vibra, acende ou toca: você escolhe</string>
     <string name="sen_keep_open">Continua com a tela apagada e o app em segundo plano (aparece uma notificação). Para parar: “Parar”, aqui ou na notificação. Deixe carregando: gasta bateria.</string>
     <string name="sen_change_role">Trocar de papel</string>
     <string name="sen_state_disarmed">Desarmado</string>
@@ -75,4 +75,11 @@
     <string name="sen_notif_watch_text">Vigiando “%1$s”. Toque para abrir.</string>
     <string name="sen_g_unanswered">A sentinela não obedeceu à ordem. Veja a tela dela ou tente de novo.</string>
     <string name="sen_w_sens_detail">Dispara se o ruído subir %1$d dB sobre o fundo por um momento, ou %2$d dB se for seco (uma palma, uma porta batendo). Mais sensível: menos dB. Veja o “Agora” acima para escolher.</string>
+    <string name="sen_kind_motion">movimento</string>
+    <string name="sen_w_motion">Movimento (câmera)</string>
+    <string name="sen_w_motion_level">Mudança na imagem: %1$s · dispara com %2$s</string>
+    <string name="sen_w_cam_needed">Para ver movimento é preciso permissão para a câmera.</string>
+    <string name="sen_w_cam_allow">Permitir a câmera</string>
+    <string name="sen_w_cam_denied">Sem permissão para a câmera. Você pode dar em Configurações > Apps > OffArk > Permissões.</string>
+    <string name="sen_w_cam_note">Apoie o celular com a câmera traseira virada para a porta ou o corredor. A câmera continua com a tela apagada. Nenhuma imagem é mostrada nem salva: só é comparada, e a mudança avisada.</string>
 </resources>

@@ -15,10 +15,10 @@ import org.offark.app.messages.toHex
  */
 
 /** How easily a trigger fires: dB over the background noise, and m/s² of shaking. */
-enum class Sensitivity(val key: String, val noiseDb: Double, val knock: Double) {
-    LOW("low", 22.0, 1.5),
-    MEDIUM("medium", 15.0, 0.6),
-    HIGH("high", 10.0, 0.25);
+enum class Sensitivity(val key: String, val noiseDb: Double, val knock: Double, val motion: Double) {
+    LOW("low", 22.0, 1.5, 0.10),
+    MEDIUM("medium", 15.0, 0.6, 0.04),
+    HIGH("high", 10.0, 0.25, 0.015);
 
     companion object { fun of(key: String?) = entries.firstOrNull { it.key == key } ?: MEDIUM }
 }
@@ -63,6 +63,59 @@ class NoiseDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
         const val COOLDOWN_MS = 5_000L
         /** dB over the threshold for one window alone to count. */
         const val IMPULSE_EXTRA_DB = 10.0
+    }
+}
+
+/**
+ * Movement in front of the camera: tiny greyscale frames ([MotionDetector.W] x [MotionDetector.H], a byte a
+ * pixel, ~2 a second) against a background that follows slow changes (daylight, a lamp warming up). A light
+ * switched on moves every pixel alike and is taken out (the mean change); a person moves a patch. Fires when
+ * more than [Sensitivity.motion] of the picture changed in 2 frames in a row. Nothing is kept but the background.
+ */
+class MotionDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
+    private var bg: FloatArray? = null
+    private var frames = 0
+    private var moving = 0
+    private var quietUntil = 0L
+    /** Share of the picture that changed in the last frame (0..1), for the live meter. */
+    var last = 0.0
+        private set
+
+    /** The changed share when it fires, else null. */
+    fun feed(px: ByteArray, nowMs: Long): Double? {
+        val n = px.size
+        val b = bg?.takeIf { it.size == n }
+        if (b == null) { bg = FloatArray(n) { (px[it].toInt() and 0xFF).toFloat() }; frames = 1; last = 0.0; return null }
+        frames++
+        var mean = 0.0
+        for (i in 0 until n) mean += (px[i].toInt() and 0xFF) - b[i]
+        mean /= n
+        var changed = 0
+        for (i in 0 until n) {
+            val d = (px[i].toInt() and 0xFF) - b[i] - mean
+            if (d > PIXEL_DIFF || d < -PIXEL_DIFF) changed++
+        }
+        val share = changed.toDouble() / n
+        last = share
+        val moved = share >= sensitivity.motion
+        // Still: the background catches up quickly (light drifting); moving: slowly (a person standing still is
+        // absorbed after a while, not at once)
+        val a = if (moved) 0.03f else 0.2f
+        for (i in 0 until n) b[i] += a * ((px[i].toInt() and 0xFF) - b[i])
+        if (!moved) { moving = 0; return null }
+        moving++
+        if (frames < WARMUP_FRAMES || moving < 2 || nowMs < quietUntil) return null
+        quietUntil = nowMs + COOLDOWN_MS
+        return share
+    }
+
+    companion object {
+        const val W = 64
+        const val H = 48
+        /** Grey levels (0..255) a pixel must change by, beyond the picture's mean change. */
+        const val PIXEL_DIFF = 25f
+        const val WARMUP_FRAMES = 6
+        const val COOLDOWN_MS = 5_000L
     }
 }
 

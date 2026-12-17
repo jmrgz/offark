@@ -44,12 +44,12 @@ class SentinelService : Service() {
             shutdown()
             return START_NOT_STICKY
         }
-        val role = intent?.getStringExtra(EXTRA_ROLE) ?: return START_NOT_STICKY.also { if (!foreground) stopSelf() }
+        if (intent?.hasExtra(EXTRA_TITLE) != true) return START_NOT_STICKY.also { if (!foreground) stopSelf() }
         ensureChannels(this)
-        val type = when {
-            Build.VERSION.SDK_INT >= 30 && role == "watch" -> ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE or ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
-            Build.VERSION.SDK_INT >= 29 -> ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
-            else -> 0
+        var type = if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE else 0
+        if (Build.VERSION.SDK_INT >= 30) {
+            if (intent.getBooleanExtra(EXTRA_MIC, false)) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+            if (intent.getBooleanExtra(EXTRA_CAMERA, false)) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
         }
         val n = status(intent.getStringExtra(EXTRA_TITLE).orEmpty(), intent.getStringExtra(EXTRA_TEXT).orEmpty(), intent.getStringExtra(EXTRA_STOP).orEmpty())
         val ok = runCatching { ServiceCompat.startForeground(this, NotificationIds.SENTINEL, n, type) }.isSuccess
@@ -96,13 +96,15 @@ class SentinelService : Service() {
         private const val CH_STATUS = "sentinel"
         private const val CH_ALARM = "sentinel_alarm"
         private const val ACTION_STOP = "org.offark.app.sentinel.STOP"
-        private const val EXTRA_ROLE = "role"
+        private const val EXTRA_MIC = "mic"
+        private const val EXTRA_CAMERA = "camera"
         private const val EXTRA_TITLE = "title"
         private const val EXTRA_TEXT = "text"
         private const val EXTRA_STOP = "stop"
 
-        fun start(ctx: Context, role: String, title: String, text: String, stopLabel: String) {
-            val i = Intent(ctx, SentinelService::class.java).putExtra(EXTRA_ROLE, role)
+        /** [mic] / [camera]: the sentinel uses them with the screen off (each needs its permission already granted). */
+        fun start(ctx: Context, mic: Boolean, camera: Boolean, title: String, text: String, stopLabel: String) {
+            val i = Intent(ctx, SentinelService::class.java).putExtra(EXTRA_MIC, mic).putExtra(EXTRA_CAMERA, camera)
                 .putExtra(EXTRA_TITLE, title).putExtra(EXTRA_TEXT, text).putExtra(EXTRA_STOP, stopLabel)
             runCatching { ContextCompat.startForegroundService(ctx, i) }
         }

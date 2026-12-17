@@ -19,12 +19,23 @@ interface LineLink {
  * local network (SentinelLink.android.kt, checked by KitNetworkIsolationTest.sentinelStaysOnTheLan).
  * Browser preview: not supported.
  */
+/** Asks for the camera; [onResult] gets whether it was granted. */
+@androidx.compose.runtime.Composable
+expect fun rememberCameraPermissionRequest(onResult: (Boolean) -> Unit): () -> Unit
+
 expect object SentinelPlatform {
     val supported: Boolean
     fun hasMicrophone(): Boolean
     fun micPermission(): Boolean
     /** Sound level in dBFS every ~100 ms while collected (needs [micPermission]). Nothing is recorded. */
     fun noiseLevels(): Flow<Double>
+    fun hasCamera(): Boolean
+    fun cameraPermission(): Boolean
+    /**
+     * Tiny greyscale frames from the back camera ([MotionDetector.W] x [MotionDetector.H], ~2 a second) while
+     * collected (needs [cameraPermission]). No preview; nothing is saved or sent. Ends if the camera is lost.
+     */
+    fun cameraFrames(): Flow<ByteArray>
     /** Raw acceleration (m/s², gravity included), ~50 a second. */
     fun acceleration(): Flow<Vec3>
     /** The private IPv4 addresses of this phone (hotspot first, then Wi-Fi). */

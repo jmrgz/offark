@@ -215,7 +215,7 @@ object SentinelGuard {
         // Also as a notification: seen on the lock screen with the screen off
         if (fresh) scope.launch {
             val e = a.event
-            val kind = when (e?.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); else -> e?.kind.orEmpty() }
+            val kind = when (e?.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "motion" -> getString(Res.string.sen_kind_motion); else -> e?.kind.orEmpty() }
             SentinelPlatform.alarmNotice(
                 getString(Res.string.sen_alarm_title),
                 if (e == null) getString(Res.string.sen_alarm_silent, a.from) else getString(Res.string.sen_alarm_event, a.from, "$kind ${e.detail}", formatTime(e.at, AppSettings.effectiveLanguage)),
@@ -261,6 +261,7 @@ object SentinelWatch {
     private const val K_NAME = "sentinel.watch.name"
     private const val K_NOISE = "sentinel.watch.noise"
     private const val K_KNOCK = "sentinel.watch.knock"
+    private const val K_CAMERA = "sentinel.watch.camera"
     private const val K_SENS = "sentinel.watch.sens"
     private const val K_DELAY = "sentinel.watch.delay"
     val DELAYS = listOf(0, 10, 30, 60)
@@ -272,6 +273,8 @@ object SentinelWatch {
     var name by mutableStateOf(KeyValueStore.get(K_NAME) ?: ""); private set
     var noiseOn by mutableStateOf(KeyValueStore.get(K_NOISE) != "0"); private set
     var knockOn by mutableStateOf(KeyValueStore.get(K_KNOCK) != "0"); private set
+    /** Off by default: the camera is asked for only when the user turns it on. */
+    var cameraOn by mutableStateOf(KeyValueStore.get(K_CAMERA) == "1"); private set
     var sensitivity by mutableStateOf(Sensitivity.of(KeyValueStore.get(K_SENS))); private set
     var exitDelay by mutableStateOf(KeyValueStore.get(K_DELAY)?.toIntOrNull()?.takeIf { it in DELAYS } ?: 30); private set
 
@@ -283,10 +286,14 @@ object SentinelWatch {
     var level by mutableStateOf<Double?>(null); private set
     var background by mutableStateOf<Double?>(null); private set
     var jolt by mutableStateOf(0.0); private set
+    /** Share of the picture changing now (0..1); null while the camera is off or not started. */
+    var motion by mutableStateOf<Double?>(null); private set
     val events = mutableStateListOf<SentinelEvent>()
 
     private val noise = NoiseDetector(sensitivity)
     private val knock = KnockDetector(sensitivity)
+    private val sight = MotionDetector(sensitivity)
+    private var camJob: Job? = null
     private var running = false
     private var jobs = emptyList<Job>()
     private var micJob: Job? = null
@@ -303,7 +310,8 @@ object SentinelWatch {
     fun updateName(n: String) { name = n.take(40); KeyValueStore.put(K_NAME, name) }
     fun updateNoise(on: Boolean) { noiseOn = on; KeyValueStore.put(K_NOISE, if (on) "1" else "0"); restartMic() }
     fun updateKnock(on: Boolean) { knockOn = on; KeyValueStore.put(K_KNOCK, if (on) "1" else "0") }
-    fun updateSensitivity(s: Sensitivity) { sensitivity = s; noise.sensitivity = s; knock.sensitivity = s; KeyValueStore.put(K_SENS, s.key) }
+    fun updateCamera(on: Boolean) { cameraOn = on; KeyValueStore.put(K_CAMERA, if (on) "1" else "0"); restartCamera() }
+    fun updateSensitivity(s: Sensitivity) { sensitivity = s; noise.sensitivity = s; knock.sensitivity = s; sight.sensitivity = s; KeyValueStore.put(K_SENS, s.key) }
     fun updateDelay(s: Int) { exitDelay = s; KeyValueStore.put(K_DELAY, s.toString()) }
 
     /** Starts watching and the link (the screen is open). Detection counts only while armed. */
@@ -311,6 +319,7 @@ object SentinelWatch {
         if (running) return
         running = true
         restartMic()
+        restartCamera()
         jobs = listOf(
             scope.launch {
                 SentinelPlatform.acceleration().collect { v ->
@@ -337,12 +346,37 @@ object SentinelWatch {
         }
     }
 
+    /** The camera again (permission just granted, or switched on/off); reopened if another app took it. */
+    fun restartCamera() {
+        camJob?.cancel(); camJob = null
+        motion = null
+        if (!running || !cameraOn || !SentinelPlatform.cameraPermission()) return
+        camJob = scope.launch {
+            var wait = 5_000L
+            while (isActive) {
+                var got = false
+                SentinelPlatform.cameraFrames().collect { px ->
+                    got = true
+                    val m = sight.feed(px, nowMillis())
+                    motion = sight.last
+                    if (m != null) trip("motion", "${(m * 100).toInt()} %")
+                }
+                motion = null
+                // Taken by another app: back soon. Failing without a single frame: ever more slowly (up to 2 min)
+                wait = if (got) 5_000L else minOf(wait * 2, 120_000L)
+                SentinelPlatform.log("watch camera ended (frames=$got), retry in ${wait / 1000} s")
+                delay(wait)
+            }
+        }
+    }
+
     fun stop() {
         if (!running) return
         running = false
         SentinelPlatform.keepRunning(null)
         jobs.forEach { it.cancel() }; jobs = emptyList()
         micJob?.cancel(); micJob = null
+        camJob?.cancel(); camJob = null; motion = null
         disarm()
         conn?.close(); conn = null; channel = null
         link = Link.NONE

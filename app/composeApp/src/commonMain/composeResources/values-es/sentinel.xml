@@ -8,7 +8,7 @@
     <string name="sen_role_watch">Este móvil vigila</string>
     <string name="sen_role_watch_sub">Déjalo enchufado junto a la puerta, la ventana o el pasillo</string>
     <string name="sen_role_guard">Este móvil recibe los avisos</string>
-    <string name="sen_role_guard_sub">Suena con fuerza aunque esté en silencio</string>
+    <string name="sen_role_guard_sub">Vibra, se enciende o suena: tú eliges</string>
     <string name="sen_keep_open">Sigue vigilando con la pantalla apagada y la app en segundo plano (verás una notificación). Para pararlo: «Detener», aquí o en la notificación. Déjalo enchufado: gasta batería.</string>
     <string name="sen_change_role">Cambiar de papel</string>
     <string name="sen_state_disarmed">Desarmado</string>
@@ -75,4 +75,11 @@
     <string name="sen_notif_watch_text">Vigila «%1$s». Toca para abrir.</string>
     <string name="sen_g_unanswered">El centinela no ha obedecido la orden. Mira su pantalla o vuelve a intentarlo.</string>
     <string name="sen_w_sens_detail">Salta si el ruido sube %1$d dB sobre el fondo durante un momento, o %2$d dB si es seco (una palmada, un portazo). Más sensible: menos dB. Mira el «Ahora» de arriba para elegir.</string>
+    <string name="sen_kind_motion">movimiento</string>
+    <string name="sen_w_motion">Movimiento (cámara)</string>
+    <string name="sen_w_motion_level">Cambio en la imagen: %1$s · salta con %2$s</string>
+    <string name="sen_w_cam_needed">Para ver movimiento hace falta permiso para la cámara.</string>
+    <string name="sen_w_cam_allow">Permitir la cámara</string>
+    <string name="sen_w_cam_denied">Sin permiso para la cámara. Puedes darlo en Ajustes del sistema > Apps > OffArk > Permisos.</string>
+    <string name="sen_w_cam_note">Apoya el móvil con la cámara de atrás mirando a la puerta o al pasillo. La cámara funciona aunque se apague la pantalla. No se ve ni se guarda ninguna imagen: solo se compara y se avisa del cambio.</string>
 </resources>

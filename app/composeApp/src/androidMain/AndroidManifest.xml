@@ -108,6 +108,11 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <!-- Sentinel mode (F45): the sentinel keeps listening with the screen off (started from its screen, only when the user arms it) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- Sentinel motion (F45): the back camera, asked only when the user turns "Movimiento" on. Tiny grey frames
+         (64x48) compared in memory and dropped; nothing is saved or sent (SentinelCamera.android.kt) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
@@ -221,7 +226,7 @@
         <service
             android:name=".sentinel.SentinelService"
             android:exported="false"
-            android:foregroundServiceType="microphone|connectedDevice" />
+            android:foregroundServiceType="microphone|camera|connectedDevice" />
         <!-- Mesh: runs only while the user has the mesh switched on (org.offark.app.mesh.MeshService) -->
         <service
             android:name=".mesh.MeshService"

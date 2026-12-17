@@ -107,4 +107,47 @@ class SentinelCoreTest {
         assertEquals(Coverage.WEAK, Coverage.of(p.copy(lastHeard = 112_000), 113_000)) // beats fine, pings unanswered
         assertEquals(Coverage.NONE, Coverage.of(p.copy(connected = false), 100_500))
     }
+
+    private fun frame(base: Int, patch: Int? = null, x0: Int = 0, w: Int = 0): ByteArray {
+        val f = ByteArray(MotionDetector.W * MotionDetector.H)
+        for (y in 0 until MotionDetector.H) for (x in 0 until MotionDetector.W) {
+            val noise = (x * 7 + y * 13) % 5 // a little texture
+            val v = if (patch != null && x in x0 until x0 + w) patch else base + noise
+            f[y * MotionDetector.W + x] = v.coerceIn(0, 255).toByte()
+        }
+        return f
+    }
+
+    @Test fun motionFiresOnAPersonNotOnTheLights() {
+        val d = MotionDetector(Sensitivity.MEDIUM)
+        var t = 0L
+        fun feed(f: ByteArray) = d.feed(f, t).also { t += 500 }
+        repeat(10) { assertNull(feed(frame(90))) } // a still room
+        assertNull(feed(frame(150))) // the light switched on: every pixel alike
+        assertNull(feed(frame(150)))
+        assertTrue(d.last < 0.01)
+        repeat(5) { feed(frame(150)) }
+        assertNull(feed(frame(150, patch = 30, x0 = 20, w = 10))) // a dark figure: the first frame
+        val share = assertNotNull(feed(frame(150, patch = 30, x0 = 22, w = 10))) // and the next
+        assertTrue(share > 0.1)
+        assertNull(feed(frame(150, patch = 30, x0 = 24, w = 10))) // cooling down
+    }
+
+    @Test fun motionWaitsForTheWarmUpAndFollowsSensitivity() {
+        val low = MotionDetector(Sensitivity.LOW)
+        val high = MotionDetector(Sensitivity.HIGH)
+        var t = 0L
+        repeat(3) { assertNull(low.feed(frame(90, patch = 200, x0 = it * 10, w = 10), t)); t += 500 } // warming up
+        repeat(10) { low.feed(frame(90), t); high.feed(frame(90), t); t += 500 }
+        // A small change (2 columns of 64, ~3 %): only the high sensitivity sees it
+        var lowFired = false
+        var highFired = false
+        repeat(2) {
+            if (low.feed(frame(90, patch = 220, x0 = 40, w = 2), t) != null) lowFired = true
+            if (high.feed(frame(90, patch = 220, x0 = 40, w = 2), t) != null) highFired = true
+            t += 500
+        }
+        assertTrue(highFired)
+        assertTrue(!lowFired)
+    }
 }
