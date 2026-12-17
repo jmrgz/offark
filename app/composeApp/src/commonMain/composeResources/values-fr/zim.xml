@@ -65,4 +65,13 @@ Cela prendra environ %3$d minutes et utilisera à peu près %4$d % de batterie. 
     <string name="zim_nav_all_topics">Voir les %1$d thèmes</string>
     <string name="zim_nav_az">Index A–Z</string>
     <string name="zim_nav_books">Livres et documents (%1$d)</string>
+    <string name="zim_tr_button">Traduire cette page</string>
+    <string name="zim_tr_original">Voir l’original</string>
+    <string name="zim_tr_notice">Traduction automatique hors ligne : elle peut contenir des erreurs.</string>
+    <string name="zim_tr_rest">La suite n’est pas encore traduite.</string>
+    <string name="zim_tr_more">Traduire la suite</string>
+    <string name="zim_tr_working">Traduction… %1$d sur %2$d paragraphes</string>
+    <string name="zim_tr_copying">Copie du traducteur sur le téléphone (la première fois seulement)…</string>
+    <string name="zim_tr_missing">Il manque le traducteur %1$s → %2$s : ajoutez-le dans Packs (Traducteur hors ligne).</string>
+    <string name="zim_tr_failed">Impossible de traduire cette page.</string>
 </resources>

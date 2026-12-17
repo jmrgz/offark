@@ -17,4 +17,8 @@ actual fun ZimWebView(
     externalLinkMessage: String,
     modifier: Modifier,
     onPage: (String) -> Unit,
+    navigate: Pair<Int, String>?,
+    trLabels: org.offark.app.zim.ZimTranslate.Labels?,
+    onTranslateMore: () -> Unit,
+    onTranslated: (Boolean) -> Unit,
 ) {}

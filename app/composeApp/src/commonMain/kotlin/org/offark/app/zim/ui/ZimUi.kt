@@ -417,8 +417,12 @@ fun ZimArticleScreen(bookId: String, path: String) {
     // The page on screen (links change it), for "Preguntar o resumir con IA".
     var page by remember(book, articlePath) { mutableStateOf(articlePath) }
     var aiOpen by remember(book) { mutableStateOf(false) }
+    // Translating the page on the phone (F56): from the library's language into the app's
+    val tr = rememberZimTranslation(book, style)
     Column(Modifier.fillMaxSize()) {
-        ZimReaderBar(book, onAi = if (org.offark.app.llm.LocalLlm.supported) ({ aiOpen = true }) else null)
+        ZimReaderBar(book, onAi = if (org.offark.app.llm.LocalLlm.supported) ({ aiOpen = true }) else null,
+            onTranslate = tr.offer?.let { { tr.toggle(page) } }, translated = tr.shown)
+        tr.Status()
         ZimWebView(
             book = book,
             url = ZimUrls.url(book.id, articlePath, anchor),
@@ -428,6 +432,10 @@ fun ZimArticleScreen(bookId: String, path: String) {
             externalLinkMessage = stringResource(Res.string.zim_external_link),
             modifier = Modifier.weight(1f).fillMaxWidth(),
             onPage = { page = it },
+            navigate = tr.navigate,
+            trLabels = tr.labels,
+            onTranslateMore = { tr.more(page) },
+            onTranslated = { tr.shown = it },
         )
     }
     if (aiOpen) {
@@ -459,6 +467,14 @@ expect fun ZimWebView(
     modifier: Modifier,
     /** The decoded path of each page shown (no leading '/', no anchor), for "Preguntar o resumir con IA". */
     onPage: (String) -> Unit = {},
+    /** (counter, url): load this url when the counter changes (the translated or the original page). */
+    navigate: Pair<Int, String>? = null,
+    /** Notice and links of a translated page (ZimTranslate); null: translation not offered. */
+    trLabels: org.offark.app.zim.ZimTranslate.Labels? = null,
+    /** The page's "translate what follows" link. */
+    onTranslateMore: () -> Unit = {},
+    /** Whether the page shown is the translated one. */
+    onTranslated: (Boolean) -> Unit = {},
 )
 
 private fun Color.css(): String = "#" + (toArgb() and 0xFFFFFF).toString(16).padStart(6, '0')

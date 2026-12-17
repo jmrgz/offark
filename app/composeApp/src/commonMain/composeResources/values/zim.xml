@@ -65,4 +65,13 @@ It takes about %3$d minutes and uses roughly %4$d % of the battery. You can keep
     <string name="zim_nav_all_topics">See all %1$d topics</string>
     <string name="zim_nav_az">Index A–Z</string>
     <string name="zim_nav_books">Books and documents (%1$d)</string>
+    <string name="zim_tr_button">Translate this page</string>
+    <string name="zim_tr_original">See original</string>
+    <string name="zim_tr_notice">Machine translation, made offline: it may have mistakes.</string>
+    <string name="zim_tr_rest">What follows is not translated yet.</string>
+    <string name="zim_tr_more">Translate what follows</string>
+    <string name="zim_tr_working">Translating… %1$d of %2$d paragraphs</string>
+    <string name="zim_tr_copying">Copying the translator to the phone (first time only)…</string>
+    <string name="zim_tr_missing">The %1$s → %2$s translator is missing: add it in Packs (Offline translator).</string>
+    <string name="zim_tr_failed">This page could not be translated.</string>
 </resources>

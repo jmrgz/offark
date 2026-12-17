@@ -231,7 +231,7 @@ private fun TitleRow(title: String, sub: String?, onClick: () -> Unit) {
 
 /** Over an article: search and index of its library, and the AI as one small button (it used to cover the text). */
 @Composable
-internal fun ZimReaderBar(book: ZimBook, onAi: (() -> Unit)?) {
+internal fun ZimReaderBar(book: ZimBook, onAi: (() -> Unit)?, onTranslate: (() -> Unit)? = null, translated: Boolean = false) {
     Row(
         Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainer).padding(start = 12.dp, end = 4.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -246,6 +246,13 @@ internal fun ZimReaderBar(book: ZimBook, onAi: (() -> Unit)?) {
             Text(
                 stringResource(Res.string.zim_nav_bar), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (onTranslate != null) IconButton(onClick = onTranslate) {
+            Icon(
+                painterResource(Res.drawable.tool_translate),
+                stringResource(if (translated) Res.string.zim_tr_original else Res.string.zim_tr_button), Modifier.size(24.dp),
+                tint = if (translated) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
             )
         }
         if (onAi != null) IconButton(onClick = onAi) {

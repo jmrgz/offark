@@ -65,4 +65,13 @@ Vai levar cerca de %3$d minutos e gastar mais ou menos %4$d % de bateria. Você 
     <string name="zim_nav_all_topics">Ver os %1$d temas</string>
     <string name="zim_nav_az">Índice A–Z</string>
     <string name="zim_nav_books">Livros e documentos (%1$d)</string>
+    <string name="zim_tr_button">Traduzir esta página</string>
+    <string name="zim_tr_original">Ver original</string>
+    <string name="zim_tr_notice">Tradução automática sem internet: pode ter erros.</string>
+    <string name="zim_tr_rest">O que segue ainda não está traduzido.</string>
+    <string name="zim_tr_more">Traduzir o que segue</string>
+    <string name="zim_tr_working">Traduzindo… %1$d de %2$d parágrafos</string>
+    <string name="zim_tr_copying">Copiando o tradutor para o celular (só na primeira vez)…</string>
+    <string name="zim_tr_missing">Falta o tradutor %1$s → %2$s: adicione-o em Pacotes (Tradutor sem internet).</string>
+    <string name="zim_tr_failed">Não foi possível traduzir esta página.</string>
 </resources>

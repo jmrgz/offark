@@ -25,6 +25,7 @@ import org.offark.app.zim.ZimPageStyle
 import org.offark.app.zim.ZimPdfDoc
 import org.offark.app.zim.ZimResponse
 import org.offark.app.zim.ZimServer
+import org.offark.app.zim.ZimTranslate
 import org.offark.app.zim.ZimUrls
 import java.io.ByteArrayInputStream
 
@@ -50,8 +51,16 @@ actual fun ZimWebView(
     externalLinkMessage: String,
     modifier: Modifier,
     onPage: (String) -> Unit,
+    navigate: Pair<Int, String>?,
+    trLabels: org.offark.app.zim.ZimTranslate.Labels?,
+    onTranslateMore: () -> Unit,
+    onTranslated: (Boolean) -> Unit,
 ) {
     val currentStyle by rememberUpdatedState(style)
+    val labels by rememberUpdatedState(trLabels)
+    val more by rememberUpdatedState(onTranslateMore)
+    val translatedShown by rememberUpdatedState(onTranslated)
+    var navigated by remember { mutableStateOf(navigate?.first ?: 0) }
     val pageShown by rememberUpdatedState(onPage)
     val message by rememberUpdatedState(externalLinkMessage)
     var canGoBack by remember { mutableStateOf(false) }
@@ -98,6 +107,16 @@ actual fun ZimWebView(
                         override fun shouldInterceptRequest(v: WebView, request: WebResourceRequest): WebResourceResponse {
                             val u = request.url
                             if (u.scheme != "https" || ZimUrls.bookIdOfHost(u.host) != book.id) return blocked()
+                            // A translated page (ZimTranslate), when one has been made for it
+                            val to = u.getQueryParameter(ZimTranslate.QUERY)
+                            val l = labels
+                            if (request.isForMainFrame && to != null && l != null) {
+                                val path = ZimUrls.decodePath(u.encodedPath ?: "/").removePrefix("/")
+                                ZimTranslate.rendered(book.id, path, to, l)?.let { html ->
+                                    v.post { pdf = null }
+                                    return WebResourceResponse("text/html", "utf-8", 200, "OK", headers, ByteArrayInputStream(html.encodeToByteArray()))
+                                }
+                            }
                             val r = runCatching {
                                 ZimServer.serve(book.id, book.file, u.encodedPath ?: "/", request.isForMainFrame, currentStyle)
                             }.getOrNull() ?: return notFound()
@@ -120,6 +139,10 @@ actual fun ZimWebView(
 
                         override fun shouldOverrideUrlLoading(v: WebView, request: WebResourceRequest): Boolean {
                             val u = request.url
+                            if (u.scheme == "https" && ZimUrls.bookIdOfHost(u.host) == book.id && u.getQueryParameter(ZimTranslate.MORE) != null) {
+                                more()
+                                return true
+                            }
                             if (u.scheme == "https" && ZimUrls.bookIdOfHost(u.host) == book.id) return false
                             Toast.makeText(v.context, message, Toast.LENGTH_SHORT).show()
                             return true
@@ -128,7 +151,10 @@ actual fun ZimWebView(
                         override fun doUpdateVisitedHistory(v: WebView, u: String?, isReload: Boolean) {
                             canGoBack = v.canGoBack()
                             u?.let { android.net.Uri.parse(it) }?.takeIf { ZimUrls.bookIdOfHost(it.host) == book.id }
-                                ?.let { pageShown(ZimUrls.decodePath(it.encodedPath ?: "/").removePrefix("/")) }
+                                ?.let {
+                                    pageShown(ZimUrls.decodePath(it.encodedPath ?: "/").removePrefix("/"))
+                                    translatedShown(it.getQueryParameter(ZimTranslate.QUERY) != null)
+                                }
                         }
                     }
                     setBackgroundColor(background.toArgb())
@@ -138,6 +164,7 @@ actual fun ZimWebView(
                 }
             },
             update = { w ->
+                navigate?.let { (n, target) -> if (n != navigated) { navigated = n; w.loadUrl(target) } }
                 w.settings.textZoom = textZoom
                 w.setBackgroundColor(background.toArgb())
             },

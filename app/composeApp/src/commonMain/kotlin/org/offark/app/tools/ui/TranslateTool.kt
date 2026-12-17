@@ -395,7 +395,7 @@ private fun KitPacks(dirs: List<MtDirection>, langOf: (String) -> PhraseLanguage
 }
 
 /** Copies the files to the phone one after the other (checked by SHA-256). Null when done, else the message to show. */
-private suspend fun install(items: List<DriveItem>, progress: (Float) -> Unit): String? {
+internal suspend fun install(items: List<DriveItem>, progress: (Float) -> Unit): String? {
     val total = items.sumOf { it.size }.coerceAtLeast(1)
     var done = 0L
     for (item in items) {
