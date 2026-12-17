@@ -182,13 +182,22 @@ object ZimTranslate {
         return out
     }
 
+    /** Teal of the app: reads on light and dark pages alike, with white text. */
+    private const val ACCENT = "#1f7a8c"
+
+    // A real button, not a link inside the text: it must stand out from the page (the owner, 17 dec)
     private fun moreBox(l: Labels): String =
-        "<div id=\"offark-tr-more\" style=\"margin:1.2em 0;padding:.8em 1em;border:1px dashed #8888;border-radius:8px\">" +
-            ZimHtml.escape(l.rest) + " <a href=\"?$MORE\"><b>" + ZimHtml.escape(l.more) + "</b></a></div>"
+        "<div id=\"offark-tr-more\" style=\"margin:1.5em 0;padding:1em;border:2px solid $ACCENT;border-radius:12px;" +
+            "background:${ACCENT}1f;font-family:sans-serif;text-align:center\">" +
+            "<div style=\"margin-bottom:.7em\">" + ZimHtml.escape(l.rest) + "</div>" +
+            "<a href=\"?$MORE\" style=\"display:block;padding:.8em 1em;border-radius:10px;background:$ACCENT;color:#fff;" +
+            "text-decoration:none;font-weight:bold;font-size:1.1em\">⇄ " + ZimHtml.escape(l.more) + "</a></div>"
 
     private fun withNotice(html: String, l: Labels): String {
         val box = "<div id=\"offark-tr-notice\" style=\"margin:.5em 0 1em;padding:.6em .9em;border-radius:8px;" +
-            "background:#8882;font-size:.9em\">" + ZimHtml.escape(l.notice) + " <a href=\"?\">" + ZimHtml.escape(l.original) + "</a></div>"
+            "background:${ACCENT}1f;border:1px solid ${ACCENT}66;font-size:.9em;font-family:sans-serif\">" + ZimHtml.escape(l.notice) +
+            " <a href=\"?\" style=\"display:inline-block;margin-left:.3em;padding:.25em .7em;border-radius:6px;border:1px solid $ACCENT;" +
+            "color:inherit;text-decoration:none;font-weight:bold\">" + ZimHtml.escape(l.original) + "</a></div>"
         val body = Regex("<body[^>]*>", RegexOption.IGNORE_CASE).find(html)
         return if (body != null) html.substring(0, body.range.last + 1) + box + html.substring(body.range.last + 1) else box + html
     }
