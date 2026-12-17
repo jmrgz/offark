@@ -26,7 +26,7 @@ la versión de Play y todos los packs en la SD:
 - **Carteles de Play** (`fastlane/_src/posters.py`): 2 biblioteca, 3 campo, 4 pendrive; «cortes» y «brújula» salen (máximo 8 imágenes).
 - **0.1.2, «Biblioteca del campo»**: manuales de INTA, FAO y boletines antiguos del USDA, primero en español. Revisar la licencia de cada uno:
   los NC no pueden ir en pendrives que se vendan; CD3WD, sin licencia clara.
-- **Bibliotecas sin desplazamiento lateral** (17 dic 2026): `READER_CSS` y `READER_HOME_CSS` (portadas: las tablas que solo colocan cajas van una debajo de otra) en `ZimUi.kt`. Medido a 392 px con 250 páginas por biblioteca: portadas 0; quedan unos pocos libros antiguos de Gutenberg y páginas sueltas. Las tablas de datos anchas se deslizan solas, a propósito. Probado en el emulador (Wikilibros y Vikidia); falta verlo en el móvil.
+- **Bibliotecas sin desplazamiento lateral** (17 dic 2026): `READER_CSS` y `READER_HOME_CSS` (portadas: las tablas que solo colocan cajas van una debajo de otra) en `ZimUi.kt`. Medido a 392 px con 250 páginas por biblioteca: portadas 0; quedan unos pocos libros antiguos de Gutenberg y páginas sueltas. Las tablas de datos anchas se deslizan solas, a propósito. Gutenberg: 12 de 801 libros aún se salen. Las fotos con pie van encima del texto, no al lado. Probado en el móvil con las 7 bibliotecas.
 - **Siguiente**: mapas leídos directamente de los packs (hoy hay que copiarlos); subir a Play la 0.1.1 (versionCode 3, AAB compilado; novedades en `changelogs/3.txt`) junto con la ficha.
 
 ## ▶ Retomar aquí (12 dic): ficha de Google Play rehecha, falta subirla

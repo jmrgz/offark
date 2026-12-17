@@ -489,6 +489,11 @@ private const val READER_CSS =
         ".mbox__content,.mbox__content__wrapper{display:block!important}.mbox__content *{overflow-wrap:anywhere!important;word-break:break-word}" +
         ".mw-parser-output .infobox{width:100%!important;overflow-wrap:anywhere}" +
         ".mw-parser-output .infobox>tbody{display:table;width:100%}.mw-parser-output .infobox img{max-width:min(100%,65vw)}" +
+        // Place names on a small map keep their letters together.
+        ".mw-parser-output .infobox [style*=\"absolute\"],.mw-parser-output .infobox [style*=\"absolute\"] *{overflow-wrap:normal!important}" +
+        // Photos go over the text, not beside it: the column that was left was a few letters wide.
+        ".mw-parser-output figure[typeof~=\"mw:File/Thumb\"],.mw-parser-output .thumb.tright,.mw-parser-output .thumb.tleft,.mw-parser-output .floatright,.mw-parser-output .floatleft" +
+        "{float:none!important;margin:8px auto!important}" +
         ".navbox tbody,.navbox tr,.navbox th,.navbox td{display:block!important;width:auto!important;white-space:normal!important;text-align:left!important}" +
         "math{max-width:100%;overflow-x:auto;overflow-y:hidden}" +
         // Tables of data still scroll on their own when they do not fit, but fit more often.
@@ -503,11 +508,13 @@ private const val READER_CSS =
         "div.homepage-top h1{width:auto!important;max-width:100%;padding-left:12px;padding-right:12px;font-size:28px!important}" +
         // Project Gutenberg's books: verses that never wrap, page numbers in the margin, thick rules.
         ".poem,.poem *{white-space:normal!important}.poem{margin-left:8%!important}.pagenum{display:none!important}" +
-        "body{width:auto!important;min-width:0!important}[class~=\"g1\"],[class~=\"g2\"],[class~=\"g3\"]{margin-right:0!important}" +
+        "body{width:auto!important;min-width:0!important}[class~=\"g0\"],[class~=\"g1\"],[class~=\"g2\"],[class~=\"g3\"],[class~=\"g4\"],.chapter>h2{margin-right:0!important}" +
+        ".tit,.aftit{overflow-x:clip}p.box{width:auto!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box}" +
+        "[class^=\"versos\"]{margin-left:0!important;margin-right:0!important}" +
         "body>div,body>p,body>pre,.pg_body_wrapper div,.pg_body_wrapper p{max-width:100%!important;box-sizing:border-box}" +
         "hr,img{max-width:100%;box-sizing:border-box}" +
         ".figure,[class^=\"fig\"]{max-width:100%!important}" +
-        "body>table,.pg_body_wrapper table,.transnote table{display:block;max-width:100%!important;overflow-x:auto}" +
+        "body>table,.pg_body_wrapper table,.transnote table,.tnotes table,.transcriberNote table,.indice table,.tei table{display:block;max-width:100%!important;overflow-x:auto}" +
         "}"
 
 /**
