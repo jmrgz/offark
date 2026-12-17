@@ -1,6 +1,23 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 29 nov 2026 (noche). Rama `main`. 691 pruebas automáticas, 0 fallos.
+Última actualización: 18 dic 2026. Rama `feat/0.1.3` (local, sin subir). 735 pruebas automáticas, 0 fallos.
+
+## ▶ Retomar aquí (18 dic): 0.1.3 lista para enviar a Google Play (rama `feat/0.1.3`, sin subir)
+
+- **0.1.3** (versionCode 5; incluye la 0.1.2, que no se publicó): AAB y APK firmados en `..\entrega-0.1.3\`. Probada en el móvil del
+  dueño (release). Novedades en `changelogs/5.txt` (4 idiomas).
+- **Modo centinela (beta)**, decisión del dueño (17 dic): tarjeta propia en Inicio (bajo mapa y Mensajes) y arriba en Herramientas,
+  fuera del grupo Emergencia (`FeaturedTools`); se envía ya marcado como beta. Pide el permiso de notificaciones, avisa si están
+  bloqueadas y se para al salir de la app si está desarmado y sin guardia; la notificación tiene «Detener».
+- **PDF de las bibliotecas**: se abren como páginas (con dibujos); «Leer como texto» y ⇄ llevan al texto, que ahora quita cabeceras y
+  números repetidos, une palabras partidas por el escaneo y frases cortadas por página; SERE (47 MB) ya tiene texto (límite 64 MB).
+- **Ficha**: apartado «Modo centinela (beta)» en la descripción (≤ 4.000 caracteres), cartel del centinela 2.º (sale el del campo),
+  escena del centinela en el vídeo (`..\entrega-video\`, sin música: hay que volver a subirlos a YouTube).
+- **Falta (dueño)**: subir el AAB en Play Console, rellenar la declaración de servicios en primer plano de **cámara y micrófono**
+  (texto en `PUBLICAR.md` §4b) con un vídeo de demostración, subir los 4 vídeos nuevos a YouTube y la ficha.
+- **Falta probar** con dos móviles reales: aviso al guardia, su wifi con QR, alarma por mesh y desarme inesperado.
+- Detalles vistos: el título traducido de un PDF sale en minúsculas («(fm 4-25.11)»); descripción de Farm Library cortada a 80
+  caracteres en el ZIM («…rabbits, be»).
 
 ## ▶ Retomar aquí (16 dic): bibliotecas navegables, traductor desde los packs y pendrive (rama `feat/bibliotecas`)
 
