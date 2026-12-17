@@ -95,4 +95,10 @@
     <string name="sen_w_zone">Zona vigilada</string>
     <string name="sen_w_zone_help">Toca las partes de la imagen que quieres vigilar; el resto se ignora (una ventana, una cortina, la tele). Sin ninguna marcada, se vigila toda.</string>
     <string name="sen_w_zone_all">Vigilar toda la imagen</string>
+    <string name="sen_mesh_text">🚨 Centinela «%1$s»: %2$s · %3$s</string>
+    <string name="sen_kind_mesh">(por la red sin internet)</string>
+    <string name="sen_mesh_on">Si falla la wifi, la alarma va también por la red sin internet de Mensajes (Bluetooth, de móvil a móvil).</string>
+    <string name="sen_mesh_off_guard">Consejo: activa la red sin internet en Mensajes en los dos móviles; si falla la wifi, el centinela te avisará por ahí.</string>
+    <string name="sen_mesh_off_watch">Activa la red sin internet en Mensajes para que la alarma llegue también si falla la wifi.</string>
+    <string name="sen_mesh_sent">Alarma enviada por la red sin internet a las %1$s (el guardia no estaba a tiro).</string>
 </resources>

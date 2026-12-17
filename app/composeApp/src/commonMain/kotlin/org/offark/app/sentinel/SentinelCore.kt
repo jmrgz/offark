@@ -299,3 +299,11 @@ fun wifiQr(ssid: String, password: String?): String {
     fun esc(v: String) = buildString { v.forEach { c -> if (c in "\\;,:\"") append('\\'); append(c) } }
     return if (password.isNullOrEmpty()) "WIFI:T:nopass;S:${esc(ssid)};;" else "WIFI:T:WPA;S:${esc(ssid)};P:${esc(password)};;"
 }
+
+/** Mensajes addresses exchanged over the Wi-Fi link, for alarms by the mesh (hex, as Mensajes keeps them). */
+object MeshAddress {
+    /** Guard -> sentinel: "address:publicKey" (16 + 64 bytes). */
+    val FULL = Regex("[0-9a-f]{32}:[0-9a-f]{128}")
+    /** Sentinel -> guard: its address. */
+    val ADDRESS = Regex("[0-9a-f]{32}")
+}

@@ -1,6 +1,7 @@
 package org.offark.app.sentinel
 
 import kotlin.test.Test
+import org.offark.app.messages.toHex
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
@@ -131,6 +132,17 @@ class SentinelCoreTest {
         val share = assertNotNull(feed(frame(150, patch = 30, x0 = 22, w = 10))) // and the next
         assertTrue(share > 0.1)
         assertNull(feed(frame(150, patch = 30, x0 = 24, w = 10))) // cooling down
+    }
+
+    @Test fun meshAddressesHaveTheFormatTheLinkAccepts() {
+        // Guard -> sentinel: "address:publicKey"; sentinel -> guard: its address (both hex, as Mensajes keeps them)
+        val id = org.offark.app.messages.LxIdentity.generate()
+        val addr = id.address.toHex()
+        val pub = id.publicKey.toHex()
+        assertTrue(MeshAddress.FULL.matches("$addr:$pub"))
+        assertTrue(MeshAddress.ADDRESS.matches(addr))
+        assertTrue(!MeshAddress.ADDRESS.matches("$addr:$pub"))
+        assertTrue(!MeshAddress.FULL.matches("x$addr:$pub"))
     }
 
     @Test fun motionOnlyCountsInTheChosenZone() {

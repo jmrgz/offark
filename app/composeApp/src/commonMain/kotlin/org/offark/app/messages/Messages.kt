@@ -30,7 +30,9 @@ import org.offark.app.platform.nowMillis
 enum class MsgKind(val code: String) {
     TEXT("text"), OK("org.offark.ok"), SOS("org.offark.sos"),
     /** A place from "mis puntos" (F5b / M2c): FIELD_CUSTOM_DATA holds a [SharedPoint]. */
-    POINT("org.offark.point");
+    POINT("org.offark.point"),
+    /** A sentinel's alarm sent by the mesh because its guard was out of reach (F45); older apps show the text. */
+    SENTINEL("org.offark.sentinel");
 
     companion object { fun of(code: String?) = entries.firstOrNull { it.code == code } ?: TEXT }
 }

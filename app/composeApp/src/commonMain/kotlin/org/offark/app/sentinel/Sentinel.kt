@@ -12,7 +12,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import org.offark.app.messages.Contact
 import org.offark.app.messages.LxCrypto
+import org.offark.app.messages.Messages
+import org.offark.app.messages.MsgKind
 import org.offark.app.messages.hexToBytes
 import org.offark.app.messages.toHex
 import org.offark.app.platform.KeyValueStore
@@ -94,6 +97,39 @@ object SentinelGuard {
     private var watchdog: Job? = null
     private var siren: Job? = null
 
+    /** The paired sentinel's messaging address (it sends it on connecting): its mesh alarms are ours. */
+    private const val K_SENTINEL_MESH = "sentinel.guard.peerMesh"
+    private const val K_MESH_SEEN = "sentinel.guard.meshSeen"
+    /** Mesh alarms older than this when they arrive are only kept in Mensajes, not rung. */
+    private const val MESH_FRESH_MS = 30 * 60_000L
+
+    /** "address:publicKey" (hex) of this phone in Mensajes, sent to the sentinel; null if messages are unavailable. */
+    internal suspend fun myMesh(): String? {
+        if (!Messages.available) return null
+        if (!Messages.loaded) runCatching { Messages.load() }
+        val id = Messages.identity ?: return null
+        return id.address.toHex() + ":" + id.publicKey.toHex()
+    }
+
+    /** New sentinel alarms that came by the mesh (its Wi-Fi link was down): rung like the others. */
+    private fun checkMesh() {
+        val from = KeyValueStore.get(K_SENTINEL_MESH)?.substringBefore(':') ?: return
+        var seen = KeyValueStore.get(K_MESH_SEEN)?.toLongOrNull() ?: 0L
+        val now = nowMillis()
+        val fresh = Messages.inbox.filter { it.kind == MsgKind.SENTINEL.code && it.from == from && it.sentAt > seen }.sortedBy { it.sentAt }
+        for (m in fresh) {
+            seen = maxOf(seen, m.sentAt)
+            if (now - m.receivedAt > MESH_FRESH_MS || now - m.sentAt > MESH_FRESH_MS) continue
+            val name = peer?.name ?: m.text.substringAfter('«', "").substringBefore('»').ifBlank { "?" }
+            // "🚨 Centinela «Salón»: ruido +15 dB · 14:03" -> "ruido +15 dB" (the time is the event's own)
+            val e = SentinelEvent("mesh", m.text.substringAfter(": ", m.text).substringBeforeLast(" · ").trim(), m.sentAt)
+            events.add(0, name to e)
+            if (events.size > 50) events.removeAt(events.lastIndex)
+            raise(Alarm(e, name))
+        }
+        if (fresh.isNotEmpty()) KeyValueStore.put(K_MESH_SEEN, seen.toString())
+    }
+
     private fun key(): ByteArray = KeyValueStore.get(KEY)?.let { hexToBytes(it) }?.takeIf { it.size == 16 }
         ?: LxCrypto.randomBytes(16).also { KeyValueStore.put(KEY, it.toHex()) }
 
@@ -104,8 +140,11 @@ object SentinelGuard {
         running = true
         refreshCode()
         watchdog = scope.launch {
+            // Alarms that came by the mesh before the guard opened count from now on
+            if (KeyValueStore.get(K_MESH_SEEN) == null) KeyValueStore.put(K_MESH_SEEN, nowMillis().toString())
             while (isActive) {
                 delay(2_000)
+                runCatching { checkMesh() }
                 val p = peer ?: continue
                 // Coverage getting weak while on watch: one short buzz, so the phones can be moved closer in time
                 val c = Coverage.of(p, nowMillis())
@@ -216,6 +255,7 @@ object SentinelGuard {
         var before: String? = peer?.state
         var fresh = true
         peer = Peer(hello.body.ifBlank { "?" }.take(40), l.remote, true, nowMillis(), WatchState.DISARMED)
+        myMesh()?.let { ch.sendOn(l, "MESH", it) }
         val pinger = scope.launch {
             while (isActive) { delay(SentinelWatch.BEAT_MS); if (!ch.sendOn(l, "PING", nowMillis().toString())) break }
         }
@@ -244,6 +284,7 @@ object SentinelGuard {
                     if (events.size > 50) events.removeAt(events.lastIndex)
                     raise(Alarm(e, p.name))
                 }
+                "MESH" -> if (f.body.matches(MeshAddress.ADDRESS)) KeyValueStore.put(K_SENTINEL_MESH, f.body)
                 "PONG" -> f.body.toLongOrNull()?.let { sent ->
                     val now = nowMillis()
                     peer = p.copy(connected = true, lastHeard = now, rtt = (now - sent).coerceAtLeast(0), lastPong = now)
@@ -264,10 +305,11 @@ object SentinelGuard {
         // Also as a notification: seen on the lock screen with the screen off (updated by each new alarm)
         scope.launch {
             val e = a.event
-            val kind = when (e?.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "motion" -> getString(Res.string.sen_kind_motion); "off_restart" -> getString(Res.string.sen_kind_off_restart); "off_local" -> getString(Res.string.sen_kind_off_local); else -> e?.kind.orEmpty() }
+            val kind = when (e?.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "motion" -> getString(Res.string.sen_kind_motion); "off_restart" -> getString(Res.string.sen_kind_off_restart); "off_local" -> getString(Res.string.sen_kind_off_local); "mesh" -> getString(Res.string.sen_kind_mesh); else -> e?.kind.orEmpty() }
             SentinelPlatform.alarmNotice(
                 getString(Res.string.sen_alarm_title),
-                if (e == null) getString(Res.string.sen_alarm_silent, a.from) else getString(Res.string.sen_alarm_event, a.from, "$kind ${e.detail}".trim(), formatTime(e.at, AppSettings.effectiveLanguage)),
+                if (e == null) getString(Res.string.sen_alarm_silent, a.from) else getString(Res.string.sen_alarm_event, a.from,
+                    (if (e.kind == "mesh") "${e.detail} $kind" else "$kind ${e.detail}").trim(), formatTime(e.at, AppSettings.effectiveLanguage)),
             )
         }
         if (siren?.isActive == true) return
@@ -313,6 +355,11 @@ object SentinelWatch {
     private const val K_CAMERA = "sentinel.watch.camera"
     private const val K_SENS = "sentinel.watch.sens"
     private const val K_ZONE = "sentinel.watch.zone"
+    private const val K_GUARD_MESH = "sentinel.watch.guardMesh"
+    /** The guard unheard this long: an alarm also goes by the mesh (phone to phone, Bluetooth). */
+    const val MESH_AFTER_MS = 15_000L
+    /** At most one mesh alarm this often (each is a message carried by everyone's phones). */
+    const val MESH_EVERY_MS = 60_000L
     private const val K_DELAY = "sentinel.watch.delay"
     val DELAYS = listOf(0, 10, 30, 60)
 
@@ -343,6 +390,10 @@ object SentinelWatch {
     /** Zone cells watched by the camera; empty = all of the picture. */
     var zone by mutableStateOf(MotionDetector.parseZone(KeyValueStore.get(K_ZONE))); private set
     val events = mutableStateListOf<SentinelEvent>()
+    /** The guard's messaging address is known (exchanged over Wi-Fi): alarms can go by the mesh. */
+    var meshReady by mutableStateOf(KeyValueStore.get(K_GUARD_MESH) != null); private set
+    /** When the last alarm went by the mesh; 0 = never. */
+    var meshSentAt by mutableStateOf(0L); private set
 
     private val noise = NoiseDetector(sensitivity)
     private val knock = KnockDetector(sensitivity)
@@ -469,6 +520,20 @@ object SentinelWatch {
         events.add(0, e)
         if (events.size > 50) events.removeAt(events.lastIndex)
         if (!sendNow("EVENT", "$kind|$detail")) unsent.addLast(e)
+        // The guard out of reach: also by the mesh, if the guard's address is known
+        if (link != Link.CONNECTED || nowMillis() - guardHeard > MESH_AFTER_MS) scope.launch { runCatching { meshAlarm(e) } }
+    }
+
+    private suspend fun meshAlarm(e: SentinelEvent) {
+        val g = KeyValueStore.get(K_GUARD_MESH)?.takeIf { it.matches(MeshAddress.FULL) } ?: return
+        if (nowMillis() - meshSentAt < MESH_EVERY_MS || !Messages.available) return
+        if (!Messages.loaded) Messages.load()
+        if (Messages.identity == null) return
+        val kind = when (e.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "motion" -> getString(Res.string.sen_kind_motion); else -> e.kind }
+        val text = getString(Res.string.sen_mesh_text, name.ifBlank { "Centinela" }, "$kind ${e.detail}".trim(), formatTime(e.at, AppSettings.effectiveLanguage))
+        Messages.compose(Contact(g.substringBefore(':'), g.substringAfter(':'), "", 0), MsgKind.SENTINEL, text)
+        meshSentAt = nowMillis()
+        SentinelPlatform.log("watch alarm sent by the mesh")
     }
 
     private fun sendNow(type: String, body: String): Boolean {
@@ -494,6 +559,7 @@ object SentinelWatch {
             link = Link.CONNECTED
             guardHeard = nowMillis()
             ch.sendOn(c, "STATE", state)
+            SentinelGuard.myMesh()?.let { ch.sendOn(c, "MESH", it.substringBefore(':')) }
             while (unsent.isNotEmpty()) { val e = unsent.removeFirst(); ch.sendOn(c, "EVENT", "${e.kind}|${e.detail}") }
             val beat = scope.launch { while (isActive) { delay(BEAT_MS); if (!ch.sendOn(c, "BEAT", state)) { c.close(); break } } }
             while (true) {
@@ -506,6 +572,7 @@ object SentinelWatch {
                     "ARM" -> arm()
                     "DISARM" -> disarm()
                     "PING" -> ch.sendOn(c, "PONG", f.body)
+                    "MESH" -> if (f.body.matches(MeshAddress.FULL)) { KeyValueStore.put(K_GUARD_MESH, f.body); meshReady = true }
                 }
             }
             beat.cancel()

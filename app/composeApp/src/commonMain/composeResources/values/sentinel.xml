@@ -95,4 +95,10 @@
     <string name="sen_w_zone">Watched area</string>
     <string name="sen_w_zone_help">Tap the parts of the picture to watch; the rest is ignored (a window, a curtain, the TV). With none marked, the whole picture is watched.</string>
     <string name="sen_w_zone_all">Watch the whole picture</string>
+    <string name="sen_mesh_text">🚨 Sentinel «%1$s»: %2$s · %3$s</string>
+    <string name="sen_kind_mesh">(by the no-internet network)</string>
+    <string name="sen_mesh_on">If the Wi-Fi fails, the alarm also goes by the no-internet network of Messages (Bluetooth, phone to phone).</string>
+    <string name="sen_mesh_off_guard">Tip: turn on the no-internet network in Messages on both phones; if the Wi-Fi fails, the sentinel will warn you that way.</string>
+    <string name="sen_mesh_off_watch">Turn on the no-internet network in Messages so the alarm also arrives if the Wi-Fi fails.</string>
+    <string name="sen_mesh_sent">Alarm sent by the no-internet network at %1$s (the guard was out of reach).</string>
 </resources>

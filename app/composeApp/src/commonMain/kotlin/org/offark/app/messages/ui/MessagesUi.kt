@@ -438,6 +438,7 @@ private fun kindIcon(k: MsgKind): DrawableResource = when (k) {
     MsgKind.SOS -> Res.drawable.ic_pin
     MsgKind.TEXT -> Res.drawable.tool_messages
     MsgKind.POINT -> Res.drawable.ic_map
+    MsgKind.SENTINEL -> Res.drawable.tool_sentinel
 }
 
 // ---------------------------------------------------------------------------
@@ -582,7 +583,7 @@ private fun ComposeView(kind: MsgKind, initialTo: String?, pointId: String? = nu
         val body = when (kind) {
             MsgKind.OK -> okText
             MsgKind.SOS -> listOf(sosText, posText, text.trim()).filter { it.isNotEmpty() }.joinToString("\n")
-            MsgKind.TEXT -> text.trim()
+            MsgKind.TEXT, MsgKind.SENTINEL -> text.trim()
             MsgKind.POINT -> listOf(text.trim(), pointText ?: "").filter { it.isNotEmpty() }.joinToString("\n\n")
         }
         val est = Messages.estimateBytes(body, position != null) + if (point != null) 60 + point.name.length + point.note.length else 0

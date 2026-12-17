@@ -43,6 +43,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.offark.app.data.AppSettings
 import org.offark.app.generated.resources.*
 import org.offark.app.messages.QrScan
+import org.offark.app.mesh.MeshPrefs
 import org.offark.app.messages.rememberQrReader
 import org.offark.app.messages.ui.QrBox
 import org.offark.app.platform.KeyValueStore
@@ -168,6 +169,7 @@ private fun kindText(kind: String) = when (kind) {
     "motion" -> stringResource(Res.string.sen_kind_motion)
     "off_restart" -> stringResource(Res.string.sen_kind_off_restart)
     "off_local" -> stringResource(Res.string.sen_kind_off_local)
+    "mesh" -> stringResource(Res.string.sen_kind_mesh)
     else -> kind
 }
 
@@ -243,7 +245,7 @@ private fun GuardScreen(onStop: () -> Unit) {
                     val e = alarm.event
                     Text(
                         if (e == null) stringResource(Res.string.sen_alarm_silent, alarm.from)
-                        else stringResource(Res.string.sen_alarm_event, alarm.from, (kindText(e.kind) + " " + e.detail).trim(), formatTime(e.at, lang)),
+                        else stringResource(Res.string.sen_alarm_event, alarm.from, (if (e.kind == "mesh") e.detail + " " + kindText(e.kind) else kindText(e.kind) + " " + e.detail).trim(), formatTime(e.at, lang)),
                         style = MaterialTheme.typography.titleLarge,
                     )
                     BigButton(stringResource(Res.string.sen_silence), onClick = { SentinelGuard.silence() }, modifier = Modifier.fillMaxWidth().height(72.dp))
@@ -298,6 +300,9 @@ private fun GuardScreen(onStop: () -> Unit) {
         Text(stringResource(when (SentinelGuard.mode) {
             SentinelGuard.Mode.VIBRATE -> Res.string.sen_mode_vibrate_sub; SentinelGuard.Mode.SCREEN -> Res.string.sen_mode_screen_sub; SentinelGuard.Mode.SIREN -> Res.string.sen_mode_siren_sub
         }), style = MaterialTheme.typography.bodyMedium)
+        // Backup path when the Wi-Fi fails: the mesh of Mensajes, if it is on
+        Text(stringResource(if (MeshPrefs.enabled) Res.string.sen_mesh_on else Res.string.sen_mesh_off_guard), style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
         HorizontalDivider()
         EventList(SentinelGuard.events.map { (who, e) -> who to e })
         NoteCard(stringResource(Res.string.sen_keep_open))
@@ -391,6 +396,14 @@ private fun WatchScreen(onStop: () -> Unit) {
             if (SentinelWatch.link == SentinelWatch.Link.CONNECTED && now - SentinelWatch.guardHeard > Coverage.WEAK_MS) {
                 CoverageLine(Coverage.WEAK, null)
             }
+            if (SentinelWatch.meshReady) Text(
+                stringResource(if (MeshPrefs.enabled) Res.string.sen_mesh_on else Res.string.sen_mesh_off_watch),
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (SentinelWatch.meshSentAt > 0) Text(
+                stringResource(Res.string.sen_mesh_sent, formatTime(SentinelWatch.meshSentAt, AppSettings.effectiveLanguage)),
+                style = MaterialTheme.typography.bodyMedium,
+            )
         }
         OutlinedTextField(
             SentinelWatch.name, { SentinelWatch.updateName(it) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
