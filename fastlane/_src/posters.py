@@ -1,4 +1,4 @@
-"""Carteles de la ficha (sin captura): biblioteca, campo y pendrive. Los usa make_store_images.py.
+"""Carteles de la ficha (sin captura): centinela, biblioteca, campo y pendrive. Los usa make_store_images.py.
 
 Solo dibujo propio: ni logotipos ni iconos de terceros. Cada idioma cuenta lo que el catálogo ofrece en ese idioma
 (catalog/manifest.yaml); lo que solo existe en inglés se dice.
@@ -6,7 +6,9 @@ Solo dibujo propio: ni logotipos ni iconos de terceros. Cada idioma cuenta lo qu
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 TINTS = {"W": (92, 196, 204), "+": (255, 138, 128), "R": (242, 184, 75), "L": (150, 190, 255), "V": (186, 160, 255),
-         "G": (150, 210, 130), "A": (242, 184, 75), "C": (92, 196, 204), "J": (255, 138, 128)}
+         "G": (150, 210, 130), "A": (242, 184, 75), "C": (92, 196, 204), "J": (255, 138, 128),
+         "S": (242, 184, 75), "M": (92, 196, 204), "N": (150, 210, 130)}
+ALARM = (229, 83, 75)
 CARD, LINE = (24, 34, 39), (52, 72, 78)
 DARK = (16, 24, 27)
 
@@ -76,6 +78,30 @@ FARM = {
         ("C", "Calculadoras", "Quanto plantar e quanto feno guardar", "Incluídas"),
         ("L", "Livros de agricultura", "Centenas de clássicos, em inglês", "4,5 GB")],
         "34 guias, dentro do app", "Sem baixar mais nada. Livros: pacote opcional"),
+}
+
+# Modo centinela (0.1.3, beta): un móvil vigila, otro avisa. (título, subtítulo, vigía, guardia, tarjetas, beta)
+SENTINEL = {
+    "es-ES": ("Tu casa vigilada,\nsin internet", "Un móvil viejo vigila; el tuyo te avisa", ("Armado", "vigilando"), ("¡Alarma!", "Ruido en «Salón»"), [
+        ("S", "Oye ruidos y golpes", "Puertas, cristales, pasos"),
+        ("M", "Ve movimiento", "Con la cámara, en la zona que elijas"),
+        ("N", "Te avisa sin internet", "Por wifi o la red entre móviles")],
+        "MODO CENTINELA · BETA"),
+    "en-US": ("Your home on watch,\nno internet", "An old phone keeps watch; yours gets the alert", ("Armed", "watching"), ("Alarm!", "Noise in “Living room”"), [
+        ("S", "Hears noises and knocks", "Doors, glass, footsteps"),
+        ("M", "Sees movement", "With the camera, in the area you choose"),
+        ("N", "Alerts you, no internet", "Over Wi-Fi or the phone-to-phone network")],
+        "SENTINEL MODE · BETA"),
+    "fr-FR": ("Votre maison surveillée,\nsans internet", "Un vieux téléphone surveille ; le vôtre vous prévient", ("Armé", "surveille"), ("Alarme !", "Bruit dans « Salon »"), [
+        ("S", "Entend bruits et coups", "Portes, vitres, pas"),
+        ("M", "Voit le mouvement", "Avec la caméra, dans la zone choisie"),
+        ("N", "Prévient sans internet", "Par Wi-Fi ou le réseau entre téléphones")],
+        "MODE SENTINELLE · BÊTA"),
+    "pt-BR": ("Sua casa vigiada,\nsem internet", "Um celular antigo vigia; o seu avisa você", ("Armado", "vigiando"), ("Alarme!", "Ruído na «Sala»"), [
+        ("S", "Ouve ruídos e batidas", "Portas, vidros, passos"),
+        ("M", "Vê movimento", "Com a câmera, na área que você escolher"),
+        ("N", "Avisa sem internet", "Pelo Wi-Fi ou pela rede entre celulares")],
+        "MODO SENTINELA · BETA"),
 }
 
 DRIVE = {
@@ -180,6 +206,18 @@ def _icon(d, key, cx, cy, tint):
         for x in (-12, 4):
             for y in (2, 17):
                 d.rectangle([cx + x, cy + y, cx + x + 9, cy + y + 9], fill=tint)
+    elif key == "S":        # altavoz con ondas
+        d.polygon([(cx - 34, cy - 12), (cx - 18, cy - 12), (cx + 2, cy - 30), (cx + 2, cy + 30), (cx - 18, cy + 12), (cx - 34, cy + 12)], fill=tint)
+        for r in (16, 30):
+            d.arc([cx + 2 - r, cy - r, cx + 2 + r, cy + r], -50, 50, fill=tint, width=6)
+    elif key == "M":        # cámara
+        d.rounded_rectangle([cx - 36, cy - 22, cx + 36, cy + 30], 10, outline=tint, width=6)
+        d.rectangle([cx - 14, cy - 32, cx + 14, cy - 22], fill=tint)
+        d.ellipse([cx - 15, cy - 11, cx + 15, cy + 19], outline=tint, width=6)
+    elif key == "N":        # ondas de red
+        for r in (12, 26, 40):
+            d.arc([cx - r, cy + 22 - r, cx + r, cy + 22 + r], 225, 315, fill=tint, width=6)
+        d.ellipse([cx - 7, cy + 15, cx + 7, cy + 29], fill=tint)
     else:                   # libro abierto
         for side in (-1, 1):
             d.polygon([(cx, cy - 19), (cx + side * 36, cy - 29), (cx + side * 36, cy + 21), (cx, cy + 31)], outline=tint, width=6)
@@ -267,4 +305,60 @@ def drive(k, lang, out):
         d.text((262, y + 158), text, font=k["fit"](d, [text], k["reg"], 44, 720, 28), fill=k["muted"], anchor="lm")
         y += 262
     d.text((540, y + 50), foot, font=_font(k["bold"], 46), fill=k["accent"], anchor="ma")
+    canvas.convert("RGB").save(out, quality=92)
+
+
+def _shield(d, cx, cy, r, fill):
+    d.polygon([(cx, cy - r), (cx + r * .82, cy - r * .62), (cx + r * .74, cy + r * .2), (cx, cy + r), (cx - r * .74, cy + r * .2),
+               (cx - r * .82, cy - r * .62)], fill=fill)
+
+
+def _mini_phone(k, w, h, bg, draw):
+    """A drawn phone (no screenshot): dark body, screen of colour [bg], [draw](d, x0, y0, x1, y1) paints the screen."""
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], round(w * .12), fill=(5, 9, 11, 255), outline=(70, 90, 96, 255), width=4)
+    m = round(w * .06)
+    d.rounded_rectangle([m, m * 1.6, w - m, h - m * 1.6], round(w * .07), fill=bg)
+    draw(d, m, m * 1.6, w - m, h - m * 1.6)
+    return im
+
+
+def sentinel(k, lang, out):
+    title, sub, watch, guard, cards, badge = SENTINEL[lang]
+    canvas, d, y = _head(k, title, sub)
+    W, pw, ph = 1080, 330, 600
+    y += 60
+
+    def watch_screen(d, x0, y0, x1, y1):
+        cx = (x0 + x1) / 2
+        _shield(d, cx, y0 + 170, 82, TINTS["C"])
+        d.rounded_rectangle([cx - 8, y0 + 120, cx + 8, y0 + 186], 6, fill=DARK)
+        d.ellipse([cx - 9, y0 + 200, cx + 9, y0 + 218], fill=DARK)
+        d.text((cx, y0 + 300), watch[0], font=_font(k["bold"], 50), fill=ALARM, anchor="ma")
+        d.text((cx, y0 + 362), watch[1], font=_font(k["reg"], 38), fill=k["text"], anchor="ma")
+
+    def guard_screen(d, x0, y0, x1, y1):
+        cx = (x0 + x1) / 2
+        d.ellipse([cx - 80, y0 + 90, cx + 80, y0 + 250], fill=(255, 255, 255))
+        d.rounded_rectangle([cx - 11, y0 + 120, cx + 11, y0 + 196], 8, fill=ALARM)
+        d.ellipse([cx - 12, y0 + 208, cx + 12, y0 + 232], fill=ALARM)
+        d.text((cx, y0 + 300), guard[0], font=k["fit"](d, [guard[0]], k["bold"], 52, x1 - x0 - 30, 30), fill=(255, 255, 255), anchor="ma")
+        d.text((cx, y0 + 366), guard[1], font=k["fit"](d, [guard[1]], k["reg"], 34, x1 - x0 - 30, 22), fill=(255, 235, 230), anchor="ma")
+
+    left = _mini_phone(k, pw, ph, (14, 21, 24, 255), watch_screen).rotate(-6, resample=Image.BICUBIC, expand=True)
+    right = _mini_phone(k, pw, ph, ALARM + (255,), guard_screen).rotate(6, resample=Image.BICUBIC, expand=True)
+    _place(canvas, left, 80, y)
+    _place(canvas, right, W - 80 - right.width, y)
+    d = ImageDraw.Draw(canvas)
+    # The alert travels from one phone to the other
+    cy = y + ph // 2
+    for i, r in enumerate((40, 80, 120)):
+        d.arc([W / 2 - 40 - r, cy - r, W / 2 - 40 + r, cy + r], -40, 40, fill=k["accent"], width=10 - i * 2)
+    y += max(left.height, right.height) + 70
+    y = _cards(k, d, [c + ("",) for c in cards], y, 216) + 40
+    f = _font(k["bold"], 44)
+    bw = d.textlength(badge, font=f) + 80
+    d.rounded_rectangle([(W - bw) / 2, y, (W + bw) / 2, y + 84], 42, fill=k["accent"])
+    d.text((W / 2, y + 42), badge, font=f, fill=DARK, anchor="mm")
     canvas.convert("RGB").save(out, quality=92)

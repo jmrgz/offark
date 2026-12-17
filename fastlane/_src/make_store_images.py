@@ -214,10 +214,11 @@ def main(argv):
         out_dir.mkdir(parents=True, exist_ok=True)
         for old in out_dir.glob("*.jpg"):
             old.unlink()
-        # Play las ordena por nombre y admite 8: portada, los tres carteles y cuatro capturas.
+        # Play las ordena por nombre y admite 8: portada, tres carteles y cuatro capturas.
         kit = dict(gradient=gradient, fit=fit_font, logo=dark_logo, bold=BOLD, reg=REG, text=TEXT, muted=MUTED, accent=ACCENT)
-        posters.library(kit, lang, out_dir / "2_biblioteca.jpg")
-        posters.farm(kit, lang, out_dir / "3_campo.jpg")
+        # 0.1.3: el centinela, segundo; el cartel del campo sale (máximo 8 imágenes)
+        posters.sentinel(kit, lang, out_dir / "2_centinela.jpg")
+        posters.library(kit, lang, out_dir / "3_biblioteca.jpg")
         posters.drive(kit, lang, out_dir / "4_pendrive.jpg")
         shots = {raw: (title, sub) for raw, title, sub in SHOTS[lang]}
         for n, raw in PLAY_ORDER:
