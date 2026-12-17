@@ -116,6 +116,15 @@ actual object SentinelPlatform {
     actual fun hasCamera(): Boolean = SentinelCamera.hasCamera(ctx)
     actual fun cameraRotation(): Int = SentinelCamera.rotation(ctx)
 
+    actual fun notificationsBlocked(): Boolean = !androidx.core.app.NotificationManagerCompat.from(ctx).areNotificationsEnabled()
+
+    actual fun openNotificationSettings() {
+        val i = android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+            .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.packageName)
+            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        runCatching { ctx.startActivity(i) }
+    }
+
     actual fun cameraPermission(): Boolean =
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
 

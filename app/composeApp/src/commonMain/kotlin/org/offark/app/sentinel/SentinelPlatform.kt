@@ -53,6 +53,10 @@ expect object SentinelPlatform {
      * a notification ([title], [text], a [stopLabel] button). Call it from the screen (the app in front).
      */
     fun keepRunning(role: String?, title: String = "", text: String = "", stopLabel: String = "")
+    /** True when the system hides this app's notifications (the guard's alarm would not show with the screen off). */
+    fun notificationsBlocked(): Boolean
+    /** Opens the system screen for this app's notifications. */
+    fun openNotificationSettings()
     /** The guard's alarm as an urgent notification; [title] null removes it. */
     fun alarmNotice(title: String?, text: String = "")
     /**

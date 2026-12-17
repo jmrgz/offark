@@ -98,6 +98,8 @@
     <string name="sen_mesh_text">🚨 Centinela «%1$s»: %2$s · %3$s</string>
     <string name="sen_kind_mesh">(por la red sin internet)</string>
     <string name="sen_mesh_on">Si falla la wifi, la alarma va también por la red sin internet de Mensajes (Bluetooth, de móvil a móvil).</string>
+    <string name="sen_g_notif_blocked">Las notificaciones de OffArk están desactivadas en este móvil: con la pantalla apagada no verás la alarma. Actívalas.</string>
+    <string name="sen_g_notif_open">Activar notificaciones</string>
     <string name="sen_mesh_off_guard">Consejo: activa la red sin internet en Mensajes en los dos móviles; si falla la wifi, el centinela te avisará por ahí.</string>
     <string name="sen_mesh_off_watch">Activa la red sin internet en Mensajes para que la alarma llegue también si falla la wifi.</string>
     <string name="sen_mesh_sent">Alarma enviada por la red sin internet a las %1$s (el guardia no estaba a tiro).</string>

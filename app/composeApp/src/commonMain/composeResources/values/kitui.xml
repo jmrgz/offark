@@ -38,7 +38,7 @@
     <string name="kitui_on_removable">USB drive or memory card</string>
     <string name="kitui_has_kit">There are already packs here: we add what is missing and update what is old.</string>
     <string name="kitui_fat32_title">Files over 4 GB</string>
-    <string name="kitui_fat32_note">If this drive is formatted FAT32, files over 4 GB will not fit (%1$s). Format it as exFAT and they will.</string>
+    <string name="kitui_fat32_note">If this drive is formatted FAT32, files over 4 GB will not fit: %1$s. Format it as exFAT and they will.</string>
 
     <string name="kitui_what_title">What do you want to take?</string>
     <string name="kitui_profile_esencial">Essential</string>
@@ -100,6 +100,8 @@
     <string name="kitui_sum_zones">Map areas</string>
     <string name="kitui_sum_zones_none">World, basic only</string>
     <string name="kitui_sum_size">Estimated download</string>
+    <string name="kitui_sum_size_total">Total kit size</string>
+    <string name="kitui_sum_size_have">What you already have is not downloaded again: the check shows only what is missing.</string>
     <string name="kitui_sum_size_more">%1$s + your area</string>
     <string name="kitui_sum_time">Time: we will know once it starts, from your connection speed.</string>
     <string name="kitui_internet_notice">OffArk only uses the internet here, to download your packs, and only while you download them.</string>

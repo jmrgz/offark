@@ -1147,8 +1147,12 @@ private fun SummaryStep(catalog: KitCatalog, folder: KitFolder?, plan: KitPlan, 
                 if (plan.tasks.none { it.type == "pmtiles" }) stringResource(Res.string.kitui_profile_none)
                 else zones.joinToString(", ") { it.title }.ifBlank { stringResource(Res.string.kitui_sum_zones_none) })
             val size = formatBytes(plan.estimatedBytes, lang)
-            SummaryRow(Res.drawable.ic_download, stringResource(Res.string.kitui_sum_size),
+            // Before the check the plan does not know what the folder already holds: with packs there, show the
+            // whole kit as such and say that only what is missing will be fetched.
+            val hasPacks = ready?.hasManifest == true
+            SummaryRow(Res.drawable.ic_download, stringResource(if (hasPacks) Res.string.kitui_sum_size_total else Res.string.kitui_sum_size),
                 if (approx) stringResource(Res.string.kitui_sum_approx, size) else size, strong = true)
+            if (hasPacks) Text(stringResource(Res.string.kitui_sum_size_have), style = MaterialTheme.typography.bodyMedium)
             SummaryRow(Res.drawable.ic_drive, stringResource(Res.string.kitui_sum_drive),
                 KitSizes.recommendedDriveGb(plan.estimatedBytes)?.let { stringResource(Res.string.kitui_drive_fit, driveLabel(it)) }
                     ?: stringResource(Res.string.kitui_drive_huge))

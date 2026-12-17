@@ -98,6 +98,8 @@
     <string name="sen_mesh_text">🚨 Sentinelle « %1$s » : %2$s · %3$s</string>
     <string name="sen_kind_mesh">(par le réseau sans internet)</string>
     <string name="sen_mesh_on">Si le Wi-Fi tombe, l’alarme passe aussi par le réseau sans internet de Messages (Bluetooth, de téléphone à téléphone).</string>
+    <string name="sen_g_notif_blocked">Les notifications d’OffArk sont désactivées sur ce téléphone : écran éteint, vous ne verrez pas l’alarme. Activez-les.</string>
+    <string name="sen_g_notif_open">Activer les notifications</string>
     <string name="sen_mesh_off_guard">Conseil : activez le réseau sans internet dans Messages sur les deux téléphones ; si le Wi-Fi tombe, la sentinelle vous préviendra par là.</string>
     <string name="sen_mesh_off_watch">Activez le réseau sans internet dans Messages pour que l’alarme arrive aussi si le Wi-Fi tombe.</string>
     <string name="sen_mesh_sent">Alarme envoyée par le réseau sans internet à %1$s (le gardien était hors de portée).</string>

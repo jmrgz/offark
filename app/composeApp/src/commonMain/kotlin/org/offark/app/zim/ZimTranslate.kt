@@ -64,7 +64,7 @@ object ZimTranslate {
             val out = StringBuilder()
             for (part in chunks(softCase(page.blocks[i].text))) {
                 when (val r = translate(part)) {
-                    is TranslateOutcome.Done -> { if (out.isNotEmpty()) out.append(' '); out.append(r.text.trim()) }
+                    is TranslateOutcome.Done -> { if (out.isNotEmpty()) out.append(' '); out.append(keepDomains(part, r.text.trim())) }
                     else -> return r
                 }
             }
@@ -165,6 +165,28 @@ object ZimTranslate {
         if (!caps && !title) return text
         val low = text.lowercase()
         return low.replaceFirstChar { it.uppercase() }
+    }
+
+    private val DOMAIN = Regex(
+        "(?<![\\p{L}\\d@.-])(?:[\\p{L}\\d-]+\\.)+(gov|mil|com|org|net|edu|int|info|io|es|fr|pt|br|mx|ar|uk|us|eu|ca)(?![\\p{L}\\d-])",
+        RegexOption.IGNORE_CASE,
+    )
+
+    /**
+     * Web addresses are names: the models translate them ("Ready.gov" came out as "Listo.gov"). Where the
+     * translation has as many addresses ending the same way as the original, each gets back its original form.
+     */
+    internal fun keepDomains(source: String, translated: String): String {
+        val wanted = DOMAIN.findAll(source).groupBy({ it.groupValues[1].lowercase() }, { it.value })
+        if (wanted.isEmpty()) return translated
+        val got = DOMAIN.findAll(translated).groupBy { it.groupValues[1].lowercase() }.mapValues { it.value.size }
+        val seen = mutableMapOf<String, Int>()
+        return DOMAIN.replace(translated) { m ->
+            val tld = m.groupValues[1].lowercase()
+            val originals = wanted[tld]
+            val n = seen.getOrElse(tld) { 0 }.also { seen[tld] = it + 1 }
+            if (originals != null && originals.size == got[tld]) originals[n] else m.value
+        }
     }
 
     /** [text] in pieces the translator takes (at most [MtModels.MAX_CHARS]), cut between sentences. */

@@ -37,7 +37,7 @@
     <string name="kitui_on_removable">Pendrive o tarjeta de memoria</string>
     <string name="kitui_has_kit">Aquí ya hay unos packs: añadimos lo que falta y actualizamos lo viejo.</string>
     <string name="kitui_fat32_title">Archivos de más de 4 GB</string>
-    <string name="kitui_fat32_note">Si este pendrive está en FAT32, no caben archivos de más de 4 GB (%1$s). Formatéalo en exFAT y cabrán.</string>
+    <string name="kitui_fat32_note">Si este pendrive está en FAT32, no caben archivos de más de 4 GB: %1$s. Formatéalo en exFAT y cabrán.</string>
 
     <string name="kitui_what_title">¿Qué quieres llevar?</string>
     <string name="kitui_profile_esencial">Esencial</string>
@@ -99,6 +99,8 @@
     <string name="kitui_sum_zones">Zonas de mapa</string>
     <string name="kitui_sum_zones_none">Solo el mundo básico</string>
     <string name="kitui_sum_size">Descarga estimada</string>
+    <string name="kitui_sum_size_total">Tamaño total del kit</string>
+    <string name="kitui_sum_size_have">Lo que ya tengas no se vuelve a bajar: al comprobar verás solo lo que falta.</string>
     <string name="kitui_sum_size_more">%1$s + tu zona</string>
     <string name="kitui_sum_time">Tiempo: lo sabremos al empezar, según la velocidad de tu conexión.</string>
     <string name="kitui_internet_notice">OffArk solo usa internet aquí, para descargar tus packs, y solo mientras los descargas.</string>

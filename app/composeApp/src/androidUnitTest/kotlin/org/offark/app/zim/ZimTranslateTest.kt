@@ -63,6 +63,14 @@ class ZimTranslateTest {
         assertEquals("Hens need water.", ZimTranslate.softCase("Hens need water."))
     }
 
+    @Test fun webAddressesKeepTheirOriginalName() {
+        assertEquals("1 Ready.gov", ZimTranslate.keepDomains("1 Ready.gov", "1 Listo.gov"))
+        assertEquals("Ve a Ready.gov o a fema.gov.", ZimTranslate.keepDomains("Go to Ready.gov or fema.gov.", "Ve a Listo.gov o a fema.gov."))
+        // Not the same number of addresses: left as the translator wrote it
+        assertEquals("Listo.gov y Listo.gov", ZimTranslate.keepDomains("Ready.gov", "Listo.gov y Listo.gov"))
+        assertEquals("Todo estado de EE.UU. está en riesgo.", ZimTranslate.keepDomains("Every U.S. state is at risk.", "Todo estado de EE.UU. está en riesgo."))
+    }
+
     @Test fun libraryLanguages() {
         assertEquals("en", ZimTranslate.langOf("eng"))
         assertEquals("es", ZimTranslate.langOf("spa,eng"))

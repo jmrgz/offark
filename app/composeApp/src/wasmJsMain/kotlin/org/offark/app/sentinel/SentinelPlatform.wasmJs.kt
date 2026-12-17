@@ -25,6 +25,8 @@ actual object SentinelPlatform {
     actual fun stopHotspot() {}
     actual fun hasCamera(): Boolean = false
     actual fun cameraRotation(): Int = 0
+    actual fun notificationsBlocked(): Boolean = false
+    actual fun openNotificationSettings() {}
     actual fun cameraPermission(): Boolean = false
     actual fun cameraFrames(): Flow<ByteArray> = kotlinx.coroutines.flow.emptyFlow()
     actual fun alarmVibrate(ms: Long) {}

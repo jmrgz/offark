@@ -124,8 +124,11 @@ private fun ZoneEditor(px: ByteArray) {
         for (dy in 0 until dh) for (dx in 0 until dw) {
             val i = frameIndex(dx, dy)
             var v = (px[i].toInt() and 0xFF) / 255f
-            if (zone.isNotEmpty() && MotionDetector.cellOf(i) !in zone) v *= 0.3f
+            val watched = zone.isNotEmpty() && MotionDetector.cellOf(i) in zone
+            if (zone.isNotEmpty() && !watched) v *= 0.3f
             drawRect(Color(v, v, v), Offset(dx * cw, dy * ch), Size(cw + 0.5f, ch + 0.5f))
+            // A tint on the watched cells, visible even when the picture is dark
+            if (watched) drawRect(line.copy(alpha = 0.3f), Offset(dx * cw, dy * ch), Size(cw + 0.5f, ch + 0.5f))
         }
         // Cell borders: where the cell changes from one display pixel to the next
         for (dx in 1 until dw) if (MotionDetector.cellOf(frameIndex(dx, 0)) != MotionDetector.cellOf(frameIndex(dx - 1, 0)))
@@ -237,7 +240,15 @@ private fun GuardScreen(onStop: () -> Unit) {
     val alarm = SentinelGuard.alarm
     var showCode by remember { mutableStateOf(false) }
     val lang = AppSettings.effectiveLanguage
+    // Checked again while the screen is open: the user may come back from the system settings
+    val notifBlocked by produceState(SentinelPlatform.notificationsBlocked()) {
+        while (true) { delay(2_000); value = SentinelPlatform.notificationsBlocked() }
+    }
     ToolColumn {
+        if (notifBlocked) {
+            NoteCard(stringResource(Res.string.sen_g_notif_blocked), warning = true)
+            OutlinedButton(onClick = { SentinelPlatform.openNotificationSettings() }) { Text(stringResource(Res.string.sen_g_notif_open)) }
+        }
         if (alarm != null) {
             Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFB00020), contentColor = Color.White), modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

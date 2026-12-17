@@ -37,7 +37,7 @@
     <string name="kitui_on_removable">Clé USB ou carte mémoire</string>
     <string name="kitui_has_kit">Il y a déjà des packs ici : nous ajoutons ce qui manque et mettons à jour l’ancien.</string>
     <string name="kitui_fat32_title">Fichiers de plus de 4 Go</string>
-    <string name="kitui_fat32_note">Si cette clé USB est en FAT32, les fichiers de plus de 4 Go n’y tiennent pas (%1$s). Formatez-la en exFAT et ils tiendront.</string>
+    <string name="kitui_fat32_note">Si cette clé USB est en FAT32, les fichiers de plus de 4 Go n’y tiennent pas : %1$s. Formatez-la en exFAT et ils tiendront.</string>
 
     <string name="kitui_what_title">Que voulez-vous emporter ?</string>
     <string name="kitui_profile_esencial">Essentiel</string>
@@ -99,6 +99,8 @@
     <string name="kitui_sum_zones">Zones de carte</string>
     <string name="kitui_sum_zones_none">Seulement le monde de base</string>
     <string name="kitui_sum_size">Téléchargement estimé</string>
+    <string name="kitui_sum_size_total">Taille totale du kit</string>
+    <string name="kitui_sum_size_have">Ce que vous avez déjà n’est pas retéléchargé : la vérification montre seulement ce qui manque.</string>
     <string name="kitui_sum_size_more">%1$s + votre zone</string>
     <string name="kitui_sum_time">Durée : nous la connaîtrons au démarrage, selon la vitesse de votre connexion.</string>
     <string name="kitui_internet_notice">OffArk n’utilise internet qu’ici, pour télécharger vos packs, et seulement pendant que vous les téléchargez.</string>
