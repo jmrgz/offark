@@ -3,6 +3,7 @@ package org.offark.app.sentinel
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 import kotlin.math.sqrt
+import kotlinx.coroutines.sync.withLock
 import org.offark.app.messages.LxCrypto
 import org.offark.app.messages.hexToBytes
 import org.offark.app.messages.toHex
@@ -47,7 +48,10 @@ class NoiseDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
         }
         background = bg + 0.003 * (levelDb - bg)
         loud++
-        if (windows < WARMUP_WINDOWS || loud < 2 || nowMs < quietUntil) return null
+        // A sustained noise needs 2 windows in a row; a sharp one (a clap, a slammed door, glass) lasts less
+        // than a window, is diluted in its average and fires alone when it stands well above the threshold.
+        val sharp = over >= sensitivity.noiseDb + IMPULSE_EXTRA_DB
+        if (windows < WARMUP_WINDOWS || (loud < 2 && !sharp) || nowMs < quietUntil) return null
         quietUntil = nowMs + COOLDOWN_MS
         return over
     }
@@ -57,6 +61,8 @@ class NoiseDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
         const val FLOOR_DB = -70.0
         const val WARMUP_WINDOWS = 30
         const val COOLDOWN_MS = 5_000L
+        /** dB over the threshold for one window alone to count. */
+        const val IMPULSE_EXTRA_DB = 10.0
     }
 }
 
@@ -147,6 +153,15 @@ class SignedChannel(private val key: ByteArray, private val role: Char, nonce: B
 
     fun hello(): String = "N $mine"
 
+    private val sending = kotlinx.coroutines.sync.Mutex()
+
+    /**
+     * Seals and writes in one go, one at a time: frames leave in sequence order (a later one overtaking an
+     * earlier one would make the other side drop the earlier as old: an "ARM" lost behind a "PING").
+     */
+    suspend fun sendOn(link: LineLink, type: String, body: String = ""): Boolean =
+        sending.withLock { link.send(seal(type, body)) }
+
     /** Takes the other side's "N" line. False if it is not one. */
     fun takeHello(line: String): Boolean {
         val n = line.trim().removePrefix("N ").takeIf { line.startsWith("N ") && it.length == 32 && hexToBytes(it) != null } ?: return false
@@ -185,5 +200,25 @@ class SignedChannel(private val key: ByteArray, private val role: Char, nonce: B
         var d = 0
         for (i in a.indices) d = d or (a[i].code xor b[i].code)
         return d == 0
+    }
+}
+
+/** How good the guard's link to its sentinel is: no signal, weak (beats or pings going missing, slow answers) or good. */
+enum class Coverage {
+    GOOD, WEAK, NONE;
+
+    companion object {
+        /** Two beats missing. */
+        const val WEAK_MS = 12_000L
+        /** Over Wi-Fi a ping comes back in a few ms; hundreds mean the edge of coverage. */
+        const val SLOW_RTT_MS = 400L
+
+        fun of(p: SentinelGuard.Peer, now: Long): Coverage = when {
+            !p.connected || now - p.lastHeard > SentinelGuard.SILENCE_MS -> NONE
+            now - p.lastHeard > WEAK_MS -> WEAK
+            p.lastPong > 0 && now - p.lastPong > WEAK_MS -> WEAK
+            (p.rtt ?: 0) > SLOW_RTT_MS -> WEAK
+            else -> GOOD
+        }
     }
 }

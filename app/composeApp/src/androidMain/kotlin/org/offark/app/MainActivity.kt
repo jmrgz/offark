@@ -30,7 +30,7 @@ class MainActivity : ComponentActivity() {
     /** lxm:// (LXMF paper message), lxmpart:// (one QR of a long message, F6b) and lxma:// (contact) links, e.g. from the camera's QR reader. */
     private fun handleLink(intent: Intent?) {
         // A mesh notification: open that screen (only our own tool routes).
-        intent?.getStringExtra(EXTRA_ROUTE)?.takeIf { it.startsWith("tool:mensajes") }?.let { PendingRoute.route = it }
+        intent?.getStringExtra(EXTRA_ROUTE)?.takeIf { it.startsWith("tool:mensajes") || it.startsWith("tool:centinela") }?.let { PendingRoute.route = it }
         val data = intent?.takeIf { it.action == Intent.ACTION_VIEW }?.dataString ?: return
         if (data.startsWith("lxm://", true) || data.startsWith("lxma://", true) || data.startsWith("lxmpart://", true)) IncomingLinks.pending = data
     }

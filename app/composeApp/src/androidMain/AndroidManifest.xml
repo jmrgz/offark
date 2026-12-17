@@ -106,6 +106,8 @@
     <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- Sentinel mode (F45): the sentinel keeps listening with the screen off (started from its screen, only when the user arms it) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
@@ -215,6 +217,11 @@
             android:name=".maps.mine.TrackService"
             android:exported="false"
             android:foregroundServiceType="location" />
+        <!-- Sentinel mode (F45): runs only while a sentinel watches or a guard waits for its alerts (org.offark.app.sentinel.SentinelService) -->
+        <service
+            android:name=".sentinel.SentinelService"
+            android:exported="false"
+            android:foregroundServiceType="microphone|connectedDevice" />
         <!-- Mesh: runs only while the user has the mesh switched on (org.offark.app.mesh.MeshService) -->
         <service
             android:name=".mesh.MeshService"

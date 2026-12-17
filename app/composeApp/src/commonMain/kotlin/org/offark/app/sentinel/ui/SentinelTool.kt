@@ -18,7 +18,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -39,6 +39,8 @@ import org.offark.app.messages.ui.QrBox
 import org.offark.app.platform.KeyValueStore
 import org.offark.app.platform.formatTime
 import org.offark.app.platform.nowMillis
+import org.offark.app.sentinel.Coverage
+import org.offark.app.sentinel.NoiseDetector
 import org.offark.app.sentinel.Pairing
 import org.offark.app.sentinel.SentinelEvent
 import org.offark.app.sentinel.SentinelGuard
@@ -46,7 +48,6 @@ import org.offark.app.sentinel.SentinelPlatform
 import org.offark.app.sentinel.SentinelWatch
 import org.offark.app.sentinel.Sensitivity
 import org.offark.app.sentinel.WatchState
-import org.offark.app.tools.KeepScreenOn
 import org.offark.app.tools.ui.BigButton
 import org.offark.app.tools.ui.NoteCard
 import org.offark.app.tools.ui.OnlyAndroidCard
@@ -63,8 +64,8 @@ fun SentinelTool() {
     var role by remember { mutableStateOf(KeyValueStore.get(K_ROLE)) }
     fun choose(r: String?) { role = r; KeyValueStore.put(K_ROLE, r) }
     when (role) {
-        "guard" -> GuardScreen(onChangeRole = { choose(null) })
-        "watch" -> WatchScreen(onChangeRole = { choose(null) })
+        "guard" -> GuardScreen(onStop = { SentinelGuard.stop(); choose(null) })
+        "watch" -> WatchScreen(onStop = { SentinelWatch.stop(); choose(null) })
         else -> ToolColumn {
             Text(stringResource(Res.string.sen_intro), style = MaterialTheme.typography.bodyLarge)
             RoleCard(stringResource(Res.string.sen_role_watch), stringResource(Res.string.sen_role_watch_sub)) { choose("watch") }
@@ -115,10 +116,28 @@ private fun EventList(events: List<Pair<String?, SentinelEvent>>) {
     }
 }
 
+/** 🟢 / 🟡 / 🔴 and what to do about it. */
 @Composable
-private fun GuardScreen(onChangeRole: () -> Unit) {
-    KeepScreenOn()
-    DisposableEffect(Unit) { SentinelGuard.start(); onDispose { SentinelGuard.stop() } }
+private fun CoverageLine(c: Coverage, rtt: Long?) {
+    val (dot, text) = when (c) {
+        Coverage.GOOD -> "🟢" to stringResource(Res.string.sen_cov_good)
+        Coverage.WEAK -> "🟡" to stringResource(Res.string.sen_cov_weak)
+        Coverage.NONE -> "🔴" to stringResource(Res.string.sen_cov_none)
+    }
+    Text(
+        "$dot $text" + (rtt?.takeIf { c != Coverage.NONE }?.let { " · $it ms" } ?: ""),
+        style = MaterialTheme.typography.bodyLarge,
+        color = if (c == Coverage.GOOD) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
+    )
+}
+
+@Composable
+private fun GuardScreen(onStop: () -> Unit) {
+    // Goes on with the screen off or the app closed (SentinelService) until "Detener"
+    val title = stringResource(Res.string.sen_notif_guard_title)
+    val text = stringResource(Res.string.sen_notif_guard_text)
+    val stop = stringResource(Res.string.sen_stop)
+    LaunchedEffect(Unit) { SentinelGuard.start(); if (SentinelGuard.running) SentinelPlatform.keepRunning("guard", title, text, stop) }
     val now = rememberNow()
     val peer = SentinelGuard.peer
     val alarm = SentinelGuard.alarm
@@ -148,6 +167,7 @@ private fun GuardScreen(onChangeRole: () -> Unit) {
                         color = if (peer.connected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
                     )
                     Text(stateText(peer.state), style = MaterialTheme.typography.titleMedium)
+                    CoverageLine(Coverage.of(peer, now), peer.rtt)
                     Text(stringResource(Res.string.sen_g_heard, ((now - peer.lastHeard) / 1000).coerceAtLeast(0).toInt()), style = MaterialTheme.typography.bodyMedium)
                 }
             }
@@ -157,6 +177,7 @@ private fun GuardScreen(onChangeRole: () -> Unit) {
                 BigButton(stringResource(Res.string.sen_disarm), onClick = { SentinelGuard.disarm() }, modifier = Modifier.weight(1f).height(72.dp),
                     enabled = peer.connected && WatchState.isOn(peer.state), emergency = true)
             }
+            SentinelGuard.unanswered?.let { Text(stringResource(Res.string.sen_g_unanswered), color = MaterialTheme.colorScheme.error) }
         } else {
             SectionTitle(stringResource(Res.string.sen_g_waiting))
         }
@@ -188,16 +209,17 @@ private fun GuardScreen(onChangeRole: () -> Unit) {
         EventList(SentinelGuard.events.map { (who, e) -> who to e })
         NoteCard(stringResource(Res.string.sen_keep_open))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onChangeRole) { Text(stringResource(Res.string.sen_change_role)) }
+            OutlinedButton(onClick = onStop) { Text(stringResource(Res.string.sen_stop)) }
             TextButton(onClick = { SentinelGuard.forget() }) { Text(stringResource(Res.string.sen_g_forget)) }
         }
     }
 }
 
 @Composable
-private fun WatchScreen(onChangeRole: () -> Unit) {
-    KeepScreenOn()
-    DisposableEffect(Unit) { SentinelWatch.start(); onDispose { SentinelWatch.stop() } }
+private fun WatchScreen(onStop: () -> Unit) {
+    val title = stringResource(Res.string.sen_notif_watch_title)
+    val text = stringResource(Res.string.sen_notif_watch_text, SentinelWatch.name.ifBlank { title })
+    val stop = stringResource(Res.string.sen_stop)
     var error by remember { mutableStateOf<String?>(null) }
     var typed by remember { mutableStateOf("") }
     val bad = stringResource(Res.string.sen_w_bad)
@@ -216,7 +238,12 @@ private fun WatchScreen(onChangeRole: () -> Unit) {
     val askMic = rememberMicPermissionRequest { granted, _ -> micDenied = !granted; if (granted) SentinelWatch.restartMic() }
     // Permission given outside the dialog (the app's settings): pick it up when back on screen
     val micNow = SentinelPlatform.micPermission()
-    androidx.compose.runtime.LaunchedEffect(micNow) { if (micNow && SentinelWatch.level == null) SentinelWatch.restartMic() }
+    // Started (or the service redone with the microphone once allowed); goes on with the screen off until "Detener"
+    LaunchedEffect(micNow) {
+        SentinelWatch.start()
+        if (micNow && SentinelWatch.level == null) SentinelWatch.restartMic()
+        SentinelPlatform.keepRunning("watch", title, text, stop)
+    }
     val state = SentinelWatch.state
     ToolColumn {
         // Arm / disarm and where it stands
@@ -243,6 +270,10 @@ private fun WatchScreen(onChangeRole: () -> Unit) {
                 style = MaterialTheme.typography.titleMedium,
                 color = if (SentinelWatch.link == SentinelWatch.Link.FAILED) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
             )
+            val now = rememberNow()
+            if (SentinelWatch.link == SentinelWatch.Link.CONNECTED && now - SentinelWatch.guardHeard > Coverage.WEAK_MS) {
+                CoverageLine(Coverage.WEAK, null)
+            }
         }
         OutlinedTextField(
             SentinelWatch.name, { SentinelWatch.updateName(it) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
@@ -279,6 +310,8 @@ private fun WatchScreen(onChangeRole: () -> Unit) {
                 })
             }
         }
+        val sens = SentinelWatch.sensitivity
+        Text(stringResource(Res.string.sen_w_sens_detail, sens.noiseDb.toInt(), (sens.noiseDb + NoiseDetector.IMPULSE_EXTRA_DB).toInt()), style = MaterialTheme.typography.bodyMedium)
         SectionTitle(stringResource(Res.string.sen_w_delay))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SentinelWatch.DELAYS.forEach { d ->
@@ -290,7 +323,7 @@ private fun WatchScreen(onChangeRole: () -> Unit) {
         EventList(SentinelWatch.events.map { null to it })
         NoteCard(stringResource(Res.string.sen_keep_open))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onChangeRole) { Text(stringResource(Res.string.sen_change_role)) }
+            OutlinedButton(onClick = onStop) { Text(stringResource(Res.string.sen_stop)) }
             if (pairing != null) TextButton(onClick = { SentinelWatch.pairWith(null) }) { Text(stringResource(Res.string.sen_w_forget)) }
         }
     }

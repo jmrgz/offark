@@ -34,4 +34,18 @@ expect object SentinelPlatform {
     fun stopListening()
     /** Sentinel: connects to the first of [hosts] that answers (private addresses only), or null. */
     suspend fun connect(hosts: List<String>, port: Int): LineLink?
+    /**
+     * Keeps going with the screen off ([role] "guard" or "watch"; null stops): a foreground service with
+     * a notification ([title], [text], a [stopLabel] button). Call it from the screen (the app in front).
+     */
+    fun keepRunning(role: String?, title: String = "", text: String = "", stopLabel: String = "")
+    /** The guard's alarm as an urgent notification; [title] null removes it. */
+    fun alarmNotice(title: String?, text: String = "")
+    /**
+     * Vibrates as an ALARM (not as a touch): many phones switch touch vibration off, and Android then plays
+     * it at strength 0. Used for the guard's silent alarm.
+     */
+    fun alarmVibrate(ms: Long)
+    /** A line in the system log (Android: tag OffArkSentinel), for field diagnosis. */
+    fun log(msg: String)
 }

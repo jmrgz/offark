@@ -13,12 +13,21 @@ class SentinelCoreTest {
         var t = 0L
         fun feed(db: Double) = d.feed(db, t).also { t += 100 }
         repeat(50) { assertNull(feed(-55.0 + (it % 3))) } // a quiet room with a little variation
-        assertNull(feed(-30.0)) // one click: a single window
+        assertNull(feed(-38.0)) // one click: a single window, not far over the threshold
         repeat(5) { feed(-55.0) }
-        assertNull(feed(-30.0))
-        val over = assertNotNull(feed(-30.0)) // a voice or a door: two windows
-        assertTrue(over > 20)
-        assertNull(feed(-30.0)) // cooling down
+        assertNull(feed(-38.0))
+        val over = assertNotNull(feed(-38.0)) // a voice or a dragged chair: two windows
+        assertTrue(over > 15)
+        assertNull(feed(-38.0)) // cooling down
+    }
+
+    @Test fun noiseFiresOnOneSharpBang() {
+        val d = NoiseDetector(Sensitivity.MEDIUM)
+        var t = 0L
+        fun feed(db: Double) = d.feed(db, t).also { t += 100 }
+        repeat(50) { assertNull(feed(-55.0)) }
+        val over = assertNotNull(feed(-27.0)) // a clap or a slammed door: one window, well over
+        assertTrue(over >= Sensitivity.MEDIUM.noiseDb + NoiseDetector.IMPULSE_EXTRA_DB)
     }
 
     @Test fun noiseIgnoresTheWarmUpAndSilence() {
@@ -87,5 +96,15 @@ class SentinelCoreTest {
         // A recording from an earlier connection (other nonces)
         val g2 = SignedChannel(key, 'g', ByteArray(16) { 3 }); g2.takeHello(s.hello())
         assertNull(g2.open(s.seal("DISARM")))
+    }
+
+    @Test fun coverageFromBeatsAndPings() {
+        val p = SentinelGuard.Peer("Puerta", "", true, lastHeard = 100_000, state = WatchState.ARMED, rtt = 8, lastPong = 100_000)
+        assertEquals(Coverage.GOOD, Coverage.of(p, 104_000))
+        assertEquals(Coverage.WEAK, Coverage.of(p, 113_000)) // two beats missing
+        assertEquals(Coverage.NONE, Coverage.of(p, 121_000))
+        assertEquals(Coverage.WEAK, Coverage.of(p.copy(rtt = 900), 101_000)) // slow answers
+        assertEquals(Coverage.WEAK, Coverage.of(p.copy(lastHeard = 112_000), 113_000)) // beats fine, pings unanswered
+        assertEquals(Coverage.NONE, Coverage.of(p.copy(connected = false), 100_500))
     }
 }

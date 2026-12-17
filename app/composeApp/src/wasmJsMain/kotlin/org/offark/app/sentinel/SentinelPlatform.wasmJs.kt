@@ -15,4 +15,8 @@ actual object SentinelPlatform {
     actual fun listen(port: Int, onLink: (LineLink) -> Unit): Int = -1
     actual fun stopListening() {}
     actual suspend fun connect(hosts: List<String>, port: Int): LineLink? = null
+    actual fun keepRunning(role: String?, title: String, text: String, stopLabel: String) {}
+    actual fun alarmNotice(title: String?, text: String) {}
+    actual fun log(msg: String) {}
+    actual fun alarmVibrate(ms: Long) {}
 }

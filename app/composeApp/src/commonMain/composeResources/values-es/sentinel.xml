@@ -9,7 +9,7 @@
     <string name="sen_role_watch_sub">Déjalo enchufado junto a la puerta, la ventana o el pasillo</string>
     <string name="sen_role_guard">Este móvil recibe los avisos</string>
     <string name="sen_role_guard_sub">Suena con fuerza aunque esté en silencio</string>
-    <string name="sen_keep_open">Deja esta pantalla abierta en los dos móviles: de momento, con la app cerrada no vigila ni avisa.</string>
+    <string name="sen_keep_open">Sigue vigilando con la pantalla apagada y la app en segundo plano (verás una notificación). Para pararlo: «Detener», aquí o en la notificación. Déjalo enchufado: gasta batería.</string>
     <string name="sen_change_role">Cambiar de papel</string>
     <string name="sen_state_disarmed">Desarmado</string>
     <string name="sen_state_arming">Armando… %1$d s</string>
@@ -65,4 +65,14 @@
     <string name="sen_mode_vibrate_sub">Sin sonido: vibra en pulsos largos y la pantalla se pone roja. Quien entre no sabrá que lo sabes.</string>
     <string name="sen_mode_screen_sub">Sin sonido ni vibración: solo la tarjeta roja. Para cuando lo estás mirando.</string>
     <string name="sen_mode_siren_sub">A todo volumen aunque esté en silencio: para espantar o despertar a todos. Te delata.</string>
+    <string name="sen_cov_good">Cobertura buena</string>
+    <string name="sen_cov_weak">Cobertura floja: acerca los móviles o pon el punto de acceso más cerca</string>
+    <string name="sen_cov_none">Sin cobertura</string>
+    <string name="sen_stop">Detener</string>
+    <string name="sen_notif_guard_title">Guardia en marcha</string>
+    <string name="sen_notif_guard_text">Recibe los avisos del centinela. Toca para abrir.</string>
+    <string name="sen_notif_watch_title">Centinela en marcha</string>
+    <string name="sen_notif_watch_text">Vigila «%1$s». Toca para abrir.</string>
+    <string name="sen_g_unanswered">El centinela no ha obedecido la orden. Mira su pantalla o vuelve a intentarlo.</string>
+    <string name="sen_w_sens_detail">Salta si el ruido sube %1$d dB sobre el fondo durante un momento, o %2$d dB si es seco (una palmada, un portazo). Más sensible: menos dB. Mira el «Ahora» de arriba para elegir.</string>
 </resources>

@@ -9,7 +9,7 @@
     <string name="sen_role_watch_sub">Laissez-le branché près de la porte, de la fenêtre ou du couloir</string>
     <string name="sen_role_guard">Ce téléphone reçoit les alertes</string>
     <string name="sen_role_guard_sub">Sonne fort même en silencieux</string>
-    <string name="sen_keep_open">Gardez cet écran ouvert sur les deux téléphones : pour l’instant, appli fermée, il ne surveille ni n’alerte.</string>
+    <string name="sen_keep_open">Continue écran éteint et appli en arrière-plan (une notification s’affiche). Pour l’arrêter : « Arrêter », ici ou dans la notification. Laissez-le branché : il consomme de la batterie.</string>
     <string name="sen_change_role">Changer de rôle</string>
     <string name="sen_state_disarmed">Désarmé</string>
     <string name="sen_state_arming">Armement… %1$d s</string>
@@ -65,4 +65,14 @@
     <string name="sen_mode_vibrate_sub">Sans son : longues vibrations et écran rouge. Qui entre ne saura pas que vous savez.</string>
     <string name="sen_mode_screen_sub">Ni son ni vibration : juste la carte rouge. Quand vous le regardez.</string>
     <string name="sen_mode_siren_sub">Plein volume même en silencieux : pour faire fuir ou réveiller tout le monde. Vous trahit.</string>
+    <string name="sen_cov_good">Bonne couverture</string>
+    <string name="sen_cov_weak">Couverture faible : rapprochez les téléphones ou le point d’accès</string>
+    <string name="sen_cov_none">Pas de couverture</string>
+    <string name="sen_stop">Arrêter</string>
+    <string name="sen_notif_guard_title">Gardien actif</string>
+    <string name="sen_notif_guard_text">Reçoit les alertes de la sentinelle. Touchez pour ouvrir.</string>
+    <string name="sen_notif_watch_title">Sentinelle active</string>
+    <string name="sen_notif_watch_text">Surveille « %1$s ». Touchez pour ouvrir.</string>
+    <string name="sen_g_unanswered">La sentinelle n’a pas suivi l’ordre. Regardez son écran ou réessayez.</string>
+    <string name="sen_w_sens_detail">Se déclenche si le bruit monte de %1$d dB au-dessus du fond un instant, ou de %2$d dB s’il est sec (un claquement, une porte). Plus sensible : moins de dB. Regardez « Maintenant » plus haut pour choisir.</string>
 </resources>

@@ -9,7 +9,7 @@
     <string name="sen_role_watch_sub">Leave it plugged in by the door, window or hallway</string>
     <string name="sen_role_guard">This phone gets the alerts</string>
     <string name="sen_role_guard_sub">Sounds loud even when on silent</string>
-    <string name="sen_keep_open">Keep this screen open on both phones: for now, with the app closed it neither watches nor alerts.</string>
+    <string name="sen_keep_open">It keeps working with the screen off and the app in the background (you’ll see a notification). To end it: “Stop”, here or in the notification. Keep it plugged in: it uses battery.</string>
     <string name="sen_change_role">Change role</string>
     <string name="sen_state_disarmed">Disarmed</string>
     <string name="sen_state_arming">Arming… %1$d s</string>
@@ -65,4 +65,14 @@
     <string name="sen_mode_vibrate_sub">No sound: long vibration pulses and a red screen. Whoever comes in won’t know you know.</string>
     <string name="sen_mode_screen_sub">No sound or vibration: just the red card. For when you are watching it.</string>
     <string name="sen_mode_siren_sub">Full volume even on silent: to scare off or wake everyone. It gives you away.</string>
+    <string name="sen_cov_good">Good coverage</string>
+    <string name="sen_cov_weak">Weak coverage: move the phones or the hotspot closer</string>
+    <string name="sen_cov_none">No coverage</string>
+    <string name="sen_stop">Stop</string>
+    <string name="sen_notif_guard_title">Guard running</string>
+    <string name="sen_notif_guard_text">Gets the sentinel’s alerts. Tap to open.</string>
+    <string name="sen_notif_watch_title">Sentinel running</string>
+    <string name="sen_notif_watch_text">Watching “%1$s”. Tap to open.</string>
+    <string name="sen_g_unanswered">The sentinel did not follow the order. Check its screen or try again.</string>
+    <string name="sen_w_sens_detail">It goes off when the noise rises %1$d dB over the background for a moment, or %2$d dB if sharp (a clap, a slammed door). More sensitive: fewer dB. Watch “Now” above to choose.</string>
 </resources>

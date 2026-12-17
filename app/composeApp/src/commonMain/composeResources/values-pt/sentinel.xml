@@ -9,7 +9,7 @@
     <string name="sen_role_watch_sub">Deixe-o carregando perto da porta, da janela ou do corredor</string>
     <string name="sen_role_guard">Este celular recebe os avisos</string>
     <string name="sen_role_guard_sub">Toca alto mesmo no silencioso</string>
-    <string name="sen_keep_open">Deixe esta tela aberta nos dois celulares: por enquanto, com o app fechado ele não vigia nem avisa.</string>
+    <string name="sen_keep_open">Continua com a tela apagada e o app em segundo plano (aparece uma notificação). Para parar: “Parar”, aqui ou na notificação. Deixe carregando: gasta bateria.</string>
     <string name="sen_change_role">Trocar de papel</string>
     <string name="sen_state_disarmed">Desarmado</string>
     <string name="sen_state_arming">Armando… %1$d s</string>
@@ -65,4 +65,14 @@
     <string name="sen_mode_vibrate_sub">Sem som: vibra em pulsos longos e a tela fica vermelha. Quem entrar não saberá que você sabe.</string>
     <string name="sen_mode_screen_sub">Sem som nem vibração: só o cartão vermelho. Para quando você está olhando.</string>
     <string name="sen_mode_siren_sub">Volume máximo mesmo no silencioso: para espantar ou acordar todos. Entrega você.</string>
+    <string name="sen_cov_good">Cobertura boa</string>
+    <string name="sen_cov_weak">Cobertura fraca: aproxime os celulares ou o ponto de acesso</string>
+    <string name="sen_cov_none">Sem cobertura</string>
+    <string name="sen_stop">Parar</string>
+    <string name="sen_notif_guard_title">Guarda ativo</string>
+    <string name="sen_notif_guard_text">Recebe os avisos da sentinela. Toque para abrir.</string>
+    <string name="sen_notif_watch_title">Sentinela ativa</string>
+    <string name="sen_notif_watch_text">Vigiando “%1$s”. Toque para abrir.</string>
+    <string name="sen_g_unanswered">A sentinela não obedeceu à ordem. Veja a tela dela ou tente de novo.</string>
+    <string name="sen_w_sens_detail">Dispara se o ruído subir %1$d dB sobre o fundo por um momento, ou %2$d dB se for seco (uma palma, uma porta batendo). Mais sensível: menos dB. Veja o “Agora” acima para escolher.</string>
 </resources>

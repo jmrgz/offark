@@ -17,6 +17,10 @@ import org.offark.app.messages.hexToBytes
 import org.offark.app.messages.toHex
 import org.offark.app.platform.KeyValueStore
 import org.offark.app.platform.nowMillis
+import org.offark.app.platform.formatTime
+import org.offark.app.data.AppSettings
+import org.offark.app.generated.resources.*
+import org.jetbrains.compose.resources.getString
 import org.offark.app.tools.Device
 import org.offark.app.tools.Sound
 import org.offark.app.tools.ToneMode
@@ -59,7 +63,15 @@ object SentinelGuard {
     /** The silence alarm already dismissed for this "last heard": not raised again until the sentinel speaks. */
     private var dismissedSilence = -1L
 
-    class Peer(val name: String, val remote: String, val connected: Boolean, val lastHeard: Long, val state: String)
+    /**
+     * The sentinel as the guard sees it. [rtt]: the last ping's round trip (ms); [lastPong]: when it came back.
+     */
+    data class Peer(
+        val name: String, val remote: String, val connected: Boolean, val lastHeard: Long, val state: String,
+        val rtt: Long? = null, val lastPong: Long = 0,
+    )
+
+    private var lastCoverage = Coverage.GOOD
     class Alarm(val event: SentinelEvent?, val from: String)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -89,6 +101,10 @@ object SentinelGuard {
             while (isActive) {
                 delay(2_000)
                 val p = peer ?: continue
+                // Coverage getting weak while on watch: one short buzz, so the phones can be moved closer in time
+                val c = Coverage.of(p, nowMillis())
+                if (c == Coverage.WEAK && lastCoverage == Coverage.GOOD && WatchState.isOn(p.state) && mode != Mode.SCREEN) SentinelPlatform.alarmVibrate(250)
+                lastCoverage = c
                 if (alarm == null && WatchState.isOn(p.state) && nowMillis() - p.lastHeard > SILENCE_MS && p.lastHeard != dismissedSilence) raise(Alarm(null, p.name))
             }
         }
@@ -103,7 +119,9 @@ object SentinelGuard {
     fun refresh() { if (running) refreshCode() }
 
     fun stop() {
+        if (!running) return
         running = false
+        SentinelPlatform.keepRunning(null)
         watchdog?.cancel()
         link?.close(); link = null; channel = null
         SentinelPlatform.stopListening()
@@ -118,13 +136,32 @@ object SentinelGuard {
         if (running) refreshCode()
     }
 
-    fun arm() = send("ARM")
-    fun disarm() { send("DISARM"); silence() }
+    /** The last order not obeyed after its retries ("ARM"/"DISARM"), for the screen; null when fine. */
+    var unanswered by mutableStateOf<String?>(null); private set
+    private var orderJob: Job? = null
+
+    fun arm() = order("ARM") { WatchState.isOn(it) }
+    fun disarm() { order("DISARM") { !WatchState.isOn(it) }; silence() }
+
+    /** Sends [type] and checks the sentinel's state follows within 4 s; up to 3 tries. */
+    private fun order(type: String, done: (String) -> Boolean) {
+        orderJob?.cancel()
+        unanswered = null
+        orderJob = scope.launch {
+            repeat(3) {
+                send(type)
+                repeat(8) { delay(500); if (peer?.state?.let(done) == true) return@launch }
+                SentinelPlatform.log("guard $type not obeyed, retry")
+            }
+            unanswered = type
+        }
+    }
 
     private fun send(type: String) {
+        SentinelPlatform.log("guard send $type link=${link != null}")
         val l = link ?: return
         val ch = channel ?: return
-        scope.launch { l.send(ch.seal(type)) }
+        scope.launch { ch.sendOn(l, type) }
     }
 
     private suspend fun handle(l: LineLink) {
@@ -137,46 +174,64 @@ object SentinelGuard {
         link?.takeIf { it !== l }?.close()
         link = l; channel = ch
         peer = Peer(hello.body.ifBlank { "?" }.take(40), l.remote, true, nowMillis(), WatchState.DISARMED)
+        val pinger = scope.launch {
+            while (isActive) { delay(SentinelWatch.BEAT_MS); if (!ch.sendOn(l, "PING", nowMillis().toString())) break }
+        }
         while (true) {
             val line = l.readLine() ?: break
             val f = ch.open(line) ?: continue
             val p = peer ?: break
             when (f.type) {
                 "BEAT", "STATE" -> {
-                    peer = Peer(p.name, p.remote, true, nowMillis(), f.body)
+                    peer = p.copy(connected = true, lastHeard = nowMillis(), state = f.body)
                     if (!WatchState.isOn(f.body) && alarm?.event == null) silence()
                 }
                 "EVENT" -> {
-                    peer = Peer(p.name, p.remote, true, nowMillis(), p.state)
+                    peer = p.copy(connected = true, lastHeard = nowMillis())
                     val parts = f.body.split('|')
                     val e = SentinelEvent(parts.getOrElse(0) { "?" }, parts.getOrElse(1) { "" }, nowMillis())
                     events.add(0, p.name to e)
                     if (events.size > 50) events.removeAt(events.lastIndex)
                     raise(Alarm(e, p.name))
                 }
+                "PONG" -> f.body.toLongOrNull()?.let { sent ->
+                    val now = nowMillis()
+                    peer = p.copy(connected = true, lastHeard = now, rtt = (now - sent).coerceAtLeast(0), lastPong = now)
+                }
             }
         }
+        pinger.cancel()
         if (link === l) {
             link = null; channel = null
-            peer?.let { peer = Peer(it.name, it.remote, false, it.lastHeard, it.state) }
+            peer?.let { peer = it.copy(connected = false) }
         }
     }
 
     private var sounding = false
 
     private fun raise(a: Alarm) {
+        val fresh = alarm == null
         alarm = a
+        // Also as a notification: seen on the lock screen with the screen off
+        if (fresh) scope.launch {
+            val e = a.event
+            val kind = when (e?.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); else -> e?.kind.orEmpty() }
+            SentinelPlatform.alarmNotice(
+                getString(Res.string.sen_alarm_title),
+                if (e == null) getString(Res.string.sen_alarm_silent, a.from) else getString(Res.string.sen_alarm_event, a.from, "$kind ${e.detail}", formatTime(e.at, AppSettings.effectiveLanguage)),
+            )
+        }
         if (siren?.isActive == true) return
         when (mode) {
             Mode.SIREN -> {
                 Device.loudAlarmVolume(true)
                 Sound.play(ToneMode.SIREN)
                 sounding = true
-                siren = scope.launch { while (isActive) { Device.vibrate(700); delay(1_200) } }
+                siren = scope.launch { while (isActive) { SentinelPlatform.alarmVibrate(700); delay(1_200) } }
             }
             // Three long pulses, a pause: felt in a pocket, hardly heard
             Mode.VIBRATE -> siren = scope.launch {
-                while (isActive) { repeat(3) { Device.vibrate(600); delay(900) }; delay(1_500) }
+                while (isActive) { repeat(3) { SentinelPlatform.alarmVibrate(600); delay(900) }; delay(1_500) }
             }
             Mode.SCREEN -> {}
         }
@@ -191,6 +246,7 @@ object SentinelGuard {
         alarm?.let { a -> if (a.event == null) dismissedSilence = peer?.lastHeard ?: -1L }
         alarm = null
         stopOutputs()
+        SentinelPlatform.alarmNotice(null)
     }
 }
 
@@ -220,6 +276,8 @@ object SentinelWatch {
     var exitDelay by mutableStateOf(KeyValueStore.get(K_DELAY)?.toIntOrNull()?.takeIf { it in DELAYS } ?: 30); private set
 
     var link by mutableStateOf(Link.NONE); private set
+    /** When the guard was last heard (its pings): long ago while "connected" = weak coverage. */
+    var guardHeard by mutableStateOf(0L); private set
     var guardAddress by mutableStateOf(""); private set
     var state by mutableStateOf(WatchState.DISARMED); private set
     var level by mutableStateOf<Double?>(null); private set
@@ -280,7 +338,9 @@ object SentinelWatch {
     }
 
     fun stop() {
+        if (!running) return
         running = false
+        SentinelPlatform.keepRunning(null)
         jobs.forEach { it.cancel() }; jobs = emptyList()
         micJob?.cancel(); micJob = null
         disarm()
@@ -302,11 +362,13 @@ object SentinelWatch {
     }
 
     private fun changeState(s: String) {
+        SentinelPlatform.log("watch state $s")
         state = s
         sendNow("STATE", s)
     }
 
     private fun trip(kind: String, detail: String) {
+        SentinelPlatform.log("watch trip $kind $detail state=$state")
         if (state != WatchState.ARMED) return
         val e = SentinelEvent(kind, detail, nowMillis())
         events.add(0, e)
@@ -317,7 +379,7 @@ object SentinelWatch {
     private fun sendNow(type: String, body: String): Boolean {
         val c = conn ?: return false
         val ch = channel ?: return false
-        scope.launch { if (!c.send(ch.seal(type, body))) c.close() }
+        scope.launch { if (!ch.sendOn(c, type, body)) c.close() }
         return true
     }
 
@@ -330,19 +392,25 @@ object SentinelWatch {
             if (c == null) { link = Link.FAILED; delay(3_000); continue }
             val ch = SignedChannel(p.key, 's')
             val ok = c.send(ch.hello()) && (withTimeoutOrNull(5_000) { c.readLine() }?.let { ch.takeHello(it) } ?: false) &&
-                c.send(ch.seal("HELLO", name.ifBlank { "Centinela" }))
+                ch.sendOn(c, "HELLO", name.ifBlank { "Centinela" })
             if (!ok) { c.close(); link = Link.FAILED; delay(3_000); continue }
             conn = c; channel = ch
             guardAddress = c.remote
             link = Link.CONNECTED
-            c.send(ch.seal("STATE", state))
-            while (unsent.isNotEmpty()) { val e = unsent.removeFirst(); c.send(ch.seal("EVENT", "${e.kind}|${e.detail}")) }
-            val beat = scope.launch { while (isActive) { delay(BEAT_MS); if (!c.send(ch.seal("BEAT", state))) { c.close(); break } } }
+            guardHeard = nowMillis()
+            ch.sendOn(c, "STATE", state)
+            while (unsent.isNotEmpty()) { val e = unsent.removeFirst(); ch.sendOn(c, "EVENT", "${e.kind}|${e.detail}") }
+            val beat = scope.launch { while (isActive) { delay(BEAT_MS); if (!ch.sendOn(c, "BEAT", state)) { c.close(); break } } }
             while (true) {
                 val line = c.readLine() ?: break
-                when (ch.open(line)?.type) {
+                val f = ch.open(line)
+                if (f == null) { SentinelPlatform.log("watch rejected: ${line.substringBefore(' ')} ${line.split(' ').getOrNull(1)}"); continue }
+                if (f.type != "PING") SentinelPlatform.log("watch got ${f.type}")
+                guardHeard = nowMillis()
+                when (f.type) {
                     "ARM" -> arm()
                     "DISARM" -> disarm()
+                    "PING" -> ch.sendOn(c, "PONG", f.body)
                 }
             }
             beat.cancel()

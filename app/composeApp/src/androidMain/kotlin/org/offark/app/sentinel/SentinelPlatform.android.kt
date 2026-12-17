@@ -37,6 +37,8 @@ actual object SentinelPlatform {
 
     /** 16 kHz mono; one RMS level per 1600 samples. The samples are dropped right after: nothing is kept. */
     @SuppressLint("MissingPermission")
+    private const val SLICE = 320 // 20 ms at 16 kHz
+
     actual fun noiseLevels(): Flow<Double> = flow {
         if (!micPermission()) return@flow
         val rate = 16_000
@@ -56,9 +58,13 @@ actual object SentinelPlatform {
                     if (n <= 0) return@flow
                     got += n
                 }
-                var sum = 0.0
-                for (s in buf) sum += s.toDouble() * s
-                val rms = sqrt(sum / buf.size)
+                // The loudest 20 ms slice of the 100 ms: a clap or a bang is not diluted in the average
+                var rms = 0.0
+                for (start in 0 until buf.size step SLICE) {
+                    var sum = 0.0
+                    for (i in start until minOf(start + SLICE, buf.size)) sum += buf[i].toDouble() * buf[i]
+                    rms = maxOf(rms, sqrt(sum / SLICE))
+                }
                 emit(if (rms < 1.0) -96.0 else 20 * log10(rms / 32768.0))
             }
         } finally {
@@ -86,4 +92,26 @@ actual object SentinelPlatform {
     actual fun stopListening() = SentinelLink.stopListening()
 
     actual suspend fun connect(hosts: List<String>, port: Int): LineLink? = SentinelLink.connect(hosts, port)
+
+    actual fun keepRunning(role: String?, title: String, text: String, stopLabel: String) {
+        if (role == null) SentinelService.stop(ctx)
+        // A microphone service needs the permission already granted (Android 14); without it, the link only
+        else SentinelService.start(ctx, if (role == "watch" && micPermission()) "watch" else "link", title, text, stopLabel)
+    }
+
+    actual fun alarmNotice(title: String?, text: String) = SentinelService.alarm(ctx, title, text)
+
+    actual fun alarmVibrate(ms: Long) {
+        runCatching {
+            val v: android.os.Vibrator? = if (android.os.Build.VERSION.SDK_INT >= 31)
+                (ctx.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? android.os.VibratorManager)?.defaultVibrator
+            else @Suppress("DEPRECATION") (ctx.getSystemService(Context.VIBRATOR_SERVICE) as? android.os.Vibrator)
+            if (v?.hasVibrator() != true) return
+            val effect = android.os.VibrationEffect.createOneShot(ms, android.os.VibrationEffect.DEFAULT_AMPLITUDE)
+            if (android.os.Build.VERSION.SDK_INT >= 33) v.vibrate(effect, android.os.VibrationAttributes.createForUsage(android.os.VibrationAttributes.USAGE_ALARM))
+            else @Suppress("DEPRECATION") v.vibrate(effect, android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_ALARM).build())
+        }
+    }
+
+    actual fun log(msg: String) { android.util.Log.i("OffArkSentinel", msg) }
 }
