@@ -24,10 +24,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -184,6 +185,7 @@ internal fun ZimPdfPagesView(
     background: Color,
     onShowText: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    startPage: Int = 1,
 ) {
     // null: opening; a ZimPdfRender; or false: it cannot be opened.
     val state by produceState<Any?>(null, book, pdf.entry.index) {
@@ -195,7 +197,7 @@ internal fun ZimPdfPagesView(
     Box(modifier.background(background).clipToBounds().pointerInput(Unit) {}, contentAlignment = Alignment.Center) {
         when (val s = state) {
             null -> CircularProgressIndicator()
-            is ZimPdfRender -> PdfPages(s, onShowText)
+            is ZimPdfRender -> PdfPages(s, onShowText, startPage)
             else -> Text(
                 stringResource(Res.string.zim_pdf_cannot_open),
                 style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -206,7 +208,7 @@ internal fun ZimPdfPagesView(
 }
 
 @Composable
-private fun PdfPages(doc: ZimPdfRender, onShowText: (() -> Unit)?) {
+private fun PdfPages(doc: ZimPdfRender, onShowText: (() -> Unit)?, startPage: Int) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val screenW = constraints.maxWidth
         val w = screenW.toFloat()
@@ -244,16 +246,19 @@ private fun PdfPages(doc: ZimPdfRender, onShowText: (() -> Unit)?) {
                     detectTapGestures(onDoubleTap = { at -> if (scale > 1.01f) { scale = 1f; offset = Offset.Zero } else zoomTo(2.5f, at) })
                 },
         ) {
+            // The "read as text" button is the first item: page N is item N (or N - 1 without it)
+            val list = rememberLazyListState(initialFirstVisibleItemIndex = (startPage - 1).coerceIn(0, doc.pageCount - 1) + if (onShowText != null) 1 else 0)
             LazyColumn(
                 Modifier.fillMaxSize().graphicsLayer {
                     scaleX = scale; scaleY = scale
                     translationX = offset.x; translationY = offset.y
                 },
+                state = list,
                 contentPadding = PaddingValues(vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 if (onShowText != null) item {
-                    TextButton(onClick = onShowText, modifier = Modifier.padding(horizontal = 8.dp)) {
+                    FilledTonalButton(onClick = onShowText, modifier = Modifier.padding(horizontal = 12.dp)) {
                         Text(stringResource(Res.string.zim_pdf_view_text))
                     }
                 }

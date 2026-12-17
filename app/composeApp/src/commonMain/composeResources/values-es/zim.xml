@@ -17,7 +17,7 @@
     <string name="zim_license_footer">Licencia: %1$s</string>
     <!-- Un PDF visto como imágenes de sus páginas (los libros escaneados no tienen texto) -->
     <string name="zim_pdf_view_pages">Ver páginas</string>
-    <string name="zim_pdf_view_text">Ver texto</string>
+    <string name="zim_pdf_view_text">Leer como texto</string>
     <string name="zim_pdf_page">Página %1$d de %2$d</string>
     <string name="zim_pdf_cannot_open">No se ha podido abrir este PDF.</string>
     <!-- Búsqueda dentro del texto (F44, fase C) -->

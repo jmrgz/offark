@@ -121,10 +121,11 @@ actual fun ZimWebView(
                                 ZimServer.serve(book.id, book.file, u.encodedPath ?: "/", request.isForMainFrame, currentStyle)
                             }.getOrNull() ?: return notFound()
                             if (request.isForMainFrame) {
-                                // A PDF without text shows its pages at once; one with text, when its link asks.
+                                // A PDF shows its pages first, as printed (with its drawings); its text is one tap away,
+                                // to read it larger or to translate it. A search result starts at its page.
                                 val doc = (r as? ZimResponse.Content)?.pdf
-                                val show = doc?.takeIf { !it.hasText || ZimServer.wantsPdfPages(u.query) }
-                                v.post { pdf = show?.let { PdfShown(it, scanned = !it.hasText) } }
+                                val start = ZimServer.pdfStartPage(u.query)
+                                v.post { pdf = doc?.let { PdfShown(it, scanned = !it.hasText, start) } }
                             }
                             return when (r) {
                                 is ZimResponse.Content -> WebResourceResponse(r.mime, r.charset, 200, "OK", headers, ByteArrayInputStream(r.bytes))
@@ -178,13 +179,14 @@ actual fun ZimWebView(
             ZimPdfPagesView(
                 book = book, pdf = p.doc, background = background,
                 onShowText = if (p.scanned) null else ({ pdf = null }),
+                startPage = p.startPage,
                 modifier = Modifier.fillMaxSize(),
             )
         }
     }
 }
 
-private class PdfShown(val doc: ZimPdfDoc, val scanned: Boolean)
+private class PdfShown(val doc: ZimPdfDoc, val scanned: Boolean, val startPage: Int = 1)
 
 /** No caching, and nothing may be loaded from anywhere else even if a page asks. */
 private val headers = mapOf(

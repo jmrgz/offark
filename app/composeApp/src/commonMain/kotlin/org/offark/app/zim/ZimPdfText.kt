@@ -44,8 +44,8 @@ object ZimPdfRaster {
 class ZimPdfPage(val number: Int, val text: String)
 
 object ZimPdfText {
-    /** Largest PDF read (bigger ones are skipped). */
-    const val MAX_PDF = 40 * 1024 * 1024
+    /** Largest PDF read (bigger ones are skipped). The Air Force's SERE handbook is 47 MB. */
+    const val MAX_PDF = 64 * 1024 * 1024
     private const val MAX_STREAM = 16 * 1024 * 1024
     private const val MAX_DECODED_TOTAL = 96L * 1024 * 1024
     private const val MAX_PAGES = 3000
@@ -56,7 +56,58 @@ object ZimPdfText {
     fun isPdf(mime: String): Boolean = mime.substringBefore(';').trim().equals("application/pdf", true)
 
     /** Pages with text, in order (pages without text are left out). Never throws. */
-    fun pages(pdf: ByteArray): List<ZimPdfPage> = runCatching { Doc(pdf).pages() }.getOrElse { emptyList() }
+    fun pages(pdf: ByteArray): List<ZimPdfPage> = runCatching { tidy(Doc(pdf).pages()) }.getOrElse { emptyList() }
+
+    /** [pages] as read, before [tidy] (tests). */
+    internal fun rawPages(pdf: ByteArray): List<ZimPdfPage> = runCatching { Doc(pdf).pages() }.getOrElse { emptyList() }
+
+    /**
+     * Makes the text read like a book, not like a printed sheet: the running heads and page numbers repeated
+     * at the top or bottom of the pages go, words split at the end of a line by a scanned book ("pro¬ tecting")
+     * are joined, and a sentence cut by a page or a column ends in one paragraph. Never adds text.
+     */
+    internal fun tidy(pages: List<ZimPdfPage>): List<ZimPdfPage> {
+        val blocks = pages.map { p -> p.text.split("\n\n").map { joinSplitWords(it).trim() }.filter { it.isNotEmpty() }.toMutableList() }
+        // Running heads and feet: short blocks among the first or last two of a page, the same on several pages
+        // once their numbers are left out ("FM 5-125", "2-4 Knots, Splices…", "4 Listo.gov", "n6 CAMPING AND WOODCRAFT")
+        val edgeCount = HashMap<String, Int>()
+        for (b in blocks) edges(b).mapTo(HashSet()) { runningKey(b[it]) }.forEach { edgeCount[it] = (edgeCount[it] ?: 0) + 1 }
+        val repeated = if (pages.size >= 4) edgeCount.filter { (k, n) -> n >= 3 && n * 20 >= pages.size || k.isEmpty() && n >= 2 }.keys else emptySet()
+        // A lone word ("NOTE", "WARNING") is a heading of the text unless a page number goes with it ("FM 5-125")
+        // A finished sentence is text, not a running head
+        fun running(t: String) = t.length <= 90 && (t.trimEnd().lastOrNull() ?: ' ') !in ".!?:" && runningKey(t).let { k -> k in repeated && (' ' in k || t.any { it.isDigit() }) }
+        for (b in blocks) edges(b).sortedDescending().forEach { i -> if (running(b[i])) b.removeAt(i) }
+        // A sentence cut by a column or a page: the next block starts in lower case and this one did not end
+        for (b in blocks) {
+            var i = 1
+            while (i < b.size) if (continues(b[i - 1], b[i])) { b[i - 1] = b[i - 1] + " " + b[i]; b.removeAt(i) } else i++
+        }
+        for (k in 1 until blocks.size) {
+            val prev = blocks[k - 1]; val cur = blocks[k]
+            if (prev.isNotEmpty() && cur.isNotEmpty() && pages[k].number == pages[k - 1].number + 1 && continues(prev.last(), cur.first())) {
+                prev[prev.size - 1] = prev.last() + " " + cur.removeAt(0)
+            }
+        }
+        return pages.indices.mapNotNull { k -> blocks[k].takeIf { it.isNotEmpty() }?.let { ZimPdfPage(pages[k].number, it.joinToString("\n\n")) } }
+    }
+
+    private fun edges(b: List<String>): List<Int> = (listOf(0, 1, b.size - 2, b.size - 1)).filter { it in b.indices }.distinct()
+
+    /** A block without its numbers (and words with digits, like a scanned "n6"), in lower case. */
+    private fun runningKey(t: String): String =
+        t.split(' ').filter { w -> w.none { it.isDigit() } }.joinToString(" ").lowercase().trim(' ', '.', '-', '|', '·')
+
+    private val splitWord = Regex("(\\p{L})[¬\u00AD]\\s*(\\p{Ll})")
+    private fun joinSplitWords(t: String): String = if ('¬' in t || '\u00AD' in t) t.replace(splitWord, "$1$2") else t
+
+    private fun continues(a: String, b: String): Boolean {
+        val end = a.trimEnd().lastOrNull() ?: return false
+        val start = b.firstOrNull() ?: return false
+        return start.isLowerCase() && end !in ".!?:;)]\"”»…" && !a.trimEnd().endsWith("-") && !listItem.containsMatchIn(b)
+    }
+
+    /** "a. Evaluate…", "b) …", "(1) …", "iv. …": an item of a list starts a block of its own. */
+    private val listItem = Regex("^(?:[a-z]{1,4}[.)]|\\(\\w{1,4}\\))\\s")
 
     /** Passages of a PDF: section heading "p. N", anchor "page-N" (the viewer's page view has these ids). */
     fun passages(pdf: ByteArray): List<ZimTextPassage> = passages(pages(pdf))

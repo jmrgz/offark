@@ -29,9 +29,15 @@ object ZimUrls {
 
     fun url(bookId: String, path: String): String = "https://" + host(bookId) + "/" + encodePath(path)
 
-    /** Viewer URL that opens at [anchor] (a heading id), if any. */
-    fun url(bookId: String, path: String, anchor: String): String =
-        url(bookId, path) + (if (anchor.isEmpty()) "" else "#" + encodePath(anchor))
+    /**
+     * Viewer URL that opens at [anchor] (a heading id), if any. A PDF's page ("page-N") also goes in the query:
+     * the pages view, shown first, starts there (the viewer never sees the part after '#').
+     */
+    fun url(bookId: String, path: String, anchor: String): String {
+        val page = anchor.removePrefix("page-").takeIf { anchor.startsWith("page-") && it.isNotEmpty() && it.all(Char::isDigit) }
+        return url(bookId, path) + (if (page != null) "?${ZimServer.PDF_AT_QUERY}=$page" else "") +
+            (if (anchor.isEmpty()) "" else "#" + encodePath(anchor))
+    }
 
     /** "path#anchor" for the navigation (full-text results open at their section). */
     fun withAnchor(path: String, anchor: String): String = if (anchor.isEmpty()) path else "$path#$anchor"
@@ -115,6 +121,12 @@ object ZimServer {
     const val PDF_PAGES_QUERY = "offark-pages"
 
     fun wantsPdfPages(query: String?): Boolean = query?.split('&')?.any { it.substringBefore('=') == PDF_PAGES_QUERY } == true
+
+    /** Query of a link to one page of a PDF ("?offark-at=12"): the pages view starts at that page. */
+    const val PDF_AT_QUERY = "offark-at"
+
+    fun pdfStartPage(query: String?): Int =
+        query?.split('&')?.firstOrNull { it.substringBefore('=') == PDF_AT_QUERY }?.substringAfter('=')?.toIntOrNull()?.coerceAtLeast(1) ?: 1
 
     /**
      * Answers [rawPath] (still percent-encoded, without the query) of book [bookId].

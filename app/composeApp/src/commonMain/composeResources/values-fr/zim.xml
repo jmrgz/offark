@@ -17,7 +17,7 @@
     <string name="zim_license_footer">Licence : %1$s</string>
     <!-- Un PDF vu comme images de ses pages (les livres numérisés n’ont pas de texte) -->
     <string name="zim_pdf_view_pages">Voir les pages</string>
-    <string name="zim_pdf_view_text">Voir le texte</string>
+    <string name="zim_pdf_view_text">Lire en texte</string>
     <string name="zim_pdf_page">Page %1$d sur %2$d</string>
     <string name="zim_pdf_cannot_open">Impossible d’ouvrir ce PDF.</string>
     <!-- Búsqueda dentro del texto (F44, fase C) -->
