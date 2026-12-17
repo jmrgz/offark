@@ -58,5 +58,3 @@ Older people are hit harder by [heat](../emergencia/ola-de-calor.md), [cold](../
 
 - Don't wait to be called: if you need help, ask early.
 - Don't leave your medication or devices behind if you evacuate.
-
-➕ More in Packs: *Wikipedia (medicine)*.

@@ -67,5 +67,3 @@ passe en général en 1–4 jours.
 
 Enfant qui convulse avec de la fièvre → [Convulsions](../primeros_auxilios/convulsiones.md).
 Chaleur ambiante → [Coup de chaleur](../primeros_auxilios/golpe-de-calor.md).
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

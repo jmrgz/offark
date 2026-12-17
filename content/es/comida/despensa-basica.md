@@ -74,5 +74,3 @@ conocida da calma. ¿Cuánta? Ver [Raciones](raciones.md).
 - No uses latas **hinchadas, abolladas u oxidadas**: tíralas.
 - Si tienes poca agua, **evita lo muy salado**: da sed.
 - No compres todo de golpe en plena crisis: monta la despensa poco a poco.
-
-➕ Más información en Packs: *Appropedia* y *USDA*.

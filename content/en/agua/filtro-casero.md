@@ -63,5 +63,3 @@ Details in [Make water safe to drink](potabilizar.md). <!-- picto: none -->
 - **Don't drink** water that has only been filtered, even if it looks clear.
 - The filter **does not remove** fuel, chemicals, metals or salt.
 - Don't reuse dirty sand forever: replace it when water comes out cloudy or slow.
-
-➕ More in Packs: *Appropedia*.

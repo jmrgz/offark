@@ -64,5 +64,3 @@ Dente de leite arrancado: **não o coloque de volta**. Leve a um dentista. <!-- 
 - Não coma doces nem coisas muito frias ou muito quentes.
 - Não fume.
 - Não guarde um dente arrancado na água nem o deixe secar.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

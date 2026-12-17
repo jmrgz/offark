@@ -81,5 +81,3 @@ They're ready when they **change colour** (olive green inside) and taste sour.
 
 More: [Fermenting (sauerkraut)](fermentar.md) ·
 [Storing the harvest](../huerto_animales/conservar-cosecha.md).
-
-➕ More in Packs: *Appropedia*.

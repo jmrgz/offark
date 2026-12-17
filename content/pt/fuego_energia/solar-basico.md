@@ -148,5 +148,3 @@ do seu controlador disser outra coisa, vale o manual.
 Mais: [Baterias e solar](baterias-y-solar.md) ·
 [Carregar o celular sem rede](cargar-movil-sin-red.md) ·
 [Economizar bateria](ahorrar-bateria.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

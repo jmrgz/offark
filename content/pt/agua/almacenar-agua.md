@@ -62,5 +62,3 @@ e **que não sejam de vidro**.
 - Não use recipientes que tiveram **água sanitária, pesticidas ou outros produtos químicos**.
 - Não guarde junto de combustíveis ou produtos de limpeza.
 - Não deixe os recipientes ao sol.
-
-➕ Mais informações nos Pacotes: *Appropedia*.

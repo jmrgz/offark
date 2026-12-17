@@ -87,5 +87,3 @@ la cheville, elle **serre** l'assemblage (cela s'appelle une *cheville tirante*)
 Voir aussi : [Menuiserie de base](carpinteria-basica.md) ·
 [Affûter les outils](afilar-herramientas.md) ·
 [Entretenir les outils](cuidar-herramientas.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

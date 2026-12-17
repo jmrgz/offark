@@ -86,5 +86,3 @@ por **pelo menos 20 minutos** (melhor até 1 hora ou até parar de arder). Se fo
 - Não estoure as bolhas.
 - Não descole a roupa grudada na pele.
 - Não use band-aid nem curativos adesivos sobre a queimadura.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

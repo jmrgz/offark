@@ -78,5 +78,3 @@ adubo, a horta rende **muito menos** a cada ano.
 
 Mais: [Terra fértil](suelo-fertil.md) · [Começar uma horta](empezar-huerto.md) ·
 [Cultivos que dão calorias](cultivos-caloricos.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

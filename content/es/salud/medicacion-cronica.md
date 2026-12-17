@@ -78,5 +78,3 @@ card:
 - No cambies de insulina ni de dosis por tu cuenta: consulta (en emergencias, la FDA indica cambios solo con supervisión médica).
 - No dejes medicinas al sol ni cerca de fuentes de calor.
 - No tomes medicamentos de otra persona.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

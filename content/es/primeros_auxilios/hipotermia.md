@@ -80,5 +80,3 @@ card:
 - No le des alcohol.
 - No la hagas caminar ni esforzarse si está muy fría.
 - No le des de beber si está adormilada o confusa.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

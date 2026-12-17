@@ -136,5 +136,3 @@ output:
 Plus : [Stocker de l'eau](../agua/almacenar-agua.md) ·
 [Quelle quantité d'eau stocker](../agua/cuanta-guardar.md) ·
 [Filtre fait maison](../agua/filtro-casero.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

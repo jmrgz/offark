@@ -81,5 +81,3 @@ semaines. Ce qui compte, c'est la dernière gelée et la température du sol.
 Voir aussi : [Cultures qui apportent des calories](cultivos-caloricos.md) ·
 [Démarrer un potager](empezar-huerto.md) ·
 [Prévoir le temps sans technologie](../naturaleza/tiempo-sin-tecnologia.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

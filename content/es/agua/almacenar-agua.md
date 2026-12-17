@@ -62,5 +62,3 @@ y **que no sean de vidrio**.
 - No uses envases que hayan tenido **lejía, pesticidas u otros químicos**.
 - No la guardes junto a combustibles o productos de limpieza.
 - No dejes los envases al sol.
-
-➕ Más información en Packs: *Appropedia*.

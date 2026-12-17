@@ -78,5 +78,3 @@ Ce sont des délais moyens : ils varient selon la variété et le climat. Plus d
 
 Voir aussi : [Un sol fertile](suelo-fertil.md) · [Ravageurs du potager](plagas-huerto.md) · [Cultiver des pommes de terre](patatas.md) · [Conserver la récolte](conservar-cosecha.md) ·
 [Garde-manger de base](../comida/despensa-basica.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

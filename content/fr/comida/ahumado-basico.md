@@ -104,5 +104,3 @@ le jus sort **transparent** et qu'il n'y a pas de rose ; et même ainsi, ce n'es
 Plus : [Déshydrater les aliments](deshidratar-alimentos.md) ·
 [Salaison et saumurage](salazon-y-curado.md) ·
 [Abattre et nettoyer une volaille](../huerto_animales/sacrificio-higienico-aves.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

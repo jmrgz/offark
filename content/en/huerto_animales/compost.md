@@ -78,5 +78,3 @@ the garden gives **much less** each year.
 
 More: [Fertile soil](suelo-fertil.md) · [Starting a vegetable garden](empezar-huerto.md) ·
 [Crops that give calories](cultivos-caloricos.md).
-
-➕ More in Packs: *Appropedia*.

@@ -90,5 +90,3 @@ Elle est prête quand elle **cesse de buller** et a un goût **acide**.
 
 Plus : [Conserver la nourriture sans réfrigérateur](conservar-sin-nevera.md) ·
 [Conserver la récolte](../huerto_animales/conservar-cosecha.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

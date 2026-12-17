@@ -90,5 +90,3 @@ adulto sem se mexer.
 - Não faça suas necessidades ao ar livre perto do acampamento nem da água.
 
 Água de beber: [Poços e nascentes](../agua/pozos-y-manantiales.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

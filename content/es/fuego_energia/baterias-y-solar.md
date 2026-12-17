@@ -65,5 +65,3 @@ Ver también: [Cargar el móvil sin red](cargar-movil-sin-red.md). <!-- picto: n
 - No pinches ni aplastes una batería hinchada.
 - No cargues baterías mojadas o que hayan estado **bajo el agua** (inundación).
 - No tires baterías de litio a la basura normal.
-
-➕ Más información en Packs: *Appropedia* (energía solar).

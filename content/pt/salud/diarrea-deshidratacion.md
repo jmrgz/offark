@@ -97,5 +97,3 @@ Em bebês, além disso: **poucas fraldas molhadas**, chora **sem lágrimas**, bo
 - Não pare de amamentar.
 
 Higiene para não se espalhar: lave as mãos com sabão depois de ir ao banheiro e antes de cozinhar.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)* e *Appropedia*.

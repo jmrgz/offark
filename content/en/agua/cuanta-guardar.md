@@ -110,5 +110,3 @@ output:
 - Don't count on the tap: in an outage it may be contaminated or stop.
 - Don't ration drinking water (unless authorities tell you to): drink what
   you need today and look for more tomorrow.
-
-➕ More in Packs: *Appropedia*.

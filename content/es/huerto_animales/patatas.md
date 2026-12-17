@@ -63,5 +63,3 @@ Aparta patatas de las matas **más sanas**. Cada año suelen rendir algo menos p
 - Guardarlas con luz, ni junto a manzanas: brotan antes. <!-- picto: none -->
 
 Más: [Cultivos que dan calorías](cultivos-caloricos.md) · [Conservar la cosecha](conservar-cosecha.md) · [Tierra fértil](suelo-fertil.md).
-
-➕ Más información en Packs: *Appropedia*.

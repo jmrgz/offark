@@ -76,5 +76,3 @@ Se estiver turva, deixe descansar e coe com um pano limpo antes de começar. <!-
   pode se contaminar de novo.
 
 Outros métodos: [Tornar a água potável](potabilizar.md) · [Filtro caseiro](filtro-casero.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

@@ -59,5 +59,3 @@ d'être cuit** (conserves, fruits secs). Pour le reste :
   [Cuisiner sans électricité](../fuego_energia/cocinar-sin-luz.md) et
   [Monoxyde de carbone](../fuego_energia/monoxido-de-carbono.md).
 - Ne laissez pas le feu sans surveillance.
-
-➕ Plus d'infos dans Packs : *Appropedia*.

@@ -105,5 +105,3 @@ prévenez un autre adulte. Voir [Anxiété et calme](../salud_mental/ansiedad-y-
 - Ne lui donnez pas d'antibiotiques « qui restaient » ni les médicaments de quelqu'un d'autre. <!-- picto: none -->
 - Ne mélangez pas l'eau de Javel avec d'autres produits : [Produits chimiques à ne pas mélanger](../higiene/quimicos-que-no-se-mezclan.md). <!-- picto: none -->
 - Ne donnez pas d'aspirine aux moins de 16 ans. <!-- picto: none -->
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

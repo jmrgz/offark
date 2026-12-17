@@ -94,5 +94,3 @@ ils pourrissent plus vite.
 
 Voir aussi : [Nourrir les animaux sans aliments achetés](alimentar-animales.md) · [Animaux malades](animales-enfermos.md) · [Abattage hygiénique des volailles](sacrificio-higienico-aves.md) ·
 [Compost](compost.md) · [Conserver sans réfrigérateur](../comida/conservar-sin-nevera.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

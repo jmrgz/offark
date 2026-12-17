@@ -72,5 +72,3 @@ Someone who eats mostly grain uses about **70 kg a year**. <!-- picto: none -->
 - Live on **maize** alone: without pulses or other foods it causes pellagra. <!-- picto: none -->
 
 More: [Crops that give calories](cultivos-caloricos.md) · [Bread without an oven](../comida/pan-sin-horno.md) · [Pantry pests](../comida/plagas-en-la-despensa.md).
-
-➕ More in Packs: *Appropedia*.

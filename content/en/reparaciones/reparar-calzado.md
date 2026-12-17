@@ -83,5 +83,3 @@ If the stitching has **rotted**, glue alone won't last: it needs sewing.
 More: [Sew and mend clothes](coser-y-remendar.md) ·
 [Duct tape and zip-tie fixes](cinta-americana-y-bridas.md) ·
 [Evacuating on foot](../evacuacion/evacuar-a-pie.md).
-
-➕ More in Packs: *Appropedia*.

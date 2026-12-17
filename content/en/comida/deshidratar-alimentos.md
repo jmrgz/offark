@@ -87,5 +87,3 @@ you have one.
 More: [Storing the harvest](../huerto_animales/conservar-cosecha.md) ·
 [Salting and curing](salazon-y-curado.md) ·
 [Water-bath canning](conservas-bano-maria.md).
-
-➕ More in Packs: *Appropedia*.

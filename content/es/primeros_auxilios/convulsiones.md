@@ -68,5 +68,3 @@ Anota la hora de inicio, cuánto duró y qué viste: servirá al sanitario. <!--
 
 **Niño con fiebre que convulsiona:** actúa igual. Si es la primera vez o dura más
 de 5 minutos, busca un sanitario. Luego → [Fiebre](../salud/fiebre.md).
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

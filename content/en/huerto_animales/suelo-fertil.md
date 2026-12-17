@@ -76,5 +76,3 @@ Divide the garden into **4 parts** and move each group along one part a year. Dr
 - Eat vegetables without **washing them in drinking water**. <!-- picto: none -->
 
 More: [Making compost](compost.md) · [Starting a vegetable garden](empezar-huerto.md) · [Garden pests](plagas-huerto.md).
-
-➕ More in Packs: *Appropedia*.

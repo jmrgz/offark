@@ -61,5 +61,3 @@ As ovelhas transformam **capim em carne, leite e lã**. São mais calmas que as 
 - Beber o leite **cru** ou tocar em partos e abortos sem luvas. <!-- picto: none -->
 
 Mais: [Cabras, o básico](cabras-basico.md) · [Alimentar animais sem ração](alimentar-animales.md) · [Animais doentes](animales-enfermos.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

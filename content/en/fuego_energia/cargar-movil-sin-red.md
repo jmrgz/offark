@@ -49,5 +49,3 @@ First, use less: [Save phone battery](ahorrar-bateria.md). <!-- picto: none -->
   [carbon monoxide](monoxido-de-carbono.md).
 - Don't run a generator indoors to charge anything.
 - Don't charge batteries that are swollen, hot or smell odd.
-
-➕ More in Packs: *Appropedia* (solar energy).

@@ -62,5 +62,3 @@ Set aside potatoes from the **healthiest** plants. They usually yield a little l
 - Store them in the light or next to apples: they sprout sooner. <!-- picto: none -->
 
 More: [Crops that give calories](cultivos-caloricos.md) · [Storing the harvest](conservar-cosecha.md) · [Fertile soil](suelo-fertil.md).
-
-➕ More in Packs: *Appropedia*.

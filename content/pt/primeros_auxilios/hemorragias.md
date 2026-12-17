@@ -87,5 +87,3 @@ de sangrar; depois prenda o pau para que não se solte.
 - Não tire a compressa encharcada: coloque outra por cima.
 - Não coloque torniquete no pescoço, no tronco nem na virilha.
 - Não solte a pressão para "ver como está".
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

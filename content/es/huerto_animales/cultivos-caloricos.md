@@ -104,5 +104,3 @@ Es **mucho terreno** y mucho trabajo. Empieza pequeño y ve ampliando.
 - Comer judías secas **crudas o poco cocidas**: hiérvelas bien.
 
 Más: [Cultivar patatas](patatas.md) · [Trigo y otros cereales](trigo-y-cereales.md) · [Empezar un huerto](empezar-huerto.md) · [Raciones](../comida/raciones.md).
-
-➕ Más información en Packs: *Appropedia*.

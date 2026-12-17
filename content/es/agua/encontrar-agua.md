@@ -66,5 +66,3 @@ Evita el agua con **cosas flotando, olor o color oscuro**. Después:
 - **Agua de inundación**.
 - Agua con **gasolina o químicos**: hervir no la arregla.
 - **Agua de mar** (solo destilada).
-
-➕ Más información en Packs: *Appropedia*.

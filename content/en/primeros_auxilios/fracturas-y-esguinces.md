@@ -78,5 +78,3 @@ Can't bear weight or take a few steps, or getting worse → see a doctor (it may
 - No ice directly on the skin.
 - Suspected broken leg, hip or pelvis: **don't raise the legs**.
 - Sprain: no heat, alcohol or massage in the first few days.
-
-➕ More in Packs: *Wikipedia (medicine)*.

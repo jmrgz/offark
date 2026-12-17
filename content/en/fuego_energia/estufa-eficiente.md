@@ -72,5 +72,3 @@ Lots of smoke? Damp wood, too many sticks, or poor draft.
 - Burn plastics, painted or treated wood.
 
 More: [Cooking without power](cocinar-sin-luz.md).
-
-➕ More in Packs: *Appropedia*.

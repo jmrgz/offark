@@ -133,5 +133,3 @@ Mesurez avec un multimètre **au repos** (2–3 heures sans charger ni consommer
 - Ne chargez pas de batteries au plomb dans une pièce fermée ni près de flammes ou d'étincelles. <!-- picto: none -->
 
 Plus : [Batteries et solaire](baterias-y-solar.md) · [Charger le téléphone sans réseau](cargar-movil-sin-red.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

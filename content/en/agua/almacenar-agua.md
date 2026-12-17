@@ -63,5 +63,3 @@ Use **food-grade** containers with a **tight lid**, made of tough material, <!--
 - Don't use containers that held **bleach, pesticides or other chemicals**.
 - Don't store it next to fuel or cleaning products.
 - Don't leave containers in the sun.
-
-➕ More in Packs: *Appropedia*.

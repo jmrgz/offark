@@ -92,5 +92,3 @@ Le calcul : chaque animal mange par jour **2,5 % de son poids** en matière sèc
 - Jeter aux cochons ou aux poules des **restes avec de la viande**. <!-- picto: none -->
 
 Voir aussi : [Moutons](ovejas-basico.md) · [Chèvres](cabras-basico.md) · [Lapins](conejos-basico.md) · [Blé et autres céréales](trigo-y-cereales.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

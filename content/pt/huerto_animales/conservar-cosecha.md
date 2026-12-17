@@ -71,5 +71,3 @@ O **botulismo** é uma toxina que **mata** e que **não se vê, não tem cheiro 
 
 Mais: [Conservar comida sem geladeira](../comida/conservar-sin-nevera.md) ·
 [Começar uma horta](empezar-huerto.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

@@ -133,5 +133,3 @@ Meça com um multímetro **em repouso** (2–3 horas sem carregar nem gastar): <
 - Não carregue baterias de chumbo em cômodos fechados nem perto de chamas ou faíscas. <!-- picto: none -->
 
 Mais: [Baterias e solar](baterias-y-solar.md) · [Carregar o celular sem rede](cargar-movil-sin-red.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

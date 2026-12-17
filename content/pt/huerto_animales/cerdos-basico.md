@@ -61,5 +61,3 @@ Coloque a água **longe da comida e da cama**: eles farão as necessidades ali e
 - Ficar entre uma porca e as crias: ela **ataca**. <!-- picto: none -->
 
 Mais: [Alimentar animais sem ração](alimentar-animales.md) · [Animais doentes](animales-enfermos.md) · [Salga e cura](../comida/salazon-y-curado.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

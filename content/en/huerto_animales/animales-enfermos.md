@@ -83,5 +83,3 @@ Keep them **apart for 30 days**, sharing no water or feeders. Many diseases arri
 - Drink the milk or eat the meat of a treated animal without keeping to the **withdrawal time** on the label. <!-- picto: none -->
 
 More: [Sheep](ovejas-basico.md) · [Pigs](cerdos-basico.md) · [Chickens](gallinas-basico.md) · [Feeding animals without bought feed](alimentar-animales.md).
-
-➕ More in Packs: *Appropedia*.

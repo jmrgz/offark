@@ -104,5 +104,3 @@ Cada ventilação: ~1 segundo, só o suficiente para o peito se elevar. <!-- pic
 - Não confunda gasping ou pequenas convulsões no início com "está bem".
 - Não interrompa as compressões mais do que o indispensável.
 - Não tenha medo de usar o DEA: ele só dá choque se for necessário.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

@@ -105,5 +105,3 @@ tell another adult. See [Anxiety and calm](../salud_mental/ansiedad-y-calma.md).
 - Don't give them "leftover" antibiotics or someone else's medicines. <!-- picto: none -->
 - Don't mix bleach with other products: [Chemicals you must not mix](../higiene/quimicos-que-no-se-mezclan.md). <!-- picto: none -->
 - Don't give aspirin to under-16s. <!-- picto: none -->
-
-➕ More in Packs: *Wikipedia (medicine)*.

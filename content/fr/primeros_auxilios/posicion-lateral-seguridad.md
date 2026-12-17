@@ -74,5 +74,3 @@ card:
 
 - Ne la mettez pas en PLS si elle respire mal : c'est la RCP.
 - Ne lui donnez ni à manger ni à boire.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

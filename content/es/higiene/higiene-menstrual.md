@@ -86,5 +86,3 @@ confusión. **Quita el tampón o la copa** y busca atención sanitaria **urgente
 - No guardes las compresas de tela **húmedas**.
 - No dejes un tampón más de **8 horas** ni duermas con él más tiempo de ese. <!-- picto: none -->
 - No tires compresas ni tampones al váter: atascan. <!-- picto: none -->
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

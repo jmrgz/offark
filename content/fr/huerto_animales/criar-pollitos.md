@@ -62,5 +62,3 @@ Pour avoir des poules **année après année** sans en racheter, il faut un **co
 - Laisser les jeunes enfants les embrasser : ils peuvent porter des *Salmonella*. Lavez-vous les mains. <!-- picto: none -->
 
 Voir aussi : [Poules, les bases](gallinas-basico.md) · [Nourrir les animaux sans aliments achetés](alimentar-animales.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

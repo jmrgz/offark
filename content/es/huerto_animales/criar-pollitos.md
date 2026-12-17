@@ -63,5 +63,3 @@ Para tener gallinas **año tras año** sin comprar más hace falta un **gallo** 
 - Dejar que los niños pequeños los besen: pueden llevar *Salmonella*. Lavaos las manos. <!-- picto: none -->
 
 Más: [Gallinas, lo básico](gallinas-basico.md) · [Alimentar animales sin pienso](alimentar-animales.md).
-
-➕ Más información en Packs: *Appropedia*.

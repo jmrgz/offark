@@ -65,5 +65,3 @@ If in doubt, **treat it**: [make water safe](../agua/potabilizar.md).
 - Drink water from **radiators or boilers** of the heating system.
 - Drink **pool or hot-tub** water (cleaning only).
 - Use water with **fuel or chemicals**: neither boiling nor bleach fixes it.
-
-➕ More in Packs: *Appropedia*.

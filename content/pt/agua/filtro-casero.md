@@ -64,5 +64,3 @@ Detalhes em [Tornar a água potável](potabilizar.md). <!-- picto: none -->
 - O filtro **não tira** gasolina, produtos químicos, metais nem sal.
 - Não reutilize indefinidamente a areia suja: troque-a quando a água sair
   turva ou devagar.
-
-➕ Mais informações nos Pacotes: *Appropedia*.

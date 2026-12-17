@@ -72,5 +72,3 @@ De 100 m² salen de **10 a 35 kg**, según la tierra, el agua y lo que se pierda
 - Vivir solo de **maíz**: sin legumbres u otros alimentos causa pelagra. <!-- picto: none -->
 
 Más: [Cultivos que dan calorías](cultivos-caloricos.md) · [Pan sin horno](../comida/pan-sin-horno.md) · [Bichos en la despensa](../comida/plagas-en-la-despensa.md).
-
-➕ Más información en Packs: *Appropedia*.

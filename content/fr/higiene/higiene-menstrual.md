@@ -86,5 +86,3 @@ confusion. **Retirez le tampon ou la coupe** et cherchez des soins **en urgence*
 - Ne rangez pas les serviettes en tissu **humides**.
 - Ne gardez pas un tampon plus de **8 heures** et ne dormez pas avec plus longtemps que ça. <!-- picto: none -->
 - Ne jetez ni serviettes ni tampons dans les toilettes : ça bouche. <!-- picto: none -->
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

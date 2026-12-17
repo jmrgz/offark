@@ -69,5 +69,3 @@ usb:
 - Não corte o cordão com nada que não tenha sido fervido: veja [Parto de emergência](../salud/parto-de-emergencia.md).
 
 Depois do parto → [Bebês](bebes.md).
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

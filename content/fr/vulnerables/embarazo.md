@@ -69,5 +69,3 @@ usb:
 - Ne coupez pas le cordon avec quelque chose qui n'a pas été bouilli : voir [Accouchement d'urgence](../salud/parto-de-emergencia.md).
 
 Après l'accouchement → [Bébés](bebes.md).
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

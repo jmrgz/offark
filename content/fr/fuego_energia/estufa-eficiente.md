@@ -70,5 +70,3 @@ S'il dégage beaucoup de fumée : bois humide, trop de bâtons ou manque de tira
 - Brûler des plastiques, du bois peint ou traité.
 
 Plus : [Cuisiner sans électricité](cocinar-sin-luz.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

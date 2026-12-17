@@ -76,5 +76,3 @@ card:
 - Não espere ninguém para começar a resfriar.
 - Não dê de beber a alguém confuso, sonolento ou inconsciente.
 - Não a deixe sozinha: pode piorar rápido.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

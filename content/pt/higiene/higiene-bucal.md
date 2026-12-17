@@ -71,5 +71,3 @@ Uma dor de dente sem dentista pode durar semanas. Cuidar da boca todo dia <!-- p
 - Não use **água não tratada** quando houver aviso de água contaminada. <!-- picto: none -->
 - Não compartilhe escovas.
 - Não deixe as crianças engolirem a pasta.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

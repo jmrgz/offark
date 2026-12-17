@@ -92,5 +92,3 @@ It's ready when it **stops bubbling** and tastes **sour**.
 
 More: [Keeping food without a fridge](conservar-sin-nevera.md) ·
 [Storing the harvest](../huerto_animales/conservar-cosecha.md).
-
-➕ More in Packs: *Appropedia*.

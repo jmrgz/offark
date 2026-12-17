@@ -85,5 +85,3 @@ de salaison ni recette éprouvée, **ne salez pas la viande** : cuisez-la et man
 
 Plus : [Déshydrater les aliments](deshidratar-alimentos.md) ·
 [Conserver la nourriture sans réfrigérateur](conservar-sin-nevera.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

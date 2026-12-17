@@ -64,5 +64,3 @@ puedes volver a congelarlos o cocinarlos.
   **1 hora**, no 2.
 
 Ver también: [Apagón](../emergencia/apagon.md).
-
-➕ Más información en Packs: *USDA* y *Appropedia*.

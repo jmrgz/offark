@@ -104,5 +104,3 @@ el jugo sale **transparente** y no hay rosa; y aun así, es una estimación.
 Más: [Deshidratar alimentos](deshidratar-alimentos.md) ·
 [Salazón y curado](salazon-y-curado.md) ·
 [Sacrificar y limpiar un ave](../huerto_animales/sacrificio-higienico-aves.md).
-
-➕ Más información en Packs: *Appropedia*.

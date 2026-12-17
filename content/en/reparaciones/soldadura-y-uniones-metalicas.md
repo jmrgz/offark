@@ -110,5 +110,3 @@ The minimum to know if someone is welding near you:
   scaffolds, tow hitches) unless you know how.
 
 <!-- Sources: OSHA 1910.252 (clean containers that held flammables thoroughly; ventilation with zinc and cadmium). HSE (rosin flux: occupational asthma). IARC 118. -->
-
-➕ More in Packs: *Appropedia*.

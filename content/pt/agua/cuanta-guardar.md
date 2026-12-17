@@ -110,5 +110,3 @@ output:
 - Não conte com a torneira: numa interrupção, a água pode vir contaminada ou não vir.
 - Não racione a água de beber (a menos que as autoridades indiquem): beba
   o que precisar hoje e procure mais para amanhã.
-
-➕ Mais informações nos Pacotes: *Appropedia*.

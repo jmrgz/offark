@@ -106,5 +106,3 @@ That's **a lot of land** and a lot of work. Start small and expand.
 - Eat dried beans **raw or undercooked**: boil them well.
 
 More: [Growing potatoes](patatas.md) · [Wheat and other grains](trigo-y-cereales.md) · [Starting a vegetable garden](empezar-huerto.md) · [Rations](../comida/raciones.md).
-
-➕ More in Packs: *Appropedia*.

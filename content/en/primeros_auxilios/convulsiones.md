@@ -68,5 +68,3 @@ Note the start time, how long it lasted and what you saw: it helps the health wo
 
 **Child with a fever having a seizure:** same steps. If it's the first one or it
 lasts more than 5 minutes, find a health worker. Then → [Fever](../salud/fiebre.md).
-
-➕ More in Packs: *Wikipedia (medicine)*.

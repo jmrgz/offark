@@ -66,5 +66,3 @@ Si vous en doutez, **rendez-la potable** : [rendre l'eau potable](../agua/potabi
 - Boire l'eau de **piscine ou de spa** (elle sert seulement au nettoyage).
 - Utiliser de l'eau avec du **carburant ou des produits chimiques** : ni la faire bouillir ni l'eau de Javel
   ne la rendent sûre.
-
-➕ Plus d'infos dans Packs : *Appropedia*.

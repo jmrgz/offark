@@ -59,5 +59,3 @@ de cozimento** (enlatados, castanhas). Para o resto:
   [Cozinhar sem luz](../fuego_energia/cocinar-sin-luz.md) e
   [Monóxido de carbono](../fuego_energia/monoxido-de-carbono.md).
 - Não deixe o fogo sem vigilância.
-
-➕ Mais informações nos Pacotes: *Appropedia*.

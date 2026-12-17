@@ -59,5 +59,3 @@ Para talas: veja [Fraturas e entorses](../primeros_auxilios/fracturas-y-esguince
 - Apertar abraçadeiras em volta de um braço, perna ou pescoço.
 
 Kit: [Kit básico de ferramentas](kit-herramientas.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

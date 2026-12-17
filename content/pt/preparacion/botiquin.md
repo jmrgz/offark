@@ -78,5 +78,3 @@ Pergunte na farmácia quais são adequados para cada pessoa da casa. <!-- picto:
 - Não guarde medicamentos vencidos nem sem a caixa e a bula.
 - Não deixe no carro nem em lugares quentes: estragam.
 - Não dê medicamentos a outra pessoa sem saber das alergias dela.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

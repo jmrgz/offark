@@ -100,5 +100,3 @@ contra o tétano, a última foi há mais de 5 anos ou você não sabe, consulte 
 - Não dê aspirina a menores de 16 anos.
 
 Mordida de animal → [Picadas e mordidas](picaduras-mordeduras.md).
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

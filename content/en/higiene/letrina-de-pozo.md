@@ -90,5 +90,3 @@ adult without moving.
 - Don't relieve yourself in the open near the camp or the water.
 
 Drinking water: [Wells and springs](../agua/pozos-y-manantiales.md).
-
-➕ More in Packs: *Appropedia*.

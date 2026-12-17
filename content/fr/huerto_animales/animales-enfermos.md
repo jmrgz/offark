@@ -83,5 +83,3 @@ Gardez-les **30 jours à part**, sans partager l'eau ni les mangeoires. Beaucoup
 - Boire le lait ou manger la viande d'un animal traité sans respecter le **délai d'attente** de l'étiquette. <!-- picto: none -->
 
 Voir aussi : [Moutons](ovejas-basico.md) · [Cochons](cerdos-basico.md) · [Poules](gallinas-basico.md) · [Nourrir les animaux sans aliments achetés](alimentar-animales.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

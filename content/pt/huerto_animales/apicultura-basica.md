@@ -95,5 +95,3 @@ O mel bem maduro e **fechado** se conserva por **anos**. <!-- picto: food -->
 
 Mais: [Começar uma horta](empezar-huerto.md) ·
 [Guardar sementes](guardar-semillas.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

@@ -61,5 +61,3 @@ Put the water **away from the food and the bed**: they will dung there and the r
 - Get between a sow and her young: she **will attack**. <!-- picto: none -->
 
 More: [Feeding animals without bought feed](alimentar-animales.md) · [Sick animals](animales-enfermos.md) · [Salting and curing](../comida/salazon-y-curado.md).
-
-➕ More in Packs: *Appropedia*.

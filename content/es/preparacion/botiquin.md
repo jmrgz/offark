@@ -78,5 +78,3 @@ Pregunta en la farmacia cuáles son adecuados para cada persona de casa. <!-- pi
 - No guardes medicamentos caducados ni sin su caja y prospecto.
 - No lo dejes en el coche o en sitios con calor: se estropean.
 - No des medicamentos a otra persona sin saber sus alergias.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

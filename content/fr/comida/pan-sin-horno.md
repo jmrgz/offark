@@ -65,5 +65,3 @@ Plus fine = cuit plus vite et consomme moins de combustible.
 
 Plus : [Garde-manger de base](despensa-basica.md) ·
 [Rations](raciones.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

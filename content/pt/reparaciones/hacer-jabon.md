@@ -92,5 +92,3 @@ Para saponificar **todo** o azeite de oliva seriam necessários 131–140 g de s
   ([Produtos químicos que não se misturam](../higiene/quimicos-que-no-se-mezclan.md)).
 
 Veja também: [Lavar-se sem água corrente](../higiene/lavarse-sin-agua-corriente.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

@@ -62,5 +62,3 @@ To have hens **year after year** without buying more, you need a **rooster** and
 - Let small children kiss them: they can carry *Salmonella*. Wash your hands. <!-- picto: none -->
 
 More: [Chickens, the basics](gallinas-basico.md) · [Feeding animals without bought feed](alimentar-animales.md).
-
-➕ More in Packs: *Appropedia*.

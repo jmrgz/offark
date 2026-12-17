@@ -115,5 +115,3 @@ S'il n'y a aucune aide : lavez bien, ne refermez pas la plaie et surveillez l'in
 - Ne refermez pas une morsure avec des strips ni des points maison.
 
 Plaies en général → [Plaies](heridas.md).
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

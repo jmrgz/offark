@@ -81,5 +81,3 @@ Austrália (Healthdirect, St John Australia): não. **Na dúvida, deixe-a deitad
 - Não a deixe sozinha.
 - Não dê de comer nem de beber.
 - Não eleve as pernas se houver lesão nas pernas, quadril, costas ou cabeça.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

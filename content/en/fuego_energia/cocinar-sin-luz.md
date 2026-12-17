@@ -51,5 +51,3 @@ See [Cooking with little fuel](../comida/cocinar-con-poco-combustible.md).
 - Use a **gas oven or stove** to heat the house.
 - Leave a flame burning when you **leave the room**.
 - Cook near curtains, paper or stored fuel.
-
-➕ More in Packs: *Appropedia*.

@@ -84,5 +84,3 @@ Se a costura estiver **podre**, a cola sozinha aguenta pouco: é preciso costura
 Veja também: [Costurar e remendar roupas](coser-y-remendar.md) ·
 [Consertos com fita silver tape e abraçadeiras de nylon](cinta-americana-y-bridas.md) ·
 [Evacuar a pé](../evacuacion/evacuar-a-pie.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

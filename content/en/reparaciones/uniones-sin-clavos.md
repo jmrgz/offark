@@ -88,5 +88,3 @@ the peg **pulls** the joint tight (*drawbore*).
 More: [Basic woodworking](carpinteria-basica.md) ·
 [Sharpen tools](afilar-herramientas.md) ·
 [Caring for tools](cuidar-herramientas.md).
-
-➕ More in Packs: *Appropedia*.

@@ -88,5 +88,3 @@ por cima e por baixo, como uma cesta.
 
 Veja também: [Roupas em camadas](../refugio/ropa-por-capas.md) ·
 [Kit básico de ferramentas](kit-herramientas.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

@@ -74,5 +74,3 @@ conhecida acalma. Quanta? Veja [Rações](raciones.md).
 - Não use latas **estufadas, amassadas ou enferrujadas**: jogue fora.
 - Se tiver pouca água, **evite o muito salgado**: dá sede.
 - Não compre tudo de uma vez em plena crise: monte a despensa aos poucos.
-
-➕ Mais informações nos Pacotes: *Appropedia* e *USDA*.

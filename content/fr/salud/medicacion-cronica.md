@@ -78,5 +78,3 @@ card:
 - Ne changez pas d'insuline ni de dose de vous-même : demandez conseil (en situation d'urgence, la FDA n'indique des changements que sous surveillance médicale).
 - Ne laissez pas les médicaments au soleil ni près d'une source de chaleur.
 - Ne prenez pas les médicaments d'une autre personne.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

@@ -147,5 +147,3 @@ controller's manual says otherwise, follow the manual.
 More: [Batteries and solar](baterias-y-solar.md) ·
 [Charge your phone without the grid](cargar-movil-sin-red.md) ·
 [Save phone battery](ahorrar-bateria.md).
-
-➕ More in Packs: *Appropedia*.

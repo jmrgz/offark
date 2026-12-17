@@ -100,5 +100,3 @@ del tétanos, la última fue hace más de 5 años o no lo sabes, consulta a un s
 - No des aspirina a menores de 16 años.
 
 Mordedura de animal → [Picaduras y mordeduras](picaduras-mordeduras.md).
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

@@ -49,5 +49,3 @@ Primeiro, gaste menos: [Economizar bateria](ahorrar-bateria.md). <!-- picto: non
   aberta: [monóxido de carbono](monoxido-de-carbono.md).
 - Não use um gerador dentro de casa para carregar nada.
 - Não carregue baterias inchadas, quentes ou com cheiro estranho.
-
-➕ Mais informações nos Pacotes: *Appropedia* (energia solar).

@@ -104,5 +104,3 @@ o caldo sai **transparente** e não há rosa; e mesmo assim, é uma estimativa.
 Mais: [Desidratar alimentos](deshidratar-alimentos.md) ·
 [Salga e cura](salazon-y-curado.md) ·
 [Abater e limpar uma ave](../huerto_animales/sacrificio-higienico-aves.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

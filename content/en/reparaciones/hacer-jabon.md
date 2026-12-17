@@ -90,5 +90,3 @@ recalculating with a soap calculator.
   ([Chemicals you must not mix](../higiene/quimicos-que-no-se-mezclan.md)).
 
 More: [Washing without running water](../higiene/lavarse-sin-agua-corriente.md).
-
-➕ More in Packs: *Appropedia*.

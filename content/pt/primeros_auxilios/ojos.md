@@ -68,5 +68,3 @@ card:
 - Não use água quente.
 - Não toque a parte colorida do olho com cotonetes nem pinças.
 - Não dirija você mesmo com um olho machucado.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

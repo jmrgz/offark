@@ -63,5 +63,3 @@ below**, you can refreeze or cook it.
   **1 hour**, not 2.
 
 See also: [Power outage](../emergencia/apagon.md).
-
-➕ More in Packs: *USDA* and *Appropedia*.

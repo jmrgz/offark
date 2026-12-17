@@ -72,5 +72,3 @@ Si elles doivent rester enfermées longtemps, le double.
   part (et les surveiller chaque jour).
 
 Voir aussi : [Élever des poussins](criar-pollitos.md) · [Nourrir les animaux sans aliments achetés](alimentar-animales.md) · [Démarrer un potager](empezar-huerto.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

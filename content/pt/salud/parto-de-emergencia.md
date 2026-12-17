@@ -112,5 +112,3 @@ pele a pele, agasalho, e que a mãe beba e coma.
 - Não deixe o bebê pegar frio.
 
 Prepare-se antes → [Gravidez](../vulnerables/embarazo.md).
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

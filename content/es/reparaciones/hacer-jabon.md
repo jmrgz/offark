@@ -92,5 +92,3 @@ aceite** sin recalcular con una calculadora de jabón.
   ([Químicos que no se mezclan](../higiene/quimicos-que-no-se-mezclan.md)).
 
 Más: [Lavarse sin agua corriente](../higiene/lavarse-sin-agua-corriente.md).
-
-➕ Más información en Packs: *Appropedia*.

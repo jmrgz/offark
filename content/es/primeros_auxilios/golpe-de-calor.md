@@ -76,5 +76,3 @@ card:
 - No esperes a nadie para empezar a enfriar.
 - No des de beber a alguien confuso, adormilado o inconsciente.
 - No la dejes sola: puede empeorar rápido.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

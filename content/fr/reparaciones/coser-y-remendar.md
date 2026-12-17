@@ -88,5 +88,3 @@ dessus et dessous, comme un panier.
 
 Voir aussi : [Vêtements en couches](../refugio/ropa-por-capas.md) ·
 [Kit de base d'outils](kit-herramientas.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

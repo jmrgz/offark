@@ -81,5 +81,3 @@ Ils sont prêts quand ils **changent de couleur** (vert olive à l'intérieur) e
 
 Plus : [Fermenter (choucroute)](fermentar.md) ·
 [Conserver la récolte](../huerto_animales/conservar-cosecha.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

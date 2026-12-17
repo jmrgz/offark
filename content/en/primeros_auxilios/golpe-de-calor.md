@@ -75,5 +75,3 @@ card:
 - Don't wait for anyone before you start cooling.
 - No drinks for someone confused, drowsy or unconscious.
 - Don't leave them alone: they can get worse fast.
-
-➕ More in Packs: *Wikipedia (medicine)*.

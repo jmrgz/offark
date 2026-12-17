@@ -73,5 +73,3 @@ Um fio cego **escorrega e corta quem o usa**. Veja
 
 Veja também: [Kit básico de ferramentas](kit-herramientas.md) ·
 [Encaixes de madeira sem pregos](uniones-sin-clavos.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

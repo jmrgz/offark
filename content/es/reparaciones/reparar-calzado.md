@@ -84,5 +84,3 @@ Si la costura está **podrida**, la cola sola aguanta poco: hay que coser.
 Más: [Coser y remendar ropa](coser-y-remendar.md) ·
 [Arreglos con cinta americana y bridas](cinta-americana-y-bridas.md) ·
 [Evacuar a pie](../evacuacion/evacuar-a-pie.md).
-
-➕ Más información en Packs: *Appropedia*.

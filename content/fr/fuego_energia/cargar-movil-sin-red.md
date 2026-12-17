@@ -49,5 +49,3 @@ D'abord, dépensez moins : [Économiser la batterie](ahorrar-bateria.md). <!-- p
   ouverte : [monoxyde de carbone](monoxido-de-carbono.md).
 - N'utilisez pas de groupe électrogène dans la maison pour charger quoi que ce soit.
 - Ne chargez pas de batteries gonflées, chaudes ou qui sentent bizarre.
-
-➕ Plus d'infos dans Packs : *Appropedia* (énergie solaire).

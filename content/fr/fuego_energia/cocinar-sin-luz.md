@@ -51,5 +51,3 @@ Voir [Cuisiner avec peu de combustible](../comida/cocinar-con-poco-combustible.m
 - Utiliser le **four ou les feux de la cuisinière à gaz** pour chauffer la maison.
 - Laisser une flamme allumée en **quittant la pièce**.
 - Cuisiner près de rideaux, de papiers ou de combustible stocké.
-
-➕ Plus d'infos dans Packs : *Appropedia*.

@@ -78,5 +78,3 @@ Si elle ne peut pas prendre appui ni faire quelques pas, ou si cela empire → m
 - Ne mettez pas de glace directement sur la peau.
 - En cas de suspicion de fracture de la jambe, de la hanche ou du bassin : **ne surélevez pas les jambes**.
 - Entorse : ni chaleur, ni alcool, ni massage les premiers jours.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

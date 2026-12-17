@@ -88,5 +88,3 @@ telefone. A UE recomenda **72 h no mínimo**: se puder, mais.
   monóxido de carbono.
 - Não guarde a água junto de produtos químicos ou combustível.
 - Não compre tudo de uma vez em plena crise: monte o kit aos poucos, agora.
-
-➕ Mais informações nos Pacotes: *Appropedia*.

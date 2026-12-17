@@ -78,5 +78,3 @@ Demandez à la pharmacie lesquels conviennent à chaque personne de la maison. <
 - Ne gardez pas de médicaments périmés ni sans leur boîte et leur notice.
 - Ne la laissez pas dans la voiture ni dans des endroits chauds : ils s'abîment.
 - Ne donnez pas de médicaments à une autre personne sans connaître ses allergies.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

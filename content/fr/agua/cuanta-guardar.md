@@ -110,5 +110,3 @@ output:
 - Ne comptez pas sur le robinet : lors d'une coupure, l'eau peut arriver contaminée ou ne pas arriver.
 - Ne rationnez pas l'eau de boisson (sauf indication contraire des autorités) : buvez
   ce dont vous avez besoin aujourd'hui et cherchez-en d'autre pour demain.
-
-➕ Plus d'infos dans Packs : *Appropedia*.

@@ -133,5 +133,3 @@ Measure with a multimeter **at rest** (2–3 hours without charging or drawing p
 - Don't charge lead-acid batteries in closed rooms or near flames or sparks. <!-- picto: none -->
 
 More: [Batteries and solar](baterias-y-solar.md) · [Charge your phone without the grid](cargar-movil-sin-red.md).
-
-➕ More in Packs: *Appropedia*.

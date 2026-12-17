@@ -58,5 +58,3 @@ repite la dosis y espera otros 15 minutos.
 - Hervir **no** elimina gasolina, químicos ni metales. Si el agua puede estar
   contaminada así, **no la uses**.
 - La lejía no sirve con agua muy turbia sin clarificar antes.
-
-➕ Más información en Packs: *Appropedia*.

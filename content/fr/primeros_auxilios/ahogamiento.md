@@ -75,5 +75,3 @@ card:
 - **N'essayez pas de faire sortir l'eau** des poumons : ni coups sur l'abdomen, ni manœuvre de Heimlich, ni mise à plat ventre. Cela retarde les insufflations et provoque des vomissements.
 - Ne vous jetez pas à l'eau pour aller chercher quelqu'un s'il existe un autre moyen.
 - Ne perdez pas de temps à chercher le pouls.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

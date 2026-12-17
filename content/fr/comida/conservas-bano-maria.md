@@ -102,5 +102,3 @@ pressé.
 Plus : [Conserver la récolte](../huerto_animales/conservar-cosecha.md) ·
 [Conserver la nourriture sans réfrigérateur](conservar-sin-nevera.md) ·
 [Cuisiner avec peu de combustible](cocinar-con-poco-combustible.md).
-
-➕ Plus d'infos dans Packs : *USDA* (guide complet des conserves).

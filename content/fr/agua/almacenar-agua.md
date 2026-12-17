@@ -62,5 +62,3 @@ et **qui ne sont pas en verre**.
 - N'utilisez pas de récipients ayant contenu de l'**eau de Javel, des pesticides ou d'autres produits chimiques**.
 - Ne la rangez pas à côté de carburants ou de produits d'entretien.
 - Ne laissez pas les récipients au soleil.
-
-➕ Plus d'infos dans Packs : *Appropedia*.

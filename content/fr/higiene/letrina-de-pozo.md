@@ -90,5 +90,3 @@ adulte sans bouger.
 - Ne faites pas vos besoins en plein air près du campement ni de l'eau.
 
 Eau de boisson : [Puits et sources](../agua/pozos-y-manantiales.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

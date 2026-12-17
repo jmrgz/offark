@@ -87,5 +87,3 @@ phones. The EU recommends **72 h as a minimum**: more if you can.
 - Don't use generators, barbecues or gas stoves **indoors**: carbon monoxide.
 - Don't store water next to chemicals or fuel.
 - Don't try to buy everything mid-crisis: build the kit bit by bit, now.
-
-➕ More in Packs: *Appropedia*.

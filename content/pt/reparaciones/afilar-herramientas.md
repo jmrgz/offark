@@ -83,5 +83,3 @@ brilha**. Se um ponto brilha, ali ainda está cego.
 
 Veja também: [Kit básico de ferramentas](kit-herramientas.md) ·
 [Carpintaria básica](carpinteria-basica.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

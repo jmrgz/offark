@@ -74,5 +74,3 @@ card:
 
 - No la pongas en PLS si respira mal: eso es RCP.
 - No le des de comer ni de beber.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

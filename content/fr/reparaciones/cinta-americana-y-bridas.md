@@ -59,5 +59,3 @@ Pour les attelles : voir [Fractures et entorses](../primeros_auxilios/fracturas-
 - Serrer des colliers autour d'un bras, d'une jambe ou du cou.
 
 Kit : [Kit de base d'outils](kit-herramientas.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

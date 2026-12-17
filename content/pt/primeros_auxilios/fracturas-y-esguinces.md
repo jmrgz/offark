@@ -78,5 +78,3 @@ Se não consegue apoiar nem dar alguns passos, ou piora → médico (pode ser fr
 - Não coloque gelo direto sobre a pele.
 - Se houver suspeita de perna, quadril ou pelve quebrados: **não eleve as pernas**.
 - Entorse: nada de calor, álcool ou massagem nos primeiros dias.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

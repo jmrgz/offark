@@ -66,5 +66,3 @@ disease.
 - Take medicines or "cures" shared on social media.
 - Go back to normal life with a fever: wait **24 h fever-free** (without
   fever reducers) and keep taking precautions for a few days.
-
-➕ More in Packs: *Wikipedia (medicine)*.

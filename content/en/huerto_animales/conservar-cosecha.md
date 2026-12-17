@@ -72,5 +72,3 @@ tasted**.
 
 More: [Food without a fridge](../comida/conservar-sin-nevera.md) ·
 [Starting a vegetable garden](empezar-huerto.md).
-
-➕ More in Packs: *Appropedia*.

@@ -75,5 +75,3 @@ card:
 
 - Deixar **crianças, idosos ou animais** num carro fechado, nem por um minuto.
 - Dar de beber a alguém com insolação **enquanto estiver confuso ou sonolento** (quando estiver lúcido, pode beber em goles).
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

@@ -64,5 +64,3 @@ Baby tooth knocked out: **don't put it back**. Have a dentist check. <!-- picto:
 - No sweets, and nothing very cold or very hot.
 - Don't smoke.
 - Don't keep a knocked-out tooth in water or let it dry out.
-
-➕ More in Packs: *Wikipedia (medicine)*.

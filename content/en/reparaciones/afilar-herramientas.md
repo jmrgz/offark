@@ -82,5 +82,3 @@ shine**. Where a spot shines, it's still blunt.
 
 More: [Basic tool kit](kit-herramientas.md) ·
 [Basic woodworking](carpinteria-basica.md).
-
-➕ More in Packs: *Appropedia*.

@@ -85,5 +85,3 @@ de cura nem receita testada, **não cure carne**: cozinhe-a e coma logo, ou
 
 Mais: [Desidratar alimentos](deshidratar-alimentos.md) ·
 [Conservar comida sem geladeira](conservar-sin-nevera.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

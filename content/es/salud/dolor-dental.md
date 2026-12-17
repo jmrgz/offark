@@ -64,5 +64,3 @@ Diente de leche arrancado: **no lo vuelvas a meter**. Que lo vea un dentista. <!
 - No comas dulces ni cosas muy frías o muy calientes.
 - No fumes.
 - No guardes un diente arrancado en agua ni lo dejes secar.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

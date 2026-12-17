@@ -77,5 +77,3 @@ Le fumier de lapin est un **excellent engrais** ([Compost](compost.md)).
 
 Voir aussi : [Nourrir les animaux sans aliments achetés](alimentar-animales.md) · [Animaux malades](animales-enfermos.md) · [Abattage hygiénique des volailles](sacrificio-higienico-aves.md) (étapes
 d'hygiène similaires) · [Poules, les bases](gallinas-basico.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

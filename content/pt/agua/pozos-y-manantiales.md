@@ -106,5 +106,3 @@ Equivale a **1 L de água sanitária para cada 500 L de água** do poço. <!-- p
 - Não cave latrinas nem enterre lixo ou animais morro acima da fonte.
 
 Mais: [Encontrar água](encontrar-agua.md) · [Latrina de fossa e de vala](../higiene/letrina-de-pozo.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

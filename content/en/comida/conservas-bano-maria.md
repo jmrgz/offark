@@ -102,5 +102,3 @@ acidity), not fresh-squeezed.
 More: [Storing the harvest](../huerto_animales/conservar-cosecha.md) ·
 [Keeping food without a fridge](conservar-sin-nevera.md) ·
 [Cooking with little fuel](cocinar-con-poco-combustible.md).
-
-➕ More in Packs: *USDA* (complete guide to home canning).

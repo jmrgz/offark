@@ -71,5 +71,3 @@ usb:
 
 - Ne laissez pas votre équipement de mobilité ou de communication derrière vous si vous évacuez.
 - N'attendez pas le dernier moment pour demander de l'aide : prévenez tôt.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

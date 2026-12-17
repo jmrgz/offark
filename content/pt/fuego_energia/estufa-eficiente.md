@@ -70,5 +70,3 @@ Se soltar muita fumaça: lenha úmida, gravetos demais ou falta de tiro.
 - Queimar plásticos, madeira pintada ou tratada.
 
 Mais: [Cozinhar sem energia](cocinar-sin-luz.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

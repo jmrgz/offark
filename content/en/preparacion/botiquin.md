@@ -77,5 +77,3 @@ Ask a pharmacist which ones suit each person at home. <!-- picto: none -->
 - Don't keep expired medicines or medicines without their box and leaflet.
 - Don't leave it in the car or anywhere hot: things degrade.
 - Don't give medicine to someone without knowing their allergies.
-
-➕ More in Packs: *Wikipedia (medicine)*.

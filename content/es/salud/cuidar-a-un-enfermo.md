@@ -105,5 +105,3 @@ avisa a otro adulto. Ver [Ansiedad y calma](../salud_mental/ansiedad-y-calma.md)
 - No le des antibióticos "que sobraron" ni medicinas de otra persona. <!-- picto: none -->
 - No mezcles la lejía con otros productos: [Químicos que no se mezclan](../higiene/quimicos-que-no-se-mezclan.md). <!-- picto: none -->
 - No des aspirina a menores de 16 años. <!-- picto: none -->
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

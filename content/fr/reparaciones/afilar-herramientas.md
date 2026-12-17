@@ -83,5 +83,3 @@ tranchant **ne brille pas**. Si un point brille, il est encore émoussé à cet 
 
 Voir aussi : [Kit de base d'outils](kit-herramientas.md) ·
 [Menuiserie de base](carpinteria-basica.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

@@ -58,5 +58,3 @@ Las personas mayores sufren más con el [calor](../emergencia/ola-de-calor.md), 
 
 - No esperes a que te llamen: si necesitas ayuda, pídela pronto.
 - No dejes la medicación ni los aparatos atrás si evacúas.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

@@ -111,5 +111,3 @@ Pantry: see [Basic pantry](despensa-basica.md). <!-- picto: none -->
 - Don't cut food for people doing physical work (carrying, digging, caring).
 - Don't eat doubtful food to avoid waste: see
   [Food without a fridge](conservar-sin-nevera.md).
-
-➕ More in Packs: *Appropedia* and *USDA*.

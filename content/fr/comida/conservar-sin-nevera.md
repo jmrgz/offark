@@ -64,5 +64,3 @@ vous pouvez les recongeler ou les cuisiner.
   **1 heure**, pas 2.
 
 Voir aussi : [Panne de courant](../emergencia/apagon.md).
-
-➕ Plus d'infos dans Packs : *USDA* et *Appropedia*.

@@ -87,5 +87,3 @@ like a basket.
 
 More: [Dressing in layers](../refugio/ropa-por-capas.md) ·
 [Basic tool kit](kit-herramientas.md).
-
-➕ More in Packs: *Appropedia*.

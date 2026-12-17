@@ -67,5 +67,3 @@ Perdre une partie de la récolte est normal ; on évite presque toujours de tout
 - Tuer tous les insectes : la plupart **aident**. <!-- picto: none -->
 
 Voir aussi : [Démarrer un potager](empezar-huerto.md) · [Un sol fertile](suelo-fertil.md) · [Arroser avec peu d'eau](riego-poca-agua.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

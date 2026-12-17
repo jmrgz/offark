@@ -86,5 +86,3 @@ si lo hay.
 Más: [Conservar la cosecha](../huerto_animales/conservar-cosecha.md) ·
 [Salazón y curado](salazon-y-curado.md) ·
 [Conservas al baño maría](conservas-bano-maria.md).
-
-➕ Más información en Packs: *Appropedia*.

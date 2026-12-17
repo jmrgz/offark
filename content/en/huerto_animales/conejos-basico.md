@@ -77,5 +77,3 @@ Rabbit manure is an **excellent fertiliser** ([Compost](compost.md)).
 
 More: [Feeding animals without bought feed](alimentar-animales.md) · [Sick animals](animales-enfermos.md) · [Slaughtering and dressing a bird](sacrificio-higienico-aves.md) (similar
 hygiene steps) · [Chickens, the basics](gallinas-basico.md).
-
-➕ More in Packs: *Appropedia*.

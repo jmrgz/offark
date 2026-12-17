@@ -75,5 +75,3 @@ card:
 - **No intentes sacar el agua** de los pulmones: ni golpes en el abdomen, ni maniobra de Heimlich, ni ponerle boca abajo. Retrasa las ventilaciones y provoca vómitos.
 - No te lances al agua a por alguien si hay otra forma.
 - No pierdas tiempo buscando el pulso.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

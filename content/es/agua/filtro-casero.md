@@ -64,5 +64,3 @@ Detalles en [Potabilizar agua](potabilizar.md). <!-- picto: none -->
 - El filtro **no quita** gasolina, químicos, metales ni sal.
 - No reutilices la arena sucia indefinidamente: cámbiala cuando el agua salga
   turbia o lenta.
-
-➕ Más información en Packs: *Appropedia*.

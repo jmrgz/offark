@@ -99,5 +99,3 @@ Le miel bien mûr et **fermé** se conserve des **années**. <!-- picto: food --
 
 Voir aussi : [Démarrer un potager](empezar-huerto.md) ·
 [Garder des graines](guardar-semillas.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

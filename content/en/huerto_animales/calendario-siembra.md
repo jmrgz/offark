@@ -82,5 +82,3 @@ later. What really decides it is the last frost and the soil temperature.
 More: [Crops that give calories](cultivos-caloricos.md) ·
 [Starting a vegetable garden](empezar-huerto.md) ·
 [Reading the weather without technology](../naturaleza/tiempo-sin-tecnologia.md).
-
-➕ More in Packs: *Appropedia*.

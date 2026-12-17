@@ -87,5 +87,3 @@ a cavilha ela **aperta** a união (chama-se *cavilha tensora*).
 Veja também: [Carpintaria básica](carpinteria-basica.md) ·
 [Afiar ferramentas](afilar-herramientas.md) ·
 [Cuidar das ferramentas](cuidar-herramientas.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

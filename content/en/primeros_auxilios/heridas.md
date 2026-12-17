@@ -100,5 +100,3 @@ the last one was more than 5 years ago or you don't know, ask a health professio
 - Don't give aspirin to under-16s.
 
 Animal bite → [Bites and stings](picaduras-mordeduras.md).
-
-➕ More in Packs: *Wikipedia (medicine)*.

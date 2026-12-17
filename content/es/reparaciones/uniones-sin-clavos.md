@@ -87,5 +87,3 @@ la clavija **aprieta** la unión (se llama *clavija tirante*).
 Más: [Carpintería básica](carpinteria-basica.md) ·
 [Afilar herramientas](afilar-herramientas.md) ·
 [Cuidar las herramientas](cuidar-herramientas.md).
-
-➕ Más información en Packs: *Appropedia*.

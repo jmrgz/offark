@@ -91,5 +91,3 @@ Les vis **tiennent mieux** que les clous et peuvent se retirer.
 Voir aussi : [Affûter les outils](afilar-herramientas.md) ·
 [Kit de base d'outils](kit-herramientas.md) ·
 [Réparations d'urgence](reparaciones-de-emergencia.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

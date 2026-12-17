@@ -72,5 +72,3 @@ Se ficarem presas por muito tempo, o dobro.
   à parte (e vigiá-las todo dia).
 
 Mais: [Criar pintinhos](criar-pollitos.md) · [Alimentar animais sem ração](alimentar-animales.md) · [Começar uma horta](empezar-huerto.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

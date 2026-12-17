@@ -64,5 +64,3 @@ Détails dans [Rendre l'eau potable](potabilizar.md). <!-- picto: none -->
 - Le filtre **n'enlève pas** l'essence, les produits chimiques, les métaux ni le sel.
 - Ne réutilisez pas indéfiniment le sable sale : changez-le quand l'eau sort
   trouble ou lentement.
-
-➕ Plus d'infos dans Packs : *Appropedia*.

@@ -65,5 +65,3 @@ Más fina = se hace antes y gasta menos combustible.
 
 Más: [Despensa básica](despensa-basica.md) ·
 [Raciones](raciones.md).
-
-➕ Más información en Packs: *Appropedia*.

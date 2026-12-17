@@ -59,5 +59,3 @@ cocinar** (latas, frutos secos). Para lo demás:
   [Cocinar sin luz](../fuego_energia/cocinar-sin-luz.md) y
   [Monóxido de carbono](../fuego_energia/monoxido-de-carbono.md).
 - No dejes el fuego sin vigilar.
-
-➕ Más información en Packs: *Appropedia*.

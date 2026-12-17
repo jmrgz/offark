@@ -112,5 +112,3 @@ demand, skin to skin, keep warm, and make sure the mother drinks and eats.
 - Don't let the baby get cold.
 
 Prepare beforehand → [Pregnancy](../vulnerables/embarazo.md).
-
-➕ More in Packs: *Wikipedia (medicine)*.

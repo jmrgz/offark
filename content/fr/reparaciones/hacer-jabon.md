@@ -92,5 +92,3 @@ d'huile** sans recalculer avec un calculateur de savon.
   ([Produits chimiques à ne pas mélanger](../higiene/quimicos-que-no-se-mezclan.md)).
 
 Voir aussi : [Se laver sans eau courante](../higiene/lavarse-sin-agua-corriente.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

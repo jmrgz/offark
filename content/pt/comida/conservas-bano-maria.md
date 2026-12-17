@@ -102,5 +102,3 @@ espremido.
 Mais: [Conservar a colheita](../huerto_animales/conservar-cosecha.md) ·
 [Conservar comida sem geladeira](conservar-sin-nevera.md) ·
 [Cozinhar com pouco combustível](cocinar-con-poco-combustible.md).
-
-➕ Mais informações nos Pacotes: *USDA* (guia completo de conservas).

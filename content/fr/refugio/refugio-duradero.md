@@ -88,5 +88,3 @@ froid, et qui ne se remplisse pas d'humidité.
 Plus : [Poêle à bois efficace](../fuego_energia/estufa-eficiente.md) ·
 [Récupérer l'eau de pluie](../fuego_energia/agua-de-lluvia.md) ·
 [Toilettes d'urgence et déchets](../higiene/letrina-y-residuos.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

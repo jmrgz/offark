@@ -68,5 +68,3 @@ card:
 - Don't use hot water.
 - Don't touch the coloured part of the eye with cotton buds or tweezers.
 - Don't drive with an injured eye.
-
-➕ More in Packs: *Wikipedia (medicine)*.

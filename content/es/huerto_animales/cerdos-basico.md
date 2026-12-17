@@ -61,5 +61,3 @@ Pon el agua **lejos de la comida y de la cama**: harán allí sus necesidades y 
 - Ponerte entre una cerda y sus crías: **ataca**. <!-- picto: none -->
 
 Más: [Alimentar animales sin pienso](alimentar-animales.md) · [Animales enfermos](animales-enfermos.md) · [Salazón y curado](../comida/salazon-y-curado.md).
-
-➕ Más información en Packs: *Appropedia*.

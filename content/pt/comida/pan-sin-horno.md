@@ -65,5 +65,3 @@ Mais fino = fica pronto mais cedo e gasta menos combustível.
 
 Mais: [Despensa básica](despensa-basica.md) ·
 [Rações](raciones.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

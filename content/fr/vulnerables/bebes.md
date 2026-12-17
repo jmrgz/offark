@@ -59,5 +59,3 @@ Vérifiez le kit **chaque mois** : les bébés grandissent vite. Remplacez le la
 - N'arrêtez pas l'allaitement à cause de l'urgence.
 - Ne préparez pas le lait infantile avec de l'eau non potable.
 - N'utilisez pas de biberons ni de tétines que vous ne pouvez pas laver à l'eau sûre et au savon.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

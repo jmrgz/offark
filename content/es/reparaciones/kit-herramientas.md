@@ -66,5 +66,3 @@ Guárdalo **todo junto**, en una caja que puedas coger con una mano. <!-- picto:
 
 Cómo usarlo: [Reparaciones de emergencia](reparaciones-de-emergencia.md) ·
 [Cinta americana y bridas](cinta-americana-y-bridas.md).
-
-➕ Más información en Packs: *iFixit* y *Appropedia*.

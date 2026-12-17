@@ -112,5 +112,3 @@ peau à peau, chaleur, et que la mère boive et mange.
 - Ne laissez pas le bébé prendre froid.
 
 Préparez-vous avant → [Grossesse](../vulnerables/embarazo.md).
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

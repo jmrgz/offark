@@ -66,5 +66,3 @@ Evite água com **coisas boiando, cheiro ou cor escura**. Depois:
 - **Água de enchente**.
 - Água com **gasolina ou produtos químicos**: ferver não resolve.
 - **Água do mar** (só destilada).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

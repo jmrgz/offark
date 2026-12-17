@@ -76,5 +76,3 @@ Divisez le potager en **4 parties** et décalez chaque groupe d'une partie par a
 - Manger des légumes sans les **laver à l'eau potable**. <!-- picto: none -->
 
 Voir aussi : [Faire du compost](compost.md) · [Démarrer un potager](empezar-huerto.md) · [Ravageurs du potager](plagas-huerto.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

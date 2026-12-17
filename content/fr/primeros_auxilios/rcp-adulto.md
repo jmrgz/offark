@@ -104,5 +104,3 @@ Chaque insufflation : ~1 seconde, juste assez pour que la poitrine se soulève. 
 - Ne confondez pas les gasps ou de petites convulsions au début avec « elle va bien ».
 - N'interrompez pas les compressions plus que le strict nécessaire.
 - N'ayez pas peur d'utiliser le DAE : il ne délivre un choc que si c'est nécessaire.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

@@ -61,5 +61,3 @@ tempéré. Si 8 germent, vous avez 80 % : semez un peu plus dense.
   un fongicide.
 
 Voir aussi : [Démarrer un potager](empezar-huerto.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

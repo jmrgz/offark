@@ -65,5 +65,3 @@ Thinner = cooks faster and uses less fuel.
 
 More: [Basic pantry](despensa-basica.md) ·
 [Rations](raciones.md).
-
-➕ More in Packs: *Appropedia*.

@@ -111,5 +111,3 @@ Lo mínimo que tienes que saber si alguien suelda cerca:
   si no sabes hacerlo.
 
 <!-- Fuentes: OSHA 1910.252 (limpiar a fondo recipientes que contuvieron inflamables; ventilación con zinc y cadmio). HSE (fundente de colofonia: asma laboral). IARC 118. -->
-
-➕ Más información en Packs: *iFixit*, *Appropedia* y *Wikilibros*.

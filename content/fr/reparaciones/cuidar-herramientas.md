@@ -73,5 +73,3 @@ Un tranchant émoussé **glisse et blesse celui qui s'en sert**. Voir
 
 Voir aussi : [Kit de base d'outils](kit-herramientas.md) ·
 [Assemblages de bois sans clous](uniones-sin-clavos.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

@@ -106,5 +106,3 @@ Equivale a **1 L de lejía por cada 500 L de agua** del pozo. <!-- picto: none -
 - No caves letrinas ni entierres basura o animales cuesta arriba de la fuente.
 
 Más: [Encontrar agua](encontrar-agua.md) · [Letrina de pozo y de zanja](../higiene/letrina-de-pozo.md).
-
-➕ Más información en Packs: *Appropedia*.

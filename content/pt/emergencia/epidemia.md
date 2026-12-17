@@ -66,5 +66,3 @@ doença.
 - Tomar remédios ou "receitas caseiras" que circulam nas redes sociais.
 - Voltar à rotina com febre: espere **24 h sem febre** (sem
   antitérmicos) e continue com precauções por alguns dias.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

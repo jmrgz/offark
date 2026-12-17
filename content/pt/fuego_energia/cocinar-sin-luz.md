@@ -51,5 +51,3 @@ Veja [Cozinhar com pouco combustível](../comida/cocinar-con-poco-combustible.md
 - Usar o **forno ou as bocas do fogão a gás** para aquecer a casa.
 - Deixar uma chama acesa ao **sair do cômodo**.
 - Cozinhar perto de cortinas, papéis ou combustível guardado.
-
-➕ Mais informações nos Pacotes: *Appropedia*.

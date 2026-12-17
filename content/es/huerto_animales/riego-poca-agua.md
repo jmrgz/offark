@@ -85,5 +85,3 @@ vez de todo el huerto a medias.
 Más: [Empezar un huerto](empezar-huerto.md) ·
 [Calendario de siembra](calendario-siembra.md) ·
 [Cuánta agua guardar](../agua/cuanta-guardar.md).
-
-➕ Más información en Packs: *Appropedia*.

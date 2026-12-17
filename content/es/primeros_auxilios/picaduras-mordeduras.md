@@ -115,5 +115,3 @@ Si no hay ninguna ayuda: lava bien, no cierres la herida y vigila la infección
 - No cierres una mordedura con tiras ni puntos caseros.
 
 Heridas en general → [Heridas](heridas.md).
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

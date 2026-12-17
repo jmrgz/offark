@@ -92,5 +92,3 @@ Los tornillos **sujetan más** que los clavos y se pueden quitar.
 Más: [Afilar herramientas](afilar-herramientas.md) ·
 [Kit básico de herramientas](kit-herramientas.md) ·
 [Reparaciones de emergencia](reparaciones-de-emergencia.md).
-
-➕ Más información en Packs: *Appropedia* e *iFixit*.

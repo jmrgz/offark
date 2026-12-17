@@ -71,5 +71,3 @@ est le meilleur moyen de l'éviter. Si vous avez déjà mal, voyez [Mal de dents
 - N'utilisez pas d'**eau non traitée** quand il y a une alerte d'eau contaminée. <!-- picto: none -->
 - Ne partagez pas les brosses à dents.
 - Ne laissez pas les enfants avaler le dentifrice.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

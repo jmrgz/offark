@@ -61,5 +61,3 @@ Placez l'eau **loin de la nourriture et de la litière** : ils feront leurs beso
 - Se placer entre une truie et ses petits : elle **attaque**. <!-- picto: none -->
 
 Voir aussi : [Nourrir les animaux sans aliments achetés](alimentar-animales.md) · [Animaux malades](animales-enfermos.md) · [Salaison et séchage](../comida/salazon-y-curado.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

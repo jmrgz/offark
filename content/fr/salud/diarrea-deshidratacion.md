@@ -97,5 +97,3 @@ Chez le bébé, en plus : **peu de couches mouillées**, pleure **sans larmes**,
 - N'arrêtez pas l'allaitement.
 
 Hygiène pour éviter la contagion : lavez-vous les mains au savon après être allé aux toilettes et avant de cuisiner.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)* et *Appropedia*.

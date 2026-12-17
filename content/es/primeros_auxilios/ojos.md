@@ -68,5 +68,3 @@ card:
 - No uses agua caliente.
 - No toques la parte de color del ojo con bastoncillos ni pinzas.
 - No conduzcas tú con un ojo dañado.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

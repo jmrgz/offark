@@ -81,5 +81,3 @@ Están listos cuando **cambian de color** (verde oliva por dentro) y saben ácid
 
 Más: [Fermentar (chucrut)](fermentar.md) ·
 [Conservar la cosecha](../huerto_animales/conservar-cosecha.md).
-
-➕ Más información en Packs: *Appropedia*.

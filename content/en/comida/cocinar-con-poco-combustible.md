@@ -59,5 +59,3 @@ cooking** (cans, nuts). For the rest:
   [Cooking without power](../fuego_energia/cocinar-sin-luz.md) and
   [Carbon monoxide](../fuego_energia/monoxido-de-carbono.md).
 - Don't leave the fire unattended.
-
-➕ More in Packs: *Appropedia*.

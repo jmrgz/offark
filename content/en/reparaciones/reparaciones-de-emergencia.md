@@ -93,5 +93,3 @@ you to.
 
 More: [Returning home safely](../despues/volver-a-casa.md) ·
 [Basic tool kit](kit-herramientas.md).
-
-➕ More in Packs: *Appropedia*.

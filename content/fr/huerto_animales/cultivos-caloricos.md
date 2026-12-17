@@ -103,5 +103,3 @@ C'est **beaucoup de terrain** et beaucoup de travail. Commencez petit et agrandi
 - Manger des haricots secs **crus ou peu cuits** : faites-les bien bouillir.
 
 Voir aussi : [Cultiver des pommes de terre](patatas.md) · [Blé et autres céréales](trigo-y-cereales.md) · [Démarrer un potager](empezar-huerto.md) · [Rations](../comida/raciones.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

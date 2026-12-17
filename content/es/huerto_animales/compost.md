@@ -79,5 +79,3 @@ abono, el huerto da **mucho menos** cada año.
 
 Más: [Tierra fértil](suelo-fertil.md) · [Empezar un huerto](empezar-huerto.md) ·
 [Cultivos que dan calorías](cultivos-caloricos.md).
-
-➕ Más información en Packs: *Appropedia*.

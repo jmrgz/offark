@@ -103,5 +103,3 @@ de chez eux** : cela aide chacun à se sentir membre du groupe.
 - Respectez les heures de repos des autres et baissez la voix s'il faut
   **écouter** (radio, avis, quelqu'un qui demande de l'aide).
 - Ne forcez personne à chanter : inviter oui, forcer non.
-
-➕ Plus d'infos dans Packs : *Vikidia*.

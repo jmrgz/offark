@@ -52,5 +52,3 @@ sections:
 
 - Ne calculez ni ne modifiez de doses de votre propre chef : notez ce que dit l'ordonnance.
 - Ne laissez pas l'unique copie sur le téléphone : gardez-en une sur papier dans le sac.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

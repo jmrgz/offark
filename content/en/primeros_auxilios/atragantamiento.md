@@ -95,5 +95,3 @@ After back blows or thrusts, even if they seem fine, **watch them over the next 
 - Don't give blows or thrusts while they're coughing strongly: let them cough.
 - After abdominal or chest thrusts: **always see a doctor**, even if they feel <!-- picto: doctor -->
   fine (there may be internal injuries).
-
-➕ More in Packs: *Wikipedia (medicine)*.

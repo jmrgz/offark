@@ -100,5 +100,3 @@ contre le tétanos, que le dernier date de plus de 5 ans ou que vous ne le savez
 - Ne donnez pas d'aspirine aux moins de 16 ans.
 
 Morsure d'animal → [Piqûres et morsures](picaduras-mordeduras.md).
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

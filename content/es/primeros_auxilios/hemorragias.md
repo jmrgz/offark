@@ -87,5 +87,3 @@ de sangrar; luego sujeta el palo para que no se suelte.
 - No quites el apósito empapado: pon otro encima.
 - No pongas torniquete en cuello, tronco ni ingle.
 - No sueltes la presión para "ver cómo va".
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

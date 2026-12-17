@@ -71,5 +71,3 @@ usb:
 
 - No dejes tu equipo de movilidad o comunicación atrás si evacúas.
 - No esperes al último momento para pedir ayuda: avisa pronto.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

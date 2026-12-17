@@ -59,5 +59,3 @@ notice.
 - Start a route or head for a summit with storm clouds building.
 - Trust a single sign.
 - Camp in dry streambeds if a storm threatens.
-
-➕ More in Packs: *Wikipedia*.

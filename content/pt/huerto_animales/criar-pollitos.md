@@ -62,5 +62,3 @@ Para ter galinhas **ano após ano** sem comprar mais, você precisa de um **galo
 - Deixar crianças pequenas beijá-los: podem ter *Salmonella*. Lavem as mãos. <!-- picto: none -->
 
 Mais: [Galinhas, o básico](gallinas-basico.md) · [Alimentar animais sem ração](alimentar-animales.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

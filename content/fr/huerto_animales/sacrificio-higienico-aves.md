@@ -94,5 +94,3 @@ de volaille se contamine facilement.
 Voir aussi : [Poules, les bases](gallinas-basico.md) ·
 [Conserver sans réfrigérateur](../comida/conservar-sin-nevera.md) ·
 [Cuisiner avec peu de combustible](../comida/cocinar-con-poco-combustible.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

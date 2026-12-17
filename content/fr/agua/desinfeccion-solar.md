@@ -76,5 +76,3 @@ Si elle est trouble, laissez-la reposer et filtrez-la avec un linge propre avant
   peut se recontaminer.
 
 Autres méthodes : [Rendre l'eau potable](potabilizar.md) · [Filtre maison](filtro-casero.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

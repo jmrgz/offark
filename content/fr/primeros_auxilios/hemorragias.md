@@ -87,5 +87,3 @@ saignement ; ensuite, fixez le bâton pour qu'il ne se desserre pas.
 - Ne retirez pas le pansement imbibé : mettez-en un autre par-dessus.
 - Ne posez pas de garrot sur le cou, le tronc ou l'aine.
 - Ne relâchez pas la pression pour « voir comment ça va ».
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

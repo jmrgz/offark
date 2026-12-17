@@ -78,5 +78,3 @@ São prazos médios: variam conforme a variedade e o clima. Mais em
 
 Mais: [Terra fértil](suelo-fertil.md) · [Pragas da horta](plagas-huerto.md) · [Cultivar batatas](patatas.md) · [Conservar a colheita](conservar-cosecha.md) ·
 [Despensa básica](../comida/despensa-basica.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

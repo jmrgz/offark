@@ -104,5 +104,3 @@ Cada ventilación: ~1 segundo, lo justo para que el pecho se eleve. <!-- picto: 
 - No confundas boqueadas o pequeñas convulsiones al principio con "está bien".
 - No pares las compresiones más de lo imprescindible.
 - No temas usar el DEA: solo descarga si hace falta.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

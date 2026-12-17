@@ -58,5 +58,3 @@ São **pistas**, não certezas. Se várias apontarem para a mesma coisa, confie 
 - Começar uma trilha ou subir a um topo com nuvens de tempestade crescendo.
 - Confiar em um único sinal.
 - Acampar em leitos secos se houver ameaça de tempestade.
-
-➕ Mais informações nos Pacotes: *Wikipedia*.

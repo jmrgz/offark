@@ -71,5 +71,3 @@ usb:
 
 - Don't leave your mobility or communication equipment behind if you evacuate.
 - Don't wait until the last minute to ask for help: tell people early.
-
-➕ More in Packs: *Wikipedia (medicine)*.

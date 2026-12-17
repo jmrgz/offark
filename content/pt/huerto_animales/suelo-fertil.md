@@ -76,5 +76,3 @@ Divida a horta em **4 partes** e mova cada grupo uma parte por ano. Desenhe um p
 - Comer verduras sem **lavá-las com água potável**. <!-- picto: none -->
 
 Mais: [Fazer composto](compost.md) · [Começar uma horta](empezar-huerto.md) · [Pragas da horta](plagas-huerto.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

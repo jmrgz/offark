@@ -69,5 +69,3 @@ usb:
 - No cortes el cordón con nada sin hervir: mira [Parto de emergencia](../salud/parto-de-emergencia.md).
 
 Después del parto → [Bebés](bebes.md).
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

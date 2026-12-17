@@ -83,5 +83,3 @@ or [dry it](deshidratar-alimentos.md).
 
 More: [Drying food](deshidratar-alimentos.md) ·
 [Keeping food without a fridge](conservar-sin-nevera.md).
-
-➕ More in Packs: *Appropedia*.

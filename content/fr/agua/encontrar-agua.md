@@ -66,5 +66,3 @@ d'arrêt général** : ainsi la saleté n'entre pas dans vos tuyaux.
 - L'**eau d'inondation**.
 - L'eau avec de l'**essence ou des produits chimiques** : la faire bouillir n'y change rien.
 - L'**eau de mer** (seulement distillée).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

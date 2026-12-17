@@ -115,5 +115,3 @@ Se não houver nenhuma ajuda: lave bem, não feche a ferida e vigie a infecção
 - Não feche uma mordida com fitas nem pontos caseiros.
 
 Feridas em geral → [Feridas](heridas.md).
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

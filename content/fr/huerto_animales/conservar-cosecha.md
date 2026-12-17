@@ -71,5 +71,3 @@ Le **botulisme** est une toxine qui **tue** et qui **ne se voit pas, ne se sent 
 
 Voir aussi : [Conserver la nourriture sans réfrigérateur](../comida/conservar-sin-nevera.md) ·
 [Démarrer un potager](empezar-huerto.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

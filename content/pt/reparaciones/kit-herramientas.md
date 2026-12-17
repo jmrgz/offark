@@ -65,5 +65,3 @@ Guarde **tudo junto**, em uma caixa que você consiga pegar com uma mão. <!-- p
 
 Como usá-lo: [Reparos de emergência](reparaciones-de-emergencia.md) ·
 [Fita silver tape e abraçadeiras](cinta-americana-y-bridas.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

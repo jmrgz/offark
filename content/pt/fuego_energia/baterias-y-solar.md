@@ -65,5 +65,3 @@ Veja também: [Carregar o celular sem rede](cargar-movil-sin-red.md). <!-- picto
 - Não fure nem amasse uma bateria inchada.
 - Não carregue baterias molhadas ou que estiveram **debaixo d'água** (enchente).
 - Não jogue baterias de lítio no lixo comum.
-
-➕ Mais informações nos Pacotes: *Appropedia* (energia solar).

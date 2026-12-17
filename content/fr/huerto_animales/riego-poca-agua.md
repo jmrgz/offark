@@ -83,5 +83,3 @@ que tout le potager à moitié.
 Voir aussi : [Démarrer un potager](empezar-huerto.md) ·
 [Calendrier des semis](calendario-siembra.md) ·
 [Combien d'eau stocker](../agua/cuanta-guardar.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

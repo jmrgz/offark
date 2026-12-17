@@ -67,5 +67,3 @@ pasar en 1–4 días.
 
 Niño que convulsiona con fiebre → [Convulsiones](../primeros_auxilios/convulsiones.md).
 Calor ambiental → [Golpe de calor](../primeros_auxilios/golpe-de-calor.md).
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

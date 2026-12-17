@@ -104,5 +104,3 @@ Each breath: about 1 second, just enough to make the chest rise. <!-- picto: bre
 - Don't mistake gasping or brief jerky movements at the start for "they're fine".
 - Don't pause compressions longer than you have to.
 - Don't be afraid of the AED: it only shocks if needed.
-
-➕ More in Packs: *Wikipedia (medicine)*.

@@ -66,5 +66,3 @@ enfermedad.
 - Tomar medicinas o "remedios" que circulan por redes.
 - Volver a la vida normal con fiebre: espera **24 h sin fiebre** (sin
   antitérmicos) y sigue con precauciones unos días.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

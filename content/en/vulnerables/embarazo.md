@@ -69,5 +69,3 @@ usb:
 - Don't cut the cord with anything unboiled: see [Emergency childbirth](../salud/parto-de-emergencia.md).
 
 After the birth → [Babies](bebes.md).
-
-➕ More in Packs: *Wikipedia (medicine)*.

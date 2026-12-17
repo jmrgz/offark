@@ -100,5 +100,3 @@ ajuda todos a se sentirem parte do grupo.
 - Respeite os horários de descanso dos outros e baixe a voz se for preciso
   **escutar** (rádio, avisos, alguém pedindo ajuda).
 - Não obrigue ninguém a cantar: convidar sim, forçar não.
-
-➕ Mais informações nos Pacotes: *Vikidia*.

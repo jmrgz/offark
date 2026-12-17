@@ -49,5 +49,3 @@ Primero, gasta menos: [Ahorrar batería](ahorrar-bateria.md). <!-- picto: none -
   abierta: [monóxido de carbono](monoxido-de-carbono.md).
 - No uses un generador dentro de casa para cargar nada.
 - No cargues baterías hinchadas, calientes o que huelan raro.
-
-➕ Más información en Packs: *Appropedia* (energía solar).

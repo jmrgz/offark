@@ -75,5 +75,3 @@ card:
 
 - Dejar a **niños, mayores o animales** en un coche cerrado, ni un minuto.
 - Dar de beber a alguien con golpe de calor **mientras esté confuso o adormilado** (cuando esté lúcido, puede beber a sorbos).
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

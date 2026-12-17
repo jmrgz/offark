@@ -76,5 +76,3 @@ Si está turbia, déjala reposar y cuélala con un paño limpio antes de empezar
   puede volver a contaminar.
 
 Otros métodos: [Potabilizar agua](potabilizar.md) · [Filtro casero](filtro-casero.md).
-
-➕ Más información en Packs: *Appropedia*.

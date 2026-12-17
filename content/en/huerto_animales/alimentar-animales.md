@@ -92,5 +92,3 @@ The sum: each animal eats **2.5% of its weight** a day in dry matter, and 15% is
 - Throw pigs or chickens **scraps with meat**. <!-- picto: none -->
 
 More: [Sheep](ovejas-basico.md) · [Goats](cabras-basico.md) · [Rabbits](conejos-basico.md) · [Wheat and other grains](trigo-y-cereales.md).
-
-➕ More in Packs: *Appropedia*.

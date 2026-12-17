@@ -66,5 +66,3 @@ maladie.
 - Prendre des médicaments ou des « remèdes » qui circulent sur les réseaux sociaux.
 - Reprendre une vie normale avec de la fièvre : attendez **24 h sans fièvre** (sans
   antipyrétiques) et gardez des précautions quelques jours.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

@@ -90,5 +90,3 @@ adulto sin moverse.
 - No hagas tus necesidades al aire libre cerca del campamento ni del agua.
 
 Agua de beber: [Pozos y manantiales](../agua/pozos-y-manantiales.md).
-
-➕ Más información en Packs: *Appropedia*.

@@ -111,5 +111,3 @@ Despensa: ver [Despensa básica](despensa-basica.md). <!-- picto: none -->
 - No reduzcas la comida de quien hace trabajo físico (cargar, cavar, cuidar).
 - No comas comida dudosa por no tirarla: ver
   [Conservar sin nevera](conservar-sin-nevera.md).
-
-➕ Más información en Packs: *Appropedia* y *USDA*.

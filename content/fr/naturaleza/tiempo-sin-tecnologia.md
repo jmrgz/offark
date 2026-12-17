@@ -58,5 +58,3 @@ Ce sont des **indices**, pas des certitudes. Si plusieurs vont dans le même sen
 - Commencer un itinéraire ou monter à un sommet avec des nuages d'orage qui grossissent.
 - Vous fier à un seul signe.
 - Camper dans des lits de rivière à sec si un orage menace.
-
-➕ Plus d'infos dans Packs : *Wikipedia*.

@@ -77,5 +77,3 @@ Divide el huerto en **4 partes** y mueve cada grupo una parte cada año. Dibuja 
 - Comer verduras sin **lavarlas con agua potable**. <!-- picto: none -->
 
 Más: [Hacer compost](compost.md) · [Empezar un huerto](empezar-huerto.md) · [Plagas del huerto](plagas-huerto.md).
-
-➕ Más información en Packs: *Appropedia*.

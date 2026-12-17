@@ -59,5 +59,3 @@ Revisa el kit **cada mes**: los bebés crecen rápido. Cambia la fórmula que va
 - No dejes de dar el pecho por la emergencia.
 - No prepares fórmula con agua sin potabilizar.
 - No uses biberones ni tetinas que no puedas lavar con agua segura y jabón.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

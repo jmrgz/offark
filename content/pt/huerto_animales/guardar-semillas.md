@@ -61,5 +61,3 @@ morno. Se 8 germinarem, você tem 80 %: plante um pouco mais denso.
   fungicida.
 
 Mais: [Começar uma horta](empezar-huerto.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

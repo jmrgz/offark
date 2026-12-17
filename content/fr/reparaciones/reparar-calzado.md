@@ -84,5 +84,3 @@ Si la couture est **pourrie**, la colle seule tient peu : il faut coudre.
 Voir aussi : [Coudre et raccommoder les vêtements](coser-y-remendar.md) ·
 [Réparations avec du ruban adhésif toilé et des colliers de serrage](cinta-americana-y-bridas.md) ·
 [Évacuer à pied](../evacuacion/evacuar-a-pie.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

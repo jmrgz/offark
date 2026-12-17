@@ -109,5 +109,3 @@ Le minimum à savoir si quelqu'un soude près de vous :
   si vous ne savez pas le faire.
 
 <!-- Sources : OSHA 1910.252 (nettoyer à fond les récipients ayant contenu des inflammables ; ventilation avec zinc et cadmium). HSE (flux à la colophane : asthme professionnel). IARC 118. -->
-
-➕ Plus d'infos dans Packs : *Appropedia*.

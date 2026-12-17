@@ -51,5 +51,3 @@ Ver [Cocinar con poco combustible](../comida/cocinar-con-poco-combustible.md).
 - Usar el **horno o los fuegos de gas** para calentar la casa.
 - Dejar una llama encendida al **salir de la habitación**.
 - Cocinar junto a cortinas, papeles o combustible guardado.
-
-➕ Más información en Packs: *Appropedia*.

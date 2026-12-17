@@ -64,5 +64,3 @@ você pode voltar a congelá-los ou cozinhá-los.
   **1 hora**, não 2.
 
 Veja também: [Apagão](../emergencia/apagon.md).
-
-➕ Mais informações nos Pacotes: *USDA* e *Appropedia*.

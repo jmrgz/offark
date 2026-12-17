@@ -74,5 +74,3 @@ familière apaise. Quelle quantité ? Voir [Rations](raciones.md).
 - N'utilisez pas de boîtes **gonflées, cabossées ou rouillées** : jetez-les.
 - Si vous avez peu d'eau, **évitez ce qui est très salé** : ça donne soif.
 - N'achetez pas tout d'un coup en pleine crise : constituez le garde-manger petit à petit.
-
-➕ Plus d'infos dans Packs : *Appropedia* et *USDA*.

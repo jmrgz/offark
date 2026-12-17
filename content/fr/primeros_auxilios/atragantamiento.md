@@ -95,5 +95,3 @@ Après des claques ou des compressions, même si elle va bien, **surveillez-la l
 - Ne donnez ni claques ni compressions si elle tousse fort : laissez-la tousser.
 - Après des compressions abdominales ou thoraciques : **toujours chez un médecin**, <!-- picto: doctor -->
   même si elle va bien (il peut y avoir des lésions internes).
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

@@ -59,5 +59,3 @@ Check the kit **every month**: babies grow fast. Replace formula that's about to
 - Don't stop breastfeeding because of the emergency.
 - Don't make up formula with untreated water.
 - Don't use bottles or teats you can't wash with safe water and soap.
-
-➕ More in Packs: *Wikipedia (medicine)*.

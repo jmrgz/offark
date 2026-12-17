@@ -74,5 +74,3 @@ food is calming. How much? See [Rations](raciones.md).
 - Don't use **swollen, dented or rusty** cans: throw them out.
 - If water is short, **avoid very salty food**: it makes you thirsty.
 - Don't buy everything at once in a crisis: build the pantry up bit by bit.
-
-➕ More in Packs: *Appropedia* and *USDA*.

@@ -84,5 +84,3 @@ brilla**. Si brilla un punto, ahí sigue romo.
 
 Más: [Kit básico de herramientas](kit-herramientas.md) ·
 [Carpintería básica](carpinteria-basica.md).
-
-➕ Más información en Packs: *Appropedia* e *iFixit*.

@@ -59,5 +59,3 @@ Revise o kit **todo mês**: os bebês crescem rápido. Troque a fórmula que est
 - Não pare de amamentar por causa da emergência.
 - Não prepare fórmula com água não tratada.
 - Não use mamadeiras nem bicos que você não consiga lavar com água segura e sabão.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

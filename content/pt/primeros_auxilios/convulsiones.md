@@ -68,5 +68,3 @@ Anote a hora de início, quanto durou e o que você viu: vai ajudar o profission
 
 **Criança com febre que tem convulsão:** faça o mesmo. Se for a primeira vez ou durar mais
 de 5 minutos, procure um profissional de saúde. Depois → [Febre](../salud/fiebre.md).
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

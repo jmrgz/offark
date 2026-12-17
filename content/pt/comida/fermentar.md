@@ -90,5 +90,3 @@ Está pronto quando **para de borbulhar** e tem gosto **ácido**.
 
 Mais: [Conservar comida sem geladeira](conservar-sin-nevera.md) ·
 [Conservar a colheita](../huerto_animales/conservar-cosecha.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

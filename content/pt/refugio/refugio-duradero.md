@@ -88,5 +88,3 @@ Por dentro, tente chegar a **uns 18 °C** onde se fica de dia. Se não, veja <!-
 Mais: [Fogão a lenha eficiente](../fuego_energia/estufa-eficiente.md) ·
 [Coletar água da chuva](../fuego_energia/agua-de-lluvia.md) ·
 [Sanitário de emergência e resíduos](../higiene/letrina-y-residuos.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

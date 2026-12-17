@@ -106,5 +106,3 @@ Cela équivaut à **1 L d'eau de Javel pour 500 L d'eau** du puits. <!-- picto: 
 - Ne creusez pas de latrines et n'enterrez ni ordures ni animaux en amont du point d'eau.
 
 Plus : [Trouver de l'eau](encontrar-agua.md) · [Latrine à fosse et en tranchée](../higiene/letrina-de-pozo.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

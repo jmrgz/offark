@@ -133,5 +133,3 @@ Mide con un polímetro **en reposo** (2–3 horas sin cargar ni gastar): <!-- pi
 - No cargues baterías de plomo en cuartos cerrados ni cerca de llamas o chispas. <!-- picto: none -->
 
 Más: [Baterías y solar](baterias-y-solar.md) · [Cargar el móvil sin red](cargar-movil-sin-red.md).
-
-➕ Más información en Packs: *Appropedia*.

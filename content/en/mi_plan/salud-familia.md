@@ -52,5 +52,3 @@ sections:
 
 - Don't work out or change doses yourself: write down what the prescription says.
 - Don't keep the only copy on your phone: carry a paper one in the go-bag.
-
-➕ More in Packs: *Wikipedia (medicine)*.

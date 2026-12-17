@@ -75,5 +75,3 @@ card:
 - **Don't try to get water out** of the lungs: no abdominal thrusts, no Heimlich, no turning them upside down. It delays breathing and causes vomiting.
 - Don't jump in after someone if there's another way.
 - Don't waste time looking for a pulse.
-
-➕ More in Packs: *Wikipedia (medicine)*.

@@ -134,5 +134,3 @@ output:
 More: [Store water](../agua/almacenar-agua.md) ·
 [How much water to store](../agua/cuanta-guardar.md) ·
 [Homemade water filter](../agua/filtro-casero.md).
-
-➕ More in Packs: *Appropedia*.

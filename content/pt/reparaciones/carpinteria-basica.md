@@ -91,5 +91,3 @@ Os parafusos **seguram mais** que os pregos e podem ser retirados.
 Veja também: [Afiar ferramentas](afilar-herramientas.md) ·
 [Kit básico de ferramentas](kit-herramientas.md) ·
 [Reparos de emergência](reparaciones-de-emergencia.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

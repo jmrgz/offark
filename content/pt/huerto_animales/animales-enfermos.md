@@ -83,5 +83,3 @@ Mantenha-os **30 dias à parte**, sem dividir água nem comedouros. Muitas doen�
 - Beber o leite ou comer a carne de um animal medicado sem respeitar o **período de carência** do rótulo. <!-- picto: none -->
 
 Mais: [Ovelhas](ovejas-basico.md) · [Porcos](cerdos-basico.md) · [Galinhas](gallinas-basico.md) · [Alimentar animais sem ração](alimentar-animales.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

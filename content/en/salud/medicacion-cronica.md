@@ -78,5 +78,3 @@ card:
 - Don't switch insulin or change doses on your own: ask (in emergencies the FDA advises switching only under medical supervision).
 - Don't leave medicines in the sun or near heat sources.
 - Don't take someone else's medicines.
-
-➕ More in Packs: *Wikipedia (medicine)*.

@@ -73,5 +73,3 @@ card:
 
 - Don't use the recovery position if breathing is abnormal: that means CPR.
 - Don't give them food or drink.
-
-➕ More in Packs: *Wikipedia (medicine)*.

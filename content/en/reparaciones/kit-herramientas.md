@@ -65,5 +65,3 @@ Keep it **all together**, in a box you can carry with one hand. <!-- picto: none
 
 How to use it: [Emergency home repairs](reparaciones-de-emergencia.md) ·
 [Duct tape and zip-tie fixes](cinta-americana-y-bridas.md).
-
-➕ More in Packs: *Appropedia*.

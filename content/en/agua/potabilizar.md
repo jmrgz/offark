@@ -59,5 +59,3 @@ repeat the dose and wait another 15 minutes.
 - Boiling does **not** remove fuel, chemicals or metals. If the water may be
   contaminated that way, **don't use it**.
 - Bleach doesn't work on very cloudy water unless it's cleared first.
-
-➕ More in Packs: *Appropedia*.

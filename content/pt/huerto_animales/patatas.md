@@ -62,5 +62,3 @@ Separe batatas das plantas **mais sadias**. A cada ano costumam render um pouco 
 - Guardá-las na luz ou junto de maçãs: brotam antes. <!-- picto: none -->
 
 Mais: [Cultivos que dão calorias](cultivos-caloricos.md) · [Conservar a colheita](conservar-cosecha.md) · [Terra fértil](suelo-fertil.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

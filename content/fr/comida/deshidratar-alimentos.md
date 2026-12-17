@@ -86,5 +86,3 @@ si vous en avez un.
 Plus : [Conserver la récolte](../huerto_animales/conservar-cosecha.md) ·
 [Salaison et saumurage](salazon-y-curado.md) ·
 [Conserves au bain-marie](conservas-bano-maria.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

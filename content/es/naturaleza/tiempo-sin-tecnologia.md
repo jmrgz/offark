@@ -58,5 +58,3 @@ Son **pistas**, no certezas. Si varias apuntan a lo mismo, hazles caso.
 - Empezar una ruta o subir a una cima con nubes de tormenta creciendo.
 - Fiarte de un solo signo.
 - Acampar en cauces secos si amenaza tormenta.
-
-➕ Más información en Packs: *Wikipedia*.

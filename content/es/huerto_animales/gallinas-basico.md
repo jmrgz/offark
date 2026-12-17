@@ -74,5 +74,3 @@ Si van a estar encerradas mucho tiempo, el doble.
   (y vigilarlas cada día).
 
 Más: [Criar pollitos](criar-pollitos.md) · [Alimentar animales sin pienso](alimentar-animales.md) · [Empezar un huerto](empezar-huerto.md).
-
-➕ Más información en Packs: *Appropedia*.

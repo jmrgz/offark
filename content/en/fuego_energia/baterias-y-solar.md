@@ -65,5 +65,3 @@ See also: [Charge your phone without the grid](cargar-movil-sin-red.md). <!-- pi
 - Don't puncture or crush a swollen battery.
 - Don't charge batteries that are wet or have been **underwater** (flood).
 - Don't put lithium batteries in the household bin.
-
-➕ More in Packs: *Appropedia* (solar energy).

@@ -75,5 +75,3 @@ card:
 
 - Leave **children, older people or animals** in a closed car, not even for a minute.
 - Give anything to drink to someone with heat stroke **while they are confused or drowsy** (once clear-headed, they can sip).
-
-➕ More in Packs: *Wikipedia (medicine)*.

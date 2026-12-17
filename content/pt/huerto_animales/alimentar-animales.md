@@ -92,5 +92,3 @@ A conta: cada animal come por dia **2,5 % do seu peso** em matéria seca, e 15 %
 - Dar aos porcos ou galinhas **restos com carne**. <!-- picto: none -->
 
 Mais: [Ovelhas](ovejas-basico.md) · [Cabras](cabras-basico.md) · [Coelhos](conejos-basico.md) · [Trigo e outros cereais](trigo-y-cereales.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

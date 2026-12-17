@@ -86,5 +86,3 @@ durante **al menos 20 minutos** (mejor hasta 1 hora o hasta que deje de escocer)
 - No revientes las ampollas.
 - No despegues la ropa pegada a la piel.
 - No uses tiritas ni apósitos adhesivos sobre la quemadura.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

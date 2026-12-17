@@ -87,5 +87,3 @@ stops; then secure the stick so it can't unwind.
 - Don't remove a soaked dressing: put another one on top.
 - Don't put a tourniquet on the neck, torso or groin.
 - Don't release pressure "to see how it's going".
-
-➕ More in Packs: *Wikipedia (medicine)*.

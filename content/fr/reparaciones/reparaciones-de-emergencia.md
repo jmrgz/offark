@@ -91,5 +91,3 @@ Ne fermez pas le gaz « au cas où » s'il n'y a pas d'odeur et si on ne vous le
 
 Voir aussi : [Rentrer chez soi en sécurité](../despues/volver-a-casa.md) ·
 [Kit de base d'outils](kit-herramientas.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

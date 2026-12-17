@@ -76,5 +76,3 @@ card:
 - N'attendez personne pour commencer à refroidir.
 - Ne donnez pas à boire à quelqu'un de confus, somnolent ou inconscient.
 - Ne la laissez pas seule : son état peut s'aggraver vite.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

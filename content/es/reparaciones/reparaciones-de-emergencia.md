@@ -91,5 +91,3 @@ No cierres el gas "por si acaso" si no hay olor ni te lo piden.
 
 Más: [Volver a casa con seguridad](../despues/volver-a-casa.md) ·
 [Kit básico de herramientas](kit-herramientas.md).
-
-➕ Más información en Packs: *iFixit*.

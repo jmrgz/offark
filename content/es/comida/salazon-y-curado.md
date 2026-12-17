@@ -85,5 +85,3 @@ de curado ni receta probada, **no cures carne**: cocínala y cómela pronto, o
 
 Más: [Deshidratar alimentos](deshidratar-alimentos.md) ·
 [Conservar comida sin nevera](conservar-sin-nevera.md).
-
-➕ Más información en Packs: *Appropedia*.

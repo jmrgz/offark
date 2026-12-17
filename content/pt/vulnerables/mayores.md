@@ -58,5 +58,3 @@ Os idosos sofrem mais com o [calor](../emergencia/ola-de-calor.md), o [frio](../
 
 - Não espere que liguem para você: se precisar de ajuda, peça cedo.
 - Não deixe a medicação nem os aparelhos para trás se evacuar.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

@@ -80,5 +80,3 @@ Son plazos medios: varían según variedad y clima. Más en
 
 Más: [Tierra fértil](suelo-fertil.md) · [Plagas del huerto](plagas-huerto.md) · [Cultivar patatas](patatas.md) · [Conservar la cosecha](conservar-cosecha.md) ·
 [Despensa básica](../comida/despensa-basica.md).
-
-➕ Más información en Packs: *Appropedia*.

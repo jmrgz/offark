@@ -61,5 +61,3 @@ Sheep turn **grass into meat, milk and wool**. They are calmer than goats and re
 - Drink their milk **raw**, or touch births and miscarriages without gloves. <!-- picto: none -->
 
 More: [Goats, the basics](cabras-basico.md) · [Feeding animals without bought feed](alimentar-animales.md) · [Sick animals](animales-enfermos.md).
-
-➕ More in Packs: *Appropedia*.

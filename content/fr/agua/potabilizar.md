@@ -58,5 +58,3 @@ répétez la dose et attendez encore 15 minutes.
 - Faire bouillir **n'élimine pas** l'essence, les produits chimiques ni les métaux. Si l'eau peut être
   contaminée ainsi, **ne l'utilisez pas**.
 - L'eau de Javel ne marche pas avec une eau très trouble sans l'avoir clarifiée avant.
-
-➕ Plus d'infos dans Packs : *Appropedia*.

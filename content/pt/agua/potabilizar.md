@@ -58,5 +58,3 @@ repita a dose e espere mais 15 minutos.
 - Ferver **não** elimina gasolina, produtos químicos nem metais. Se a água puder estar
   contaminada assim, **não a use**.
 - A água sanitária não funciona com água muito turva sem clarificar antes.
-
-➕ Mais informações nos Pacotes: *Appropedia*.

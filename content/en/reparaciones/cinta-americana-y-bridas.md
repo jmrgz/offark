@@ -60,5 +60,3 @@ For splints: see [Fractures and sprains](../primeros_auxilios/fracturas-y-esguin
 - Tighten zip ties around an arm, leg or neck.
 
 Kit: [Basic tool kit](kit-herramientas.md).
-
-➕ More in Packs: *Appropedia*.

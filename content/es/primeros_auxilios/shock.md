@@ -81,5 +81,3 @@ Australia (Healthdirect, St John Australia): no. **En la duda, déjale tumbado p
 - No le dejes solo.
 - No le des de comer ni de beber.
 - No levantes las piernas si hay lesión en piernas, cadera, espalda o cabeza.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

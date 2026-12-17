@@ -77,5 +77,3 @@ O esterco de coelho é um **excelente adubo** ([Composto](compost.md)).
 
 Mais: [Alimentar animais sem ração](alimentar-animales.md) · [Animais doentes](animales-enfermos.md) · [Abate higiênico de aves](sacrificio-higienico-aves.md) (passos de
 higiene parecidos) · [Galinhas, o básico](gallinas-basico.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

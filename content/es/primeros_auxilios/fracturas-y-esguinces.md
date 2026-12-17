@@ -78,5 +78,3 @@ Si no puede apoyar ni dar unos pasos, o empeora → médico (puede ser fractura)
 - No pongas hielo directo sobre la piel.
 - Si hay sospecha de pierna, cadera o pelvis rota: **no le levantes las piernas**.
 - Esguince: nada de calor, alcohol ni masaje los primeros días.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

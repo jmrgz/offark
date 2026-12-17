@@ -81,5 +81,3 @@ Australie (Healthdirect, St John Australia) : non. **Dans le doute, laissez-le a
 - Ne le laissez pas seul.
 - Ne lui donnez ni à manger ni à boire.
 - Ne surélevez pas les jambes s'il y a une blessure aux jambes, à la hanche, au dos ou à la tête.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

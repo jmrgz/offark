@@ -71,5 +71,3 @@ es lo que más lo evita. Si ya duele, ve a [Dolor de muelas](../salud/dolor-dent
 - No uses **agua sin potabilizar** cuando hay aviso de agua contaminada. <!-- picto: none -->
 - No compartas cepillos.
 - No dejes que los niños se traguen la pasta.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

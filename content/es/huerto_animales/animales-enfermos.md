@@ -84,5 +84,3 @@ Mantenlos **30 días aparte**, sin compartir agua ni comederos. Muchas enfermeda
 - Beber la leche o comer la carne de un animal medicado sin respetar el **tiempo de espera** de la etiqueta. <!-- picto: none -->
 
 Más: [Ovejas](ovejas-basico.md) · [Cerdos](cerdos-basico.md) · [Gallinas](gallinas-basico.md) · [Alimentar animales sin pienso](alimentar-animales.md).
-
-➕ Más información en Packs: *Appropedia*.

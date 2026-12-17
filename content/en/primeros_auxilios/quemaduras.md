@@ -86,5 +86,3 @@ water** for **at least 20 minutes** (better up to 1 hour, or until the stinging 
 - Don't burst blisters.
 - Don't peel off clothing stuck to the skin.
 - No sticking plasters or adhesive dressings on the burn.
-
-➕ More in Packs: *Wikipedia (medicine)*.

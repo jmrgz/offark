@@ -71,5 +71,3 @@ is the best way to avoid it. If it already hurts, go to [Toothache](../salud/dol
 - Don't use **untreated water** when there's a contaminated-water warning. <!-- picto: none -->
 - Don't share toothbrushes.
 - Don't let children swallow toothpaste.
-
-➕ More in Packs: *Wikipedia (medicine)*.

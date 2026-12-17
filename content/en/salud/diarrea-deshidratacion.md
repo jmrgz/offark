@@ -97,5 +97,3 @@ In babies, also: **few wet nappies**, crying **without tears**, dry mouth.
 - Don't stop breastfeeding.
 
 Stop it spreading: wash hands with soap after the toilet and before cooking.
-
-➕ More in Packs: *Appropedia* and *Wikipedia (medicine)*.

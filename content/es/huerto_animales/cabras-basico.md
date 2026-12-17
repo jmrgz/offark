@@ -95,5 +95,3 @@ se pudren antes.
 
 Más: [Alimentar animales sin pienso](alimentar-animales.md) · [Animales enfermos](animales-enfermos.md) · [Sacrificio higiénico de aves](sacrificio-higienico-aves.md) ·
 [Compost](compost.md) · [Conservar sin nevera](../comida/conservar-sin-nevera.md).
-
-➕ Más información en Packs: *Appropedia*.

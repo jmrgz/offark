@@ -62,5 +62,3 @@ sprout, that's 80%: sow a bit more thickly.
 - Eat treated, shop-bought seeds (usually **coloured**): they carry fungicide.
 
 More: [Starting a vegetable garden](empezar-huerto.md).
-
-➕ More in Packs: *Appropedia*.

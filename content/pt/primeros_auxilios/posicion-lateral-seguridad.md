@@ -74,5 +74,3 @@ card:
 
 - Não coloque na posição lateral de segurança se respirar mal: isso é RCP.
 - Não dê de comer nem de beber.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

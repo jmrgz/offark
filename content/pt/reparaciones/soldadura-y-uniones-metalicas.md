@@ -109,5 +109,3 @@ O mínimo que você precisa saber se alguém solda por perto:
   se não souber fazer.
 
 <!-- Fontes: OSHA 1910.252 (limpar a fundo recipientes que continham inflamáveis; ventilação com zinco e cádmio). HSE (fluxo de colofônia: asma ocupacional). IARC 118. -->
-
-➕ Mais informações nos Pacotes: *Appropedia*.

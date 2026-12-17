@@ -94,5 +94,3 @@ poultry meat gets contaminated easily.
 More: [Chickens, the basics](gallinas-basico.md) ·
 [Food without a fridge](../comida/conservar-sin-nevera.md) ·
 [Cooking with little fuel](../comida/cocinar-con-poco-combustible.md).
-
-➕ More in Packs: *Appropedia*.

@@ -148,5 +148,3 @@ de tu regulador dice otra cosa, manda el manual.
 Más: [Baterías y solar](baterias-y-solar.md) ·
 [Cargar el móvil sin red](cargar-movil-sin-red.md) ·
 [Ahorrar batería](ahorrar-bateria.md).
-
-➕ Más información en Packs: *Appropedia*.

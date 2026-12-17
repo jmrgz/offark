@@ -111,5 +111,3 @@ Garde-manger : voir [Garde-manger de base](despensa-basica.md). <!-- picto: none
 - Ne réduisez pas la nourriture de ceux qui font un travail physique (porter, creuser, soigner).
 - Ne mangez pas de nourriture douteuse pour ne pas la jeter : voir
   [Conserver sans réfrigérateur](conservar-sin-nevera.md).
-
-➕ Plus d'infos dans Packs : *Appropedia* et *USDA*.

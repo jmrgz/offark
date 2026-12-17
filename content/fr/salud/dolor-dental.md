@@ -64,5 +64,3 @@ Dent de lait arrachée : **ne la remettez pas en place**. Faites-la voir par un 
 - Ne mangez pas de sucreries ni d'aliments très froids ou très chauds.
 - Ne fumez pas.
 - Ne gardez pas une dent arrachée dans de l'eau et ne la laissez pas sécher.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

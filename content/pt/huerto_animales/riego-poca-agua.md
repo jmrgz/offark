@@ -83,5 +83,3 @@ de toda a horta pela metade.
 Mais: [Começar uma horta](empezar-huerto.md) ·
 [Calendário de plantio](calendario-siembra.md) ·
 [Quanta água guardar](../agua/cuanta-guardar.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

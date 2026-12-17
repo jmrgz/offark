@@ -72,5 +72,3 @@ A blunt edge **slips and cuts the user**. See
 
 More: [Basic tool kit](kit-herramientas.md) ·
 [Wood joints without nails](uniones-sin-clavos.md).
-
-➕ More in Packs: *Appropedia*.

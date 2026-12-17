@@ -78,5 +78,3 @@ card:
 - No alcohol.
 - Don't make them walk or exert themselves if very cold.
 - No drinks if they are drowsy or confused.
-
-➕ More in Packs: *Wikipedia (medicine)*.

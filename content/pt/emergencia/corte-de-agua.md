@@ -66,5 +66,3 @@ Se tiver dúvida, **torne-a potável**: [tornar a água potável](../agua/potabi
 - Beber água de **piscina ou spa** (serve só para limpeza).
 - Usar água com **combustível ou produtos químicos**: nem ferver nem água sanitária
   resolvem.
-
-➕ Mais informações nos Pacotes: *Appropedia*.

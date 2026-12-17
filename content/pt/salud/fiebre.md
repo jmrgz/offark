@@ -67,5 +67,3 @@ passar em 1–4 dias.
 
 Criança com convulsão e febre → [Convulsões](../primeros_auxilios/convulsiones.md).
 Calor ambiente → [Insolação](../primeros_auxilios/golpe-de-calor.md).
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

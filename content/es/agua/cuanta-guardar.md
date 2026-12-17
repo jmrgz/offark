@@ -110,5 +110,3 @@ output:
 - No cuentes con el grifo: en un corte puede venir contaminada o no venir.
 - No raciones el agua de beber (salvo que lo indiquen las autoridades): bebe
   lo que necesites hoy y busca más para mañana.
-
-➕ Más información en Packs: *Appropedia*.

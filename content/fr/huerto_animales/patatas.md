@@ -62,5 +62,3 @@ Mettez de côté des pommes de terre des plants **les plus sains**. Elles donnen
 - Les garder à la lumière ou à côté de pommes : elles germent plus tôt. <!-- picto: none -->
 
 Voir aussi : [Cultures qui apportent des calories](cultivos-caloricos.md) · [Conserver la récolte](conservar-cosecha.md) · [Un sol fertile](suelo-fertil.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

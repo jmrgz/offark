@@ -85,5 +85,3 @@ Inside, aim for **about 18 °C** where you spend the day. If not, see <!-- picto
 More: [Efficient wood stove](../fuego_energia/estufa-eficiente.md) ·
 [Collect rainwater](../fuego_energia/agua-de-lluvia.md) ·
 [Emergency toilet and waste](../higiene/letrina-y-residuos.md).
-
-➕ More in Packs: *Appropedia*.

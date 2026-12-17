@@ -66,5 +66,3 @@ Avoid water with **floating material, a smell or a dark colour**. Then:
 - **Floodwater**.
 - Water with **fuel or chemicals**: boiling won't fix it.
 - **Seawater** (only if distilled).
-
-➕ More in Packs: *Appropedia*.

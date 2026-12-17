@@ -88,5 +88,3 @@ Screws **hold better** than nails and can be removed.
 More: [Sharpen tools](afilar-herramientas.md) ·
 [Basic tool kit](kit-herramientas.md) ·
 [Emergency home repairs](reparaciones-de-emergencia.md).
-
-➕ More in Packs: *Appropedia*.

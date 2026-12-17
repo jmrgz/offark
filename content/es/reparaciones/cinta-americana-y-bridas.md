@@ -60,5 +60,3 @@ Para férulas: ver [Fracturas y esguinces](../primeros_auxilios/fracturas-y-esgu
 - Apretar bridas alrededor de un brazo, pierna o cuello.
 
 Kit: [Kit básico de herramientas](kit-herramientas.md).
-
-➕ Más información en Packs: *iFixit* y *Appropedia*.

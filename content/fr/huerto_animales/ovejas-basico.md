@@ -61,5 +61,3 @@ Les moutons transforment **l'herbe en viande, en lait et en laine**. Plus calmes
 - Boire leur lait **cru** ou toucher des mises bas et des avortements sans gants. <!-- picto: none -->
 
 Voir aussi : [Chèvres, les bases](cabras-basico.md) · [Nourrir les animaux sans aliments achetés](alimentar-animales.md) · [Animaux malades](animales-enfermos.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

@@ -52,5 +52,3 @@ sections:
 
 - No calcules ni cambies dosis por tu cuenta: apunta lo que dice la receta.
 - No dejes la única copia en el móvil: lleva una en papel en la mochila.
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

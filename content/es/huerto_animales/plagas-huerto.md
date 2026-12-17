@@ -68,5 +68,3 @@ Perder una parte de la cosecha es normal; perderla entera casi siempre se evita 
 - Matar todos los insectos: la mayoría **ayudan**. <!-- picto: none -->
 
 Más: [Empezar un huerto](empezar-huerto.md) · [Tierra fértil](suelo-fertil.md) · [Regar con poca agua](riego-poca-agua.md).
-
-➕ Más información en Packs: *Appropedia*.

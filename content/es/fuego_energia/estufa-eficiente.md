@@ -70,5 +70,3 @@ Si echa mucho humo: leña húmeda, demasiados palos o falta tiro.
 - Quemar plásticos, madera pintada o tratada.
 
 Más: [Cocinar sin luz](cocinar-sin-luz.md).
-
-➕ Más información en Packs: *Appropedia*.

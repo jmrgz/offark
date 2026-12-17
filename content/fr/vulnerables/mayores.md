@@ -58,5 +58,3 @@ Les personnes âgées souffrent davantage de la [chaleur](../emergencia/ola-de-c
 
 - N'attendez pas qu'on vous appelle : si vous avez besoin d'aide, demandez-la tôt.
 - Ne laissez pas vos médicaments ni vos appareils derrière vous si vous évacuez.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

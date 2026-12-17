@@ -115,5 +115,3 @@ help at all: wash well, don't close the wound and watch for infection
 - Don't close a bite with strips or home stitches.
 
 Wounds in general → [Wounds](heridas.md).
-
-➕ More in Packs: *Wikipedia (medicine)*.

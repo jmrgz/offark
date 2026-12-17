@@ -81,5 +81,3 @@ Estão prontos quando **mudam de cor** (verde-oliva por dentro) e têm gosto ác
 
 Mais: [Fermentar (chucrute)](fermentar.md) ·
 [Conservar a colheita](../huerto_animales/conservar-cosecha.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

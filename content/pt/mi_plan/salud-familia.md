@@ -52,5 +52,3 @@ sections:
 
 - Não calcule nem mude doses por conta própria: anote o que diz a receita.
 - Não deixe a única cópia no celular: leve uma em papel na mochila.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

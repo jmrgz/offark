@@ -82,5 +82,3 @@ que manda es la última helada y la temperatura de la tierra.
 Más: [Cultivos que dan calorías](cultivos-caloricos.md) ·
 [Empezar un huerto](empezar-huerto.md) ·
 [Prever el tiempo sin tecnología](../naturaleza/tiempo-sin-tecnologia.md).
-
-➕ Más información en Packs: *Appropedia*.

@@ -94,5 +94,3 @@ de ave se contamina fácil.
 Mais: [Galinhas, o básico](gallinas-basico.md) ·
 [Conservar sem geladeira](../comida/conservar-sin-nevera.md) ·
 [Cozinhar com pouco combustível](../comida/cocinar-con-poco-combustible.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

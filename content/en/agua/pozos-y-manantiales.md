@@ -106,5 +106,3 @@ That's **1 L of bleach for every 500 L of water** in the well. <!-- picto: none 
 - Don't dig latrines or bury rubbish or animals uphill from the source.
 
 More: [Find water](encontrar-agua.md) · [Pit and trench latrines](../higiene/letrina-de-pozo.md).
-
-➕ More in Packs: *Appropedia*.

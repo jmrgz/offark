@@ -68,5 +68,3 @@ Notez l'heure de début, la durée et ce que vous avez vu : cela servira au soig
 
 **Enfant avec de la fièvre qui convulse :** faites pareil. Si c'est la première fois ou si cela dure plus
 de 5 minutes, trouvez un soignant. Ensuite → [Fièvre](../salud/fiebre.md).
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

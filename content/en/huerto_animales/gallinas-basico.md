@@ -73,5 +73,3 @@ Double it if they'll be shut in for long periods.
   days** first (checking them daily).
 
 More: [Raising chicks](criar-pollitos.md) · [Feeding animals without bought feed](alimentar-animales.md) · [Starting a vegetable garden](empezar-huerto.md).
-
-➕ More in Packs: *Appropedia*.

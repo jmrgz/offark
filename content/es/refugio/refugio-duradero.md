@@ -88,5 +88,3 @@ Dentro, intenta llegar a **unos 18 °C** donde se está de día. Si no, ver <!--
 Más: [Estufa de leña eficiente](../fuego_energia/estufa-eficiente.md) ·
 [Recoger agua de lluvia](../fuego_energia/agua-de-lluvia.md) ·
 [Váter de emergencia y residuos](../higiene/letrina-y-residuos.md).
-
-➕ Más información en Packs: *Appropedia*.

@@ -90,5 +90,3 @@ Está listo cuando **deja de burbujear** y sabe **ácido**.
 
 Más: [Conservar comida sin nevera](conservar-sin-nevera.md) ·
 [Conservar la cosecha](../huerto_animales/conservar-cosecha.md).
-
-➕ Más información en Packs: *Appropedia*.

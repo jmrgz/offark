@@ -61,5 +61,3 @@ Las ovejas convierten **hierba en carne, leche y lana**. Son más tranquilas que
 - Beber su leche **cruda** o tocar partos y abortos sin guantes. <!-- picto: none -->
 
 Más: [Cabras, lo básico](cabras-basico.md) · [Alimentar animales sin pienso](alimentar-animales.md) · [Animales enfermos](animales-enfermos.md).
-
-➕ Más información en Packs: *Appropedia*.

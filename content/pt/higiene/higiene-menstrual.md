@@ -86,5 +86,3 @@ confusão. **Retire o absorvente interno ou o coletor** e procure atendimento de
 - Não guarde os absorventes de pano **úmidos**.
 - Não fique com um absorvente interno mais de **8 horas** nem durma com ele mais tempo que isso. <!-- picto: none -->
 - Não jogue absorventes no vaso sanitário: entopem. <!-- picto: none -->
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

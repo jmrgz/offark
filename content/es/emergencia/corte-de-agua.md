@@ -66,5 +66,3 @@ Si dudas de ella, **potabilízala**: [potabilizar agua](../agua/potabilizar.md).
 - Beber agua de **piscina o spa** (sirve solo para limpiar).
 - Usar agua con **combustible o químicos**: ni hervirla ni la lejía la
   arreglan.
-
-➕ Más información en Packs: *Appropedia*.

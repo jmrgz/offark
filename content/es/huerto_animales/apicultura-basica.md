@@ -97,5 +97,3 @@ La miel bien madura y **cerrada** se conserva **años**. <!-- picto: food -->
 
 Más: [Empezar un huerto](empezar-huerto.md) ·
 [Guardar semillas](guardar-semillas.md).
-
-➕ Más información en Packs: *Appropedia*.

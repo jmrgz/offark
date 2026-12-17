@@ -97,5 +97,3 @@ En bebés, además: **pocos pañales mojados**, llora **sin lágrimas**, boca se
 - No dejes de dar el pecho.
 
 Higiene para que no se contagie: lávate las manos con jabón tras ir al baño y antes de cocinar.
-
-➕ Más información en Packs: *Wikipedia (medicina)* y *Appropedia*.

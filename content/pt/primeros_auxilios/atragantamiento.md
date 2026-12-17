@@ -95,5 +95,3 @@ Após golpes ou compressões, mesmo que já esteja bem, **observe a pessoa nos d
 - Não dê golpes nem compressões se a pessoa tosse com força: deixe tossir.
 - Depois de compressões abdominais ou no peito: **sempre ao médico**, <!-- picto: doctor -->
   mesmo que já esteja bem (pode haver lesões internas).
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

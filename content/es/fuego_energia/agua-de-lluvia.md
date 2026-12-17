@@ -136,5 +136,3 @@ output:
 Más: [Almacenar agua](../agua/almacenar-agua.md) ·
 [Cuánta agua guardar](../agua/cuanta-guardar.md) ·
 [Filtro casero](../agua/filtro-casero.md).
-
-➕ Más información en Packs: *Appropedia*.

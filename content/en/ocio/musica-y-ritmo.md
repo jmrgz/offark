@@ -100,5 +100,3 @@ songs**: it helps everyone feel part of the group.
 - Respect other people's rest and lower your voice when you need to
   **listen** (radio, announcements, someone calling for help).
 - Don't make anyone sing: invite, never force.
-
-➕ More in Packs: *Vikidia*.

@@ -94,5 +94,3 @@ Cuenta: cada animal come al día un **2,5 % de su peso** en materia seca, y se p
 - Echar a los cerdos o gallinas **sobras con carne**. <!-- picto: none -->
 
 Más: [Ovejas](ovejas-basico.md) · [Cabras](cabras-basico.md) · [Conejos](conejos-basico.md) · [Trigo y otros cereales](trigo-y-cereales.md).
-
-➕ Más información en Packs: *Appropedia*.

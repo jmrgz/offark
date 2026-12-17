@@ -102,5 +102,3 @@ exprimido.
 Más: [Conservar la cosecha](../huerto_animales/conservar-cosecha.md) ·
 [Conservar comida sin nevera](conservar-sin-nevera.md) ·
 [Cocinar con poco combustible](cocinar-con-poco-combustible.md).
-
-➕ Más información en Packs: *USDA* (guía completa de conservas).

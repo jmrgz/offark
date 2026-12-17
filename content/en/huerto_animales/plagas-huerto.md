@@ -67,5 +67,3 @@ Losing part of the crop is normal; losing all of it can almost always be avoided
 - Kill every insect: most of them **help**. <!-- picto: none -->
 
 More: [Starting a vegetable garden](empezar-huerto.md) · [Fertile soil](suelo-fertil.md) · [Watering with little water](riego-poca-agua.md).
-
-➕ More in Packs: *Appropedia*.

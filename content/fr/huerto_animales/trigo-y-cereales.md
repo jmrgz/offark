@@ -72,5 +72,3 @@ Une personne qui mange surtout des céréales en consomme environ **70 kg par an
 - Vivre uniquement de **maïs** : sans légumes secs ou autres aliments, il provoque la pellagre. <!-- picto: none -->
 
 Voir aussi : [Cultures qui apportent des calories](cultivos-caloricos.md) · [Pain sans four](../comida/pan-sin-horno.md) · [Insectes dans le garde-manger](../comida/plagas-en-la-despensa.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

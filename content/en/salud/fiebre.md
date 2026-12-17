@@ -67,5 +67,3 @@ usually goes in 1–4 days.
 
 Child having a seizure with fever → [Seizures](../primeros_auxilios/convulsiones.md).
 Hot weather → [Heatstroke](../primeros_auxilios/golpe-de-calor.md).
-
-➕ More in Packs: *Wikipedia (medicine)*.

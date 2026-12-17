@@ -75,5 +75,3 @@ card:
 
 - Laisser des **enfants, personnes âgées ou animaux** dans une voiture fermée, même une minute.
 - Faire boire une personne en coup de chaleur **tant qu'elle est confuse ou somnolente** (une fois lucide, elle peut boire à petites gorgées).
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

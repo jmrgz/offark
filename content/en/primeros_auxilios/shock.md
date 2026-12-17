@@ -81,5 +81,3 @@ Australia (Healthdirect, St John Australia): no. **If in doubt, keep them lying 
 - Don't leave them alone.
 - Don't give them anything to eat or drink.
 - Don't raise the legs if there's an injury to the legs, hips, back or head.
-
-➕ More in Packs: *Wikipedia (medicine)*.

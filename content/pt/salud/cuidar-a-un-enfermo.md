@@ -105,5 +105,3 @@ avise outro adulto. Veja [Ansiedade e calma](../salud_mental/ansiedad-y-calma.md
 - Não dê antibióticos "que sobraram" nem remédios de outra pessoa. <!-- picto: none -->
 - Não misture a água sanitária com outros produtos: [Produtos químicos que não se misturam](../higiene/quimicos-que-no-se-mezclan.md). <!-- picto: none -->
 - Não dê aspirina a menores de 16 anos. <!-- picto: none -->
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

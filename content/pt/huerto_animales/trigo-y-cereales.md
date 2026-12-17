@@ -72,5 +72,3 @@ De 100 m² saem de **10 a 35 kg**, conforme a terra, a água e o que se perde na
 - Viver só de **milho**: sem leguminosas ou outros alimentos causa pelagra. <!-- picto: none -->
 
 Mais: [Cultivos que dão calorias](cultivos-caloricos.md) · [Pão sem forno](../comida/pan-sin-horno.md) · [Bichos na despensa](../comida/plagas-en-la-despensa.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

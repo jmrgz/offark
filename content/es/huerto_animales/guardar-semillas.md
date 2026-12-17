@@ -62,5 +62,3 @@ templado. Si germinan 8, tienes un 80 %: siembra algo más denso.
   fungicida.
 
 Más: [Empezar un huerto](empezar-huerto.md).
-
-➕ Más información en Packs: *Appropedia*.

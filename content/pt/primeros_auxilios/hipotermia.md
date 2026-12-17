@@ -80,5 +80,3 @@ card:
 - Não dê álcool.
 - Não a faça caminhar nem se esforçar se estiver muito fria.
 - Não dê de beber se estiver sonolenta ou confusa.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

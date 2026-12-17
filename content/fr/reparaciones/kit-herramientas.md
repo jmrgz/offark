@@ -65,5 +65,3 @@ Gardez **tout ensemble**, dans une boîte que vous pouvez prendre d'une main. <!
 
 Comment l'utiliser : [Réparations d'urgence](reparaciones-de-emergencia.md) ·
 [Ruban adhésif toilé et colliers de serrage](cinta-americana-y-bridas.md).
-
-➕ Plus d'infos dans Packs : *Appropedia*.

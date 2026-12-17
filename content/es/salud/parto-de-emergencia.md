@@ -112,5 +112,3 @@ piel con piel, abrigo, y que la madre beba y coma.
 - No dejes que el bebé coja frío.
 
 Prepárate antes → [Embarazo](../vulnerables/embarazo.md).
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

@@ -68,5 +68,3 @@ card:
 - N'utilisez pas d'eau chaude.
 - Ne touchez pas la partie colorée de l'œil avec des cotons-tiges ni des pinces.
 - Ne conduisez pas vous-même avec un œil blessé.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

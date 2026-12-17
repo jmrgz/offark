@@ -73,5 +73,3 @@ Un filo romo **resbala y corta a quien lo usa**. Ver
 
 Más: [Kit básico de herramientas](kit-herramientas.md) ·
 [Uniones de madera sin clavos](uniones-sin-clavos.md).
-
-➕ Más información en Packs: *Appropedia*.

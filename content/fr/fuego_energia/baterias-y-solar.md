@@ -65,5 +65,3 @@ Voir aussi : [Charger le téléphone sans réseau](cargar-movil-sin-red.md). <!-
 - Ne percez pas et n'écrasez pas une batterie gonflée.
 - Ne chargez pas de batteries mouillées ou qui sont restées **sous l'eau** (inondation).
 - Ne jetez pas de batteries au lithium dans la poubelle ordinaire.
-
-➕ Plus d'infos dans Packs : *Appropedia* (énergie solaire).

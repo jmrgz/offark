@@ -96,5 +96,3 @@ Ripe honey kept **sealed** lasts **for years**. <!-- picto: food -->
 
 More: [Starting a vegetable garden](empezar-huerto.md) ·
 [Saving seeds](guardar-semillas.md).
-
-➕ More in Packs: *Appropedia*.

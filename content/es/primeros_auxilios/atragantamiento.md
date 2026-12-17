@@ -95,5 +95,3 @@ Tras golpes o compresiones, aunque ya esté bien, **vigílale los días siguient
 - No des golpes ni compresiones si tose con fuerza: deja que tosa.
 - Después de compresiones abdominales o en el pecho: **siempre a un médico**, <!-- picto: doctor -->
   aunque ya esté bien (puede haber lesiones internas).
-
-➕ Más información en Packs: *Wikipedia (medicina)*.

@@ -67,5 +67,3 @@ Perder parte da colheita é normal; perder tudo quase sempre se evita **olhando 
 - Matar todos os insetos: a maioria **ajuda**. <!-- picto: none -->
 
 Mais: [Começar uma horta](empezar-huerto.md) · [Terra fértil](suelo-fertil.md) · [Regar com pouca água](riego-poca-agua.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

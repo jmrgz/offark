@@ -83,5 +83,3 @@ well**, rather than the whole garden half-watered.
 More: [Starting a vegetable garden](empezar-huerto.md) ·
 [Planting calendar](calendario-siembra.md) ·
 [How much water to store](../agua/cuanta-guardar.md).
-
-➕ More in Packs: *Appropedia*.

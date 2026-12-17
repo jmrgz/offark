@@ -86,5 +86,3 @@ confusion. **Take out the tampon or cup** and get **urgent** medical help.
 - Don't store cloth pads **damp**.
 - Don't leave a tampon in for more than **8 hours** or sleep with one longer than that. <!-- picto: none -->
 - Don't flush pads or tampons down the toilet: they cause blockages. <!-- picto: none -->
-
-➕ More in Packs: *Wikipedia (medicine)*.

@@ -78,5 +78,3 @@ El estiércol de conejo es un **abono excelente** ([Compost](compost.md)).
 
 Más: [Alimentar animales sin pienso](alimentar-animales.md) · [Animales enfermos](animales-enfermos.md) · [Sacrificio higiénico de aves](sacrificio-higienico-aves.md) (pasos de
 higiene parecidos) · [Gallinas, lo básico](gallinas-basico.md).
-
-➕ Más información en Packs: *Appropedia*.

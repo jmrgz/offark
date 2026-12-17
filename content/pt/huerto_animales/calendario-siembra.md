@@ -81,5 +81,3 @@ que manda é a última geada e a temperatura da terra.
 Mais: [Cultivos que dão calorias](cultivos-caloricos.md) ·
 [Começar uma horta](empezar-huerto.md) ·
 [Prever o tempo sem tecnologia](../naturaleza/tiempo-sin-tecnologia.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

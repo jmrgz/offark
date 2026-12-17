@@ -99,5 +99,3 @@ ayuda a que todos se sientan parte del grupo.
 - Respeta las horas de descanso de los demás y baja la voz si hay que
   **escuchar** (radio, avisos, alguien que pide ayuda).
 - No obligues a nadie a cantar: invitar sí, forzar no.
-
-➕ Más información en Packs: *Project Gutenberg* (cancioneros y poesía) y *Vikidia*.

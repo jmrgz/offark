@@ -76,5 +76,3 @@ If it's cloudy, let it settle and strain it through a clean cloth before you sta
   become contaminated again.
 
 Other methods: [Make water safe to drink](potabilizar.md) · [Homemade water filter](filtro-casero.md).
-
-➕ More in Packs: *Appropedia*.

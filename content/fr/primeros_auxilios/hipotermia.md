@@ -80,5 +80,3 @@ card:
 - Ne lui donnez pas d'alcool.
 - Ne la faites pas marcher ni faire d'effort si elle est très froide.
 - Ne lui donnez pas à boire si elle est somnolente ou confuse.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

@@ -91,5 +91,3 @@ Não feche o gás "por precaução" se não houver cheiro nem pedirem isso.
 
 Veja também: [Voltar para casa com segurança](../despues/volver-a-casa.md) ·
 [Kit básico de ferramentas](kit-herramientas.md).
-
-➕ Mais informações nos Pacotes: *Appropedia*.

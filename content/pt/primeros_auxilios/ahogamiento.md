@@ -75,5 +75,3 @@ card:
 - **Não tente tirar a água** dos pulmões: nada de golpes no abdômen, nem manobra de Heimlich, nem virar de barriga para baixo. Isso atrasa as ventilações e provoca vômito.
 - Não se jogue na água atrás de alguém se houver outro jeito.
 - Não perca tempo procurando o pulso.
-
-➕ Mais informações nos Pacotes: *Wikipedia (medicina)*.

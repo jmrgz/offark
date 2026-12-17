@@ -86,5 +86,3 @@ pendant **au moins 20 minutes** (de préférence jusqu'à 1 heure ou jusqu'à ce
 - Ne percez pas les cloques.
 - Ne décollez pas les vêtements collés à la peau.
 - N'utilisez pas de pansements adhésifs sur la brûlure.
-
-➕ Plus d'infos dans Packs : *Wikipedia (médecine)*.

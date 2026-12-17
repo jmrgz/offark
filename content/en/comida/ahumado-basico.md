@@ -103,5 +103,3 @@ check the juice runs **clear** with no pink; even then, it's an estimate.
 More: [Drying food](deshidratar-alimentos.md) ·
 [Salting and curing](salazon-y-curado.md) ·
 [Slaughtering and dressing a bird](../huerto_animales/sacrificio-higienico-aves.md).
-
-➕ More in Packs: *Appropedia*.
