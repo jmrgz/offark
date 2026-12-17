@@ -29,6 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalDensity
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import org.offark.app.data.AppSettings
@@ -252,10 +254,30 @@ private fun WatchScreen(onStop: () -> Unit) {
     val state = SentinelWatch.state
     ToolColumn {
         // Arm / disarm and where it stands
-        Text(stateText(state), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
-            color = if (WatchState.isOn(state)) Color(0xFFB00020) else MaterialTheme.colorScheme.onSurface)
-        if (WatchState.isOn(state)) BigButton(stringResource(Res.string.sen_disarm), onClick = { SentinelWatch.disarm() }, modifier = Modifier.fillMaxWidth().height(80.dp), emergency = true)
-        else BigButton(stringResource(Res.string.sen_arm), onClick = { SentinelWatch.arm() }, modifier = Modifier.fillMaxWidth().height(80.dp))
+        // Lying sideways (landscape, plugged in) the screen is short: state and button on one row, smaller
+        val short = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < 520.dp
+        val armButton: @Composable (Modifier) -> Unit = { m ->
+            if (WatchState.isOn(state)) BigButton(stringResource(Res.string.sen_disarm), onClick = { SentinelWatch.disarm() }, modifier = m, emergency = true)
+            else BigButton(stringResource(Res.string.sen_arm), onClick = { SentinelWatch.arm() }, modifier = m)
+        }
+        val stateLine: @Composable (Modifier) -> Unit = { m ->
+            Text(stateText(state), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = m,
+                color = if (WatchState.isOn(state)) Color(0xFFB00020) else MaterialTheme.colorScheme.onSurface)
+        }
+        if (short) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            stateLine(Modifier.weight(1f))
+            armButton(Modifier.weight(1f).height(56.dp))
+        } else {
+            stateLine(Modifier)
+            armButton(Modifier.fillMaxWidth().height(80.dp))
+        }
+        // What it senses right now, in one line (the detailed meters are further down)
+        val live = buildList {
+            if (SentinelWatch.noiseOn) SentinelWatch.level?.let { add("🔊 ${it.toInt()} dB") }
+            if (SentinelWatch.knockOn) add("📳 ${((SentinelWatch.jolt * 100).toInt() / 100.0)}")
+            if (SentinelWatch.cameraOn) SentinelWatch.motion?.let { add("📷 ${(it * 100).toInt()} %") }
+        }
+        if (live.isNotEmpty()) Text(live.joinToString("   "), style = MaterialTheme.typography.titleMedium)
 
         // The guard
         val pairing = SentinelWatch.pairing

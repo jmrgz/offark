@@ -36,7 +36,7 @@ object ZimTranslate {
     fun langOf(zimLanguage: String): String? = ISO3[zimLanguage.substringBefore(',').trim().lowercase()]
 
     /** Blocks of [path] still to translate into [to] (null: not started). */
-    fun remaining(bookId: String, path: String, to: String): Int? = synchronized(this) {
+    fun remaining(bookId: String, path: String, to: String): Int? = zimLocked(this) {
         pages[key(bookId, path, to)]?.let { it.blocks.size - it.translated }
     }
 
@@ -50,7 +50,7 @@ object ZimTranslate {
         progress: (Int, Int) -> Unit,
     ): TranslateOutcome? {
         val k = key(bookId, path, to)
-        val page = synchronized(this) {
+        val page = zimLocked(this) {
             pages[k]?.takeIf { it.html == html } ?: blocksOf(html).let { Page(html, it, arrayOfNulls(it.size)) }.also {
                 pages[k] = it
                 while (pages.size > MAX_PAGES) pages.remove(pages.keys.first())
@@ -76,7 +76,7 @@ object ZimTranslate {
 
     /** The translated page for the viewer, or null when nothing of it has been translated into [to]. */
     fun rendered(bookId: String, path: String, to: String, labels: Labels): String? {
-        val page = synchronized(this) { pages[key(bookId, path, to)] } ?: return null
+        val page = zimLocked(this) { pages[key(bookId, path, to)] } ?: return null
         if (page.translated == 0) return null
         val sb = StringBuilder(page.html.length + 2048)
         var at = 0

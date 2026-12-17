@@ -20,7 +20,7 @@ import org.offark.app.platform.nowMillis
 import org.offark.app.platform.formatTime
 import org.offark.app.data.AppSettings
 import org.offark.app.generated.resources.*
-import org.jetbrains.compose.resources.getString
+import org.offark.app.ui.getString
 import org.offark.app.tools.Device
 import org.offark.app.tools.Sound
 import org.offark.app.tools.ToneMode

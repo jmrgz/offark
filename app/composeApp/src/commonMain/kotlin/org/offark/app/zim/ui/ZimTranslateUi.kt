@@ -23,7 +23,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.getString
+import org.offark.app.ui.getString
 import org.jetbrains.compose.resources.stringResource
 import org.offark.app.data.AppSettings
 import org.offark.app.data.DriveState
