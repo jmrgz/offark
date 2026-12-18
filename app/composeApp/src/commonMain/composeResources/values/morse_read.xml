@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="morse_read_title">Read Morse with the camera</string>
+    <string name="morse_read_text">Point the back camera at a blinking light (a torch, a window, another phone sending SOS). It learns the speed by itself.</string>
+    <string name="morse_read_start">Open the camera</string>
+    <string name="morse_read_denied">Without the camera it cannot read. You can allow it in the app’s settings.</string>
+    <string name="morse_read_lost">The camera stopped. Close and open it again.</string>
+    <string name="morse_read_signal">Light seen: reading</string>
+    <string name="morse_read_nosignal">Looking for a blinking light in the box…</string>
+    <string name="morse_read_tip">Keep the light inside the box and the phone still (lean it on something). At night it works from far away.</string>
+    <string name="morse_read_clear">Clear</string>
+    <string name="morse_read_stop">Close the camera</string>
+</resources>

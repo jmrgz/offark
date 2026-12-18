@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="morse_read_title">Ler Morse com a câmera</string>
+    <string name="morse_read_text">Aponte a câmera traseira para uma luz que pisca (uma lanterna, uma janela, outro celular enviando SOS). Ela aprende a velocidade sozinha.</string>
+    <string name="morse_read_start">Abrir a câmera</string>
+    <string name="morse_read_denied">Sem a câmera não dá para ler. Você pode permiti-la nas configurações do app.</string>
+    <string name="morse_read_lost">A câmera parou. Feche e abra de novo.</string>
+    <string name="morse_read_signal">Luz vista: lendo</string>
+    <string name="morse_read_nosignal">Procurando uma luz que pisque no quadro…</string>
+    <string name="morse_read_tip">Mantenha a luz dentro do quadro e o celular parado (apoie em algo). À noite funciona de longe.</string>
+    <string name="morse_read_clear">Apagar</string>
+    <string name="morse_read_stop">Fechar a câmera</string>
+</resources>

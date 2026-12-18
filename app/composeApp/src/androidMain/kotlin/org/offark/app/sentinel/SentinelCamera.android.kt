@@ -50,8 +50,12 @@ internal object SentinelCamera {
         cm.getCameraCharacteristics(id).get(CameraCharacteristics.SENSOR_ORIENTATION) ?: 0
     }.getOrDefault(0)
 
+    /**
+     * Tiny grey pictures of [w] x [h] every [frameMs]. The sentinel uses the defaults (slowest frame rate: battery);
+     * [fast] picks the fastest frame rate instead (reading Morse from a light, F66).
+     */
     @SuppressLint("MissingPermission") // checked by the caller (SentinelPlatform.cameraPermission)
-    fun frames(ctx: Context): Flow<ByteArray> = callbackFlow {
+    fun frames(ctx: Context, w: Int = MotionDetector.W, h: Int = MotionDetector.H, frameMs: Long = FRAME_MS, fast: Boolean = false): Flow<ByteArray> = callbackFlow {
         val cm = ctx.getSystemService(CameraManager::class.java)
         val ids = runCatching { cm?.cameraIdList?.toList() }.getOrNull().orEmpty()
         val id = ids.firstOrNull { runCatching { cm!!.getCameraCharacteristics(it).get(CameraCharacteristics.LENS_FACING) }.getOrNull() == CameraCharacteristics.LENS_FACING_BACK }
@@ -63,7 +67,8 @@ internal object SentinelCamera {
         val size = sizes.filter { it.width >= 160 && it.height >= 120 }.minByOrNull { it.width * it.height } ?: sizes.minByOrNull { it.width * it.height }
         if (size == null) { close(); return@callbackFlow }
         // The slowest frame rate the camera offers: less battery, longer exposure in the dark
-        val fps: Range<Int>? = chars.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES)?.minByOrNull { it.upper * 100 + it.lower }
+        val ranges = chars.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES)
+        val fps: Range<Int>? = if (fast) ranges?.maxByOrNull { it.upper * 100 + it.lower } else ranges?.minByOrNull { it.upper * 100 + it.lower }
 
         val thread = HandlerThread("OffArkSentinelCam").apply { start() }
         val handler = Handler(thread.looper)
@@ -73,7 +78,7 @@ internal object SentinelCamera {
             val img = runCatching { r.acquireLatestImage() }.getOrNull() ?: return@setOnImageAvailableListener
             try {
                 val now = SystemClock.elapsedRealtime()
-                if (now - lastAt >= FRAME_MS) { lastAt = now; trySend(shrink(img)) }
+                if (now - lastAt >= frameMs) { lastAt = now; trySend(shrink(img, w, h)) }
             } finally { img.close() }
         }, handler)
 
@@ -115,9 +120,7 @@ internal object SentinelCamera {
     }
 
     /** The Y (brightness) plane averaged into W x H cells. */
-    private fun shrink(img: Image): ByteArray {
-        val w = MotionDetector.W
-        val h = MotionDetector.H
+    private fun shrink(img: Image, w: Int, h: Int): ByteArray {
         val out = ByteArray(w * h)
         val plane = img.planes[0]
         val buf = plane.buffer

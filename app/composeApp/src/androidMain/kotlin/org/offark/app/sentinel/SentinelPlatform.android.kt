@@ -139,6 +139,8 @@ actual object SentinelPlatform {
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
 
     actual fun cameraFrames(): Flow<ByteArray> = if (cameraPermission()) SentinelCamera.frames(ctx) else kotlinx.coroutines.flow.emptyFlow()
+    actual fun fastCameraFrames(w: Int, h: Int): Flow<ByteArray> =
+        if (cameraPermission()) SentinelCamera.frames(ctx, w, h, frameMs = 30, fast = true) else kotlinx.coroutines.flow.emptyFlow()
 
     private var hotspot: org.offark.app.kit.share.LocalHotspot? = null
 

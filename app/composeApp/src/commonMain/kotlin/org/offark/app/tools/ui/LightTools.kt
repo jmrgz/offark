@@ -225,6 +225,7 @@ fun SignalsTool(initialText: String?) {
             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
         ) { Text(stringResource(Res.string.morse_send)) }
         NoteCard(stringResource(Res.string.sos_flash_note))
+        if (running == null) { HorizontalDivider(); MorseCameraReader() }
     }
 
     pendingStart?.let { msg ->

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="morse_read_title">Lire le morse avec la caméra</string>
+    <string name="morse_read_text">Pointez la caméra arrière vers une lumière qui clignote (une lampe, une fenêtre, un autre téléphone qui envoie SOS). Elle apprend la vitesse toute seule.</string>
+    <string name="morse_read_start">Ouvrir la caméra</string>
+    <string name="morse_read_denied">Sans la caméra, impossible de lire. Vous pouvez l’autoriser dans les réglages de l’app.</string>
+    <string name="morse_read_lost">La caméra s’est arrêtée. Fermez-la et rouvrez-la.</string>
+    <string name="morse_read_signal">Lumière vue : lecture</string>
+    <string name="morse_read_nosignal">Recherche d’une lumière qui clignote dans le cadre…</string>
+    <string name="morse_read_tip">Gardez la lumière dans le cadre et le téléphone immobile (appuyez-le sur quelque chose). La nuit, ça marche de loin.</string>
+    <string name="morse_read_clear">Effacer</string>
+    <string name="morse_read_stop">Fermer la caméra</string>
+</resources>
