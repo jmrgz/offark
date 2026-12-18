@@ -47,9 +47,11 @@
   de 1900 Hz dura ~80 ms y tapa el de 1200); si la cabecera se pierde, arranca con 4 pulsos seguidos a 150 ms; sigue el reloj con un
   lazo suave buscando el **inicio** de cada pulso; cierra la foto si faltan pulsos 1,5 s (la guarda si llegaron ≥ 40 líneas).
   En el móvil, altavoz del PC → micrófono: a 50 cm llegaba muy borrosa (eco fuerte a 9 ms, del mismo nivel que el sonido directo);
-  a **10 cm se lee el texto** de la imagen de la ficha. Probado y descartado: igualador CMA (con eco fuerte borra el texto) y ponderar
+  a **10 cm se lee el texto** de la imagen de la ficha. Con un **auricular pegado al móvil** (sin el subwoofer ni el procesado de los
+  altavoces del PC) sale **nítida y en color, igual que en la app Robot36**, que también la decodifica: el formato es estándar.
+  Los altavoces del PC eran la causa principal. Probado y descartado: igualador CMA (con eco fuerte borra el texto) y ponderar
   píxeles por volumen (sin mejora). El texto de la app aconseja acercar los móviles o usar walkie. Falta: probar móvil a móvil y por
-  walkie, y compararlo con la app Robot36 si el dueño la instala.
+  walkie.
 
 ## ▶ Retomar aquí (18 dic): 0.1.3 lista para enviar a Google Play (rama `feat/0.1.3`, sin subir)
 
