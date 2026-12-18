@@ -2,6 +2,7 @@ package org.offark.app.tools
 
 import org.offark.app.tools.algo.SoundModem
 import kotlin.math.PI
+import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
@@ -43,6 +44,44 @@ class SoundModemTest {
         assertEquals(msg, SoundModem.decode(hear(sound, hum = 0.2, delay = 50))?.text, "mains hum")
         assertEquals(msg, SoundModem.decode(hear(sound, clock = 1.002, delay = 300))?.text, "clock 0.2 % fast")
         assertEquals(msg, SoundModem.decode(hear(sound, clock = 0.998, delay = 300))?.text, "clock 0.2 % slow")
+    }
+
+    /** RBJ biquad (peaking when [gainDb] != 0, else high-pass), to bend the channel like a small speaker does. */
+    private fun biquad(x: DoubleArray, f0: Double, q: Double, gainDb: Double, highPass: Boolean): DoubleArray {
+        val w = 2 * PI * f0 / SoundModem.RATE
+        val alpha = sin(w) / (2 * q)
+        val c = kotlin.math.cos(w)
+        val a0: Double; val b: DoubleArray; val a: DoubleArray
+        if (highPass) {
+            a0 = 1 + alpha
+            b = doubleArrayOf((1 + c) / 2, -(1 + c), (1 + c) / 2); a = doubleArrayOf(-2 * c, 1 - alpha)
+        } else {
+            val g = 10.0.pow(gainDb / 40)
+            a0 = 1 + alpha / g
+            b = doubleArrayOf(1 + alpha * g, -2 * c, 1 - alpha * g); a = doubleArrayOf(-2 * c, 1 - alpha / g)
+        }
+        val y = DoubleArray(x.size)
+        var x1 = 0.0; var x2 = 0.0; var y1 = 0.0; var y2 = 0.0
+        for (i in x.indices) {
+            val v = (b[0] * x[i] + b[1] * x1 + b[2] * x2 - a[0] * y1 - a[1] * y2) / a0
+            x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v
+        }
+        return y
+    }
+
+    @Test
+    fun throughASpeakerThatHidesTheLowTone() {
+        // What a real laptop speaker and phone microphone did (18 dec): 1200 Hz arrived ~15 dB under 1650 Hz, with
+        // a resonance near 1650 Hz and a short echo. Before tone equalization no message got through.
+        val msg = "Mensaje largo: estamos bien en el refugio norte, traed agua y pilas"
+        var y = SoundModem.encode(msg).map { it.toDouble() }.toDoubleArray()
+        y = biquad(y, 1650.0, 1.5, 12.0, highPass = false)
+        y = biquad(y, 1700.0, 0.9, 0.0, highPass = true)
+        y = biquad(y, 1700.0, 0.9, 0.0, highPass = true)
+        val echo = DoubleArray(y.size + 400) { i -> (if (i < y.size) y[i] else 0.0) + (if (i >= 400 && i - 400 < y.size) 0.4 * y[i - 400] else 0.0) }
+        val peak = echo.maxOf { kotlin.math.abs(it) }
+        val out = ShortArray(echo.size) { (echo[it] / peak * 12000).roundToInt().toShort() }
+        assertEquals(msg, SoundModem.decode(hear(out, gain = 1.0, noise = 0.003, delay = 321))?.text)
     }
 
     @Test

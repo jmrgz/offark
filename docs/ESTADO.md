@@ -1,6 +1,6 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 18 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 749 pruebas automáticas, 0 fallos.
+Última actualización: 18 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 750 pruebas automáticas, 0 fallos.
 
 ## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4
 
@@ -33,6 +33,12 @@
   walkie. Al escuchar se revisan los últimos 24 s cada segundo; un mensaje dañado se descarta. Micrófono en VOICE_RECOGNITION para
   que el móvil no quite los tonos como ruido. Pruebas: `SoundModemTest` (ruido, zumbido de 50 Hz, relojes desfasados ±0,2 %, dos
   mensajes seguidos, cortes de UTF-8).
+- **Probado en el móvil de pruebas (18 dic, noche, release)**: F62 ✅ (navegador del PC), F64 ✅ (se armó a las 21:00 y se desarmó a las 21:30 con
+  la app en segundo plano), F63 ✅ tras arreglar la galería (leer solo el tamaño devuelve null; se tomaba por fallo) y, por decisión
+  del dueño, **sin bloqueo de capturas**; F66 ✅ (leyó «SOS AGUA» desde la pantalla del PC). F65: con altavoz de portátil llegaban 7/10
+  y luego 0/10; una versión de diagnóstico (solo local, grabaciones borradas) mostró que 1200 Hz llegaba ~15 dB por debajo de 1650 Hz.
+  Arreglo: el receptor mide cada tono en el preámbulo+sincronía y lo iguala, y la sincronía admite un tono mal oído → **9/10** en directo.
+  Falta: probar con dos móviles (aviso SCHED al guardia, sonido de móvil a móvil) y, si hace falta, corrección de errores.
 
 ## ▶ Retomar aquí (18 dic): 0.1.3 lista para enviar a Google Play (rama `feat/0.1.3`, sin subir)
 

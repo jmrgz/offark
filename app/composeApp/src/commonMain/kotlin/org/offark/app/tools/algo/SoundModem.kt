@@ -73,11 +73,12 @@ object SoundModem {
             val syms = ArrayList<Int>()
             var p = from + off
             while (p + SYMBOL <= x.size) { syms += strongest(x, p).first; p += SYMBOL }
-            var i = 0
+            var i = 2
             while (i + SYNC.size <= syms.size) {
                 if (matchesSync(syms, i)) {
-                    val start = from + off + (i + SYNC.size) * SYMBOL
-                    val f = readFrame(x, start)
+                    val base = from + off
+                    val gain = gains(x, base + (i - 2) * SYMBOL)
+                    val f = readFrame(x, base + (i + SYNC.size) * SYMBOL, gain)
                     if (f != null && (best == null || f.end < best.end)) best = f
                     if (f != null) break
                 }
@@ -87,14 +88,39 @@ object SoundModem {
         return best
     }
 
+    /** The last two preamble tones (0, 3) and the sync, as they must sound at the start of every message. */
+    private val KNOWN = intArrayOf(0, 3) + SYNC
+
+    /** The 8 known tones at [i] - 2, allowing one heard wrong (a weak tone can lose to the one before; the CRC still guards). */
     private fun matchesSync(syms: List<Int>, i: Int): Boolean {
-        for (k in SYNC.indices) if (syms[i + k] != SYNC[k]) return false
-        // At least two preamble tones just before (the end of 0,3,0,3…)
-        return i >= 2 && syms[i - 1] == 3 && syms[i - 2] == 0
+        if (i < 2) return false
+        var wrong = 0
+        for (k in KNOWN.indices) if (syms[i - 2 + k] != KNOWN[k]) wrong++
+        return wrong <= 1
+    }
+
+    /**
+     * How loud each tone arrives, from the 8 known tones starting at [at]. Speakers, microphones, rooms and walkies
+     * do not carry all tones alike (one phone heard 1200 Hz at 1/40 the power of 1650 Hz): each tone is then judged
+     * against its own loudness, not against the others'.
+     */
+    private fun gains(x: FloatArray, at: Int): DoubleArray {
+        val sum = DoubleArray(TONES.size)
+        val n = IntArray(TONES.size)
+        for (k in KNOWN.indices) {
+            val p = at + k * SYMBOL
+            if (p < 0 || p + SYMBOL > x.size) continue
+            val t = KNOWN[k]
+            sum[t] += energies(x, p)[t]; n[t]++
+        }
+        val g = DoubleArray(TONES.size) { if (n[it] == 0) 0.0 else sum[it] / n[it] }
+        val top = g.max()
+        // A tone that did not come through at all keeps a floor, so it cannot win just by being divided by ~0
+        return DoubleArray(g.size) { maxOf(g[it], top * 0.002, 1e-12) }
     }
 
     /** Reads length, text and CRC from [start], following the timing as the clocks of both phones drift apart. */
-    private fun readFrame(x: FloatArray, start: Int): Found? {
+    private fun readFrame(x: FloatArray, start: Int, gain: DoubleArray): Found? {
         var p = start
         val nudge = SYMBOL / 16
         fun next(): Int? {
@@ -104,7 +130,7 @@ object SoundModem {
             for (d in intArrayOf(0, -nudge, nudge)) {
                 val at = p + d
                 if (at < 0) continue
-                val (s, purity) = strongest(x, at)
+                val (s, purity) = strongest(x, at, gain)
                 if (purity > bestPurity + 0.02) { bestPurity = purity; bestSym = s; bestAt = at }
             }
             p = bestAt + SYMBOL
@@ -125,15 +151,23 @@ object SoundModem {
         return Found(body.decodeToString(), p)
     }
 
-    /** The strongest tone in the tone starting at [at] (its middle 3/4) and how much of the energy it holds. */
-    private fun strongest(x: FloatArray, at: Int): Pair<Int, Double> {
+    /** The energy of each tone in the tone starting at [at] (its middle 3/4). */
+    private fun energies(x: FloatArray, at: Int): DoubleArray {
         val a = at + SYMBOL / 8
         val n = SYMBOL * 3 / 4
+        return DoubleArray(TONES.size) { goertzel(x, a, n, TONES[it]) }
+    }
+
+    private val FLAT = DoubleArray(4) { 1.0 }
+
+    /** The strongest tone at [at], each divided by its [gain], and how much of the (so weighted) energy it holds. */
+    private fun strongest(x: FloatArray, at: Int, gain: DoubleArray = FLAT): Pair<Int, Double> {
+        val e = energies(x, at)
         var best = 0; var bestE = -1.0; var sum = 0.0
         for (t in TONES.indices) {
-            val e = goertzel(x, a, n, TONES[t])
-            sum += e
-            if (e > bestE) { bestE = e; best = t }
+            val v = e[t] / gain[t]
+            sum += v
+            if (v > bestE) { bestE = v; best = t }
         }
         return best to (if (sum <= 0) 0.0 else bestE / sum)
     }
