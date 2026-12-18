@@ -258,13 +258,17 @@ class SstvReceiver {
         return (r * r + i * i) / (n.toDouble() * n)
     }
 
-    /** Where, within [half] of [around], a line pulse sits best: 9 ms of 1200 Hz that end where the porch starts. */
+    /**
+     * Where, within [half] of [around], a line pulse starts: the sharpest rise of 1200 Hz, on a stretch that keeps it
+     * for the 9 ms of the pulse. The start is used, not the end: the sound arriving straight is sharp, while the
+     * echoes of a room only drag out the end of the pulse.
+     */
     private fun bestPulse(around: Double, half: Double): Double {
-        val w = ms(Sstv.SYNC_MS); val e = ms(3.0)
-        var p = around; var best = -1.0
+        val w = ms(Sstv.SYNC_MS); val e = ms(2.0)
+        var p = around; var best = -Double.MAX_VALUE
         var t = around - half
         while (t <= around + half) {
-            val score = energy(T1200, t, t + w) - energy(T1200, t + w, t + w + e)
+            val score = energy(T1200, t, t + e) - energy(T1200, t - e, t) + 0.5 * energy(T1200, t, t + w)
             if (score > best) { best = score; p = t }
             t += 1.0
         }
@@ -279,8 +283,11 @@ class SstvReceiver {
         return energy(T1200, t, t + w) / (rest / 8 + 1e-15)
     }
 
-    /** Mean frequency over absolute samples [a, b). */
-    private fun mean(a: Double, b: Double): Double {
+    /** Mean frequency of the sound at absolute samples [a, b) (the FM filter delays it by half its length). */
+    private fun mean(a: Double, b: Double): Double = meanRaw(a + fmDelay, b + fmDelay)
+    private val fmDelay = (taps.size - 1) / 2.0
+
+    private fun meanRaw(a: Double, b: Double): Double {
         val ia = (a.toLong() - base).toInt().coerceIn(0, count); val ib = (b.toLong() - base).toInt().coerceIn(0, count)
         if (ib <= ia) return f[(ia - 1).coerceIn(0, maxOf(0, count - 1))].toDouble()
         return (ps[ib] - ps[ia]) / (ib - ia)
