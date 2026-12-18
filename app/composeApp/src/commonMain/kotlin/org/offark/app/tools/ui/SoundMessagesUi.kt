@@ -48,6 +48,13 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.MutableState
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Slider
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.toPixelMap
@@ -84,18 +91,26 @@ fun SoundMessagesTool() {
     var rxLines by remember { mutableIntStateOf(0) }
     var rxPreview by remember { mutableStateOf<ImageBitmap?>(null) }
     val photos = remember { mutableStateListOf<Pair<Long, IntArray>>() }
+    var source by remember { mutableStateOf<SourcePhoto?>(null) }
+    val framing = remember { mutableStateOf(Sstv.Framing()) }
     var photoToSend by remember { mutableStateOf<IntArray?>(null) }
     var photoFailed by remember { mutableStateOf(false) }
     val picker = rememberDocPicker(
         onPages = { pages ->
             photoFailed = false
             scope.launch {
-                val px = withContext(Dispatchers.Default) { pages.firstOrNull()?.let { fitForSstv(it) } }
-                if (px == null) photoFailed = true else photoToSend = px
+                val src = withContext(Dispatchers.Default) { pages.firstOrNull()?.let { SourcePhoto.of(it) } }
+                if (src == null) photoFailed = true else { framing.value = Sstv.Framing(); source = src }
             }
         },
         onFailed = { photoFailed = true },
     )
+    // The picture that will be sent, redone whenever the framing changes
+    val currentFraming = framing.value
+    LaunchedEffect(source, currentFraming) {
+        val src = source
+        photoToSend = if (src == null) null else withContext(Dispatchers.Default) { Sstv.frame(src.w, src.h, currentFraming, src::at) }
+    }
     if (sending != null || listening) KeepScreenOn()
 
     if (listening) LaunchedEffect(Unit) {
@@ -175,6 +190,12 @@ fun SoundMessagesTool() {
         HorizontalDivider()
         SectionTitle(stringResource(Res.string.sound_photo_title))
         Text(stringResource(Res.string.sound_photo_text), style = MaterialTheme.typography.bodyMedium)
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer), modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(12.dp)) {
+                Text(stringResource(Res.string.sound_photo_tips_title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(stringResource(Res.string.sound_photo_tips), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
         if (picker.available) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = picker.takePhoto, enabled = sending == null, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
                 Icon(painterResource(Res.drawable.ic_camera), null, modifier = Modifier.size(18.dp)); Text("  " + stringResource(Res.string.docs_photo))
@@ -184,9 +205,10 @@ fun SoundMessagesTool() {
             }
         }
         if (photoFailed) Text(stringResource(Res.string.docs_failed), color = MaterialTheme.colorScheme.error)
+        source?.let { src ->
+            PhotoFramer(src, framing, photoToSend, enabled = sending == null, onRemove = { source = null })
+        }
         photoToSend?.let { px ->
-            val preview = remember(px) { bitmapOf(px) }
-            if (preview != null) Image(preview, null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3))
             if (sending == null) BigButton(
                 stringResource(Res.string.sound_photo_send, Sstv.SECONDS.roundToInt()), enabled = !listening, modifier = Modifier.fillMaxWidth(),
                 onClick = {
@@ -264,9 +286,67 @@ private fun ReceivedPhoto(at: Long, px: IntArray) {
 
 private fun bitmapOf(px: IntArray): ImageBitmap? = runCatching { Sstv.toBmp(px).decodeToImageBitmap() }.getOrNull()
 
-/** A photo (JPEG bytes from the picker) as the 320 x 240 picture SSTV sends. */
-private fun fitForSstv(jpeg: ByteArray): IntArray? = runCatching {
-    val img = jpeg.decodeToImageBitmap()
-    val map = img.toPixelMap()
-    Sstv.fit(img.width, img.height) { x, y -> map[x, y].toArgb() }
-}.getOrNull()
+/** The photo chosen to send, as plain pixels (0xAARRGGBB), up to [org.offark.app.tools.DOC_MAX_SIDE] a side. */
+private class SourcePhoto(val w: Int, val h: Int, private val px: IntArray) {
+    fun at(x: Int, y: Int) = px[y * w + x]
+
+    companion object {
+        fun of(jpeg: ByteArray): SourcePhoto? = runCatching {
+            val img = jpeg.decodeToImageBitmap()
+            val buf = IntArray(img.width * img.height)
+            img.readPixels(buf)
+            SourcePhoto(img.width, img.height, buf)
+        }.getOrNull()
+    }
+}
+
+/**
+ * Small assistant before sending: crop (drag the photo to choose the part, zoom with the slider) or send it whole
+ * with dark bars, and turn it. What is shown is exactly the picture that will be sent.
+ */
+@Composable
+private fun PhotoFramer(src: SourcePhoto, framing: MutableState<Sstv.Framing>, picture: IntArray?, enabled: Boolean, onRemove: () -> Unit) {
+    val f = framing.value
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(
+            selected = !f.whole, enabled = enabled, onClick = { framing.value = framing.value.copy(whole = false) },
+            label = { Text(stringResource(Res.string.sound_photo_crop)) }, modifier = Modifier.heightIn(min = 48.dp),
+        )
+        FilterChip(
+            selected = f.whole, enabled = enabled, onClick = { framing.value = framing.value.copy(whole = true) },
+            label = { Text(stringResource(Res.string.sound_photo_whole)) }, modifier = Modifier.heightIn(min = 48.dp),
+        )
+        OutlinedButton(onClick = { framing.value = framing.value.turned() }, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text("↻ " + stringResource(Res.string.sound_photo_rotate))
+        }
+    }
+    val img = remember(picture) { picture?.let { bitmapOf(it) } }
+    Box(
+        Modifier.fillMaxWidth().aspectRatio(4f / 3).pointerInput(src, enabled) {
+            if (!enabled) return@pointerInput
+            detectDragGestures { change, d ->
+                val cur = framing.value
+                if (cur.whole) return@detectDragGestures
+                change.consume()
+                // Dragging moves the photo under the frame, like a viewfinder
+                val (rw, rh) = Sstv.turnedSize(src.w, src.h, cur.turns)
+                val c = Sstv.cropOf(src.w, src.h, cur)
+                framing.value = Sstv.clamp(src.w, src.h, cur.copy(cx = cur.cx - d.x / size.width * c[2] / rw, cy = cur.cy - d.y / size.height * c[3] / rh))
+            }
+        },
+    ) {
+        if (img != null) Image(img, null, contentScale = ContentScale.FillBounds, modifier = Modifier.fillMaxSize())
+    }
+    if (!f.whole) {
+        Text(stringResource(Res.string.sound_photo_drag), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Text(stringResource(Res.string.sound_photo_zoom) + "  ", style = MaterialTheme.typography.bodyMedium)
+            Slider(
+                value = f.zoom.toFloat(), enabled = enabled, valueRange = 1f..Sstv.MAX_ZOOM.toFloat(),
+                onValueChange = { framing.value = Sstv.clamp(src.w, src.h, framing.value.copy(zoom = it.toDouble())) },
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+    TextButton(onClick = onRemove, enabled = enabled) { Text(stringResource(Res.string.sound_photo_remove)) }
+}

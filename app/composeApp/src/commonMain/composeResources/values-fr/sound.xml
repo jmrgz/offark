@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tool_sound">Messages par le son</string>
-    <string name="tool_sound_sub">Du texte en tonalités : de téléphone à téléphone ou par talkie</string>
+    <string name="tool_sound_sub">Texte et photos en tonalités : de téléphone à téléphone, ou par talkie et radio</string>
     <string name="sound_web">Les messages par le son demandent l’app Android (haut-parleur et micro).</string>
     <string name="sound_intro">Envoyez un texte court en tonalités par le haut-parleur ; un autre téléphone avec OffArk à l’écoute le lit. Aussi par talkie-walkie : approchez le téléphone du micro du talkie et appuyez pour parler.</string>
     <string name="sound_send_title">Envoyer</string>
@@ -21,10 +21,18 @@
     <string name="sound_tip">Marche mieux à 0,5–2 m, volume fort et peu de bruit. Si rien n’arrive, renvoyez-le : un message abîmé est écarté, jamais affiché faux.</string>
     <string name="sound_privacy">Toute personne proche peut l’entendre et le décoder : n’envoyez pas de secrets. Le micro sert seulement à chercher des messages ; rien n’est enregistré.</string>
     <string name="sound_photo_title">Photos par le son (SSTV)</string>
-    <string name="sound_photo_text">Une photo en couleur de 320×240 en 37 s environ, dans l’air ou par talkie-walkie. C’est le standard des radioamateurs (mode Robot36) : d’autres apps SSTV la reçoivent aussi. Rapprochez les téléphones (un empan) : l’écho de la pièce brouille la photo ; par talkie-walkie, pas d’écho. Pour recevoir, utilisez « Écouter les messages » : les photos arrivent là aussi.</string>
+    <string name="sound_photo_text">Une photo en couleur de 320×240 en 37 s environ. 📻 Elle sert à envoyer et recevoir des images par radio : téléphone collé à un talkie-walkie ou à un poste émetteur, elle porte à des kilomètres sans aucun réseau. C’est le standard des radioamateurs (mode Robot36) : vous pouvez recevoir leurs images et d’autres apps SSTV reçoivent les vôtres. Pour recevoir, utilisez « Écouter les messages » : les photos arrivent là aussi.</string>
     <string name="sound_photo_send">Jouer la photo (≈ %1$d s)</string>
     <string name="sound_photo_receiving">Réception d’une photo… %1$d sur %2$d lignes</string>
     <string name="sound_photo_save">Enregistrer dans Documents</string>
     <string name="sound_photo_saved">Enregistrée dans Documents</string>
     <string name="sound_photo_doc">Photo par le son %1$s</string>
+    <string name="sound_photo_tips_title">Pour qu’elle arrive nette</string>
+    <string name="sound_photo_tips">📱 Le haut-parleur de l’émetteur contre le micro de l’autre téléphone (ou du talkie-walkie) ; le micro est en général sur le bord du bas. De plus loin, l’écho de la pièce la brouille.\n🔊 Volume fort, sans aller au maximum ; pas d’écouteurs Bluetooth.\n🤫 Silence, et ne les bougez pas pendant les 37 s.</string>
+    <string name="sound_photo_crop">Recadrer</string>
+    <string name="sound_photo_whole">Entière</string>
+    <string name="sound_photo_rotate">Pivoter</string>
+    <string name="sound_photo_zoom">Zoom</string>
+    <string name="sound_photo_drag">Faites glisser la photo pour choisir la partie envoyée.</string>
+    <string name="sound_photo_remove">Retirer la photo</string>
 </resources>

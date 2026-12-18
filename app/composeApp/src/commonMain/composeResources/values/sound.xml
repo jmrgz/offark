@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tool_sound">Messages by sound</string>
-    <string name="tool_sound_sub">Text as tones: phone to phone or over a walkie</string>
+    <string name="tool_sound_sub">Text and photos as tones: phone to phone, or by walkie and radio</string>
     <string name="sound_web">Messages by sound need the Android app (speaker and microphone).</string>
     <string name="sound_intro">Send a short text as tones from this phone’s speaker; another phone with OffArk listening reads it. Also over a walkie-talkie: hold the phone to the walkie’s microphone and press to talk.</string>
     <string name="sound_send_title">Send</string>
@@ -21,10 +21,18 @@
     <string name="sound_tip">Works best 0.5–2 m apart, with the volume high and little noise. If it does not arrive, send it again: a damaged message is dropped, never shown wrong.</string>
     <string name="sound_privacy">Anyone near can hear it and decode it: do not send secrets. What the microphone hears is only searched for messages; nothing is recorded.</string>
     <string name="sound_photo_title">Photos by sound (SSTV)</string>
-    <string name="sound_photo_text">A photo in colour, 320×240, in about 37 s — through the air or a walkie. It is the radio amateurs’ standard (mode Robot36): other SSTV apps receive it too. Hold the phones close (a hand’s width), as echoes blur the picture; with a walkie there are no echoes. To receive, use “Listen for messages”: photos arrive there as well.</string>
+    <string name="sound_photo_text">A colour photo, 320×240, in about 37 s. 📻 It is useful for sending and receiving pictures by radio: hold the phone to a walkie or a radio set and it reaches kilometres away with no network. It is the radio amateurs’ standard (mode Robot36), so you can also receive their pictures, and other SSTV apps receive yours. To receive, use “Listen for messages”: photos arrive there as well.</string>
     <string name="sound_photo_send">Play the photo (≈ %1$d s)</string>
     <string name="sound_photo_receiving">Receiving a photo… %1$d of %2$d lines</string>
     <string name="sound_photo_save">Save in Documents</string>
     <string name="sound_photo_saved">Saved in Documents</string>
     <string name="sound_photo_doc">Photo by sound %1$s</string>
+    <string name="sound_photo_tips_title">So that it arrives sharp</string>
+    <string name="sound_photo_tips">📱 The sender’s speaker against the other phone’s microphone (or the walkie’s); the microphone is usually on the bottom edge. From further away, the echoes of the room blur it.\n🔊 Volume high but not maxed out; no Bluetooth headphones.\n🤫 Quiet, and don’t move them during the 37 s.</string>
+    <string name="sound_photo_crop">Crop</string>
+    <string name="sound_photo_whole">Whole</string>
+    <string name="sound_photo_rotate">Turn</string>
+    <string name="sound_photo_zoom">Zoom</string>
+    <string name="sound_photo_drag">Drag the photo to choose the part that is sent.</string>
+    <string name="sound_photo_remove">Remove photo</string>
 </resources>

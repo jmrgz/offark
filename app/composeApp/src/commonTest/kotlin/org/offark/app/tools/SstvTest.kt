@@ -152,6 +152,41 @@ class SstvTest {
     }
 
     @Test
+    fun framing() {
+        // A 400 x 600 portrait photo: top third red, middle green, bottom blue
+        val w = 400; val h = 600
+        val photo: (Int, Int) -> Int = { _, y -> when { y < 200 -> 0xFFFF0000.toInt(); y < 400 -> 0xFF00FF00.toInt(); else -> 0xFF0000FF.toInt() } }
+        fun at(px: IntArray, x: Int, y: Int) = px[y * Sstv.W + x]
+        // Crop (default): the middle 400 x 300, so green in the middle, a little red and blue at top and bottom
+        val crop = Sstv.frame(w, h, Sstv.Framing(), photo)
+        assertEquals(0xFF00FF00.toInt(), at(crop, 160, 120))
+        assertEquals(0xFFFF0000.toInt(), at(crop, 160, 10))
+        // Moved to the top: all red at the top, green at the bottom
+        val top = Sstv.frame(w, h, Sstv.clamp(w, h, Sstv.Framing(cy = 0.0)), photo)
+        assertEquals(0xFFFF0000.toInt(), at(top, 160, 60)); assertEquals(0xFF00FF00.toInt(), at(top, 160, 230))
+        assertEquals(0.25, Sstv.clamp(w, h, Sstv.Framing(cy = 0.0)).cy, 1e-9) // the centre stays where the crop really is
+        // Zoom 4 on the bottom: only blue
+        val zoom = Sstv.frame(w, h, Sstv.clamp(w, h, Sstv.Framing(zoom = 9.0, cy = 1.0)), photo)
+        assertTrue(zoom.all { it == 0xFF0000FF.toInt() })
+        assertEquals(Sstv.MAX_ZOOM, Sstv.clamp(w, h, Sstv.Framing(zoom = 9.0)).zoom)
+        // Whole: dark bars at the sides, all three colours top to bottom
+        val whole = Sstv.frame(w, h, Sstv.Framing(whole = true), photo)
+        assertEquals(0xFF000000.toInt(), at(whole, 5, 120)); assertEquals(0xFF000000.toInt(), at(whole, 314, 120))
+        assertEquals(0xFFFF0000.toInt(), at(whole, 160, 20)); assertEquals(0xFF00FF00.toInt(), at(whole, 160, 120)); assertEquals(0xFF0000FF.toInt(), at(whole, 160, 220))
+        // A quarter turn clockwise: the top (red) goes to the right, the bottom (blue) to the left
+        val turned = Sstv.frame(w, h, Sstv.Framing(whole = true, turns = 1), photo)
+        assertEquals(0xFF0000FF.toInt(), at(turned, 20, 120)); assertEquals(0xFFFF0000.toInt(), at(turned, 300, 120))
+        assertEquals(Pair(600, 400), Sstv.turnedSize(w, h, 1))
+        // Half a turn: red at the bottom
+        val upside = Sstv.frame(w, h, Sstv.Framing(whole = true, turns = 2), photo)
+        assertEquals(0xFF0000FF.toInt(), at(upside, 160, 20)); assertEquals(0xFFFF0000.toInt(), at(upside, 160, 220))
+        // Three quarters: red on the left
+        val back = Sstv.frame(w, h, Sstv.Framing(whole = true, turns = 3), photo)
+        assertEquals(0xFFFF0000.toInt(), at(back, 20, 120))
+        assertEquals(1, Sstv.Framing(turns = 0, cx = 0.1).turned().turns); assertEquals(0.5, Sstv.Framing(cx = 0.1).turned().cx)
+    }
+
+    @Test
     fun fitAndBmp() {
         // A 1000 x 500 picture, left half red and right half blue: the middle 4:3 keeps both halves
         val fitted = Sstv.fit(1000, 500) { x, _ -> if (x < 500) 0xFFFF0000.toInt() else 0xFF0000FF.toInt() }

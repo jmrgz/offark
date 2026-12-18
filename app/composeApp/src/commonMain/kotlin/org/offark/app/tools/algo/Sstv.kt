@@ -101,21 +101,78 @@ object Sstv {
         fun samples() = buf.copyOf(n)
     }
 
-    /** Fits any picture to W x H: the middle 4:3 of it, averaged into each pixel. [px] gives 0xAARRGGBB at (x, y). */
-    fun fit(srcW: Int, srcH: Int, px: (Int, Int) -> Int): IntArray {
-        var cw = srcW; var ch = srcW * 3 / 4
-        if (ch > srcH) { ch = srcH; cw = srcH * 4 / 3 }
-        val x0 = (srcW - cw) / 2; val y0 = (srcH - ch) / 2
-        val out = IntArray(W * H)
-        for (r in 0 until H) for (c in 0 until W) {
-            val ax = x0 + c * cw / W; val bx = maxOf(ax + 1, x0 + (c + 1) * cw / W)
-            val ay = y0 + r * ch / H; val by = maxOf(ay + 1, y0 + (r + 1) * ch / H)
-            // Up to 3 x 3 samples per pixel is plenty for an average
-            val sx = maxOf(1, (bx - ax) / 3); val sy = maxOf(1, (by - ay) / 3)
-            var R = 0; var G = 0; var B = 0; var k = 0
-            var yy = ay
-            while (yy < by) { var xx = ax; while (xx < bx) { val p = px(xx, yy); R += (p shr 16) and 255; G += (p shr 8) and 255; B += p and 255; k++; xx += sx }; yy += sy }
-            out[r * W + c] = (0xFF shl 24) or ((R / k) shl 16) or ((G / k) shl 8) or (B / k)
+    const val MAX_ZOOM = 4.0
+
+    /**
+     * How a photo goes into the W x H picture, as the sender chooses it: a 4:3 crop that can be moved ([cx], [cy]:
+     * its centre, 0-1 across the photo once turned) and zoomed, or the [whole] photo with dark bars; turned by
+     * quarter turns clockwise ([turns]).
+     */
+    data class Framing(val whole: Boolean = false, val turns: Int = 0, val zoom: Double = 1.0, val cx: Double = 0.5, val cy: Double = 0.5) {
+        /** A quarter turn more, crop back in the middle. */
+        fun turned() = copy(turns = (turns + 1) % 4, cx = 0.5, cy = 0.5)
+    }
+
+    /** The photo's size once turned. */
+    fun turnedSize(srcW: Int, srcH: Int, turns: Int): Pair<Int, Int> = if (turns % 2 == 1) srcH to srcW else srcW to srcH
+
+    /** The crop of [f] in the turned photo: x0, y0, width, height (always inside the photo). */
+    fun cropOf(srcW: Int, srcH: Int, f: Framing): DoubleArray {
+        val (rw, rh) = turnedSize(srcW, srcH, f.turns)
+        var cw = rw.toDouble(); var ch = rw * 3.0 / 4
+        if (ch > rh) { ch = rh.toDouble(); cw = rh * 4.0 / 3 }
+        val z = f.zoom.coerceIn(1.0, MAX_ZOOM)
+        cw /= z; ch /= z
+        val x0 = (f.cx * rw - cw / 2).coerceIn(0.0, rw - cw)
+        val y0 = (f.cy * rh - ch / 2).coerceIn(0.0, rh - ch)
+        return doubleArrayOf(x0, y0, cw, ch)
+    }
+
+    /** [f] with its zoom in range and its centre where the crop really is (after dragging past an edge). */
+    fun clamp(srcW: Int, srcH: Int, f: Framing): Framing {
+        val (rw, rh) = turnedSize(srcW, srcH, f.turns)
+        val c = cropOf(srcW, srcH, f)
+        return f.copy(zoom = f.zoom.coerceIn(1.0, MAX_ZOOM), cx = (c[0] + c[2] / 2) / rw, cy = (c[1] + c[3] / 2) / rh)
+    }
+
+    /** The middle 4:3 of a picture as W x H (see [frame]). */
+    fun fit(srcW: Int, srcH: Int, px: (Int, Int) -> Int): IntArray = frame(srcW, srcH, Framing(), px)
+
+    /** A photo ([srcW] x [srcH], [px] gives 0xAARRGGBB at x, y) framed by [f] as the W x H picture, averaged into each pixel. */
+    fun frame(srcW: Int, srcH: Int, f: Framing, px: (Int, Int) -> Int): IntArray {
+        val (rw, rh) = turnedSize(srcW, srcH, f.turns)
+        val at: (Int, Int) -> Int = when (f.turns % 4) {
+            1 -> { x, y -> px(y, srcH - 1 - x) }
+            2 -> { x, y -> px(srcW - 1 - x, srcH - 1 - y) }
+            3 -> { x, y -> px(srcW - 1 - y, x) }
+            else -> px
+        }
+        // Part of the turned photo shown (x0, y0, cw, ch) and where it lands in the picture (ox, oy, ow, oh)
+        val x0: Double; val y0: Double; val cw: Double; val ch: Double
+        var ox = 0.0; var oy = 0.0; var ow = W.toDouble(); var oh = H.toDouble()
+        if (f.whole) {
+            x0 = 0.0; y0 = 0.0; cw = rw.toDouble(); ch = rh.toDouble()
+            val scale = minOf(W / cw, H / ch)
+            ow = cw * scale; oh = ch * scale; ox = (W - ow) / 2; oy = (H - oh) / 2
+        } else {
+            val c = cropOf(srcW, srcH, f); x0 = c[0]; y0 = c[1]; cw = c[2]; ch = c[3]
+        }
+        val out = IntArray(W * H) { 0xFF000000.toInt() }
+        for (r in 0 until H) {
+            if (r + 0.5 < oy || r + 0.5 > oy + oh) continue
+            val ay = (y0 + (r - oy) * ch / oh).toInt().coerceIn(0, rh - 1)
+            val by = (y0 + (r + 1 - oy) * ch / oh).toInt().coerceIn(ay + 1, rh)
+            for (c in 0 until W) {
+                if (c + 0.5 < ox || c + 0.5 > ox + ow) continue
+                val ax = (x0 + (c - ox) * cw / ow).toInt().coerceIn(0, rw - 1)
+                val bx = (x0 + (c + 1 - ox) * cw / ow).toInt().coerceIn(ax + 1, rw)
+                // Up to 3 x 3 samples per pixel is plenty for an average
+                val sx = maxOf(1, (bx - ax) / 3); val sy = maxOf(1, (by - ay) / 3)
+                var R = 0; var G = 0; var B = 0; var k = 0
+                var yy = ay
+                while (yy < by) { var xx = ax; while (xx < bx) { val p = at(xx, yy); R += (p shr 16) and 255; G += (p shr 8) and 255; B += p and 255; k++; xx += sx }; yy += sy }
+                out[r * W + c] = (0xFF shl 24) or ((R / k) shl 16) or ((G / k) shl 8) or (B / k)
+            }
         }
         return out
     }

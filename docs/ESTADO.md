@@ -1,6 +1,6 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 756 pruebas automáticas, 0 fallos.
+Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 757 pruebas automáticas, 0 fallos.
 
 ## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4
 
@@ -49,7 +49,11 @@
   En el móvil, altavoz del PC → micrófono: a 50 cm llegaba muy borrosa (eco fuerte a 9 ms, del mismo nivel que el sonido directo);
   a **10 cm se lee el texto** de la imagen de la ficha. Con un **auricular pegado al móvil** (sin el subwoofer ni el procesado de los
   altavoces del PC) sale **nítida y en color, igual que en la app Robot36**, que también la decodifica: el formato es estándar.
-  Los altavoces del PC eran la causa principal. Probado y descartado: igualador CMA (con eco fuerte borra el texto) y ponderar
+  Los altavoces del PC eran la causa principal.
+  Asistente antes de enviar (19 dic, probado en el móvil): **Recortar** (arrastrar la foto para elegir la parte y zoom hasta ×4) o
+  **Entera** (con bandas oscuras), y **Girar** de cuarto en cuarto; lo que se ve es justo lo que se envía (`Sstv.Framing`, `frame`,
+  `cropOf`, `clamp`). Tarjeta «Para que llegue nítida» con 3 pasos (altavoz pegado al micrófono, volumen alto sin Bluetooth,
+  silencio). El texto y el subtítulo de la herramienta dicen que sirve para enviar y recibir imágenes **por radio**. Probado y descartado: igualador CMA (con eco fuerte borra el texto) y ponderar
   píxeles por volumen (sin mejora). El texto de la app aconseja acercar los móviles o usar walkie. Falta: probar móvil a móvil y por
   walkie.
 

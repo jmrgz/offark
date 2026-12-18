@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tool_sound">Mensagens por som</string>
-    <string name="tool_sound_sub">Texto em tons: de celular a celular ou por rádio</string>
+    <string name="tool_sound_sub">Texto e fotos em tons: de celular a celular, ou por walkie-talkie e rádio</string>
     <string name="sound_web">As mensagens por som precisam do app Android (alto-falante e microfone).</string>
     <string name="sound_intro">Envie um texto curto como tons pelo alto-falante deste celular; outro celular com o OffArk ouvindo o lê. Também por rádio: aproxime o celular do microfone do rádio e aperte para falar.</string>
     <string name="sound_send_title">Enviar</string>
@@ -21,10 +21,18 @@
     <string name="sound_tip">Funciona melhor a 0,5–2 m, com volume alto e pouco ruído. Se não chegar, envie de novo: uma mensagem danificada é descartada, nunca aparece errada.</string>
     <string name="sound_privacy">Qualquer pessoa perto pode ouvir e decodificar: não envie segredos. O que o microfone ouve só é examinado em busca de mensagens; nada é gravado.</string>
     <string name="sound_photo_title">Fotos por som (SSTV)</string>
-    <string name="sound_photo_text">Uma foto colorida de 320×240 em cerca de 37 s, pelo ar ou por rádio. É o padrão dos radioamadores (modo Robot36): outros apps de SSTV também a recebem. Aproxime os celulares (um palmo): o eco do cômodo borra a foto; por rádio não há eco. Para receber, use «Ouvir mensagens»: as fotos chegam ali também.</string>
+    <string name="sound_photo_text">Uma foto colorida de 320×240 em cerca de 37 s. 📻 Serve para enviar e receber imagens por rádio: com o celular encostado num walkie-talkie ou numa estação, chega a quilômetros sem nenhuma rede. É o padrão dos radioamadores (modo Robot36): você pode receber as imagens deles e outros apps de SSTV recebem as suas. Para receber, use «Ouvir mensagens»: as fotos chegam ali também.</string>
     <string name="sound_photo_send">Tocar a foto (≈ %1$d s)</string>
     <string name="sound_photo_receiving">Recebendo uma foto… %1$d de %2$d linhas</string>
     <string name="sound_photo_save">Salvar em Documentos</string>
     <string name="sound_photo_saved">Salva em Documentos</string>
     <string name="sound_photo_doc">Foto por som %1$s</string>
+    <string name="sound_photo_tips_title">Para chegar nítida</string>
+    <string name="sound_photo_tips">📱 Alto-falante de quem envia encostado no microfone do outro celular (ou do rádio); o microfone costuma ficar na borda de baixo. De longe, o eco do cômodo borra a foto.\n🔊 Volume alto, sem chegar ao máximo; sem fones Bluetooth.\n🤫 Silêncio, e não os mova durante os 37 s.</string>
+    <string name="sound_photo_crop">Recortar</string>
+    <string name="sound_photo_whole">Inteira</string>
+    <string name="sound_photo_rotate">Girar</string>
+    <string name="sound_photo_zoom">Zoom</string>
+    <string name="sound_photo_drag">Arraste a foto para escolher a parte enviada.</string>
+    <string name="sound_photo_remove">Remover foto</string>
 </resources>

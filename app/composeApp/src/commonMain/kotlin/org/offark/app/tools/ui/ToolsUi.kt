@@ -91,7 +91,7 @@ enum class ToolId(
     WHITEBOARD("pizarra", setOf("whiteboard", "dibujo", "draw", "croquis", "sketch", "cartel", "sign"), Res.string.tool_pizarra, Res.string.tool_pizarra_sub, Res.drawable.tool_pizarra),
     MESSAGES("mensajes", setOf("messages", "mensaje", "message", "qr", "lxmf"), Res.string.tool_messages, Res.string.tool_messages_sub, Res.drawable.tool_messages),
     RADIO("radio", setOf("radio-emergencia", "emergency-radio", "emisora", "emisoras", "frecuencias", "frequencies", "fm", "am"), Res.string.tool_radio, Res.string.tool_radio_sub, Res.drawable.tool_radio),
-    SOUND_MSG("mensajes-sonido", setOf("sound-messages", "sonido", "sound", "walkie", "modem", "tonos", "tones"), Res.string.tool_sound, Res.string.tool_sound_sub, Res.drawable.tool_sound),
+    SOUND_MSG("mensajes-sonido", setOf("sound-messages", "sonido", "sound", "walkie", "modem", "tonos", "tones", "sstv", "robot36", "fotos-sonido", "photos-sound"), Res.string.tool_sound, Res.string.tool_sound_sub, Res.drawable.tool_sound),
     BOARD("tablon", setOf("board", "noticeboard", "avisos", "tablón", "anuncios"), Res.string.tool_tablon, Res.string.tool_tablon_sub, Res.drawable.tool_tablon),
     // Tools pack (F30-F34)
     BAROMETER("barometro", setOf("barometer", "altimetro", "altimeter", "presion", "pressure", "tiempo", "weather"), Res.string.tool_baro, Res.string.tool_baro_sub, Res.drawable.tool_barometer),
