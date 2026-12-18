@@ -15,11 +15,16 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.offark.app.kit.share.LocalHotspot
 import org.offark.app.kit.share.LocalShareServer
+import org.offark.app.kit.share.LocalWebReply
 import org.offark.app.kit.share.ShareCatalog
 import org.offark.app.kit.share.ShareSource
 import org.offark.app.kit.receive.ShareReceiver
 import org.offark.app.platform.AndroidPlatform
 import org.offark.app.platform.appVersion
+import org.offark.app.zim.ZimBook
+import org.offark.app.zim.ZimLibrary
+import org.offark.app.zim.ZimWebLabels
+import org.offark.app.zim.ZimWebShare
 import java.io.File
 
 actual object AppShare {
@@ -103,6 +108,9 @@ actual object LocalShare {
     /** "Mis cosas": GPX of what the user ticked, and the files picked in this session (only in memory). */
     @Volatile private var mine: List<ShareSource> = emptyList()
     @Volatile private var files: List<ShareSource> = emptyList()
+    /** F62: the libraries a browser can read under "/l/", only while [libraryLabels] is set (off by default). */
+    @Volatile private var books: List<ZimBook> = emptyList()
+    @Volatile private var libraryLabels: ZimWebLabels? = null
 
     private fun update(f: (LocalShareStatus) -> LocalShareStatus) {
         main.post { LocalShareModel.status = f(LocalShareModel.status) }
@@ -130,7 +138,8 @@ actual object LocalShare {
 
     private fun page(): String {
         val list = served()
-        return SharePage.html(list.firstOrNull { it.item.kind == SharePolicy.KIND_APP }?.item, appVersion, list.map { it.item })
+        val libraries = if (libraryLabels != null) books.size else 0
+        return SharePage.html(list.firstOrNull { it.item.kind == SharePolicy.KIND_APP }?.item, appVersion, list.map { it.item }, libraries)
     }
 
     actual fun loadContent() {
@@ -143,10 +152,12 @@ actual object LocalShare {
             val all = maps + (kit?.second ?: emptyList())
             val catalog = runCatching { kotlinx.coroutines.runBlocking { org.offark.app.kit.KitCatalogs.bundled() }.items }.getOrDefault(emptyList())
             val restricted = ShareCatalog.restrictedLicenseIds(kit?.second ?: emptyList(), catalog)
+            val libs = runCatching { kotlinx.coroutines.runBlocking { ZimLibrary.books() } }.getOrDefault(emptyList())
+            books = libs
             available = all
             chosen = chosen.filterTo(HashSet()) { id -> all.any { it.item.id == id } }
             val ch = chosen
-            update { it.copy(content = all.map { s -> s.item }, chosen = ch, restricted = restricted, contentLoaded = true, kitName = kit?.first) }
+            update { it.copy(content = all.map { s -> s.item }, chosen = ch, restricted = restricted, contentLoaded = true, kitName = kit?.first, libraryCount = libs.size) }
         }.start()
     }
 
@@ -155,6 +166,18 @@ actual object LocalShare {
         this.chosen = chosen.filterTo(HashSet()) { id -> available.any { it.item.id == id } }
         val ch = this.chosen
         LocalShareModel.status = LocalShareModel.status.copy(appOn = appOn, chosen = ch)
+    }
+
+    actual fun shareLibraries(labels: ZimWebLabels?) {
+        libraryLabels = labels?.takeIf { books.isNotEmpty() }
+        LocalShareModel.status = LocalShareModel.status.copy(librariesOn = libraryLabels != null)
+    }
+
+    /** "/l/…" while the libraries are shared; anything else is not ours. */
+    private fun web(target: String, query: String?, document: Boolean): LocalWebReply? {
+        val labels = libraryLabels ?: return null
+        val r = ZimWebShare.handle(target, query, document, books, labels) ?: return null
+        return LocalWebReply(r.code, r.mime, r.body, r.location, r.cacheable)
     }
 
     actual fun setMine(items: List<MineGpx>) {
@@ -196,6 +219,7 @@ actual object LocalShare {
                 manifestJson = { manifest() },
                 sources = { served() },
                 onDownload = { update { it.copy(downloads = it.downloads + 1) } },
+                web = { r -> web(r.target, r.query, r.document) },
             ).also { server = it }
             val port = runCatching { s.start() }.getOrNull()
             if (port == null) { update { it.copy(serving = false, problem = ShareProblem.PORT) }; return@Thread }
@@ -240,6 +264,7 @@ actual object LocalShare {
         hotspot?.stop(); hotspot = null
         // Privacy first: next time only the app is offered again.
         appOn = true; chosen = emptySet(); available = emptyList(); mine = emptyList(); files = emptyList()
+        libraryLabels = null; books = emptyList()
         LocalShareModel.status = LocalShareStatus()
     }
 

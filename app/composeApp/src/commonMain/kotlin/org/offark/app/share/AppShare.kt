@@ -72,6 +72,9 @@ data class LocalShareStatus(
     val files: List<ShareItem> = emptyList(),
     /** Picked files refused (inside OffArk's private storage, unreadable or size unknown). */
     val filesRefused: Int = 0,
+    /** Libraries of this phone that a browser could read (F62); off by default. */
+    val libraryCount: Int = 0,
+    val librariesOn: Boolean = false,
 )
 
 /** Observable state of the local page, written by the platform side. */
@@ -105,6 +108,9 @@ expect object LocalShare {
 
     /** Stops offering a picked file. */
     fun removeFile(id: String)
+
+    /** F62: lets any browser on the Wi-Fi read this phone's libraries under "/l/" ([labels] in the sender's language), or stops it (null). */
+    fun shareLibraries(labels: org.offark.app.zim.ZimWebLabels?)
 
     /**
      * System file picker (several files, any type, also from SD / USB): the files are added to
@@ -173,8 +179,11 @@ object SharePage {
         )
     }
 
-    fun html(app: ShareItem?, version: String, content: List<ShareItem>): String {
+    fun html(app: ShareItem?, version: String, content: List<ShareItem>, libraries: Int = 0): String {
         val version = esc(version)
+        val libraryBlock = if (libraries <= 0) "" else
+            "<a class=\"b\" href=\"/l/\">📚 Leer las bibliotecas ($libraries)<br><small lang=\"en\">Read the libraries</small></a>\n" +
+                "<p><small>Se leen aquí, en el navegador, sin descargar ni instalar nada. / Read them here, in the browser, nothing to download or install.</small></p>\n"
         val appBlock = if (app == null) "" else {
             val href = esc(app.href)
             val file = esc(app.file)
@@ -236,7 +245,7 @@ ol,ul{padding-left:1.3em}li{margin:.45em 0;overflow-wrap:anywhere}small{opacity:
 </style></head><body><main>
 <h1>OffArk</h1>
 <p><b>Tu kit de supervivencia offline</b> · Guías, herramientas y mapas que funcionan sin internet.<br><span lang="en"><b>Your offline survival kit</b> · Guides, tools and maps that work without internet.</span></p>
-$appBlock$contentBlock$mineBlock<p><small>OffArk $version · Android 8+. Esta página la sirve otro móvil en tu red local; nada sale a internet. / This page is served by another phone on your local network; nothing goes to the internet.</small></p>
+$libraryBlock$appBlock$contentBlock$mineBlock<p><small>OffArk $version · Android 8+. Esta página la sirve otro móvil en tu red local; nada sale a internet. / This page is served by another phone on your local network; nothing goes to the internet.</small></p>
 </main></body></html>
 """
     }

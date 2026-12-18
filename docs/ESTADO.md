@@ -1,6 +1,19 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 18 dic 2026. Rama `feat/0.1.3` (local, sin subir). 730 pruebas automáticas, 0 fallos.
+Última actualización: 18 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 735 pruebas automáticas, 0 fallos.
+
+## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4
+
+- **0.1.3 publicada en Google Play** (18 dic). Miniaturas nuevas de promo general en los 4 vídeos de la ficha
+  (`fastlane/_src/make_thumbnail.py` → `..\entrega-video\miniaturas\`). Borrados del canal los 4 vídeos viejos del 17 dic.
+- **Hoja de ruta** decidida por el dueño: `BACKLOG.md`, sección «Hoja de ruta 0.1.4 → 0.1.6» (F62–F69). Fuentes y licencias de la
+  biblioteca de plantas y setas (F68): `DISENO_PLANTAS_SETAS.md`.
+- **F62, biblioteca compartida por wifi** (hecho en código, **falta probar en el móvil**): en *Compartir OffArk → por wifi*, casilla
+  «Bibliotecas, para leer en el navegador» (desmarcada por defecto). Cualquier navegador de la red local abre `http://<móvil>:8080/l/`:
+  lista de bibliotecas, buscador de títulos en todas (`/l/buscar?q=`) y cada página con el mismo lector de la app
+  (`zim/ZimWebShare.kt` sobre `ZimServer.serve`; `/l/<id>/<ruta>`, enlaces desde la raíz reescritos). Los PDF salen como texto con
+  «Abrir el PDF» (el navegador dibuja sus páginas). El servidor (`LocalShareServer`, paquete `kit`) solo añade una ruta `web`; sigue
+  sin conexiones salientes y solo para clientes locales. Pruebas: `ZimWebShareTest`, `LocalShareServerTest.webPagesAnswerOtherAddressesOnly`.
 
 ## ▶ Retomar aquí (18 dic): 0.1.3 lista para enviar a Google Play (rama `feat/0.1.3`, sin subir)
 

@@ -23,13 +23,24 @@ import java.util.concurrent.atomic.AtomicInteger
  */
 class ShareSource(val item: ShareItem, val mime: String, val open: (offset: Long) -> InputStream)
 
+/** A request the share page does not know, handed to [LocalShareServer]'s web pages (F62: the libraries). */
+class LocalWebRequest(val target: String, val query: String?, val headers: Map<String, String>) {
+    /** The browser is loading a page, not an image or a style (Sec-Fetch-Dest, or what it accepts). */
+    val document: Boolean get() = headers["sec-fetch-dest"]?.let { it == "document" || it == "iframe" }
+        ?: (headers["accept"]?.contains("text/html") == true)
+}
+
+/** Its answer: a redirect when [location] is set. [cacheable]: images and styles may be kept by the browser. */
+class LocalWebReply(val code: Int, val mime: String, val body: ByteArray, val location: String? = null, val cacheable: Boolean = false)
+
 /**
  * "Compartir OffArk" over Wi-Fi (F36): a tiny read-only HTTP server that ONLY LISTENS on the local
  * network and serves:
  *  - the page ("/"), for any browser,
  *  - the manifest ([ShareManifests.PATH]) for a receiving OffArk,
  *  - each offered file as "/d/<id>" (and the app also as "/<its file name>"), with byte ranges so a cut
- *    download resumes.
+ *    download resumes,
+ *  - optionally, read-only web pages built in memory by [web] (the libraries, F62); they never name a file.
  * Requests name an id from [sources], never a path: anything else is 404, so no other file of the phone
  * can be reached (path traversal is impossible by construction).
  *
@@ -45,6 +56,8 @@ class LocalShareServer(
     private val pageHtml: () -> String,
     private val manifestJson: () -> String,
     private val sources: () -> List<ShareSource>,
+    /** Pages for any other address (null: not this one). Called on the server's threads. */
+    private val web: (LocalWebRequest) -> LocalWebReply? = { null },
     private val onDownload: (ShareItem) -> Unit = {},
 ) {
     private var server: ServerSocket? = null
@@ -102,6 +115,7 @@ class LocalShareServer(
         val parts = lines.first().split(' ')
         if (parts.size < 3) return respond(output, 400, "Bad Request")
         val (method, target) = parts[0] to parts[1].substringBefore('?').substringBefore('#')
+        val query = parts[1].substringBefore('#').substringAfter('?', "").ifEmpty { null }
         if (method != "GET" && method != "HEAD") return respond(output, 405, "Method Not Allowed", extra = "Allow: GET, HEAD\r\n")
         val body = method == "GET"
         val range = lines.drop(1).firstOrNull { it.startsWith("range:", ignoreCase = true) }?.substringAfter(':')?.trim()
@@ -109,8 +123,13 @@ class LocalShareServer(
             "/", "/index.html" -> text(output, pageHtml(), "text/html; charset=utf-8", body)
             ShareManifests.PATH -> text(output, manifestJson(), "application/json; charset=utf-8", body)
             else -> {
-                val src = find(target) ?: return respond(output, 404, "Not Found")
-                file(output, src, range, body)
+                val src = find(target)
+                if (src != null) file(output, src, range, body)
+                else {
+                    val headers = lines.drop(1).mapNotNull { l -> l.indexOf(':').takeIf { it > 0 }?.let { l.substring(0, it).trim().lowercase() to l.substring(it + 1).trim() } }.toMap()
+                    val page = runCatching { web(LocalWebRequest(target, query, headers)) }.getOrNull() ?: return respond(output, 404, "Not Found")
+                    page(output, page, body)
+                }
             }
         }
         output.flush()
@@ -126,6 +145,13 @@ class LocalShareServer(
         }
         val app = list.firstOrNull { it.item.kind == SharePolicy.KIND_APP } ?: return null
         return app.takeIf { target == "/" + it.item.file }
+    }
+
+    private fun page(out: OutputStream, p: LocalWebReply, body: Boolean) {
+        val reason = when (p.code) { 200 -> "OK"; 301 -> "Moved Permanently"; 302 -> "Found"; 404 -> "Not Found"; else -> "Error" }
+        val extra = p.location?.let { "Location: " + it.filter { c -> c >= ' ' } + "\r\n" } ?: ""
+        header(out, p.code, reason, p.mime, p.body.size.toLong(), extra, cache = p.cacheable)
+        if (body) out.write(p.body)
     }
 
     private fun text(out: OutputStream, s: String, type: String, body: Boolean) {
@@ -170,10 +196,11 @@ class LocalShareServer(
         return null
     }
 
-    private fun header(out: OutputStream, code: Int, reason: String, type: String, length: Long, extra: String = "") {
+    private fun header(out: OutputStream, code: Int, reason: String, type: String, length: Long, extra: String = "", cache: Boolean = false) {
+        val control = if (cache) "private, max-age=3600" else "no-store"
         out.write(
             ("HTTP/1.1 $code $reason\r\nContent-Type: $type\r\nContent-Length: $length\r\n$extra" +
-                "Cache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nConnection: close\r\n\r\n").encodeToByteArray()
+                "Cache-Control: $control\r\nX-Content-Type-Options: nosniff\r\nConnection: close\r\n\r\n").encodeToByteArray()
         )
     }
 
@@ -186,7 +213,7 @@ class LocalShareServer(
     companion object {
         const val DEFAULT_PORT = 8080
         const val APK_MIME = "application/vnd.android.package-archive"
-        const val MAX_CLIENTS = 6
+        const val MAX_CLIENTS = 12
         private const val MAX_HEAD = 8 * 1024
         private const val READ_TIMEOUT_MS = 30_000
 

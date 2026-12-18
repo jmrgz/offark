@@ -152,4 +152,14 @@
     <string name="recv_dest_file">Irá para Downloads/OffArk</string>
     <string name="recv_done_my_map">Feito · no seu mapa como recebido: %1$d rotas, %2$d pontos</string>
     <string name="recv_err_not_gpx">Não é um arquivo GPX válido.</string>
+    <string name="share_libraries">Bibliotecas, para ler no navegador</string>
+    <string name="share_libraries_sub">%1$d bibliotecas · leia em qualquer celular, tablet ou computador, sem baixar nem instalar nada</string>
+    <string name="share_libraries_url">Para ler as bibliotecas: %1$s</string>
+    <string name="web_libs_title">Bibliotecas do OffArk</string>
+    <string name="web_libs_intro">Compartilhadas por um celular próximo, sem internet. Toque em uma para ler.</string>
+    <string name="web_libs_search">Buscar em todas as bibliotecas</string>
+    <string name="web_libs_search_button">Buscar</string>
+    <string name="web_libs_no_results">Nenhum título começa assim.</string>
+    <string name="web_libs_back">Todas as bibliotecas</string>
+    <string name="web_libs_pdf_open">Abrir o PDF</string>
 </resources>

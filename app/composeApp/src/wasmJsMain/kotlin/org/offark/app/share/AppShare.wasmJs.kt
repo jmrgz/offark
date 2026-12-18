@@ -21,6 +21,7 @@ actual object LocalShare {
     actual fun choose(appOn: Boolean, chosen: Set<String>) {}
     actual fun setMine(items: List<MineGpx>) {}
     actual fun removeFile(id: String) {}
+    actual fun shareLibraries(labels: org.offark.app.zim.ZimWebLabels?) {}
 
     @Composable
     actual fun rememberFilePicker(): (() -> Unit)? = null

@@ -192,6 +192,9 @@ private fun WifiWay() {
                 SelectionContainer { Text(url, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) }
                 QrBox(url, Modifier.widthIn(max = 260.dp))
                 st.urls.drop(1).forEach { Text(stringResource(Res.string.share_wifi_other, it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                if (st.librariesOn) SelectionContainer {
+                    Text(stringResource(Res.string.share_libraries_url, url + "l/"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                }
                 Text(stringResource(Res.string.share_wifi_offark_tip), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(stringResource(Res.string.share_wifi_downloads, st.downloads), style = MaterialTheme.typography.bodyMedium)
                 Text(stringResource(Res.string.share_wifi_keep_open), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -209,6 +212,31 @@ private fun WifiWay() {
                 }
             }
         }
+    }
+}
+
+/** Texts of the libraries' web pages (F62), in this phone's language: the reader's footers and the list. */
+@Composable
+private fun rememberZimWebLabels(): org.offark.app.zim.ZimWebLabels {
+    val lang = AppSettings.effectiveLanguage
+    val wikipedia = stringResource(Res.string.zim_wikipedia_footer, "%TITLE%")
+    val library = stringResource(Res.string.zim_library_footer, "%BOOK%", "%DATE%")
+    val source = stringResource(Res.string.zim_source_footer, "%WHO%")
+    val license = stringResource(Res.string.zim_license_footer, "%LIC%")
+    val notFound = stringResource(Res.string.zim_not_found_page)
+    val pdfNoText = stringResource(Res.string.zim_pdf_no_text)
+    val homeIntro = stringResource(Res.string.zim_home_intro, "%N%")
+    val homeOther = stringResource(Res.string.zim_home_other_format)
+    val pdfOpen = stringResource(Res.string.web_libs_pdf_open)
+    val title = stringResource(Res.string.web_libs_title)
+    val intro = stringResource(Res.string.web_libs_intro)
+    val search = stringResource(Res.string.web_libs_search)
+    val searchButton = stringResource(Res.string.web_libs_search_button)
+    val none = stringResource(Res.string.web_libs_no_results)
+    val back = stringResource(Res.string.web_libs_back)
+    return remember(lang, wikipedia, library, title) {
+        org.offark.app.zim.ZimWebLabels(lang, wikipedia, library, source, license, notFound, pdfNoText, homeIntro, homeOther, pdfOpen,
+            title, intro, search, searchButton, none, back)
     }
 }
 
@@ -257,8 +285,14 @@ private fun ContentChooser(st: LocalShareStatus) {
         when { st.kitName == null -> stringResource(Res.string.share_what_kit_none); kit.isEmpty() -> stringResource(Res.string.share_what_kit_empty); else -> null },
     )
     MineSection(st)
+    if (st.libraryCount > 0) {
+        val labels = rememberZimWebLabels()
+        CheckItem(stringResource(Res.string.share_libraries), stringResource(Res.string.share_libraries_sub, st.libraryCount), st.librariesOn) {
+            LocalShare.shareLibraries(if (it) labels else null)
+        }
+    }
     val offered = SharePolicy.offered(st.app, st.appOn, st.content, st.chosen, st.mine + st.files)
-    if (offered.isEmpty()) NoteCard(stringResource(Res.string.share_what_nothing), warning = true)
+    if (offered.isEmpty() && !st.librariesOn) NoteCard(stringResource(Res.string.share_what_nothing), warning = true)
     else Text(stringResource(Res.string.share_what_total, formatBytes(offered.sumOf { it.size }, lang)), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
 }
 

@@ -41,6 +41,37 @@ class LocalShareServerTest {
     }
 
     @Test
+    fun webPagesAnswerOtherAddressesOnly() {
+        val seen = mutableListOf<LocalWebRequest>()
+        val web = LocalShareServer({ "<html>hola</html>" }, { "{}" }, { served }, web = { r ->
+            seen += r
+            when (r.target) {
+                "/l/" -> LocalWebReply(200, "text/html; charset=utf-8", "libros".toByteArray())
+                "/l" -> LocalWebReply(302, "text/plain", ByteArray(0), location = "/l/\r\nX-Bad: 1")
+                "/l/a.png" -> LocalWebReply(200, "image/png", byteArrayOf(1, 2, 3), cacheable = true)
+                else -> null
+            }
+        })
+        try {
+            val port = web.start(preferredPort = 0, loopbackOnly = true)
+            assertEquals("<html>hola</html>", String(request(port, "GET / HTTP/1.1\r\n\r\n").second), "the share page comes first")
+            assertContentEquals(apk.readBytes(), request(port, "GET /d/app HTTP/1.1\r\n\r\n").second, "and the offered files")
+            val (h1, b1) = request(port, "GET /l/?q=agua+fr%C3%ADa HTTP/1.1\r\nSec-Fetch-Dest: document\r\n\r\n")
+            assertTrue(h1.startsWith("HTTP/1.1 200") && "no-store" in h1, h1)
+            assertEquals("libros", String(b1))
+            assertEquals("q=agua+fr%C3%ADa", seen.last().query)
+            assertTrue(seen.last().document)
+            val (h2, _) = request(port, "GET /l HTTP/1.1\r\n\r\n")
+            assertTrue(h2.startsWith("HTTP/1.1 302") && "Location: /l/X-Bad: 1" in h2 && "\r\nX-Bad" !in h2, "no header injection: $h2")
+            val (h3, b3) = request(port, "GET /l/a.png HTTP/1.1\r\nAccept: image/*\r\n\r\n")
+            assertTrue("image/png" in h3 && "max-age=3600" in h3, h3)
+            assertContentEquals(byteArrayOf(1, 2, 3), b3)
+            assertFalse(seen.last().document)
+            assertTrue(request(port, "GET /nada HTTP/1.1\r\n\r\n").first.startsWith("HTTP/1.1 404"))
+        } finally { web.stop() }
+    }
+
+    @Test
     fun servesThePageTheManifestAndTheApk() {
         val port = server.start(preferredPort = 0, loopbackOnly = true)
         assertTrue(server.running && port > 0)

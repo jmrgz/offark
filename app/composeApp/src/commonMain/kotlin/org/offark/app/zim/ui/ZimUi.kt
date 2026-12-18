@@ -484,7 +484,7 @@ private fun Color.css(): String = "#" + (toArgb() and 0xFFFFFF).toString(16).pad
  * floats are dropped, tables scroll sideways inside the page and rows of boxes wrap. Project Gutenberg's
  * header (filters that need JavaScript) is hidden.
  */
-private const val READER_CSS =
+internal const val READER_CSS =
     "img{max-width:100%;height:auto}" +
         ".pure-skin-gutenberg header,.pure-skin-gutenberg .l10nselector,#spinner,.zim_epub,.site-header--link img{display:none!important}" +
         // Ready.gov, on any screen: the curtain of its menu (it needs JavaScript) and boxes wider than the page.
@@ -537,7 +537,7 @@ private const val READER_CSS =
  * Home pages of the libraries: their tables only place boxes side by side (Wikibooks), so on a phone
  * the boxes go one under another.
  */
-private const val READER_HOME_CSS =
+internal const val READER_HOME_CSS =
     "@media(max-width:720px){" +
         ".mw-parser-output table,.mw-parser-output tbody,.mw-parser-output tr,.mw-parser-output td,.mw-parser-output th" +
         "{display:block!important;width:auto!important;height:auto!important;box-sizing:border-box}" +
