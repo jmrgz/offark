@@ -7,7 +7,7 @@
     <string name="docs_empty">Aún no hay documentos. Empieza por el DNI y el pasaporte de cada persona de casa, y las recetas médicas.</string>
     <string name="docs_search">Buscar documentos</string>
     <string name="docs_pages_date">📄 %1$d · %2$s</string>
-    <string name="docs_private">Cifrado solo en este móvil: no se sube a ningún sitio, no se puede capturar la pantalla y se borra con «Borrar mis datos» y el PIN de pánico.</string>
+    <string name="docs_private">Cifrado solo en este móvil: no se sube a ningún sitio y se borra con «Borrar mis datos» y el PIN de pánico.</string>
     <string name="docs_title">Nombre</string>
     <string name="docs_title_hint">p. ej. DNI de Ana</string>
     <string name="docs_note">Nota (opcional)</string>

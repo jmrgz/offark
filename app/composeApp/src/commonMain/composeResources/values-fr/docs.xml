@@ -7,7 +7,7 @@
     <string name="docs_empty">Aucun document pour l’instant. Commencez par les cartes d’identité et passeports de chaque personne du foyer, et les ordonnances.</string>
     <string name="docs_search">Chercher un document</string>
     <string name="docs_pages_date">📄 %1$d · %2$s</string>
-    <string name="docs_private">Chiffré sur ce téléphone seulement : rien n’est envoyé, l’écran ne peut pas être capturé et tout s’efface avec « Effacer mes données » et le code panique.</string>
+    <string name="docs_private">Chiffré sur ce téléphone seulement : rien n’est envoyé et tout s’efface avec « Effacer mes données » et le code panique.</string>
     <string name="docs_title">Nom</string>
     <string name="docs_title_hint">p. ex. carte d’identité d’Anne</string>
     <string name="docs_note">Note (facultatif)</string>

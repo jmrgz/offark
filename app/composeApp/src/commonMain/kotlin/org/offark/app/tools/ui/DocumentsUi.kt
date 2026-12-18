@@ -56,13 +56,11 @@ import org.offark.app.tools.DocCategory
 import org.offark.app.tools.DocMeta
 import org.offark.app.tools.DocVault
 import org.offark.app.tools.Documents
-import org.offark.app.tools.NoScreenshots
 import org.offark.app.tools.rememberDocPicker
 
 /** F63: photos of important papers, encrypted on the phone. A list, a form to add one, and the pages of one. */
 @Composable
 fun DocumentsTool() {
-    NoScreenshots()
     val vault = Documents.vault
     LaunchedEffect(Unit) { vault.load() }
     var adding by remember { mutableStateOf(false) }

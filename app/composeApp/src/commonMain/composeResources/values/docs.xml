@@ -7,7 +7,7 @@
     <string name="docs_empty">No documents yet. Start with ID cards and passports of everyone at home, and your medical prescriptions.</string>
     <string name="docs_search">Search documents</string>
     <string name="docs_pages_date">📄 %1$d · %2$s</string>
-    <string name="docs_private">Encrypted on this phone only: it is not uploaded anywhere, cannot be captured on screen and is deleted with “Delete my data” and the panic PIN.</string>
+    <string name="docs_private">Encrypted on this phone only: it is not uploaded anywhere and is deleted with “Delete my data” and the panic PIN.</string>
     <string name="docs_title">Name</string>
     <string name="docs_title_hint">e.g. Ana’s ID card</string>
     <string name="docs_note">Note (optional)</string>

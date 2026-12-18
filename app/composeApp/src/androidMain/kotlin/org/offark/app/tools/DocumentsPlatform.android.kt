@@ -12,11 +12,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.ui.platform.LocalContext
-import android.app.Activity
-import android.content.ContextWrapper
-import android.view.WindowManager
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -81,7 +76,8 @@ internal object DocImages {
     fun shrink(uri: Uri): ByteArray? {
         val cr = AndroidPlatform.appContext.contentResolver
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        cr.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return null
+        // With inJustDecodeBounds the result is always null: only the sizes in [bounds] matter
+        (cr.openInputStream(uri) ?: return null).use { BitmapFactory.decodeStream(it, null, bounds) }
         val longest = maxOf(bounds.outWidth, bounds.outHeight)
         if (longest <= 0) return null
         var sample = 1
@@ -97,17 +93,5 @@ internal object DocImages {
         }.getOrNull()?.let { when (it) { ExifInterface.ORIENTATION_ROTATE_90 -> 90; ExifInterface.ORIENTATION_ROTATE_180 -> 180; ExifInterface.ORIENTATION_ROTATE_270 -> 270; else -> 0 } } ?: 0
         if (degrees != 0) bmp = Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, Matrix().apply { postRotate(degrees.toFloat()) }, true)
         return ByteArrayOutputStream().use { o -> bmp.compress(Bitmap.CompressFormat.JPEG, 85, o); o.toByteArray() }
-    }
-}
-
-@Composable
-actual fun NoScreenshots() {
-    val ctx = LocalContext.current
-    DisposableEffect(ctx) {
-        var c = ctx
-        while (c is ContextWrapper && c !is Activity) c = c.baseContext
-        val window = (c as? Activity)?.window
-        window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        onDispose { window?.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
     }
 }

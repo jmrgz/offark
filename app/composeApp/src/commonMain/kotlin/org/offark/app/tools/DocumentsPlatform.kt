@@ -14,7 +14,3 @@ const val DOC_MAX_SIDE = 2000
 
 @Composable
 expect fun rememberDocPicker(onPages: (List<ByteArray>) -> Unit, onFailed: () -> Unit): DocPicker
-
-/** While in composition, this screen cannot be captured nor seen in the recent apps (Android FLAG_SECURE). */
-@Composable
-expect fun NoScreenshots()

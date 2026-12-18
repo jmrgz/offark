@@ -21,8 +21,8 @@
   valía para siempre). Con la franja activa, el centinela no se para al salir de la app. Pruebas: `ArmScheduleTest`.
 - **F63, documentos importantes** (hecho en código, **falta probar en el móvil**): herramienta «Documentos» (grupo Organizar). Fotos
   de DNI, pasaporte, seguros, recetas…: cámara del sistema o varias de la galería, reducidas a 2000 px en JPEG, guardadas en
-  `SecurePlanStore` (índice `docs-index` + `doc-<id>-<n>`), así que se borran con «Borrar mis datos» y el PIN de pánico. La pantalla
-  no se puede capturar (FLAG_SECURE). Categorías, nota, buscador, ver y borrar. Pruebas: `DocVaultTest` (androidUnitTest).
+  `SecurePlanStore` (índice `docs-index` + `doc-<id>-<n>`), así que se borran con «Borrar mis datos» y el PIN de pánico. Sin bloqueo de capturas (el dueño no lo quiere, 18 dic).
+  Categorías, nota, buscador, ver y borrar. Pruebas: `DocVaultTest` (androidUnitTest).
 - **F66, leer Morse con la cámara** (hecho en código, **falta probar en el móvil**): en la herramienta SOS/Morse, «Leer Morse con la
   cámara». Usa la misma cámara trasera del centinela en modo rápido (`SentinelCamera.frames(..., fast = true)`, 32×24 a ~30 fps;
   el centinela sigue con sus valores de siempre). Mira el punto más brillante del recuadro central (`MorseSpot`). `MorseReader`
