@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_docs">Documents</string>
+    <string name="tool_docs_sub">Identité, passeports, assurances, ordonnances, chiffrés</string>
+    <string name="docs_intro">Des photos de vos papiers importants, chiffrées sur ce téléphone. Si vous les perdez dans un incendie, une inondation ou une évacuation, il vous reste une copie.</string>
+    <string name="docs_add">Ajouter un document</string>
+    <string name="docs_empty">Aucun document pour l’instant. Commencez par les cartes d’identité et passeports de chaque personne du foyer, et les ordonnances.</string>
+    <string name="docs_search">Chercher un document</string>
+    <string name="docs_pages_date">📄 %1$d · %2$s</string>
+    <string name="docs_private">Chiffré sur ce téléphone seulement : rien n’est envoyé, l’écran ne peut pas être capturé et tout s’efface avec « Effacer mes données » et le code panique.</string>
+    <string name="docs_title">Nom</string>
+    <string name="docs_title_hint">p. ex. carte d’identité d’Anne</string>
+    <string name="docs_note">Note (facultatif)</string>
+    <string name="docs_note_hint">p. ex. expire en 2030, numéro au dos</string>
+    <string name="docs_pages_n">Pages : %1$d</string>
+    <string name="docs_photo">Prendre une photo</string>
+    <string name="docs_gallery">Depuis vos photos</string>
+    <string name="docs_failed">Impossible d’obtenir la photo. Réessayez ou choisissez-la dans vos photos.</string>
+    <string name="docs_tip">Conseil : les deux faces de chaque carte, sur une table sombre, avec une bonne lumière et sans reflets.</string>
+    <string name="docs_save">Enregistrer</string>
+    <string name="docs_all">Tous les documents</string>
+    <string name="docs_delete">Supprimer ce document</string>
+    <string name="docs_delete_q">Supprimer « %1$s » et ses photos ? C’est définitif.</string>
+    <string name="docs_cat_id">Identité</string>
+    <string name="docs_cat_health">Santé</string>
+    <string name="docs_cat_insurance">Assurances</string>
+    <string name="docs_cat_property">Logement et biens</string>
+    <string name="docs_cat_money">Argent et banque</string>
+    <string name="docs_cat_family">Famille</string>
+    <string name="docs_cat_other">Autres</string>
+</resources>

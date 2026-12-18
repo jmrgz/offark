@@ -103,6 +103,7 @@ enum class ToolId(
     CALCULATORS("calculadoras", setOf("calculadora", "calculators", "calculator", "calc", "unidades", "units", "raciones", "rations", "bateria", "battery"), Res.string.tool_calcs, Res.string.tool_calcs_sub, Res.drawable.ic_calculator),
     PANTRY("despensa", setOf("pantry", "inventario", "inventory", "caducidades", "expiry"), Res.string.tool_pantry, Res.string.tool_pantry_sub, Res.drawable.tool_pantry),
     DIARY("diario", setOf("diary", "journal", "log", "incidencias", "sintomas", "symptoms"), Res.string.tool_diary, Res.string.tool_diary_sub, Res.drawable.tool_diary),
+    DOCS("documentos", setOf("documents", "docs", "papeles", "papers", "dni", "pasaporte", "passport", "seguros", "insurance", "recetas"), Res.string.tool_docs, Res.string.tool_docs_sub, Res.drawable.tool_docs),
     GAMES("juegos", setOf("games", "game", "juego", "jeux", "jogos", "ocio", "leisure"), Res.string.tool_games, Res.string.tool_games_sub, Res.drawable.tool_games),
     ;
 
@@ -156,7 +157,7 @@ enum class ToolGroup(val title: StringResource, val tools: List<ToolId>) {
     EMERGENCY(Res.string.tools_group_emergency, listOf(ToolId.CPR, ToolId.SIGNALS, ToolId.FLASHLIGHT, ToolId.WHISTLE, ToolId.TOURNIQUET)),
     ORIENTATION(Res.string.tools_group_orient, listOf(ToolId.COMPASS, ToolId.GPS, ToolId.MAP, ToolId.BAROMETER, ToolId.SUN_MOON, ToolId.STARS)),
     MEASURE(Res.string.tools_group_measure, listOf(ToolId.LEVEL, ToolId.PEDOMETER, ToolId.LIGHT_ALARM, ToolId.CALCULATORS)),
-    ORGANISE(Res.string.tools_group_org, listOf(ToolId.TIMERS, ToolId.MEDS, ToolId.PANTRY, ToolId.DIARY)),
+    ORGANISE(Res.string.tools_group_org, listOf(ToolId.TIMERS, ToolId.MEDS, ToolId.PANTRY, ToolId.DIARY, ToolId.DOCS)),
     COMMUNICATE(Res.string.tools_group_comm, listOf(ToolId.MESSAGES, ToolId.BOARD, ToolId.RADIO, ToolId.PHRASES, ToolId.TRANSLATE, ToolId.PICTOS, ToolId.WHITEBOARD)),
     LEISURE(Res.string.tools_group_leisure, listOf(ToolId.GAMES)),
 }
@@ -291,6 +292,7 @@ fun ToolScreen(id: ToolId, params: Map<String, String>, onLink: (String) -> Unit
         ToolId.CALCULATORS -> CalculatorsTool(params["v"], onLink)
         ToolId.PANTRY -> PantryTool()
         ToolId.DIARY -> DiaryTool(params["cat"], params["texto"] ?: params["text"])
+        ToolId.DOCS -> DocumentsTool()
         // The quiz links each answer to its guide.
         ToolId.GAMES -> androidx.compose.runtime.CompositionLocalProvider(org.offark.app.games.LocalGameLink provides onLink) {
             org.offark.app.games.ui.GamesTool(params)

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_docs">Documentos</string>
+    <string name="tool_docs_sub">Identidade, passaportes, seguros, receitas, criptografados</string>
+    <string name="docs_intro">Fotos dos seus papéis importantes, criptografadas neste celular. Se você os perder num incêndio, numa enchente ou numa evacuação, ainda terá uma cópia.</string>
+    <string name="docs_add">Adicionar documento</string>
+    <string name="docs_empty">Ainda não há documentos. Comece pela identidade e o passaporte de cada pessoa da casa, e pelas receitas médicas.</string>
+    <string name="docs_search">Buscar documentos</string>
+    <string name="docs_pages_date">📄 %1$d · %2$s</string>
+    <string name="docs_private">Criptografado só neste celular: não é enviado a lugar nenhum, a tela não pode ser capturada e é apagado com «Apagar meus dados» e o PIN de pânico.</string>
+    <string name="docs_title">Nome</string>
+    <string name="docs_title_hint">p. ex. RG da Ana</string>
+    <string name="docs_note">Nota (opcional)</string>
+    <string name="docs_note_hint">p. ex. vence em 2030, o número fica no verso</string>
+    <string name="docs_pages_n">Páginas: %1$d</string>
+    <string name="docs_photo">Tirar foto</string>
+    <string name="docs_gallery">Das suas fotos</string>
+    <string name="docs_failed">Não foi possível obter a foto. Tente de novo ou escolha-a nas suas fotos.</string>
+    <string name="docs_tip">Dica: os dois lados de cada cartão, sobre uma mesa escura, com boa luz e sem reflexos.</string>
+    <string name="docs_save">Salvar</string>
+    <string name="docs_all">Todos os documentos</string>
+    <string name="docs_delete">Apagar este documento</string>
+    <string name="docs_delete_q">Apagar «%1$s» e as suas fotos? Não dá para desfazer.</string>
+    <string name="docs_cat_id">Identidade</string>
+    <string name="docs_cat_health">Saúde</string>
+    <string name="docs_cat_insurance">Seguros</string>
+    <string name="docs_cat_property">Casa e bens</string>
+    <string name="docs_cat_money">Dinheiro e banco</string>
+    <string name="docs_cat_family">Família</string>
+    <string name="docs_cat_other">Outros</string>
+</resources>

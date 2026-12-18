@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_docs">Documentos</string>
+    <string name="tool_docs_sub">DNI, pasaportes, seguros, recetas, cifrados</string>
+    <string name="docs_intro">Fotos de tus papeles importantes, cifradas en este móvil. Si los pierdes en un incendio, una inundación o una evacuación, aún tienes una copia.</string>
+    <string name="docs_add">Añadir documento</string>
+    <string name="docs_empty">Aún no hay documentos. Empieza por el DNI y el pasaporte de cada persona de casa, y las recetas médicas.</string>
+    <string name="docs_search">Buscar documentos</string>
+    <string name="docs_pages_date">📄 %1$d · %2$s</string>
+    <string name="docs_private">Cifrado solo en este móvil: no se sube a ningún sitio, no se puede capturar la pantalla y se borra con «Borrar mis datos» y el PIN de pánico.</string>
+    <string name="docs_title">Nombre</string>
+    <string name="docs_title_hint">p. ej. DNI de Ana</string>
+    <string name="docs_note">Nota (opcional)</string>
+    <string name="docs_note_hint">p. ej. caduca en 2030, el número va detrás</string>
+    <string name="docs_pages_n">Páginas: %1$d</string>
+    <string name="docs_photo">Hacer foto</string>
+    <string name="docs_gallery">De tus fotos</string>
+    <string name="docs_failed">No se pudo coger la foto. Prueba otra vez o elígela de tus fotos.</string>
+    <string name="docs_tip">Consejo: las dos caras de cada tarjeta, sobre una mesa oscura, con buena luz y sin reflejos.</string>
+    <string name="docs_save">Guardar</string>
+    <string name="docs_all">Todos los documentos</string>
+    <string name="docs_delete">Borrar este documento</string>
+    <string name="docs_delete_q">¿Borrar «%1$s» y sus fotos? No se puede deshacer.</string>
+    <string name="docs_cat_id">Identidad</string>
+    <string name="docs_cat_health">Salud</string>
+    <string name="docs_cat_insurance">Seguros</string>
+    <string name="docs_cat_property">Casa y propiedades</string>
+    <string name="docs_cat_money">Dinero y banco</string>
+    <string name="docs_cat_family">Familia</string>
+    <string name="docs_cat_other">Otros</string>
+</resources>

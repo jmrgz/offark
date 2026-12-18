@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_docs">Documents</string>
+    <string name="tool_docs_sub">ID, passports, insurance, prescriptions, encrypted</string>
+    <string name="docs_intro">Photos of your important papers, encrypted on this phone. If you lose them in a fire, a flood or an evacuation, you still have a copy.</string>
+    <string name="docs_add">Add a document</string>
+    <string name="docs_empty">No documents yet. Start with ID cards and passports of everyone at home, and your medical prescriptions.</string>
+    <string name="docs_search">Search documents</string>
+    <string name="docs_pages_date">📄 %1$d · %2$s</string>
+    <string name="docs_private">Encrypted on this phone only: it is not uploaded anywhere, cannot be captured on screen and is deleted with “Delete my data” and the panic PIN.</string>
+    <string name="docs_title">Name</string>
+    <string name="docs_title_hint">e.g. Ana’s ID card</string>
+    <string name="docs_note">Note (optional)</string>
+    <string name="docs_note_hint">e.g. expires in 2030, number on the back</string>
+    <string name="docs_pages_n">Pages: %1$d</string>
+    <string name="docs_photo">Take photo</string>
+    <string name="docs_gallery">From photos</string>
+    <string name="docs_failed">Could not get the photo. Try again or pick it from your photos.</string>
+    <string name="docs_tip">Tip: both sides of each card, on a dark table, with good light and no glare.</string>
+    <string name="docs_save">Save</string>
+    <string name="docs_all">All documents</string>
+    <string name="docs_delete">Delete this document</string>
+    <string name="docs_delete_q">Delete “%1$s” and its photos? This cannot be undone.</string>
+    <string name="docs_cat_id">Identity</string>
+    <string name="docs_cat_health">Health</string>
+    <string name="docs_cat_insurance">Insurance</string>
+    <string name="docs_cat_property">Home and property</string>
+    <string name="docs_cat_money">Money and bank</string>
+    <string name="docs_cat_family">Family</string>
+    <string name="docs_cat_other">Other</string>
+</resources>

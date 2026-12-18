@@ -14,6 +14,15 @@
   (`zim/ZimWebShare.kt` sobre `ZimServer.serve`; `/l/<id>/<ruta>`, enlaces desde la raíz reescritos). Los PDF salen como texto con
   «Abrir el PDF» (el navegador dibuja sus páginas). El servidor (`LocalShareServer`, paquete `kit`) solo añade una ruta `web`; sigue
   sin conexiones salientes y solo para clientes locales. Pruebas: `ZimWebShareTest`, `LocalShareServerTest.webPagesAnswerOtherAddressesOnly`.
+- **F64, armado programado del centinela** (hecho en código, **falta probar en el móvil**): en el móvil centinela, «Armar solo por la
+  noche» con hora de inicio y fin (pasos de 30 min; puede cruzar la medianoche). Solo actúan los **cambios** de franja: si el dueño
+  desarma a mano dentro de la franja, no se rearma hasta la noche siguiente. Al desarmar por horario manda al guardia un aviso firmado
+  `SCHED` para que no salte «desarmado sin orden»; y el guardia vuelve a exigir orden tras un nuevo armado (antes una orden vieja
+  valía para siempre). Con la franja activa, el centinela no se para al salir de la app. Pruebas: `ArmScheduleTest`.
+- **F63, documentos importantes** (hecho en código, **falta probar en el móvil**): herramienta «Documentos» (grupo Organizar). Fotos
+  de DNI, pasaporte, seguros, recetas…: cámara del sistema o varias de la galería, reducidas a 2000 px en JPEG, guardadas en
+  `SecurePlanStore` (índice `docs-index` + `doc-<id>-<n>`), así que se borran con «Borrar mis datos» y el PIN de pánico. La pantalla
+  no se puede capturar (FLAG_SECURE). Categorías, nota, buscador, ver y borrar. Pruebas: `DocVaultTest` (androidUnitTest).
 
 ## ▶ Retomar aquí (18 dic): 0.1.3 lista para enviar a Google Play (rama `feat/0.1.3`, sin subir)
 

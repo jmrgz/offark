@@ -9,4 +9,6 @@
     <cache-path name="share" path="share/" />
     <!-- Pizarra: a temporary PNG of the drawing the user chose to share (deleted a few minutes later). -->
     <cache-path name="pizarra" path="pizarra/" />
+    <!-- Documentos (F63): the photo the camera app takes for a page; deleted as soon as its encrypted copy is saved. -->
+    <cache-path name="docs" path="docs/" />
 </paths>
