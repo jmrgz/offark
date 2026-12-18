@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_sound">Messages par le son</string>
+    <string name="tool_sound_sub">Du texte en tonalités : de téléphone à téléphone ou par talkie</string>
+    <string name="sound_web">Les messages par le son demandent l’app Android (haut-parleur et micro).</string>
+    <string name="sound_intro">Envoyez un texte court en tonalités par le haut-parleur ; un autre téléphone avec OffArk à l’écoute le lit. Aussi par talkie-walkie : approchez le téléphone du micro du talkie et appuyez pour parler.</string>
+    <string name="sound_send_title">Envoyer</string>
+    <string name="sound_text">Message</string>
+    <string name="sound_text_hint">p. ex. Tout va bien, au refuge nord</string>
+    <string name="sound_seconds">%1$d s</string>
+    <string name="sound_send">Jouer le message</string>
+    <string name="sound_sending">Lecture… rapprochez les téléphones, au calme</string>
+    <string name="sound_stop">Arrêter</string>
+    <string name="sound_cant_both">Arrêtez l’écoute pour envoyer.</string>
+    <string name="sound_listen_title">Recevoir</string>
+    <string name="sound_listen">Écouter les messages</string>
+    <string name="sound_denied">Sans le micro, impossible d’écouter. Vous pouvez l’autoriser dans les réglages de l’app.</string>
+    <string name="sound_listening">À l’écoute… (la barre bouge avec le son)</string>
+    <string name="sound_stop_listening">Arrêter l’écoute</string>
+    <string name="sound_waiting">Rien pour l’instant</string>
+    <string name="sound_tip">Marche mieux à 0,5–2 m, volume fort et peu de bruit. Si rien n’arrive, renvoyez-le : un message abîmé est écarté, jamais affiché faux.</string>
+    <string name="sound_privacy">Toute personne proche peut l’entendre et le décoder : n’envoyez pas de secrets. Le micro sert seulement à chercher des messages ; rien n’est enregistré.</string>
+</resources>

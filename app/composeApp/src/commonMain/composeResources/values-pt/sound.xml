@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_sound">Mensagens por som</string>
+    <string name="tool_sound_sub">Texto em tons: de celular a celular ou por rádio</string>
+    <string name="sound_web">As mensagens por som precisam do app Android (alto-falante e microfone).</string>
+    <string name="sound_intro">Envie um texto curto como tons pelo alto-falante deste celular; outro celular com o OffArk ouvindo o lê. Também por rádio: aproxime o celular do microfone do rádio e aperte para falar.</string>
+    <string name="sound_send_title">Enviar</string>
+    <string name="sound_text">Mensagem</string>
+    <string name="sound_text_hint">p. ex. Estamos bem, no abrigo norte</string>
+    <string name="sound_seconds">%1$d s</string>
+    <string name="sound_send">Tocar a mensagem</string>
+    <string name="sound_sending">Tocando… aproxime os celulares e faça silêncio</string>
+    <string name="sound_stop">Parar</string>
+    <string name="sound_cant_both">Pare de ouvir para enviar.</string>
+    <string name="sound_listen_title">Receber</string>
+    <string name="sound_listen">Ouvir mensagens</string>
+    <string name="sound_denied">Sem o microfone não dá para ouvir. Você pode permiti-lo nas configurações do app.</string>
+    <string name="sound_listening">Ouvindo… (a barra se mexe com o som)</string>
+    <string name="sound_stop_listening">Parar de ouvir</string>
+    <string name="sound_waiting">Nada ainda</string>
+    <string name="sound_tip">Funciona melhor a 0,5–2 m, com volume alto e pouco ruído. Se não chegar, envie de novo: uma mensagem danificada é descartada, nunca aparece errada.</string>
+    <string name="sound_privacy">Qualquer pessoa perto pode ouvir e decodificar: não envie segredos. O que o microfone ouve só é examinado em busca de mensagens; nada é gravado.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_sound">Messages by sound</string>
+    <string name="tool_sound_sub">Text as tones: phone to phone or over a walkie</string>
+    <string name="sound_web">Messages by sound need the Android app (speaker and microphone).</string>
+    <string name="sound_intro">Send a short text as tones from this phone’s speaker; another phone with OffArk listening reads it. Also over a walkie-talkie: hold the phone to the walkie’s microphone and press to talk.</string>
+    <string name="sound_send_title">Send</string>
+    <string name="sound_text">Message</string>
+    <string name="sound_text_hint">e.g. We are fine, at the north shelter</string>
+    <string name="sound_seconds">%1$d s</string>
+    <string name="sound_send">Play the message</string>
+    <string name="sound_sending">Playing… keep the phones close and quiet around</string>
+    <string name="sound_stop">Stop</string>
+    <string name="sound_cant_both">Stop listening to send.</string>
+    <string name="sound_listen_title">Receive</string>
+    <string name="sound_listen">Listen for messages</string>
+    <string name="sound_denied">Without the microphone it cannot listen. You can allow it in the app’s settings.</string>
+    <string name="sound_listening">Listening… (the bar moves with the sound)</string>
+    <string name="sound_stop_listening">Stop listening</string>
+    <string name="sound_waiting">Nothing yet</string>
+    <string name="sound_tip">Works best 0.5–2 m apart, with the volume high and little noise. If it does not arrive, send it again: a damaged message is dropped, never shown wrong.</string>
+    <string name="sound_privacy">Anyone near can hear it and decode it: do not send secrets. What the microphone hears is only searched for messages; nothing is recorded.</string>
+</resources>

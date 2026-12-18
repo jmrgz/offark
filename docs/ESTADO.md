@@ -1,6 +1,6 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 18 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 735 pruebas automáticas, 0 fallos.
+Última actualización: 18 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 749 pruebas automáticas, 0 fallos.
 
 ## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4
 
@@ -23,6 +23,16 @@
   de DNI, pasaporte, seguros, recetas…: cámara del sistema o varias de la galería, reducidas a 2000 px en JPEG, guardadas en
   `SecurePlanStore` (índice `docs-index` + `doc-<id>-<n>`), así que se borran con «Borrar mis datos» y el PIN de pánico. La pantalla
   no se puede capturar (FLAG_SECURE). Categorías, nota, buscador, ver y borrar. Pruebas: `DocVaultTest` (androidUnitTest).
+- **F66, leer Morse con la cámara** (hecho en código, **falta probar en el móvil**): en la herramienta SOS/Morse, «Leer Morse con la
+  cámara». Usa la misma cámara trasera del centinela en modo rápido (`SentinelCamera.frames(..., fast = true)`, 32×24 a ~30 fps;
+  el centinela sigue con sus valores de siempre). Mira el punto más brillante del recuadro central (`MorseSpot`). `MorseReader`
+  aprende la velocidad sola, sigue los cambios de luz de la escena e ignora parpadeos de un fotograma. Nada se guarda. Pruebas:
+  `MorseReaderTest` (de 80 a 600 ms por punto, ruido, 10 fps, escena que se aclara).
+- **F65, mensajes por sonido** (hecho en código, **falta probar con dos móviles**): herramienta «Mensajes por sonido» (grupo
+  Comunicar). 4-FSK de 1200 a 2550 Hz, 40 ms por tono (50 bit/s), fase continua, CRC-16; hasta 120 bytes (~20 s). Sirve también por
+  walkie. Al escuchar se revisan los últimos 24 s cada segundo; un mensaje dañado se descarta. Micrófono en VOICE_RECOGNITION para
+  que el móvil no quite los tonos como ruido. Pruebas: `SoundModemTest` (ruido, zumbido de 50 Hz, relojes desfasados ±0,2 %, dos
+  mensajes seguidos, cortes de UTF-8).
 
 ## ▶ Retomar aquí (18 dic): 0.1.3 lista para enviar a Google Play (rama `feat/0.1.3`, sin subir)
 

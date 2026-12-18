@@ -108,16 +108,16 @@ Idea base: un **móvil viejo hace de centinela** (enchufado, en la puerta, venta
 
 | # | Tarea | Versión |
 |---|---|---|
-| F62 | **Biblioteca compartida por wifi**: un móvil sirve sus bibliotecas (ZIM), guías y mapas a cualquier navegador (iPhone, portátil) por su punto de acceso o la wifi local. Base: `LocalShareServer` (F36) + `ZimWeb.serve()`; solo clientes de la red local, QR `WIFI:` + QR con la dirección | 0.1.4 |
-| F63 | **Documentos importantes cifrados**: fotos de DNI, pasaporte, seguros, recetas, escrituras; en el almacén cifrado, con PIN de pánico y borrado de emergencia | 0.1.4 |
-| F64 | **Armado programado del centinela** (franjas horarias, p. ej. 23:00–7:00) | 0.1.4 |
+| F62 | **Biblioteca compartida por wifi**: un móvil sirve sus bibliotecas (ZIM), guías y mapas a cualquier navegador (iPhone, portátil) por su punto de acceso o la wifi local. Base: `LocalShareServer` (F36) + `ZimWeb.serve()`; solo clientes de la red local, QR `WIFI:` + QR con la dirección | 0.1.4 · ✅ código (18 dic), falta móvil |
+| F63 | **Documentos importantes cifrados**: fotos de DNI, pasaporte, seguros, recetas, escrituras; en el almacén cifrado, con PIN de pánico y borrado de emergencia | 0.1.4 · ✅ código (18 dic), falta móvil |
+| F64 | **Armado programado del centinela** (franjas horarias, p. ej. 23:00–7:00) | 0.1.4 · ✅ código (18 dic), falta móvil |
 | F46 | Centinela 2: **foto/ráfaga/clip del movimiento** al guardia (miniatura por la mesh, completo por wifi), **vigilabebés** (llanto + audio en directo), historial de eventos | 0.1.5 |
-| F65 | **Mensajes por sonido** (módem acústico, p. ej. ggwave, MIT): móvil a móvil y **por walkie/PMR** o llamada de voz | 0.1.6 |
-| F66 | **Leer Morse con la cámara** (luz que parpadea → texto en directo) | 0.1.6 |
+| F65 | **Mensajes por sonido** (módem acústico, p. ej. ggwave, MIT): móvil a móvil y **por walkie/PMR** o llamada de voz. Hecho con módem propio (4-FSK, sin ggwave) | 0.1.6 · ✅ código (18 dic), faltan 2 móviles |
+| F66 | **Leer Morse con la cámara** (luz que parpadea → texto en directo) | 0.1.6 · ✅ código (18 dic), falta móvil |
 | F10 | Meshtastic: sin hardware de momento (decisión del dueño); se puede avanzar contra `meshtasticd` por TCP sin radio | Más adelante |
 | F67 | **Identificar plantas con la cámara**: antes, prueba de concepto fuera de la app midiendo aciertos con fotos reales; nunca setas; siempre «no comer solo por la app» | Más adelante |
 | F68 | **Guías abiertas de plantas y setas con fotos** (comestibles, medicinales y, sobre todo, tóxicas y sus parecidas): buscar fuentes con licencia libre y montarlas como biblioteca (como la del campo) | A investigar |
-| F69 | Previsión del tiempo por barómetro (no todos los móviles lo tienen: si falta, solo la guía de nubes) | Sin fecha |
+| F69 | Previsión del tiempo por barómetro (no todos los móviles lo tienen: si falta, solo la guía de nubes). La tendencia de 3 h y el aviso de tormenta ya existen en Barómetro; faltaría solo el aviso en segundo plano | Sin fecha |
 
 
 ### 📲 Distribución, seguridad y accesibilidad
