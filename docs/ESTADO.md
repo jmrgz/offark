@@ -1,6 +1,6 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 18 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 750 pruebas automáticas, 0 fallos.
+Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 756 pruebas automáticas, 0 fallos.
 
 ## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4
 
@@ -39,6 +39,17 @@
   y luego 0/10; una versión de diagnóstico (solo local, grabaciones borradas) mostró que 1200 Hz llegaba ~15 dB por debajo de 1650 Hz.
   Arreglo: el receptor mide cada tono en el preámbulo+sincronía y lo iguala, y la sincronía admite un tono mal oído → **9/10** en directo.
   Falta: probar con dos móviles (aviso SCHED al guardia, sonido de móvil a móvil) y, si hace falta, corrección de errores.
+- **F70, fotos por sonido (SSTV Robot36)** (19 dic, probado en el móvil): sección «Fotos por sonido» dentro de «Mensajes por sonido».
+  Foto de cámara o galería recortada a 4:3 y reducida a 320×240, ~37 s de sonido estándar Robot36; se recibe con la misma escucha
+  que los mensajes, se ve formarse línea a línea y se guarda en Documentos (BMP). Código puro en `algo/Sstv.kt` (`Sstv.encode/fit/toBmp`,
+  `SstvReceiver`), pruebas en `SstvTest` (limpio, ruido, relojes ±0,2 %, eco de habitación, sin cabecera, foto cortada, otros modos).
+  Receptor: la cabecera VIS y los pulsos de línea se buscan por **energía de cada tono** (no por FM: en una habitación el eco del tono
+  de 1900 Hz dura ~80 ms y tapa el de 1200); si la cabecera se pierde, arranca con 4 pulsos seguidos a 150 ms; sigue el reloj con un
+  lazo suave buscando el **inicio** de cada pulso; cierra la foto si faltan pulsos 1,5 s (la guarda si llegaron ≥ 40 líneas).
+  En el móvil, altavoz del PC → micrófono: a 50 cm llegaba muy borrosa (eco fuerte a 9 ms, del mismo nivel que el sonido directo);
+  a **10 cm se lee el texto** de la imagen de la ficha. Probado y descartado: igualador CMA (con eco fuerte borra el texto) y ponderar
+  píxeles por volumen (sin mejora). El texto de la app aconseja acercar los móviles o usar walkie. Falta: probar móvil a móvil y por
+  walkie, y compararlo con la app Robot36 si el dueño la instala.
 
 ## ▶ Retomar aquí (18 dic): 0.1.3 lista para enviar a Google Play (rama `feat/0.1.3`, sin subir)
 
