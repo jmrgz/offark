@@ -20,4 +20,11 @@
     <string name="sound_waiting">Nothing yet</string>
     <string name="sound_tip">Works best 0.5–2 m apart, with the volume high and little noise. If it does not arrive, send it again: a damaged message is dropped, never shown wrong.</string>
     <string name="sound_privacy">Anyone near can hear it and decode it: do not send secrets. What the microphone hears is only searched for messages; nothing is recorded.</string>
+    <string name="sound_photo_title">Photos by sound (SSTV)</string>
+    <string name="sound_photo_text">A photo in colour, 320×240, in about 37 s — through the air or a walkie. It is the radio amateurs’ standard (mode Robot36): other SSTV apps receive it too. Hold the phones close (a hand’s width), as echoes blur the picture; with a walkie there are no echoes. To receive, use “Listen for messages”: photos arrive there as well.</string>
+    <string name="sound_photo_send">Play the photo (≈ %1$d s)</string>
+    <string name="sound_photo_receiving">Receiving a photo… %1$d of %2$d lines</string>
+    <string name="sound_photo_save">Save in Documents</string>
+    <string name="sound_photo_saved">Saved in Documents</string>
+    <string name="sound_photo_doc">Photo by sound %1$s</string>
 </resources>

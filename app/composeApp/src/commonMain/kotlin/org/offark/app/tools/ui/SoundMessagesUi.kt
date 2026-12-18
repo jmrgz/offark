@@ -38,6 +38,25 @@ import org.offark.app.platform.shareText
 import org.offark.app.tools.KeepScreenOn
 import org.offark.app.tools.ModemAudio
 import org.offark.app.tools.algo.SoundModem
+import org.offark.app.tools.algo.Sstv
+import org.offark.app.tools.algo.SstvReceiver
+import org.offark.app.tools.DocCategory
+import org.offark.app.tools.Documents
+import org.offark.app.tools.rememberDocPicker
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.layout.ContentScale
+import org.jetbrains.compose.resources.decodeToImageBitmap
+import org.jetbrains.compose.resources.painterResource
+import androidx.compose.material3.Icon
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.size
 import org.offark.app.voice.rememberMicPermissionRequest
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -60,6 +79,23 @@ fun SoundMessagesTool() {
     var level by remember { mutableFloatStateOf(0f) }
     val received = remember { mutableStateListOf<Pair<Long, String>>() }
     val ask = rememberMicPermissionRequest { ok, _ -> denied = !ok; if (ok) listening = true }
+    // F70: photos by sound (SSTV Robot36), sent and received alongside the text messages
+    val sstv = remember { SstvReceiver() }
+    var rxLines by remember { mutableIntStateOf(0) }
+    var rxPreview by remember { mutableStateOf<ImageBitmap?>(null) }
+    val photos = remember { mutableStateListOf<Pair<Long, IntArray>>() }
+    var photoToSend by remember { mutableStateOf<IntArray?>(null) }
+    var photoFailed by remember { mutableStateOf(false) }
+    val picker = rememberDocPicker(
+        onPages = { pages ->
+            photoFailed = false
+            scope.launch {
+                val px = withContext(Dispatchers.Default) { pages.firstOrNull()?.let { fitForSstv(it) } }
+                if (px == null) photoFailed = true else photoToSend = px
+            }
+        },
+        onFailed = { photoFailed = true },
+    )
     if (sending != null || listening) KeepScreenOn()
 
     if (listening) LaunchedEffect(Unit) {
@@ -76,6 +112,18 @@ fun SoundMessagesTool() {
             var peak = 0
             for (s in piece) peak = maxOf(peak, abs(s.toInt()))
             level = peak / 32768f
+            // Photos: the SSTV receiver reads the same sound as it comes
+            val done = sstv.completed
+            withContext(Dispatchers.Default) { sstv.add(piece) }
+            if (sstv.completed > done) {
+                photos.add(0, nowMillis() to sstv.pixels.copyOf()); rxLines = 0; rxPreview = null
+            } else if (sstv.state == SstvReceiver.State.SEARCH) {
+                if (rxPreview != null) { rxPreview = null; rxLines = 0 } // a start that came to nothing
+            } else if (sstv.lines != rxLines) {
+                rxLines = sstv.lines
+                val px = sstv.pixels.copyOf()
+                rxPreview = withContext(Dispatchers.Default) { bitmapOf(px) }
+            }
             sinceDecode += piece.size
             if (sinceDecode >= SoundModem.RATE) {
                 sinceDecode = 0
@@ -125,6 +173,34 @@ fun SoundMessagesTool() {
         if (listening) Text(stringResource(Res.string.sound_cant_both), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
         HorizontalDivider()
+        SectionTitle(stringResource(Res.string.sound_photo_title))
+        Text(stringResource(Res.string.sound_photo_text), style = MaterialTheme.typography.bodyMedium)
+        if (picker.available) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = picker.takePhoto, enabled = sending == null, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
+                Icon(painterResource(Res.drawable.ic_camera), null, modifier = Modifier.size(18.dp)); Text("  " + stringResource(Res.string.docs_photo))
+            }
+            OutlinedButton(onClick = picker.pickImages, enabled = sending == null, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
+                Text(stringResource(Res.string.docs_gallery))
+            }
+        }
+        if (photoFailed) Text(stringResource(Res.string.docs_failed), color = MaterialTheme.colorScheme.error)
+        photoToSend?.let { px ->
+            val preview = remember(px) { bitmapOf(px) }
+            if (preview != null) Image(preview, null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3))
+            if (sending == null) BigButton(
+                stringResource(Res.string.sound_photo_send, Sstv.SECONDS.roundToInt()), enabled = !listening, modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    sending = scope.launch {
+                        try {
+                            val sound = withContext(Dispatchers.Default) { Sstv.encode(px) }
+                            ModemAudio.play(sound)
+                        } finally { sending = null }
+                    }
+                },
+            )
+        }
+
+        HorizontalDivider()
         SectionTitle(stringResource(Res.string.sound_listen_title))
         if (!listening) {
             OutlinedButton(
@@ -137,7 +213,12 @@ fun SoundMessagesTool() {
             LinearProgressIndicator(progress = { (level * 3).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
             OutlinedButton(onClick = { listening = false }) { Text(stringResource(Res.string.sound_stop_listening)) }
         }
-        if (received.isEmpty() && listening) WaitingRow()
+        if (received.isEmpty() && photos.isEmpty() && listening && rxPreview == null) WaitingRow()
+        rxPreview?.let { img ->
+            Text(stringResource(Res.string.sound_photo_receiving, rxLines, Sstv.H), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
+            Image(img, null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3))
+        }
+        photos.forEach { (at, px) -> ReceivedPhoto(at, px) }
         received.forEach { (at, msg) ->
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer), modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp)) {
@@ -159,3 +240,33 @@ private fun WaitingRow() {
         Text(stringResource(Res.string.sound_waiting), style = MaterialTheme.typography.bodyMedium)
     }
 }
+
+/** A received picture, with "save in Documentos" (kept encrypted like any other document). */
+@Composable
+private fun ReceivedPhoto(at: Long, px: IntArray) {
+    val lang = AppSettings.effectiveLanguage
+    val scope = rememberCoroutineScope()
+    val img = remember(px) { bitmapOf(px) }
+    var saved by remember(px) { mutableStateOf(false) }
+    val title = stringResource(Res.string.sound_photo_doc, formatDateTime(at, lang))
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp)) {
+            Text(formatDateTime(at, lang), style = MaterialTheme.typography.bodySmall)
+            if (img != null) Image(img, null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3))
+            if (saved) Text(stringResource(Res.string.sound_photo_saved), color = MaterialTheme.colorScheme.primary)
+            else TextButton(onClick = {
+                saved = true
+                scope.launch { Documents.vault.add(title, DocCategory.OTHER, listOf(Sstv.toBmp(px))) }
+            }) { Text(stringResource(Res.string.sound_photo_save)) }
+        }
+    }
+}
+
+private fun bitmapOf(px: IntArray): ImageBitmap? = runCatching { Sstv.toBmp(px).decodeToImageBitmap() }.getOrNull()
+
+/** A photo (JPEG bytes from the picker) as the 320 x 240 picture SSTV sends. */
+private fun fitForSstv(jpeg: ByteArray): IntArray? = runCatching {
+    val img = jpeg.decodeToImageBitmap()
+    val map = img.toPixelMap()
+    Sstv.fit(img.width, img.height) { x, y -> map[x, y].toArgb() }
+}.getOrNull()

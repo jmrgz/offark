@@ -114,6 +114,7 @@ Idea base: un **móvil viejo hace de centinela** (enchufado, en la puerta, venta
 | F46 | Centinela 2: **foto/ráfaga/clip del movimiento** al guardia (miniatura por la mesh, completo por wifi), **vigilabebés** (llanto + audio en directo), historial de eventos | 0.1.5 |
 | F65 | **Mensajes por sonido** (módem acústico, p. ej. ggwave, MIT): móvil a móvil y **por walkie/PMR** o llamada de voz. Hecho con módem propio (4-FSK, sin ggwave) | 0.1.6 · ✅ código (18 dic), faltan 2 móviles |
 | F66 | **Leer Morse con la cámara** (luz que parpadea → texto en directo) | 0.1.6 · ✅ código (18 dic), falta móvil |
+| F70 | **Fotos por sonido (SSTV, modo Robot36)**: una foto de 320×240 en color en ~36 s, por el aire o **por walkie**; estándar de radioaficionado (la reciben otras apps SSTV, p. ej. Robot36). Envío desde cámara o galería, recepción en la misma escucha que los mensajes por sonido, guardar en Documentos. Pedido por el dueño el 18 dic | 0.1.4 |
 | F10 | Meshtastic: sin hardware de momento (decisión del dueño); se puede avanzar contra `meshtasticd` por TCP sin radio | Más adelante |
 | F67 | **Identificar plantas con la cámara**: antes, prueba de concepto fuera de la app midiendo aciertos con fotos reales; nunca setas; siempre «no comer solo por la app» | Más adelante |
 | F68 | **Guías abiertas de plantas y setas con fotos** (comestibles, medicinales y, sobre todo, tóxicas y sus parecidas): buscar fuentes con licencia libre y montarlas como biblioteca (como la del campo) | A investigar |

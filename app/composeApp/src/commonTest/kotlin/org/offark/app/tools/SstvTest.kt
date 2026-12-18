@@ -1,0 +1,163 @@
+package org.offark.app.tools
+
+import org.offark.app.tools.algo.Sstv
+import org.offark.app.tools.algo.SstvReceiver
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import kotlin.math.sin
+import kotlin.random.Random
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+/** F70: Robot36 pictures by sound. */
+class SstvTest {
+    /** Colour bars on top, a grey ramp and a colour ramp below: easy to check by eye and by numbers. */
+    private val picture = IntArray(Sstv.W * Sstv.H) { i ->
+        val x = i % Sstv.W; val y = i / Sstv.W
+        val bars = intArrayOf(0xFFFFFF, 0xFFFF00, 0x00FFFF, 0x00FF00, 0xFF00FF, 0xFF0000, 0x0000FF, 0x000000)
+        val rgb = when {
+            y < 120 -> bars[x * 8 / Sstv.W]
+            y < 180 -> { val g = x * 255 / (Sstv.W - 1); (g shl 16) or (g shl 8) or g }
+            else -> { val r = x * 255 / (Sstv.W - 1); (r shl 16) or (64 shl 8) or (255 - r) }
+        }
+        (0xFF shl 24) or rgb
+    }
+
+    private fun hear(sent: ShortArray, gain: Double = 0.4, noise: Double = 0.0, delay: Int = 0, clock: Double = 1.0, seed: Int = 1): ShortArray {
+        val rnd = Random(seed)
+        val n = ((sent.size + delay) / clock).toInt() + 4000
+        return ShortArray(n) { i ->
+            val src = i * clock - delay
+            val a = src.toInt()
+            val v = if (a in 0 until sent.size - 1) { val fr = src - a; sent[a] * (1 - fr) + sent[a + 1] * fr } else 0.0
+            (v * gain + (rnd.nextDouble() * 2 - 1) * noise * 32767).roundToInt().coerceIn(-32768, 32767).toShort()
+        }
+    }
+
+    private fun receive(sound: ShortArray): SstvReceiver {
+        val r = SstvReceiver()
+        var i = 0
+        while (i < sound.size) { val n = minOf(4000, sound.size - i); r.add(sound.copyOfRange(i, i + n)); i += n }
+        return r
+    }
+
+    /** Mean difference per colour channel (0-255), leaving out 6 px at each side (edges of the bars blur). */
+    private fun error(a: IntArray, b: IntArray): Double {
+        var sum = 0.0; var n = 0
+        for (y in 0 until Sstv.H) for (x in 6 until Sstv.W - 6) {
+            val p = a[y * Sstv.W + x]; val q = b[y * Sstv.W + x]
+            for (s in intArrayOf(16, 8, 0)) { sum += abs(((p shr s) and 255) - ((q shr s) and 255)); n++ }
+        }
+        return sum / n
+    }
+
+    @Test
+    fun cleanRoundTrip() {
+        val sound = Sstv.encode(picture)
+        assertTrue(sound.size / Sstv.RATE.toDouble() in 36.0..38.5, "Robot36 takes ~37 s")
+        val r = receive(hear(sound, delay = 5000))
+        assertEquals(1, r.completed)
+        assertEquals(Sstv.H, r.lines)
+        val e = error(picture, r.pixels)
+        assertTrue(e < 14, "mean error $e")
+    }
+
+    @Test
+    fun noiseAndDriftingClocks() {
+        val sound = Sstv.encode(picture)
+        for ((clock, noise) in listOf(1.002 to 0.0, 0.998 to 0.0, 1.0 to 0.05, 1.0015 to 0.03)) {
+            val r = receive(hear(sound, noise = noise, clock = clock, delay = 1234, seed = 7))
+            assertEquals(1, r.completed, "clock $clock noise $noise")
+            val e = error(picture, r.pixels)
+            assertTrue(e < 24, "clock $clock noise $noise: mean error $e")
+        }
+    }
+
+    /** A room: echoes up to 120 ms later (a loud tone outlasts the start of the next one). */
+    private fun room(x: ShortArray): ShortArray {
+        val echoes = listOf(240 to 0.3, 560 to 0.2, 1100 to 0.15, 1900 to 0.1)
+        return ShortArray(x.size + 2000) { i ->
+            var v = if (i < x.size) x[i].toDouble() else 0.0
+            for ((d, g) in echoes) if (i - d in x.indices) v += g * x[i - d]
+            (v * 0.5).roundToInt().coerceIn(-32768, 32767).toShort()
+        }
+    }
+
+    @Test
+    fun inARoomAndWithoutTheHeader() {
+        val sound = Sstv.encode(picture)
+        val r = receive(hear(room(sound), delay = 777))
+        assertEquals(1, r.completed, "room")
+        assertTrue(error(picture, r.pixels) < 45, "room: mean error ${error(picture, r.pixels)}")
+        // The header lost (the receiver started listening late): the line pulses alone start the picture
+        val cut = (Sstv.RATE * 1.4).toInt() // 0.2 s silence + 0.91 s header + the first ~2 lines
+        val r2 = receive(hear(sound.copyOfRange(cut, sound.size), delay = 2000) + ShortArray(Sstv.RATE * 2)) // and it goes on listening
+        assertEquals(SstvReceiver.State.SEARCH, r2.state)
+        assertTrue(r2.completed == 1, "started from the pulses")
+        // Rows are counted from where it caught on, so the picture is shifted up by the lines missed; it still
+        // matches the original a couple of lines further down
+        val shifted = IntArray(picture.size) { i -> val row = i / Sstv.W + 2; if (row < Sstv.H) picture[row * Sstv.W + i % Sstv.W] else picture[i] }
+        val top = IntArray(Sstv.W * 200); val want = IntArray(Sstv.W * 200)
+        r2.pixels.copyInto(top, 0, 0, top.size); shifted.copyInto(want, 0, 0, want.size)
+        var diff = 0.0
+        for (i in top.indices) for (sh in intArrayOf(16, 8, 0)) diff += abs(((top[i] shr sh) and 255) - ((want[i] shr sh) and 255))
+        assertTrue(diff / (top.size * 3) < 20, "no header: mean error ${diff / (top.size * 3)}")
+    }
+
+    @Test
+    fun cutShort() {
+        val sound = Sstv.encode(picture)
+        // The sound stops after ~100 lines: the picture is kept, the rest left blank, and it does not hang on noise
+        val part = sound.copyOfRange(0, (Sstv.RATE * (0.2 + 0.91 + 100 * 0.15)).toInt())
+        val rnd = Random(5)
+        val r = receive(hear(part, delay = 100) + ShortArray(Sstv.RATE * 6) { ((rnd.nextDouble() * 2 - 1) * 300).toInt().toShort() })
+        assertEquals(1, r.completed)
+        assertEquals(SstvReceiver.State.SEARCH, r.state)
+        assertTrue(r.lines in 98..101, "lines ${r.lines}")
+        // Only the last 20 lines of a picture (started from the pulses): too little, dropped
+        val tail = sound.copyOfRange(sound.size - (Sstv.RATE * 3.2).toInt(), sound.size)
+        val r2 = receive(hear(tail, delay = 100) + ShortArray(Sstv.RATE * 4))
+        assertEquals(0, r2.completed)
+        assertEquals(SstvReceiver.State.SEARCH, r2.state)
+    }
+
+    @Test
+    fun twoPicturesInARowAndOtherModesIgnored() {
+        val sound = Sstv.encode(picture)
+        val r = receive(hear(sound + ShortArray(8000) + sound, delay = 300))
+        assertEquals(2, r.completed)
+        // A header for another mode (Martin M1, code 44) is not taken for Robot36
+        val other = martinHeader()
+        val r2 = receive(hear(other + ShortArray(Sstv.RATE * 3), delay = 10))
+        assertEquals(SstvReceiver.State.SEARCH, r2.state)
+        assertEquals(0, r2.lines)
+        // Plain noise is nothing
+        val rnd = Random(3)
+        val r3 = receive(ShortArray(Sstv.RATE * 10) { ((rnd.nextDouble() * 2 - 1) * 9000).toInt().toShort() })
+        assertEquals(0, r3.completed); assertEquals(0, r3.lines)
+    }
+
+    private fun martinHeader(): ShortArray {
+        val seg = mutableListOf(1900.0 to 300.0, 1200.0 to 10.0, 1900.0 to 300.0, 1200.0 to 30.0)
+        var ones = 0
+        for (b in 0 until 7) { val bit = (44 shr b) and 1; ones += bit; seg += (if (bit == 1) 1100.0 else 1300.0) to 30.0 }
+        seg += (if (ones % 2 == 1) 1100.0 else 1300.0) to 30.0
+        seg += 1200.0 to 30.0
+        seg += 1500.0 to 2000.0
+        val out = ArrayList<Short>(); var ph = 0.0
+        for ((fr, ms) in seg) repeat((ms * Sstv.RATE / 1000).toInt()) { out += (sin(ph) * 20000).toInt().toShort(); ph += 2 * PI * fr / Sstv.RATE }
+        return out.toShortArray()
+    }
+
+    @Test
+    fun fitAndBmp() {
+        // A 1000 x 500 picture, left half red and right half blue: the middle 4:3 keeps both halves
+        val fitted = Sstv.fit(1000, 500) { x, _ -> if (x < 500) 0xFFFF0000.toInt() else 0xFF0000FF.toInt() }
+        assertEquals(0xFFFF0000.toInt(), fitted[100 * Sstv.W + 10])
+        assertEquals(0xFF0000FF.toInt(), fitted[100 * Sstv.W + 310])
+        val bmp = Sstv.toBmp(fitted)
+        assertEquals('B'.code.toByte(), bmp[0]); assertEquals(54 + Sstv.W * 3 * Sstv.H, bmp.size)
+    }
+}
