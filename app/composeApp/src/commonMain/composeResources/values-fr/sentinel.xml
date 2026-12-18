@@ -109,4 +109,12 @@
     <string name="sen_beta">BÊTA</string>
     <string name="sen_feature_sub">Un téléphone surveille votre maison (bruit, coups, mouvement) et prévient un autre téléphone. Sans internet.</string>
     <string name="sen_beta_note">En test (bêta) : il fonctionne sur un téléphone, mais entre deux téléphones il a été peu testé. Faites un essai avant de vous y fier.</string>
+    <string name="sen_w_sched">Armement programmé</string>
+    <string name="sen_w_sched_text">S’arme seul chaque jour à l’heure de début et se désarme à l’heure de fin. L’armer ou le désarmer à la main est respecté jusqu’au changement suivant.</string>
+    <string name="sen_w_sched_from">S’arme à</string>
+    <string name="sen_w_sched_to">Se désarme à</string>
+    <string name="sen_w_sched_same">Choisissez deux heures différentes.</string>
+    <string name="sen_w_sched_keep">Avec un horaire, la sentinelle reste allumée même si vous quittez l’appli (notification « Sentinelle »).</string>
+    <string name="sen_kind_sched_on">armée par son horaire</string>
+    <string name="sen_kind_sched_off">désarmée par son horaire</string>
 </resources>

@@ -109,4 +109,12 @@
     <string name="sen_beta">BETA</string>
     <string name="sen_feature_sub">A phone watches your home (noise, knocks, movement) and alerts another phone. No internet.</string>
     <string name="sen_beta_note">In testing (beta): it works on one phone, but between two phones it has had little testing. Try it before you rely on it.</string>
+    <string name="sen_w_sched">Scheduled arming</string>
+    <string name="sen_w_sched_text">Arms itself every day at the start time and disarms at the end time. Arming or disarming by hand is respected until the next change.</string>
+    <string name="sen_w_sched_from">Arms at</string>
+    <string name="sen_w_sched_to">Disarms at</string>
+    <string name="sen_w_sched_same">Choose two different times.</string>
+    <string name="sen_w_sched_keep">With a schedule the sentinel keeps running when you leave the app (“Sentinel” notification).</string>
+    <string name="sen_kind_sched_on">armed by its schedule</string>
+    <string name="sen_kind_sched_off">disarmed by its schedule</string>
 </resources>

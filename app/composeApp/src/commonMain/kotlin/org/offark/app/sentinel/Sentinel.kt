@@ -20,6 +20,7 @@ import org.offark.app.messages.hexToBytes
 import org.offark.app.messages.toHex
 import org.offark.app.platform.KeyValueStore
 import org.offark.app.platform.nowMillis
+import org.offark.app.platform.utcOffsetMillis
 import org.offark.app.platform.formatTime
 import org.offark.app.data.AppSettings
 import org.offark.app.generated.resources.*
@@ -266,6 +267,8 @@ object SentinelGuard {
             when (f.type) {
                 "BEAT", "STATE" -> {
                     peer = p.copy(connected = true, lastHeard = nowMillis(), state = f.body)
+                    // Armed anew (here, from the sentinel's screen or by its schedule): a later disarm must be asked for again
+                    if (f.body == WatchState.ARMED && before != WatchState.ARMED) disarmOrdered = false
                     if (WatchState.unexpectedOff(before, f.body, disarmOrdered)) {
                         SentinelPlatform.log("guard: ${p.name} disarmed unexpectedly (restart=$fresh)")
                         val e = SentinelEvent(if (fresh) "off_restart" else "off_local", "", nowMillis())
@@ -285,6 +288,15 @@ object SentinelGuard {
                     raise(Alarm(e, p.name))
                 }
                 "MESH" -> if (f.body.matches(MeshAddress.ADDRESS)) KeyValueStore.put(K_SENTINEL_MESH, f.body)
+                // Its schedule (F64): "on" before arming itself, "off" before disarming (expected, no alarm)
+                "SCHED" -> {
+                    peer = p.copy(connected = true, lastHeard = nowMillis())
+                    if (f.body == "off") disarmOrdered = true
+                    if (f.body == "on" || f.body == "off") {
+                        events.add(0, p.name to SentinelEvent(if (f.body == "on") "sched_on" else "sched_off", "", nowMillis()))
+                        if (events.size > 50) events.removeAt(events.lastIndex)
+                    }
+                }
                 "PONG" -> f.body.toLongOrNull()?.let { sent ->
                     val now = nowMillis()
                     peer = p.copy(connected = true, lastHeard = now, rtt = (now - sent).coerceAtLeast(0), lastPong = now)
@@ -362,6 +374,9 @@ object SentinelWatch {
     const val MESH_EVERY_MS = 60_000L
     private const val K_DELAY = "sentinel.watch.delay"
     val DELAYS = listOf(0, 10, 30, 60)
+    private const val K_SCHED = "sentinel.watch.schedule"
+    /** How often the clock is looked at for the schedule. */
+    private const val SCHED_TICK_MS = 15_000L
 
     enum class Link { NONE, CONNECTING, CONNECTED, FAILED }
 
@@ -374,6 +389,8 @@ object SentinelWatch {
     var cameraOn by mutableStateOf(KeyValueStore.get(K_CAMERA) == "1"); private set
     var sensitivity by mutableStateOf(Sensitivity.of(KeyValueStore.get(K_SENS))); private set
     var exitDelay by mutableStateOf(KeyValueStore.get(K_DELAY)?.toIntOrNull()?.takeIf { it in DELAYS } ?: 30); private set
+    /** F64: arms itself every day at a time and disarms at another (off by default). */
+    var schedule by mutableStateOf(ArmSchedule.parse(KeyValueStore.get(K_SCHED))); private set
 
     var link by mutableStateOf(Link.NONE); private set
     /** When the guard was last heard (its pings): long ago while "connected" = weak coverage. */
@@ -424,6 +441,34 @@ object SentinelWatch {
     }
     fun clearZone() { zone = emptySet(); sight.zone = zone; KeyValueStore.put(K_ZONE, "") }
     fun updateDelay(s: Int) { exitDelay = s; KeyValueStore.put(K_DELAY, s.toString()) }
+    fun updateSchedule(s: ArmSchedule) { schedule = s; KeyValueStore.put(K_SCHED, s.code()); schedWasInside = null }
+
+    /** Where the last schedule check stood (null: not checked yet, or the schedule just changed: only learn). */
+    private var schedWasInside: Boolean? = null
+
+    private suspend fun scheduleLoop() {
+        while (true) {
+            val now = nowMillis()
+            val sch = schedule
+            val minute = ArmSchedule.minuteOfDay(now, utcOffsetMillis(now))
+            when (sch.edge(schedWasInside, minute)) {
+                ArmSchedule.Edge.ARM -> if (!WatchState.isOn(state)) {
+                    SentinelPlatform.log("watch schedule: arm")
+                    sendNow("SCHED", "on")
+                    arm()
+                }
+                ArmSchedule.Edge.DISARM -> if (WatchState.isOn(state)) {
+                    SentinelPlatform.log("watch schedule: disarm")
+                    // Told first, so that the guard does not take it for an intruder pressing "Disarm"
+                    if (sendNow("SCHED", "off")) delay(1_500)
+                    disarm()
+                }
+                null -> {}
+            }
+            schedWasInside = if (sch.on) sch.inside(minute) else null
+            delay(SCHED_TICK_MS)
+        }
+    }
 
     /** True after [onAppVisible] stopped everything; back to false when the app is in front again (the screen restarts it). */
     var stoppedInBackground by mutableStateOf(false); private set
@@ -434,7 +479,8 @@ object SentinelWatch {
      */
     fun onAppVisible(visible: Boolean) {
         if (visible) { stoppedInBackground = false; return }
-        if (running && !WatchState.isOn(state) && link != Link.CONNECTED) {
+        // With a schedule it must stay on to arm itself later
+        if (running && !WatchState.isOn(state) && link != Link.CONNECTED && !schedule.on) {
             SentinelPlatform.log("watch stopped in the background: disarmed, no guard")
             stop()
             stoppedInBackground = true
@@ -456,6 +502,7 @@ object SentinelWatch {
                 }
             },
             scope.launch { linkLoop() },
+            scope.launch { scheduleLoop() },
         )
     }
 

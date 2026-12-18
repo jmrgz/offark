@@ -164,6 +164,51 @@ class KnockDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
     }
 }
 
+/**
+ * Scheduled arming (F64): every day the sentinel arms itself at [fromMin] and disarms at [toMin] (minutes after
+ * local midnight). A window may cross midnight (23:00–07:00). Only the edges act: arming or disarming by hand
+ * inside the window is respected until the next edge.
+ */
+class ArmSchedule(val on: Boolean, val fromMin: Int, val toMin: Int) {
+    /** [minute] (0..1439) is inside the window. Equal ends: no window. */
+    fun inside(minute: Int): Boolean = when {
+        fromMin == toMin -> false
+        fromMin < toMin -> minute in fromMin until toMin
+        else -> minute >= fromMin || minute < toMin
+    }
+
+    /** What to do now, given whether the last check was [wasInside] (null: first check, nothing to do). */
+    fun edge(wasInside: Boolean?, minute: Int): Edge? {
+        if (!on || wasInside == null) return null
+        val now = inside(minute)
+        return when {
+            now && !wasInside -> Edge.ARM
+            !now && wasInside -> Edge.DISARM
+            else -> null
+        }
+    }
+
+    enum class Edge { ARM, DISARM }
+
+    fun code(): String = "${if (on) 1 else 0}:$fromMin:$toMin"
+
+    companion object {
+        val DEFAULT = ArmSchedule(false, 23 * 60, 7 * 60)
+
+        fun parse(s: String?): ArmSchedule {
+            val p = s?.split(':')?.mapNotNull { it.toIntOrNull() } ?: return DEFAULT
+            if (p.size != 3 || p[1] !in 0 until 1440 || p[2] !in 0 until 1440) return DEFAULT
+            return ArmSchedule(p[0] == 1, p[1], p[2])
+        }
+
+        /** Minutes after local midnight of [millis], given the time zone's offset from UTC. */
+        fun minuteOfDay(millis: Long, offsetMillis: Long): Int = (((millis + offsetMillis) / 60_000L) % 1440L).let { if (it < 0) it + 1440 else it }.toInt()
+
+        /** "23:00". */
+        fun hhmm(minute: Int): String = "${(minute / 60).toString().padStart(2, '0')}:${(minute % 60).toString().padStart(2, '0')}"
+    }
+}
+
 /** What the guard's QR carries: the shared key and where the guard listens. */
 class Pairing(val key: ByteArray, val hosts: List<String>, val port: Int) {
     fun code(): String = PREFIX + key.toHex() + ":" + hosts.joinToString(",") + ":" + port

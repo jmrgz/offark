@@ -109,4 +109,12 @@
     <string name="sen_beta">BETA</string>
     <string name="sen_feature_sub">Un móvil vigila tu casa (ruido, golpes, movimiento) y avisa a otro móvil. Sin internet.</string>
     <string name="sen_beta_note">En pruebas (beta): funciona en un móvil, pero entre dos móviles se ha probado poco. Haz una prueba antes de confiar en él.</string>
+    <string name="sen_w_sched">Armado programado</string>
+    <string name="sen_w_sched_text">Se arma solo cada día a la hora de inicio y se desarma a la de fin. Si lo armas o desarmas a mano, se respeta hasta el siguiente cambio.</string>
+    <string name="sen_w_sched_from">Se arma a las</string>
+    <string name="sen_w_sched_to">Se desarma a las</string>
+    <string name="sen_w_sched_same">Elige dos horas distintas.</string>
+    <string name="sen_w_sched_keep">Con horario, el centinela sigue encendido aunque salgas de la app (notificación «Centinela»).</string>
+    <string name="sen_kind_sched_on">armado por su horario</string>
+    <string name="sen_kind_sched_off">desarmado por su horario</string>
 </resources>

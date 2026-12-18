@@ -5,6 +5,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.pointer.pointerInput
@@ -61,6 +62,7 @@ import org.offark.app.sentinel.SentinelPlatform
 import org.offark.app.sentinel.SentinelWatch
 import org.offark.app.sentinel.Sensitivity
 import org.offark.app.sentinel.WatchState
+import org.offark.app.sentinel.ArmSchedule
 import org.offark.app.tools.ui.BigButton
 import org.offark.app.tools.ui.NoteCard
 import org.offark.app.tools.ui.OnlyAndroidCard
@@ -207,7 +209,36 @@ private fun kindText(kind: String) = when (kind) {
     "off_restart" -> stringResource(Res.string.sen_kind_off_restart)
     "off_local" -> stringResource(Res.string.sen_kind_off_local)
     "mesh" -> stringResource(Res.string.sen_kind_mesh)
+    "sched_on" -> stringResource(Res.string.sen_kind_sched_on)
+    "sched_off" -> stringResource(Res.string.sen_kind_sched_off)
     else -> kind
+}
+
+/** F64: arms itself at a time every day and disarms at another. Half-hour steps, enough for a house. */
+@Composable
+private fun ScheduleSection() {
+    val sch = SentinelWatch.schedule
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(Res.string.sen_w_sched), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        Switch(sch.on, { SentinelWatch.updateSchedule(ArmSchedule(it, sch.fromMin, sch.toMin)) })
+    }
+    Text(stringResource(Res.string.sen_w_sched_text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (!sch.on) return
+    TimeStepper(stringResource(Res.string.sen_w_sched_from), sch.fromMin) { SentinelWatch.updateSchedule(ArmSchedule(true, it, sch.toMin)) }
+    TimeStepper(stringResource(Res.string.sen_w_sched_to), sch.toMin) { SentinelWatch.updateSchedule(ArmSchedule(true, sch.fromMin, it)) }
+    if (sch.fromMin == sch.toMin) Text(stringResource(Res.string.sen_w_sched_same), color = MaterialTheme.colorScheme.error)
+    else Text(stringResource(Res.string.sen_w_sched_keep), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun TimeStepper(label: String, minute: Int, onChange: (Int) -> Unit) {
+    fun step(d: Int) = onChange(((minute + d) % 1440 + 1440) % 1440)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        OutlinedButton(onClick = { step(-30) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("−") }
+        Text(ArmSchedule.hhmm(minute), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        OutlinedButton(onClick = { step(30) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("+") }
+    }
 }
 
 @Composable
@@ -510,6 +541,7 @@ private fun WatchScreen(onStop: () -> Unit) {
                 FilterChip(SentinelWatch.exitDelay == d, { SentinelWatch.updateDelay(d) }, label = { Text(stringResource(Res.string.sen_w_delay_n, d)) })
             }
         }
+        ScheduleSection()
         NoteCard(stringResource(Res.string.sen_w_tip))
         HorizontalDivider()
         EventList(SentinelWatch.events.map { null to it })

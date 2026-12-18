@@ -109,4 +109,12 @@
     <string name="sen_beta">BETA</string>
     <string name="sen_feature_sub">Um celular vigia sua casa (ruído, batidas, movimento) e avisa outro celular. Sem internet.</string>
     <string name="sen_beta_note">Em teste (beta): funciona em um celular, mas entre dois celulares foi pouco testado. Faça um teste antes de confiar nele.</string>
+    <string name="sen_w_sched">Armar por horário</string>
+    <string name="sen_w_sched_text">Arma sozinho todos os dias na hora de início e desarma na hora de fim. Armar ou desarmar à mão é respeitado até a próxima mudança.</string>
+    <string name="sen_w_sched_from">Arma às</string>
+    <string name="sen_w_sched_to">Desarma às</string>
+    <string name="sen_w_sched_same">Escolha dois horários diferentes.</string>
+    <string name="sen_w_sched_keep">Com horário, a sentinela continua ligada mesmo se você sair do app (notificação «Sentinela»).</string>
+    <string name="sen_kind_sched_on">armado pelo horário</string>
+    <string name="sen_kind_sched_off">desarmado pelo horário</string>
 </resources>
