@@ -192,7 +192,13 @@ object KitWizard {
     /** Ticked in "Avanzado": what the plan takes, the Leisure switch and the AI card included. */
     fun selected(catalog: KitCatalog, item: CatalogItem): Boolean = KitRequest.picked(item, profile, languages,
         if ((leisure && KitRequest.LEISURE in item.profiles) || item.id in aiIds(catalog)) include + item.id else include,
-        exclude, catalog)
+        exclude + otherAreas(catalog), catalog)
+
+    /** Regional packs of other regions (plant guides, F68): left out unless ticked by hand. */
+    private fun otherAreas(catalog: KitCatalog): Set<String> {
+        val country = org.offark.app.platform.systemRegion()
+        return catalog.items.filter { !org.offark.app.kit.PlantAreas.fits(it.area, country) && it.id !in include }.map { it.id }.toSet()
+    }
 
     fun toggle(catalog: KitCatalog, item: CatalogItem) {
         if (selected(catalog, item)) { include = include - item.id; if (selected(catalog, item)) exclude = exclude + item.id }
@@ -255,7 +261,7 @@ object KitWizard {
                 listOfNotNull(if (myZone && center != null) zoneAround(center, myZoneTitle) else null)
         val leisureIds = if (leisure) KitRequest.leisureItems(catalog).map { it.id }.toSet() else emptySet()
         // The world map follows the "Mapas" section, whatever the pack says.
-        return KitRequest.of(catalog, profile, languages, zones, wantWorld = maps && world, exclude, include + leisureIds + aiIds(catalog))
+        return KitRequest.of(catalog, profile, languages, zones, wantWorld = maps && world, exclude + otherAreas(catalog), include + leisureIds + aiIds(catalog))
     }
 
     // ------------------------------------------------------------------ engine glue

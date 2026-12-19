@@ -135,6 +135,8 @@ data class CatalogItem(
     @SerialName("third_party") val thirdParty: Boolean = false,
     /** Short licence explanation for the app and the builder. */
     @SerialName("license_note") val licenseNote: String? = null,
+    /** Region of a regional pack (plant guides: eu, na, la, oc); the phone ticks only its own (PlantAreas). */
+    val area: String? = null,
     /** APK: alternative sources, in order, when the main one is gone or fails (F37). */
     val alt: List<CatalogAlt> = emptyList(),
     /** Several pinned files making up one item (translation models, `source: mozilla`). */
