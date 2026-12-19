@@ -1,0 +1,207 @@
+# F68 · Plantas y setas peligrosas. Texto propio de OffArk (CC BY-SA 4.0), corto y en 4 idiomas.
+#
+# Cada especie:
+#   id         nombre del archivo (minúsculas, guiones)
+#   sci        nombre científico (así se buscan las fotos en iNaturalist; «inat» si allí se llama distinto)
+#   kind       fungus | plant
+#   danger     deadly | severe | toxic | contact | edible   (edible = solo como parecida de una peligrosa)
+#   regions    eu (Europa) · na (Norteamérica) · la (Latinoamérica) · oc (Oceanía)
+#   names      por idioma; el primero es el principal, separados por comas
+#   recognise  lista: cómo se reconoce (lo que se ve sin lupa)
+#   effects    qué hace y cuándo empiezan los síntomas
+#   where      dónde y en qué época
+#   lookalikes con qué se confunde: id + diff (cómo distinguirlas). El enlace inverso sale solo.
+#   fotos      (opcional) ids de fotos de iNaturalist elegidas a mano, en vez de las más votadas
+#
+# Regla: nada anima a recolectar. Las comestibles están para enseñar la diferencia con la peligrosa.
+
+especies:
+
+- id: amanita-phalloides
+  sci: Amanita phalloides
+  kind: fungus
+  danger: deadly
+  regions: [eu, na, la, oc]
+  names:
+    es: Oronja verde, cicuta verde, canaleja
+    en: Death cap
+    fr: Amanite phalloïde, calice de la mort
+    pt: Cicuta-verde, amanita-faloide
+  recognise:
+    es: ["Sombrero verde oliva, amarillento o casi blanco, liso y sin estrías.", Láminas siempre blancas (nunca rosas ni marrones)., Anillo blanco colgante en el pie., "Volva: una bolsa blanca en la base, a menudo enterrada. Hay que sacar la seta entera para verla."]
+    en: ["Cap olive green, yellowish or almost white, smooth and without grooves.", Gills always white (never pink or brown)., Hanging white ring on the stem., "Volva: a white sac at the base, often buried. Dig the whole mushroom out to see it."]
+    fr: ["Chapeau vert olive, jaunâtre ou presque blanc, lisse et sans stries.", Lames toujours blanches (jamais roses ni brunes)., Anneau blanc pendant sur le pied., "Volve : un sac blanc à la base, souvent enterré. Il faut sortir le champignon entier pour la voir."]
+    pt: ["Chapéu verde-oliva, amarelado ou quase branco, liso e sem estrias.", Lâminas sempre brancas (nunca rosadas nem castanhas)., Anel branco pendente no pé., "Volva: um saco branco na base, muitas vezes enterrado. É preciso tirar o cogumelo inteiro para a ver."]
+  effects:
+    es: "Causa la mayoría de las muertes por setas. Medio sombrero puede matar a un adulto. Los síntomas tardan 6–24 h (vómitos y diarrea fuertes), luego parece mejorar y en 2–4 días falla el hígado. Cocinarla no la vuelve inocua."
+    en: "Causes most mushroom deaths. Half a cap can kill an adult. Symptoms start after 6–24 h (severe vomiting and diarrhoea), then it seems to get better and the liver fails in 2–4 days. Cooking does not make it safe."
+    fr: "Cause la plupart des décès par champignons. Un demi-chapeau peut tuer un adulte. Les symptômes arrivent après 6 à 24 h (vomissements et diarrhée violents), puis une fausse amélioration, et le foie lâche en 2 à 4 jours. La cuisson ne la rend pas inoffensive."
+    pt: "Causa a maioria das mortes por cogumelos. Meio chapéu pode matar um adulto. Os sintomas surgem após 6–24 h (vómitos e diarreia fortes), depois parece melhorar e o fígado falha em 2–4 dias. Cozinhar não a torna inofensiva."
+  where:
+    es: "Bajo robles, encinas, castaños y hayas; también pinos. Finales de verano y otoño. Introducida en América y Oceanía con árboles plantados."
+    en: "Under oaks, chestnuts and beeches; also pines. Late summer and autumn. Introduced to the Americas and Oceania with planted trees."
+    fr: "Sous chênes, châtaigniers et hêtres ; aussi sous pins. Fin d’été et automne. Introduite en Amérique et en Océanie avec des arbres plantés."
+    pt: "Debaixo de carvalhos, castanheiros e faias; também pinheiros. Fim do verão e outono. Introduzida nas Américas e na Oceânia com árvores plantadas."
+  lookalikes:
+  - id: russula-virescens
+    diff:
+      es: "La rúsula tiene el sombrero agrietado en placas, no tiene anillo ni volva, y su pie se rompe como tiza."
+      en: "The russula has a cap cracked into patches, no ring and no volva, and its stem snaps like chalk."
+      fr: "La russule a un chapeau craquelé en plaques, ni anneau ni volve, et son pied casse comme de la craie."
+      pt: "A rússula tem o chapéu gretado em placas, não tem anel nem volva, e o pé parte-se como giz."
+  - id: agaricus-campestris
+    diff:
+      es: "El champiñón tiene láminas rosas que se vuelven marrón chocolate y nunca volva. La oronja verde las tiene siempre blancas."
+      en: "The field mushroom has pink gills that turn chocolate brown and never a volva. The death cap's gills stay white."
+      fr: "Le rosé des prés a des lames roses puis brun chocolat et jamais de volve. Celles de l’amanite restent blanches."
+      pt: "O cogumelo-do-campo tem lâminas rosadas que ficam castanho-chocolate e nunca volva. As da cicuta-verde são sempre brancas."
+
+- id: russula-virescens
+  sci: Russula virescens
+  kind: fungus
+  danger: edible
+  regions: [eu, na]
+  names:
+    es: Rúsula verde agrietada, carbonera verde
+    en: Greencracked brittlegill, quilted green russula
+    fr: Russule verdoyante, palomet
+    pt: Rússula-verde, sarapintada
+  recognise:
+    es: [Sombrero verde con la piel agrietada en placas pequeñas., Sin anillo y sin volva., Pie blanco que se rompe en trozos como la tiza.]
+    en: [Green cap with the skin cracked into small patches., No ring and no volva., White stem that breaks into pieces like chalk.]
+    fr: [Chapeau vert à la peau craquelée en petites plaques., Ni anneau ni volve., Pied blanc qui casse en morceaux comme de la craie.]
+    pt: [Chapéu verde com a pele gretada em pequenas placas., Sem anel e sem volva., Pé branco que se parte aos bocados como giz.]
+  where:
+    es: "Bosques de robles y hayas, verano y otoño: los mismos sitios que la oronja verde."
+    en: "Oak and beech woods, summer and autumn: the same places as the death cap."
+    fr: "Bois de chênes et de hêtres, été et automne : les mêmes endroits que l’amanite phalloïde."
+    pt: "Bosques de carvalhos e faias, verão e outono: os mesmos sítios da cicuta-verde."
+
+- id: agaricus-campestris
+  sci: Agaricus campestris
+  kind: fungus
+  danger: edible
+  regions: [eu, na, la, oc]
+  names:
+    es: Champiñón silvestre, champiñón de campo
+    en: Field mushroom, meadow mushroom
+    fr: Rosé des prés
+    pt: Cogumelo-do-campo
+  recognise:
+    es: [Sombrero blanco., Láminas rosas en la seta joven y marrón oscuro después., "Anillo fino y sin volva en la base."]
+    en: [White cap., Gills pink when young and dark brown later., "Thin ring and no volva at the base."]
+    fr: [Chapeau blanc., Lames roses jeunes puis brun foncé., "Anneau fin et pas de volve à la base."]
+    pt: [Chapéu branco., Lâminas rosadas quando jovem e castanho-escuras depois., "Anel fino e sem volva na base."]
+  where:
+    es: "Prados y pastos con ganado, tras las lluvias de finales de verano y otoño."
+    en: "Meadows and pastures grazed by animals, after rain in late summer and autumn."
+    fr: "Prés et pâtures, après les pluies de fin d’été et d’automne."
+    pt: "Prados e pastagens com gado, depois das chuvas do fim do verão e do outono."
+
+- id: conium-maculatum
+  sci: Conium maculatum
+  kind: plant
+  danger: deadly
+  regions: [eu, na, la, oc]
+  names:
+    es: Cicuta, cicuta mayor
+    en: Poison hemlock
+    fr: Grande ciguë
+    pt: Cicuta, funcho-selvagem
+  recognise:
+    es: [Planta alta (1–2,5 m) con flores blancas en sombrilla., "Tallo liso, hueco y con manchas rojo-moradas, sin pelos.", "Hojas muy divididas, como de perejil grande.", Al estrujarla huele mal (a ratón).]
+    en: [Tall plant (1–2.5 m) with white flowers in umbrellas., "Smooth, hollow stem with purple-red blotches and no hairs.", "Finely divided leaves, like large parsley.", Smells bad (mousy) when crushed.]
+    fr: [Grande plante (1 à 2,5 m) à fleurs blanches en ombelles., "Tige lisse, creuse, tachée de pourpre, sans poils.", "Feuilles très découpées, comme un grand persil.", Sent mauvais (odeur de souris) quand on l’écrase.]
+    pt: [Planta alta (1–2,5 m) com flores brancas em umbela., "Caule liso, oco e com manchas vermelho-arroxeadas, sem pelos.", "Folhas muito recortadas, como salsa grande.", Cheira mal (a rato) quando esmagada.]
+  effects:
+    es: "Toda la planta es venenosa, sobre todo las semillas y la raíz. En menos de una hora: boca que quema, temblores, debilidad y parálisis que puede parar la respiración."
+    en: "The whole plant is poisonous, especially the seeds and root. Within an hour: burning mouth, trembling, weakness and paralysis that can stop breathing."
+    fr: "Toute la plante est toxique, surtout les graines et la racine. En moins d’une heure : brûlure de la bouche, tremblements, faiblesse et paralysie qui peut arrêter la respiration."
+    pt: "Toda a planta é venenosa, sobretudo as sementes e a raiz. Em menos de uma hora: boca a arder, tremores, fraqueza e paralisia que pode parar a respiração."
+  where:
+    es: "Cunetas, escombreras, orillas de ríos y bordes de campos. Florece a finales de primavera y en verano."
+    en: "Roadsides, waste ground, riverbanks and field edges. Flowers in late spring and summer."
+    fr: "Bords de route, friches, berges et bords de champs. Fleurit de fin de printemps en été."
+    pt: "Bermas, entulhos, margens de rios e bordas de campos. Floresce no fim da primavera e no verão."
+  lookalikes:
+  - id: daucus-carota
+    diff:
+      es: "La zanahoria silvestre tiene el tallo con pelos y sin manchas, a menudo una flor morada en el centro de la sombrilla, y huele a zanahoria."
+      en: "Wild carrot has a hairy stem without blotches, often one purple flower in the centre of the umbrella, and smells of carrot."
+      fr: "La carotte sauvage a une tige poilue sans taches, souvent une fleur pourpre au centre de l’ombelle, et sent la carotte."
+      pt: "A cenoura-brava tem o caule com pelos e sem manchas, muitas vezes uma flor roxa no centro da umbela, e cheira a cenoura."
+
+- id: daucus-carota
+  sci: Daucus carota
+  kind: plant
+  danger: edible
+  regions: [eu, na, la, oc]
+  names:
+    es: Zanahoria silvestre
+    en: Wild carrot, Queen Anne's lace
+    fr: Carotte sauvage
+    pt: Cenoura-brava
+  recognise:
+    es: ["Tallo con pelos ásperos y sin manchas.", A menudo una florecilla morada en el centro de la sombrilla blanca., "Al secarse, la sombrilla se cierra como un nido.", Raíz blanca que huele a zanahoria.]
+    en: ["Stem with rough hairs and no blotches.", Often one small purple flower in the centre of the white umbrella., "When it dries, the umbrella closes up like a nest.", White root that smells of carrot.]
+    fr: ["Tige à poils rudes, sans taches.", Souvent une petite fleur pourpre au centre de l’ombelle blanche., "En séchant, l’ombelle se referme comme un nid.", Racine blanche qui sent la carotte.]
+    pt: ["Caule com pelos ásperos e sem manchas.", Muitas vezes uma florzinha roxa no centro da umbela branca., "Ao secar, a umbela fecha-se como um ninho.", Raiz branca que cheira a cenoura.]
+  where:
+    es: "Prados secos, cunetas y bordes de caminos, en verano."
+    en: "Dry meadows, roadsides and path edges, in summer."
+    fr: "Prés secs, bords de route et de chemins, en été."
+    pt: "Prados secos, bermas e bordas de caminhos, no verão."
+
+- id: colchicum-autumnale
+  sci: Colchicum autumnale
+  kind: plant
+  danger: deadly
+  regions: [eu]
+  names:
+    es: Cólquico, quitameriendas
+    en: Autumn crocus, meadow saffron
+    fr: Colchique d’automne
+    pt: Cólquico, açafrão-do-prado
+  recognise:
+    es: ["En otoño, flores lilas sin hojas que salen directamente del suelo.", "En primavera, hojas anchas y brillantes, sin olor a ajo, que salen de un bulbo.", Fruto ovalado entre las hojas en primavera.]
+    en: ["In autumn, lilac flowers with no leaves coming straight out of the ground.", "In spring, broad shiny leaves with no garlic smell, growing from a bulb.", Oval fruit among the leaves in spring.]
+    fr: ["En automne, fleurs lilas sans feuilles qui sortent directement du sol.", "Au printemps, feuilles larges et brillantes, sans odeur d’ail, qui sortent d’un bulbe.", Fruit ovale entre les feuilles au printemps.]
+    pt: ["No outono, flores lilases sem folhas que saem diretamente do chão.", "Na primavera, folhas largas e brilhantes, sem cheiro a alho, que saem de um bolbo.", Fruto oval entre as folhas na primavera.]
+  effects:
+    es: "Contiene colchicina. Tras 2–12 h, vómitos y diarrea fuertes; en los días siguientes puede fallar la sangre, el corazón y otros órganos. Pocas hojas pueden matar."
+    en: "Contains colchicine. After 2–12 h, severe vomiting and diarrhoea; over the following days the blood, heart and other organs can fail. A few leaves can kill."
+    fr: "Contient de la colchicine. Après 2 à 12 h, vomissements et diarrhée violents ; les jours suivants, le sang, le cœur et d’autres organes peuvent lâcher. Quelques feuilles peuvent tuer."
+    pt: "Contém colquicina. Após 2–12 h, vómitos e diarreia fortes; nos dias seguintes podem falhar o sangue, o coração e outros órgãos. Poucas folhas podem matar."
+  where:
+    es: "Prados húmedos de montaña y bordes de bosque, en Europa central y en el norte de la península ibérica."
+    en: "Damp mountain meadows and woodland edges, in central Europe and northern Spain."
+    fr: "Prairies humides de montagne et lisières, en Europe centrale et dans le nord de l’Espagne."
+    pt: "Prados húmidos de montanha e orlas de bosque, na Europa central e no norte da Península Ibérica."
+  lookalikes:
+  - id: allium-ursinum
+    diff:
+      es: "El ajo de oso huele a ajo al frotar la hoja, y cada hoja sale sola con su rabillo. El cólquico no huele y sus hojas salen juntas, sin rabillo. Ojo: después de tocar ajo, la mano huele a ajo y engaña."
+      en: "Wild garlic smells of garlic when you rub a leaf, and each leaf grows on its own stalk. Autumn crocus has no smell and its leaves grow together, without stalks. Beware: after touching garlic your hand smells of it and fools you."
+      fr: "L’ail des ours sent l’ail quand on frotte la feuille, et chaque feuille a son propre pétiole. Le colchique ne sent rien et ses feuilles sortent groupées, sans pétiole. Attention : après avoir touché de l’ail, la main sent l’ail et trompe."
+      pt: "O alho-de-urso cheira a alho ao esfregar a folha, e cada folha sai sozinha com o seu pecíolo. O cólquico não cheira e as folhas saem juntas, sem pecíolo. Atenção: depois de tocar alho, a mão cheira a alho e engana."
+
+- id: allium-ursinum
+  sci: Allium ursinum
+  kind: plant
+  danger: edible
+  regions: [eu]
+  names:
+    es: Ajo de oso, ajo silvestre
+    en: Wild garlic, ramsons
+    fr: Ail des ours
+    pt: Alho-de-urso
+  recognise:
+    es: [Hojas anchas y blandas que huelen mucho a ajo al frotarlas., Cada hoja sale sola del suelo con un rabillo largo., Flores blancas en estrella en una bola al final del tallo.]
+    en: [Broad soft leaves that smell strongly of garlic when rubbed., Each leaf comes out of the ground alone on a long stalk., White star-shaped flowers in a ball at the top of the stem.]
+    fr: [Feuilles larges et souples qui sentent fort l’ail quand on les frotte., Chaque feuille sort seule du sol avec un long pétiole., Fleurs blanches en étoile en boule au bout de la tige.]
+    pt: [Folhas largas e moles que cheiram muito a alho ao esfregar., Cada folha sai sozinha do chão com um pecíolo comprido., Flores brancas em estrela numa bola no alto do caule.]
+  where:
+    es: "Bosques húmedos y sombríos, a menudo en grandes alfombras, a principios de primavera."
+    en: "Damp shady woods, often in large carpets, in early spring."
+    fr: "Bois humides et ombragés, souvent en grands tapis, au début du printemps."
+    pt: "Bosques húmidos e sombrios, muitas vezes em grandes tapetes, no início da primavera."

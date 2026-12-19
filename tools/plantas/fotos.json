@@ -1,0 +1,205 @@
+{
+ "agaricus-campestris": [
+  {
+   "attribution": "Wikimedia Commons",
+   "id": "c43325ade10ea",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Agaricus_campestris.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Agaricus_campestris.jpg/960px-Agaricus_campestris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) anonymous, some rights reserved (CC BY-SA)",
+   "id": "i452334488",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/452334488",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/452334488/large.jpg"
+  },
+  {
+   "attribution": "(c) Andreas Kunze, some rights reserved (CC BY-SA)",
+   "id": "i1196316",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/1196316",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1196316/large.jpg"
+  }
+ ],
+ "allium-ursinum": [
+  {
+   "attribution": "Agnes Monkelbaan",
+   "id": "c1e9a948ff9d2",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Daslook_(Allium_ursinum)_07-04-2020._(actm.)_04.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Daslook_%28Allium_ursinum%29_07-04-2020._%28actm.%29_04.jpg/960px-Daslook_%28Allium_ursinum%29_07-04-2020._%28actm.%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Ulrika, some rights reserved (CC BY)",
+   "id": "i10674",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/10674",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/10674/large.jpg"
+  },
+  {
+   "attribution": "(c) Christian Guthier, some rights reserved (CC BY)",
+   "id": "i10675",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/10675",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/10675/large.jpg"
+  }
+ ],
+ "amanita-phalloides": [
+  {
+   "attribution": "Archenzo",
+   "id": "cd43d172b2370",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Amanita_phalloides_1.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Amanita_phalloides_1.JPG/960px-Amanita_phalloides_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Davide Puddu, some rights reserved (CC BY), uploaded by Davide Puddu",
+   "id": "i245302130",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/245302130",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/245302130/large.jpeg"
+  },
+  {
+   "attribution": "(c) Sofia Zvolanek, some rights reserved (CC BY)",
+   "id": "i392666373",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/392666373",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/392666373/large.jpeg"
+  }
+ ],
+ "colchicum-autumnale": [
+  {
+   "attribution": "Stemonitis",
+   "id": "cc2a3b2a831de",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Colchicum_autumnale.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Colchicum_autumnale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Denis Bastianelli, some rights reserved (CC BY), uploaded by Denis Bastianelli",
+   "id": "i116803680",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/116803680",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/116803680/large.jpeg"
+  },
+  {
+   "attribution": "(c) Joseph Rojas, some rights reserved (CC BY), uploaded by Joseph Rojas",
+   "id": "i25809499",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/25809499",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/25809499/large.jpeg"
+  }
+ ],
+ "conium-maculatum": [
+  {
+   "attribution": "MPF",
+   "id": "c4ab03d0cf5aa",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Conium_maculatum_Cresswell_01.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Conium_maculatum_Cresswell_01.jpg/960px-Conium_maculatum_Cresswell_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) L.J. Lamera, some rights reserved (CC BY), uploaded by L.J. Lamera",
+   "id": "i380322226",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/380322226",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/380322226/large.jpg"
+  },
+  {
+   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY)",
+   "id": "i110667602",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/110667602",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/110667602/large.jpg"
+  }
+ ],
+ "daucus-carota": [
+  {
+   "attribution": "User:Tigerente",
+   "id": "cb1cebaab7bb0",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Daucus_carota.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Daucus_carota.jpg/960px-Daucus_carota.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Eleftherios Katsillis, some rights reserved (CC BY), uploaded by Eleftherios Katsillis",
+   "id": "i115648219",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/115648219",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/115648219/large.jpeg"
+  },
+  {
+   "attribution": "(c) Tony Gilbert, some rights reserved (CC BY-SA), uploaded by Tony Gilbert",
+   "id": "i175825604",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/175825604",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175825604/large.jpg"
+  }
+ ],
+ "russula-virescens": [
+  {
+   "attribution": "Paffka",
+   "id": "c75ace0900d67",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Russula_virescens3.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Russula_virescens3.JPG/960px-Russula_virescens3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Björn Sothmann, some rights reserved (CC BY-SA)",
+   "id": "i86819801",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/86819801",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/86819801/large.jpeg"
+  },
+  {
+   "attribution": "(c) Jeff Clark, some rights reserved (CC BY)",
+   "id": "i161939168",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/161939168",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/161939168/large.jpg"
+  }
+ ]
+}
