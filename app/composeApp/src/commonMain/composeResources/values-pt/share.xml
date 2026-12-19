@@ -162,4 +162,11 @@
     <string name="web_libs_no_results">Nenhum título começa assim.</string>
     <string name="web_libs_back">Todas as bibliotecas</string>
     <string name="web_libs_pdf_open">Abrir o PDF</string>
+    <string name="share_community">Mural e quadros da comunidade</string>
+    <string name="share_community_sub">Qualquer pessoa neste Wi-Fi pode ler e escrever: avisos, necessidades e ofertas, tarefas. Fica só neste celular.</string>
+    <string name="share_community_key">Chave para administrar: %1$s</string>
+    <string name="share_community_key_note">Digite no navegador (Administrar) para criar quadros e canais, configurá-los e apagar. %1$d canais, %2$d quadros.</string>
+    <string name="share_community_new_key">Nova chave</string>
+    <string name="share_community_url">Comunidade: %1$s</string>
+    <string name="share_community_open">Abrir aqui</string>
 </resources>

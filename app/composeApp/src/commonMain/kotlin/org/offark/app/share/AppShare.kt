@@ -75,6 +75,12 @@ data class LocalShareStatus(
     /** Libraries of this phone that a browser could read (F62); off by default. */
     val libraryCount: Int = 0,
     val librariesOn: Boolean = false,
+    /** F80: the community board and boards under "/c/", read and written by any browser on the Wi-Fi; off by default. */
+    val communityOn: Boolean = false,
+    /** Six digits to administer it, shown only on this phone. */
+    val communityKey: String = "",
+    val communityChannels: Int = 0,
+    val communityBoards: Int = 0,
 )
 
 /** Observable state of the local page, written by the platform side. */
@@ -111,6 +117,12 @@ expect object LocalShare {
 
     /** F62: lets any browser on the Wi-Fi read this phone's libraries under "/l/" ([labels] in the sender's language), or stops it (null). */
     fun shareLibraries(labels: org.offark.app.zim.ZimWebLabels?)
+
+    /** F80: offers the community board under "/c/" ([hostLang]: the language of a browser that asks for none of ours), or stops it. */
+    fun shareCommunity(on: Boolean, hostLang: String)
+
+    /** F80: a new admin key (the old one stops working). */
+    fun newCommunityKey()
 
     /**
      * System file picker (several files, any type, also from SD / USB): the files are added to
@@ -179,8 +191,11 @@ object SharePage {
         )
     }
 
-    fun html(app: ShareItem?, version: String, content: List<ShareItem>, libraries: Int = 0): String {
+    fun html(app: ShareItem?, version: String, content: List<ShareItem>, libraries: Int = 0, community: Boolean = false): String {
         val version = esc(version)
+        val communityBlock = if (!community) "" else
+            "<a class=\"b\" href=\"/c/\">🤝 Comunidad: tablón y tableros<br><small lang=\"en\">Community: noticeboard and boards</small></a>\n" +
+                "<p><small>Lee y escribe avisos, necesidades y tareas del grupo. / Read and write the group's notices, needs and tasks.</small></p>\n"
         val libraryBlock = if (libraries <= 0) "" else
             "<a class=\"b\" href=\"/l/\">📚 Leer las bibliotecas ($libraries)<br><small lang=\"en\">Read the libraries</small></a>\n" +
                 "<p><small>Se leen aquí, en el navegador, sin descargar ni instalar nada. / Read them here, in the browser, nothing to download or install.</small></p>\n"
@@ -245,7 +260,7 @@ ol,ul{padding-left:1.3em}li{margin:.45em 0;overflow-wrap:anywhere}small{opacity:
 </style></head><body><main>
 <h1>OffArk</h1>
 <p><b>Tu kit de supervivencia offline</b> · Guías, herramientas y mapas que funcionan sin internet.<br><span lang="en"><b>Your offline survival kit</b> · Guides, tools and maps that work without internet.</span></p>
-$libraryBlock$appBlock$contentBlock$mineBlock<p><small>OffArk $version · Android 8+. Esta página la sirve otro móvil en tu red local; nada sale a internet. / This page is served by another phone on your local network; nothing goes to the internet.</small></p>
+$communityBlock$libraryBlock$appBlock$contentBlock$mineBlock<p><small>OffArk $version · Android 8+. Esta página la sirve otro móvil en tu red local; nada sale a internet. / This page is served by another phone on your local network; nothing goes to the internet.</small></p>
 </main></body></html>
 """
     }

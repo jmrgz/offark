@@ -22,6 +22,8 @@ actual object LocalShare {
     actual fun setMine(items: List<MineGpx>) {}
     actual fun removeFile(id: String) {}
     actual fun shareLibraries(labels: org.offark.app.zim.ZimWebLabels?) {}
+    actual fun shareCommunity(on: Boolean, hostLang: String) {}
+    actual fun newCommunityKey() {}
 
     @Composable
     actual fun rememberFilePicker(): (() -> Unit)? = null

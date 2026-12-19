@@ -162,4 +162,11 @@
     <string name="web_libs_no_results">No titles start like that.</string>
     <string name="web_libs_back">All libraries</string>
     <string name="web_libs_pdf_open">Open the PDF</string>
+    <string name="share_community">Community noticeboard and boards</string>
+    <string name="share_community_sub">Anyone on this Wi-Fi can read and write: notices, needs and offers, tasks. Kept only on this phone.</string>
+    <string name="share_community_key">Admin key: %1$s</string>
+    <string name="share_community_key_note">Type it in the browser (Administer) to create boards and channels, set them up and delete. %1$d channels, %2$d boards.</string>
+    <string name="share_community_new_key">New key</string>
+    <string name="share_community_url">Community: %1$s</string>
+    <string name="share_community_open">Open it here</string>
 </resources>

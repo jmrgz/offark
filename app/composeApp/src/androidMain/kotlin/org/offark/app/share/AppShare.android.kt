@@ -16,6 +16,7 @@ import kotlinx.coroutines.withContext
 import org.offark.app.kit.share.LocalHotspot
 import org.offark.app.kit.share.LocalShareServer
 import org.offark.app.kit.share.LocalWebReply
+import org.offark.app.kit.share.LocalWebRequest
 import org.offark.app.kit.share.ShareCatalog
 import org.offark.app.kit.share.ShareSource
 import org.offark.app.kit.receive.ShareReceiver
@@ -96,6 +97,10 @@ actual object AppShare {
 
 actual object LocalShare {
     actual val supported: Boolean = true
+    /** F80: the community board is offered while this is set (the sharing phone's language). */
+    @Volatile private var communityLang: String? = null
+    /** Changes with every run of the app: a form from before a restart, or from another site, cannot post. */
+    private val communityToken: String = java.util.UUID.randomUUID().toString().replace("-", "").take(20)
     private var server: LocalShareServer? = null
     private var hotspot: LocalHotspot? = null
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
@@ -139,7 +144,7 @@ actual object LocalShare {
     private fun page(): String {
         val list = served()
         val libraries = if (libraryLabels != null) books.size else 0
-        return SharePage.html(list.firstOrNull { it.item.kind == SharePolicy.KIND_APP }?.item, appVersion, list.map { it.item }, libraries)
+        return SharePage.html(list.firstOrNull { it.item.kind == SharePolicy.KIND_APP }?.item, appVersion, list.map { it.item }, libraries, communityLang != null)
     }
 
     actual fun loadContent() {
@@ -171,6 +176,39 @@ actual object LocalShare {
     actual fun shareLibraries(labels: ZimWebLabels?) {
         libraryLabels = labels?.takeIf { books.isNotEmpty() }
         LocalShareModel.status = LocalShareModel.status.copy(librariesOn = libraryLabels != null)
+    }
+
+    actual fun shareCommunity(on: Boolean, hostLang: String) {
+        communityLang = if (on) hostLang else null
+        val key = if (on) org.offark.app.community.CommunityStore.adminKey() else ""
+        Thread {
+            val (ch, bo) = runCatching { org.offark.app.community.CommunityStore.counts() }.getOrDefault(0 to 0)
+            update { it.copy(communityOn = on, communityKey = key, communityChannels = ch, communityBoards = bo) }
+        }.start()
+    }
+
+    actual fun newCommunityKey() {
+        val key = org.offark.app.community.CommunityStore.newAdminKey()
+        update { it.copy(communityKey = key) }
+    }
+
+    /** "/c/…" while the community board is offered (F80): any browser on the Wi-Fi reads and writes it. */
+    private fun community(r: LocalWebRequest): LocalWebReply? {
+        val lang = communityLang ?: return null
+        if (r.target != "/c" && !r.target.startsWith(org.offark.app.community.CommunityWeb.PREFIX)) return null
+        val W = org.offark.app.community.CommunityWeb
+        val form = if (r.method == "POST" && r.headers["content-type"]?.startsWith("application/x-www-form-urlencoded") == true)
+            W.parseForm(r.body?.decodeToString()) else emptyMap()
+        val req = org.offark.app.community.CommunityRequest(
+            r.method, r.target, W.parseForm(r.query), form, W.parseCookies(r.headers["cookie"]), r.headers["accept-language"], r.remote,
+        )
+        val store = org.offark.app.community.CommunityStore
+        val reply = W.handle(req, store, store.adminKey(), communityToken, lang, System.currentTimeMillis()) ?: return null
+        if (r.method == "POST") {
+            val (ch, bo) = store.counts()
+            update { it.copy(communityChannels = ch, communityBoards = bo) }
+        }
+        return LocalWebReply(reply.code, "text/html; charset=utf-8", reply.html.encodeToByteArray(), reply.location, cookies = reply.cookies)
     }
 
     /** "/l/…" while the libraries are shared; anything else is not ours. */
@@ -219,7 +257,7 @@ actual object LocalShare {
                 manifestJson = { manifest() },
                 sources = { served() },
                 onDownload = { update { it.copy(downloads = it.downloads + 1) } },
-                web = { r -> web(r.target, r.query, r.document) },
+                web = { r -> community(r) ?: if (r.method == "POST") null else web(r.target, r.query, r.document) },
             ).also { server = it }
             val port = runCatching { s.start() }.getOrNull()
             if (port == null) { update { it.copy(serving = false, problem = ShareProblem.PORT) }; return@Thread }
@@ -264,7 +302,7 @@ actual object LocalShare {
         hotspot?.stop(); hotspot = null
         // Privacy first: next time only the app is offered again.
         appOn = true; chosen = emptySet(); available = emptyList(); mine = emptyList(); files = emptyList()
-        libraryLabels = null; books = emptyList()
+        libraryLabels = null; books = emptyList(); communityLang = null
         LocalShareModel.status = LocalShareStatus()
     }
 

@@ -24,23 +24,38 @@ import java.util.concurrent.atomic.AtomicInteger
 class ShareSource(val item: ShareItem, val mime: String, val open: (offset: Long) -> InputStream)
 
 /** A request the share page does not know, handed to [LocalShareServer]'s web pages (F62: the libraries). */
-class LocalWebRequest(val target: String, val query: String?, val headers: Map<String, String>) {
+class LocalWebRequest(
+    val target: String,
+    val query: String?,
+    val headers: Map<String, String>,
+    /** GET, HEAD or POST (POST only reaches the web pages: the community board, F80). */
+    val method: String = "GET",
+    /** A POST's form body (at most [LocalShareServer.MAX_BODY] bytes), null otherwise. */
+    val body: ByteArray? = null,
+    /** The client's address, for the per-client write limit. */
+    val remote: String = "",
+) {
     /** The browser is loading a page, not an image or a style (Sec-Fetch-Dest, or what it accepts). */
     val document: Boolean get() = headers["sec-fetch-dest"]?.let { it == "document" || it == "iframe" }
         ?: (headers["accept"]?.contains("text/html") == true)
 }
 
 /** Its answer: a redirect when [location] is set. [cacheable]: images and styles may be kept by the browser. */
-class LocalWebReply(val code: Int, val mime: String, val body: ByteArray, val location: String? = null, val cacheable: Boolean = false)
+class LocalWebReply(
+    val code: Int, val mime: String, val body: ByteArray, val location: String? = null, val cacheable: Boolean = false,
+    /** Set-Cookie values (the community board keeps the visitor's name), already safe to send. */
+    val cookies: List<String> = emptyList(),
+)
 
 /**
- * "Compartir OffArk" over Wi-Fi (F36): a tiny read-only HTTP server that ONLY LISTENS on the local
+ * "Compartir OffArk" over Wi-Fi (F36): a tiny HTTP server that ONLY LISTENS on the local
  * network and serves:
  *  - the page ("/"), for any browser,
  *  - the manifest ([ShareManifests.PATH]) for a receiving OffArk,
  *  - each offered file as "/d/<id>" (and the app also as "/<its file name>"), with byte ranges so a cut
  *    download resumes,
- *  - optionally, read-only web pages built in memory by [web] (the libraries, F62); they never name a file.
+ *  - optionally, web pages built in memory by [web] (the libraries, F62, read-only; the community board, F80, which
+ *    also takes small POST forms of at most [MAX_BODY] bytes); they never name a file.
  * Requests name an id from [sources], never a path: anything else is 404, so no other file of the phone
  * can be reached (path traversal is impossible by construction).
  *
@@ -100,7 +115,7 @@ class LocalShareServer(
                 pool.execute {
                     try {
                         client.soTimeout = READ_TIMEOUT_MS
-                        client.use { handle(it.getInputStream(), it.getOutputStream()) }
+                        client.use { handle(it.getInputStream(), it.getOutputStream(), it.inetAddress?.hostAddress ?: "") }
                     } catch (_: Exception) {
                     } finally { active.decrementAndGet() }
                 }
@@ -109,14 +124,31 @@ class LocalShareServer(
     }
 
     /** One request (no keep-alive). Internal for tests. */
-    internal fun handle(input: InputStream, output: OutputStream) {
-        val head = readHead(BufferedInputStream(input)) ?: return respond(output, 400, "Bad Request")
+    internal fun handle(input: InputStream, output: OutputStream, remote: String = "") {
+        val bin = BufferedInputStream(input)
+        val head = readHead(bin) ?: return respond(output, 400, "Bad Request")
         val lines = head.lines()
         val parts = lines.first().split(' ')
         if (parts.size < 3) return respond(output, 400, "Bad Request")
         val (method, target) = parts[0] to parts[1].substringBefore('?').substringBefore('#')
         val query = parts[1].substringBefore('#').substringAfter('?', "").ifEmpty { null }
-        if (method != "GET" && method != "HEAD") return respond(output, 405, "Method Not Allowed", extra = "Allow: GET, HEAD\r\n")
+        val headers = lines.drop(1).mapNotNull { l -> l.indexOf(':').takeIf { it > 0 }?.let { l.substring(0, it).trim().lowercase() to l.substring(it + 1).trim() } }.toMap()
+        if (method == "POST") {
+            // Only for the web pages (the community board, F80): a small form, never a file.
+            val length = headers["content-length"]?.toIntOrNull()
+            if (length == null || length < 0) return respond(output, 411, "Length Required")
+            if (length > MAX_BODY) return respond(output, 413, "Payload Too Large")
+            val data = ByteArray(length)
+            var read = 0
+            while (read < length) { val n = bin.read(data, read, length - read); if (n < 0) break; read += n }
+            if (read < length) return respond(output, 400, "Bad Request")
+            val page = runCatching { web(LocalWebRequest(target, query, headers, "POST", data, remote)) }.getOrNull()
+                ?: return respond(output, 405, "Method Not Allowed", extra = "Allow: GET, HEAD\r\n")
+            page(output, page, true)
+            output.flush()
+            return
+        }
+        if (method != "GET" && method != "HEAD") return respond(output, 405, "Method Not Allowed", extra = "Allow: GET, HEAD, POST\r\n")
         val body = method == "GET"
         val range = lines.drop(1).firstOrNull { it.startsWith("range:", ignoreCase = true) }?.substringAfter(':')?.trim()
         when (target) {
@@ -126,8 +158,7 @@ class LocalShareServer(
                 val src = find(target)
                 if (src != null) file(output, src, range, body)
                 else {
-                    val headers = lines.drop(1).mapNotNull { l -> l.indexOf(':').takeIf { it > 0 }?.let { l.substring(0, it).trim().lowercase() to l.substring(it + 1).trim() } }.toMap()
-                    val page = runCatching { web(LocalWebRequest(target, query, headers)) }.getOrNull() ?: return respond(output, 404, "Not Found")
+                    val page = runCatching { web(LocalWebRequest(target, query, headers, method, null, remote)) }.getOrNull() ?: return respond(output, 404, "Not Found")
                     page(output, page, body)
                 }
             }
@@ -148,8 +179,9 @@ class LocalShareServer(
     }
 
     private fun page(out: OutputStream, p: LocalWebReply, body: Boolean) {
-        val reason = when (p.code) { 200 -> "OK"; 301 -> "Moved Permanently"; 302 -> "Found"; 404 -> "Not Found"; else -> "Error" }
-        val extra = p.location?.let { "Location: " + it.filter { c -> c >= ' ' } + "\r\n" } ?: ""
+        val reason = when (p.code) { 200 -> "OK"; 301 -> "Moved Permanently"; 302 -> "Found"; 303 -> "See Other"; 400 -> "Bad Request"; 403 -> "Forbidden"; 404 -> "Not Found"; 429 -> "Too Many Requests"; else -> "Error" }
+        val extra = (p.location?.let { "Location: " + it.filter { c -> c >= ' ' } + "\r\n" } ?: "") +
+            p.cookies.joinToString("") { "Set-Cookie: " + it.filter { c -> c >= ' ' } + "\r\n" }
         header(out, p.code, reason, p.mime, p.body.size.toLong(), extra, cache = p.cacheable)
         if (body) out.write(p.body)
     }
@@ -215,6 +247,8 @@ class LocalShareServer(
         const val APK_MIME = "application/vnd.android.package-archive"
         const val MAX_CLIENTS = 12
         private const val MAX_HEAD = 8 * 1024
+        /** Largest POST body: a form of the community board (F80). */
+        const val MAX_BODY = 32 * 1024
         private const val READ_TIMEOUT_MS = 30_000
 
         /**

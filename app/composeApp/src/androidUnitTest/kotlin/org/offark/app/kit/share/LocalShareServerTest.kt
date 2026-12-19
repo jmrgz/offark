@@ -158,3 +158,27 @@ class LocalShareServerTest {
         assertFalse(LocalShareServer.isLocalAddress(null))
     }
 }
+
+class LocalShareServerPostTest {
+    @Test
+    fun aSmallFormReachesTheWebPagesAndABigOneDoesNot() {
+        var got: org.offark.app.kit.share.LocalWebRequest? = null
+        val server = LocalShareServer({ "" }, { "{}" }, { emptyList() }, web = { r ->
+            if (r.target.startsWith("/c/")) { got = r; LocalWebReply(303, "text/html", ByteArray(0), "/c/", cookies = listOf("ofk_name=Ana; Path=/c/")) } else null
+        })
+        val out = java.io.ByteArrayOutputStream()
+        val body = "a=b"
+        server.handle(java.io.ByteArrayInputStream("POST /c/x HTTP/1.1\r\nContent-Length: ${body.length}\r\nContent-Type: application/x-www-form-urlencoded\r\n\r\n$body".toByteArray()), out, "192.168.1.9")
+        val head = out.toString()
+        kotlin.test.assertTrue(head.startsWith("HTTP/1.1 303"), head)
+        kotlin.test.assertTrue("Set-Cookie: ofk_name=Ana; Path=/c/" in head)
+        kotlin.test.assertEquals("a=b", got!!.body!!.decodeToString())
+        kotlin.test.assertEquals("192.168.1.9", got!!.remote)
+        val big = java.io.ByteArrayOutputStream()
+        server.handle(java.io.ByteArrayInputStream("POST /c/x HTTP/1.1\r\nContent-Length: ${LocalShareServer.MAX_BODY + 1}\r\n\r\n".toByteArray()), big)
+        kotlin.test.assertTrue(big.toString().startsWith("HTTP/1.1 413"))
+        val none = java.io.ByteArrayOutputStream()
+        server.handle(java.io.ByteArrayInputStream("POST /c/x HTTP/1.1\r\n\r\n".toByteArray()), none)
+        kotlin.test.assertTrue(none.toString().startsWith("HTTP/1.1 411"))
+    }
+}

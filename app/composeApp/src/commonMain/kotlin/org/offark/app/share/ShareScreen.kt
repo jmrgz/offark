@@ -195,6 +195,16 @@ private fun WifiWay() {
                 if (st.librariesOn) SelectionContainer {
                     Text(stringResource(Res.string.share_libraries_url, url + "l/"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                 }
+                if (st.communityOn) {
+                    SelectionContainer {
+                        Text(stringResource(Res.string.share_community_url, url + "c/"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                    }
+                    // The sharing phone takes part too, in its own browser.
+                    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+                    OutlinedButton(onClick = { runCatching { uri.openUri(url + "c/") } }, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text(stringResource(Res.string.share_community_open))
+                    }
+                }
                 Text(stringResource(Res.string.share_wifi_offark_tip), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(stringResource(Res.string.share_wifi_downloads, st.downloads), style = MaterialTheme.typography.bodyMedium)
                 Text(stringResource(Res.string.share_wifi_keep_open), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -291,8 +301,17 @@ private fun ContentChooser(st: LocalShareStatus) {
             LocalShare.shareLibraries(if (it) labels else null)
         }
     }
+    // F80: the community board and boards, read and written from any browser on this Wi-Fi.
+    CheckItem(stringResource(Res.string.share_community), stringResource(Res.string.share_community_sub), st.communityOn) {
+        LocalShare.shareCommunity(it, lang)
+    }
+    if (st.communityOn) {
+        Text(stringResource(Res.string.share_community_key, st.communityKey), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text(stringResource(Res.string.share_community_key_note, st.communityChannels, st.communityBoards), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        TextButton(onClick = { LocalShare.newCommunityKey() }) { Text(stringResource(Res.string.share_community_new_key)) }
+    }
     val offered = SharePolicy.offered(st.app, st.appOn, st.content, st.chosen, st.mine + st.files)
-    if (offered.isEmpty() && !st.librariesOn) NoteCard(stringResource(Res.string.share_what_nothing), warning = true)
+    if (offered.isEmpty() && !st.librariesOn && !st.communityOn) NoteCard(stringResource(Res.string.share_what_nothing), warning = true)
     else Text(stringResource(Res.string.share_what_total, formatBytes(offered.sumOf { it.size }, lang)), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
 }
 

@@ -162,4 +162,11 @@
     <string name="web_libs_no_results">Aucun titre ne commence ainsi.</string>
     <string name="web_libs_back">Toutes les bibliothèques</string>
     <string name="web_libs_pdf_open">Ouvrir le PDF</string>
+    <string name="share_community">Tableau d’affichage et tableaux de la communauté</string>
+    <string name="share_community_sub">Tout le monde sur ce Wi-Fi peut lire et écrire : annonces, besoins et offres, tâches. Gardé uniquement sur ce téléphone.</string>
+    <string name="share_community_key">Clé d’administration : %1$s</string>
+    <string name="share_community_key_note">Tapez-la dans le navigateur (Administrer) pour créer des tableaux et des canaux, les configurer et supprimer. %1$d canaux, %2$d tableaux.</string>
+    <string name="share_community_new_key">Nouvelle clé</string>
+    <string name="share_community_url">Communauté : %1$s</string>
+    <string name="share_community_open">L’ouvrir ici</string>
 </resources>
