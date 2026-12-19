@@ -42,7 +42,7 @@ object WifiSign {
     /** How many more characters of notice fit. */
     fun left(text: String): Int {
         val body = clean(text)
-        val head = if (body.length >= 2 && body[0].isAsciiAlnum() && body[1].isAsciiAlnum()) 0 else FILLER.length
+        val head = if (body.isEmpty() || (body.length >= 2 && body[0].isAsciiAlnum() && body[1].isAsciiAlnum())) 0 else FILLER.length
         return MAX_BYTES - PREFIX.length - head - body.length
     }
 

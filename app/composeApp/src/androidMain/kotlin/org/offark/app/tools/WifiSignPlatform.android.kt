@@ -41,7 +41,13 @@ actual object WifiSignOut {
         val m = manager ?: return WifiSignResult.FAILED
         if (Build.VERSION.SDK_INT < 29) return WifiSignResult.FAILED
         if (!permitted()) return WifiSignResult.NO_PERMISSION
-        val ch = channel ?: m.initialize(ctx, Looper.getMainLooper(), null).also { channel = it }
+        val ch = channel ?: try {
+            m.initialize(ctx, Looper.getMainLooper(), null)?.also { channel = it } ?: return WifiSignResult.FAILED
+        } catch (_: SecurityException) {
+            return WifiSignResult.FAILED
+        } catch (_: RuntimeException) {
+            return WifiSignResult.FAILED
+        }
         val config = try {
             WifiP2pConfig.Builder()
                 .setNetworkName(name)
