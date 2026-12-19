@@ -45,4 +45,11 @@
     <string name="sound_discreet_note">El texto va en tonos muy agudos que la mayoría de los adultos no oye (los niños y algunos jóvenes sí pueden). Solo a pocos metros, y no todos los móviles pueden emitirlos u oírlos: pruébalo antes. Los dos móviles necesitan este interruptor encendido. Las fotos y los tonos del teclado siguen sonando normal.</string>
     <string name="aprs_map">Ver en el mapa</string>
     <string name="aprs_note">La escucha también lee APRS, los paquetes con posiciones y mensajes que envían los radioaficionados: pon el móvil junto al altavoz de un walkie en 144,800 MHz (Europa) o 144,390 MHz (Norteamérica). Solo recibir: transmitir en bandas de radioaficionado exige licencia.</string>
+    <string name="ham_title">Leer texto de la radio de onda corta (RTTY, PSK31)</string>
+    <string name="ham_intro">Los radioaficionados y algunos servicios envían texto por radio a larga distancia. Sintoniza un receptor de onda corta en BLU (SSB) en una de esas señales y pon el móvil junto a su altavoz: el texto aparece aquí.</string>
+    <string name="ham_invert">Señal en la otra banda lateral (LSB)</string>
+    <string name="ham_listen">Escuchar</string>
+    <string name="ham_searching">Buscando señal…</string>
+    <string name="ham_signal">Leyendo la señal en %1$d Hz</string>
+    <string name="ham_note">Solo recibir: transmitir exige licencia. Dónde: PSK31 en 7,040, 14,070 o 21,070 MHz (USB); RTTY hacia 14,080–14,099 MHz. Gira el dial despacio hasta oír un gorjeo constante; de noche las bandas bajas llegan más lejos.</string>
 </resources>

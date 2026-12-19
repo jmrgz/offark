@@ -45,4 +45,11 @@
     <string name="sound_discreet_note">Le texte part en tonalités très aiguës que la plupart des adultes n’entendent pas (les enfants et certains jeunes, si). Seulement à quelques mètres, et tous les téléphones ne peuvent pas les émettre ou les entendre : essayez d’abord. Les deux téléphones doivent avoir ce bouton activé. Les photos et les tonalités du clavier restent audibles.</string>
     <string name="aprs_map">Voir sur la carte</string>
     <string name="aprs_note">L’écoute lit aussi l’APRS, les paquets de positions et de messages des radioamateurs : placez le téléphone près du haut-parleur d’un talkie-walkie sur 144,800 MHz (Europe) ou 144,390 MHz (Amérique du Nord). Réception seulement : émettre sur les bandes radioamateur exige une licence.</string>
+    <string name="ham_title">Lire le texte de la radio ondes courtes (RTTY, PSK31)</string>
+    <string name="ham_intro">Les radioamateurs et certains services envoient du texte par radio à longue distance. Réglez un récepteur ondes courtes en BLU (SSB) sur l’un de ces signaux et placez le téléphone près de son haut-parleur : le texte s’affiche ici.</string>
+    <string name="ham_invert">Signal sur l’autre bande latérale (LSB)</string>
+    <string name="ham_listen">Écouter</string>
+    <string name="ham_searching">Recherche d’un signal…</string>
+    <string name="ham_signal">Lecture du signal à %1$d Hz</string>
+    <string name="ham_note">Réception seulement : émettre exige une licence. Où : PSK31 sur 7,040, 14,070 ou 21,070 MHz (USB) ; RTTY vers 14,080–14,099 MHz. Tournez lentement jusqu’à entendre un gazouillis régulier ; la nuit, les bandes basses portent plus loin.</string>
 </resources>

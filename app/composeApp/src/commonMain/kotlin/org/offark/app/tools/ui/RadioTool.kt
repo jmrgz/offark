@@ -90,6 +90,7 @@ fun RadioTool(onLink: (String) -> Unit) {
 
         CountryHeader(country, from, lang, onChange = { picking = true })
         if (country != null) CountryDetails(country, lang)
+        HamTextReader()
 
         HelpExpander(stringResource(Res.string.radio_help_bands)) {
             HelpText(stringResource(Res.string.radio_help_bands_1))

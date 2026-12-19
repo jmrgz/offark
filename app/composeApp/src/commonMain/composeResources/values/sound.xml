@@ -45,4 +45,11 @@
     <string name="sound_discreet_note">The text goes in very high tones that most adults do not hear (children and some young people may). Only a few metres, and not every phone can play or hear them: try it first. Both phones need this switch on. Photos and keypad tones stay audible.</string>
     <string name="aprs_map">See on the map</string>
     <string name="aprs_note">The listening also reads APRS, the packets radio amateurs send with positions and messages: put the phone by the speaker of a walkie tuned to 144.800 MHz (Europe) or 144.390 MHz (North America). Receive only: sending on amateur bands needs a licence.</string>
+    <string name="ham_title">Read text from short-wave radio (RTTY, PSK31)</string>
+    <string name="ham_intro">Radio amateurs and some services send text on long-distance radio. Tune a short-wave receiver in SSB to one of these signals and put the phone by its speaker: the text appears here.</string>
+    <string name="ham_invert">Signal on the other sideband (LSB)</string>
+    <string name="ham_listen">Listen</string>
+    <string name="ham_searching">Looking for a signal…</string>
+    <string name="ham_signal">Reading the signal at %1$d Hz</string>
+    <string name="ham_note">Receive only: sending needs a licence. Where: PSK31 on 7.040, 14.070 or 21.070 MHz (USB); RTTY around 14.080–14.099 MHz. Tune slowly until a steady warble is heard; at night the low bands carry farther.</string>
 </resources>

@@ -45,4 +45,11 @@
     <string name="sound_discreet_note">O texto vai em tons muito agudos que a maioria dos adultos não ouve (crianças e alguns jovens podem ouvir). Só a poucos metros, e nem todo celular consegue emitir ou ouvir: teste antes. Os dois celulares precisam deste botão ligado. As fotos e os tons do teclado continuam audíveis.</string>
     <string name="aprs_map">Ver no mapa</string>
     <string name="aprs_note">A escuta também lê APRS, os pacotes com posições e mensagens que os radioamadores enviam: coloque o celular perto do alto-falante de um walkie-talkie em 144,800 MHz (Europa) ou 144,390 MHz (América do Norte). Só receber: transmitir em bandas de radioamador exige licença.</string>
+    <string name="ham_title">Ler texto do rádio de ondas curtas (RTTY, PSK31)</string>
+    <string name="ham_intro">Radioamadores e alguns serviços enviam texto por rádio a longa distância. Sintonize um receptor de ondas curtas em SSB num desses sinais e coloque o celular perto do alto-falante: o texto aparece aqui.</string>
+    <string name="ham_invert">Sinal na outra banda lateral (LSB)</string>
+    <string name="ham_listen">Escutar</string>
+    <string name="ham_searching">Procurando sinal…</string>
+    <string name="ham_signal">Lendo o sinal em %1$d Hz</string>
+    <string name="ham_note">Só receber: transmitir exige licença. Onde: PSK31 em 7,040, 14,070 ou 21,070 MHz (USB); RTTY por volta de 14,080–14,099 MHz. Gire o dial devagar até ouvir um gorjeio constante; à noite as bandas baixas chegam mais longe.</string>
 </resources>

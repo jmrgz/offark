@@ -90,7 +90,7 @@ enum class ToolId(
     PICTOS("pictogramas", setOf("pictos", "pictograms", "simbolos", "symbols", "saac", "aac"), Res.string.tool_pictos, Res.string.tool_pictos_sub, Res.drawable.tool_pictos),
     WHITEBOARD("pizarra", setOf("whiteboard", "dibujo", "draw", "croquis", "sketch", "cartel", "sign"), Res.string.tool_pizarra, Res.string.tool_pizarra_sub, Res.drawable.tool_pizarra),
     MESSAGES("mensajes", setOf("messages", "mensaje", "message", "qr", "lxmf"), Res.string.tool_messages, Res.string.tool_messages_sub, Res.drawable.tool_messages),
-    RADIO("radio", setOf("radio-emergencia", "emergency-radio", "emisora", "emisoras", "frecuencias", "frequencies", "fm", "am"), Res.string.tool_radio, Res.string.tool_radio_sub, Res.drawable.tool_radio),
+    RADIO("radio", setOf("radio-emergencia", "emergency-radio", "emisora", "emisoras", "frecuencias", "frequencies", "fm", "am", "rtty", "psk31", "onda-corta", "shortwave"), Res.string.tool_radio, Res.string.tool_radio_sub, Res.drawable.tool_radio),
     SOUND_MSG("mensajes-sonido", setOf("sound-messages", "sonido", "sound", "walkie", "modem", "tonos", "tones", "sstv", "robot36", "fotos-sonido", "photos-sound", "dtmf", "tonos-teclado", "keypad-tones", "aprs", "radioaficionado", "ham-radio"), Res.string.tool_sound, Res.string.tool_sound_sub, Res.drawable.tool_sound),
     QR_FILES("archivos-qr", setOf("qr-files", "qr-animado", "animated-qr", "fichiers-qr", "arquivos-qr", "pasar-archivo"), Res.string.tool_qrfiles, Res.string.tool_qrfiles_sub, Res.drawable.ic_qr),
     BOARD("tablon", setOf("board", "noticeboard", "avisos", "tablón", "anuncios"), Res.string.tool_tablon, Res.string.tool_tablon_sub, Res.drawable.tool_tablon),
