@@ -156,6 +156,8 @@ def commons_photo(filename):
     if not up.startswith(COMMONS_OK) or "-NC" in up or "-ND" in up or " NC" in up or " ND" in up or up.startswith("GFDL"):
         return None
     artist = m.get("Artist") or m.get("Credit") or "Wikimedia Commons"
+    artist = re.sub(r"\s*\((talk|discusión|discussion|Diskussion|disc\.?|contribs?)\)", "", artist).strip()  # user-page links
+    artist = re.sub(r"No machine-readable author provided\.\s*(.+?) assumed \(based on copyright claims\)\.?", r"\1", artist)
     return {"id": "c" + hashlib.sha256(filename.encode()).hexdigest()[:12], "source": "Wikimedia Commons", "license": lic,
             "license_url": m.get("LicenseUrl", ""), "attribution": artist[:120],
             "page": ii.get("descriptionurl", ""), "url": ii.get("thumburl") or ii["url"]}
