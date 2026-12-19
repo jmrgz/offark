@@ -1,26 +1,27 @@
 Cuando caiga la red, la luz o todo a la vez, OffArk sigue funcionando. Un kit de supervivencia completo en tu móvil: sin internet, sin cobertura, sin servidores, sin cuentas y sin anuncios.
 
-Pensado para lo peor: apagones, guerras, caída de internet y de los pagos, catástrofes o semanas en un refugio. Todo en tu bolsillo antes de necesitarlo.
+Pensado para lo peor: apagones, guerras, caída de internet y de los pagos o catástrofes.
 
 MODO CENTINELA (BETA)
 • Deja un móvil viejo vigilando tu casa, tu negocio o tu campamento: oye ruidos y golpes y ve movimiento con la cámara, en la zona que elijas.
 • Avisa a tu móvil al momento por wifi, por su propio punto de acceso o por la red sin internet de OffArk, también con la pantalla apagada.
+• Historial cifrado, foto de cada alarma, armado por horario y vigilabebés.
 
 192 GUÍAS PASO A PASO
 • Qué hacer ahora: decisiones guiadas para apagón, sin agua, sin internet o sin pagos.
 • Primeros auxilios y salud sin médico: hemorragias, RCP, fracturas, quemaduras, parto de emergencia.
 • Agua, comida, fuego y energía: potabilizar, conservar sin nevera, solar de 12 V, generador.
 • Refugio, evacuación, accidente nuclear, nube tóxica, epidemias.
-• Agricultura y ganadería: huerto, patatas, cereal, abono, plagas, gallinas, ovejas, cabras, cerdos, abejas y animales enfermos.
+• Agricultura y ganadería: huerto, cereal, plagas, gallinas, ganado, abejas y animales enfermos.
 • Largo plazo: semillas, conservas, reparaciones, soldadura, jabón, trueque, organizar a los vecinos.
 • Lectura fácil con pictogramas, lectura en voz alta y calculadoras dentro de las guías.
 
-26 HERRAMIENTAS SIN RED
-• Emergencia: metrónomo RCP, SOS y Morse, linterna, silbato y alarma, registro de torniquete.
+29 HERRAMIENTAS SIN RED
+• Emergencia: metrónomo RCP, SOS y Morse (también leerlo con la cámara), cartel wifi, baliza Bluetooth, linterna, silbato, torniquete.
 • Orientación y tiempo: brújula con norte verdadero, GPS con «volver al punto», barómetro y altímetro, sol y luna, mapa de estrellas.
 • Medir y calcular: nivel e inclinómetro, podómetro, luxómetro, calculadoras de lejía, raciones, baterías y unidades.
-• Organizarse: temporizadores, medicación, despensa con caducidades, diario.
-• Comunicar: mensajes, tablón de avisos, radio de emergencia de 34 países, frases de emergencia en 12 idiomas, traductor, 99 pictogramas, pizarra.
+• Organizarse: temporizadores, medicación, despensa con caducidades, diario, documentos importantes cifrados.
+• Comunicar: mensajes; textos y fotos por sonido, también por walkie; archivos por QR; tablón; radio de emergencia de 34 países y texto de onda corta; frases en 12 idiomas, traductor, 99 pictogramas, pizarra.
 
 MAPAS SIN CONEXIÓN
 • Mapa del mundo incluido. Descarga tu zona, un país o un continente: calles, portales, farmacias y fuentes.
@@ -35,7 +36,7 @@ PACKS OPCIONALES: EL CONOCIMIENTO DEL MUNDO, OFFLINE
 En el móvil, en una tarjeta SD o en un pendrive:
 • Elige uno o varios idiomas: español, inglés, francés y portugués.
 • Wikipedia entera y Wikipedia de medicina, MDWiki, Wikilibros, Vikidia.
-• Manuales de supervivencia y de campo (FEMA, Ejército de EE. UU., huerta y animales), iFixit, Appropedia, conservas caseras (USDA), libros de agricultura y miles de libros de Project Gutenberg.
+• Manuales de supervivencia y de campo (FEMA, Ejército de EE. UU.), iFixit, Appropedia, conservas (USDA) y miles de libros de Project Gutenberg.
 • Traductores sin internet: español, francés, portugués, ucraniano y árabe ↔ inglés.
 • IA en el propio móvil, en tres niveles según tu teléfono: charla, resume o pregunta sobre una guía o un artículo. Nada sale del móvil.
 

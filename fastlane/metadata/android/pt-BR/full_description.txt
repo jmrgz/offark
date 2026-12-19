@@ -1,26 +1,27 @@
 Quando a rede, a luz ou tudo de uma vez cair, o OffArk continua funcionando. Um kit de sobrevivência completo no seu celular: sem internet, sem sinal, sem servidores, sem contas e sem anúncios.
 
-Feito para o pior: apagões, guerras, queda da internet e dos pagamentos, catástrofes ou semanas em um abrigo. Tudo no seu bolso antes de precisar.
+Feito para o pior: apagões, guerras, queda da internet e dos pagamentos ou catástrofes.
 
 MODO SENTINELA (BETA)
 • Deixe um celular antigo vigiando sua casa, seu comércio ou seu acampamento: ouve ruídos e batidas e vê movimento com a câmera, na área que você escolher.
-• Avisa seu celular na hora pelo Wi-Fi, pelo próprio ponto de acesso ou pela rede sem internet do OffArk, mesmo com a tela apagada.
+• Avisa seu celular na hora pelo Wi-Fi, ponto de acesso ou rede sem internet do OffArk, mesmo com a tela apagada.
+• Histórico criptografado, foto de cada alarme, ativação por horário e babá eletrônica.
 
 192 GUIAS PASSO A PASSO
 • O que fazer agora: decisões guiadas para apagão, sem água, sem internet ou sem pagamentos.
 • Primeiros socorros e saúde sem médico: hemorragias, RCP, fraturas, queimaduras, parto de emergência.
 • Água, comida, fogo e energia: potabilizar, conservar sem geladeira, solar de 12 V, gerador.
 • Abrigo, evacuação, acidente nuclear, nuvem tóxica, epidemias.
-• Agricultura e criação: horta, batata, cereais, adubo, pragas, galinhas, ovelhas, cabras, porcos, abelhas e animais doentes.
+• Agricultura e criação: horta, cereais, pragas, galinhas, criação, abelhas e animais doentes.
 • Longo prazo: sementes, conservas, consertos, solda, sabão, escambo, organizar os vizinhos.
 • Leitura fácil com pictogramas, leitura em voz alta e calculadoras dentro dos guias.
 
-26 FERRAMENTAS SEM REDE
-• Emergência: metrônomo de RCP, SOS e Morse, lanterna, apito e alarme, registro de torniquete.
+29 FERRAMENTAS SEM REDE
+• Emergência: metrônomo de RCP, SOS e Morse (também lido pela câmera), aviso por wifi, baliza Bluetooth, lanterna, apito, registro de torniquete.
 • Orientação e clima: bússola com norte verdadeiro, GPS com "voltar ao ponto", barômetro e altímetro, sol e lua, mapa de estrelas.
 • Medir e calcular: nível e inclinômetro, pedômetro, luxímetro, calculadoras de água sanitária, rações, baterias e unidades.
-• Organizar: temporizadores, medicação, despensa com validades, diário.
-• Comunicar: mensagens, mural de avisos, rádio de emergência de 34 países, frases de emergência em 12 idiomas, tradutor, 99 pictogramas, quadro branco.
+• Organizar: temporizadores, medicação, despensa com validades, diário, documentos importantes criptografados.
+• Comunicar: mensagens; textos e fotos por som, também por walkie-talkie; arquivos por QR; mural; rádio de emergência de 34 países e texto de ondas curtas; frases em 12 idiomas, tradutor, 99 pictogramas, quadro branco.
 
 MAPAS SEM CONEXÃO
 • Mapa do mundo incluído. Baixe sua região, um país ou um continente: ruas, números, farmácias e pontos de água.
@@ -35,16 +36,16 @@ PACOTES OPCIONAIS: O CONHECIMENTO DO MUNDO, OFFLINE
 No celular, num cartão SD ou num pen drive:
 • Escolha um ou mais idiomas: português, inglês, espanhol e francês.
 • Wikipédia inteira e Wikipédia de medicina, MDWiki, Wikilivros, Vikidia.
-• Manuais de sobrevivência e de campo (FEMA, Exército dos EUA, horta e animais), iFixit, Appropedia, conservas caseiras (USDA), livros de agricultura e milhares de livros do Projeto Gutenberg.
+• Manuais de sobrevivência e de campo (FEMA, Exército dos EUA), iFixit, Appropedia, conservas (USDA) e milhares de livros do Projeto Gutenberg.
 • Tradutores sem internet: espanhol, francês, português, ucraniano e árabe ↔ inglês.
-• IA no próprio celular, em três níveis conforme o aparelho: converse, resuma ou pergunte sobre um guia ou artigo. Nada sai do celular.
+• IA no próprio celular, em três níveis: converse, resuma ou pergunte sobre um guia ou artigo. Nada sai do celular.
 
 COMPARTILHE SEM INTERNET
 Passe o OffArk, mapas e pacotes para outros celulares pelo próprio Wi-Fi com um QR, Quick Share, Bluetooth ou pen drive. Uma pessoa preparada pode preparar todo o seu grupo.
 
 PRIVACIDADE E SEGURANÇA
 • Não coleta, não envia e não vende nenhum dado. Código aberto.
-• Plano familiar, pontos de encontro e ficha médica criptografados; a ficha médica também na tela de bloqueio.
+• Plano familiar, pontos de encontro e ficha médica criptografados; a ficha também na tela de bloqueio.
 • PIN ou digital, PIN de pânico que apaga seus dados e apagamento de emergência.
 • Modo noite vermelho para preservar a visão noturna.
 

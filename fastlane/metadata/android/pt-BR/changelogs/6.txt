@@ -1,0 +1,7 @@
+• Textos e fotos por som, de celular a celular ou por walkie-talkie (também em ultrassom discreto), e tons do teclado.
+• Arquivos por QR, da tela para a câmera.
+• Aviso por wifi e baliza SOS por Bluetooth.
+• Ler Morse com a câmera e texto de ondas curtas.
+• Documentos importantes criptografados.
+• Sentinela: histórico, foto do alarme, horário e babá eletrônica.
+• Biblioteca por wifi para qualquer navegador.

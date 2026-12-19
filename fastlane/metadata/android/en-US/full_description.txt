@@ -1,26 +1,27 @@
 When the network, the power or everything at once goes down, OffArk keeps working. A complete survival kit on your phone: no internet, no signal, no servers, no accounts and no ads.
 
-Built for the worst: blackouts, wars, the internet and payments going down, disasters or weeks in a shelter. All in your pocket before you need it.
+Built for the worst: blackouts, wars, the internet and payments going down, or disasters.
 
 SENTINEL MODE (BETA)
 • Leave an old phone watching your home, your shop or your camp: it hears noises and knocks and sees movement with the camera, in the area you choose.
 • It alerts your phone at once over Wi-Fi, its own hotspot or OffArk's offline network, even with the screen off.
+• Encrypted history, a photo of each alarm, scheduled arming and a baby monitor.
 
 192 STEP-BY-STEP GUIDES
 • What to do now: guided decisions for blackouts, no water, no internet or no payments.
 • First aid and health without a doctor: bleeding, CPR, fractures, burns, emergency childbirth.
 • Water, food, fire and power: purifying water, keeping food without a fridge, 12 V solar, generators.
 • Shelter, evacuation, nuclear accidents, toxic clouds, epidemics.
-• Farming and livestock: garden, potatoes, grain, manure, pests, chickens, sheep, goats, pigs, bees and sick animals.
+• Farming and livestock: garden, grain, pests, chickens, livestock, bees and sick animals.
 • Long term: seeds, canning, repairs, welding, soap, barter, organising your neighbours.
 • Easy reading with pictograms, read aloud and calculators inside the guides.
 
-26 TOOLS THAT NEED NO NETWORK
-• Emergency: CPR metronome, SOS and Morse, flashlight, whistle and alarm, tourniquet log.
+29 TOOLS THAT NEED NO NETWORK
+• Emergency: CPR metronome, SOS and Morse (also read with the camera), Wi-Fi sign, Bluetooth beacon, flashlight, whistle, tourniquet log.
 • Navigation and weather: compass with true north, GPS with "back to point", barometer and altimeter, sun and moon, star map.
 • Measure and calculate: level and inclinometer, pedometer, light meter, calculators for bleach, rations, batteries and units.
-• Organise: timers, medication, pantry with expiry dates, diary.
-• Communicate: messages, notice board, emergency radio for 34 countries, emergency phrases in 12 languages, translator, 99 pictograms, whiteboard.
+• Organise: timers, medication, pantry with expiry dates, diary, encrypted important documents.
+• Communicate: messages; texts and photos by sound, also over a walkie-talkie; files by QR; notice board; emergency radio for 34 countries and short-wave text; phrases in 12 languages, translator, 99 pictograms, whiteboard.
 
 OFFLINE MAPS
 • World map included. Download your area, a country or a continent: streets, house numbers, pharmacies and water points.

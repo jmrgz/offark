@@ -1,13 +1,14 @@
 Quand le réseau, le courant ou tout à la fois tombe, OffArk continue de fonctionner. Un kit de survie complet dans votre téléphone : sans internet, sans réseau, sans compte et sans publicité.
 
-Pensé pour le pire : pannes, guerres, chute d’internet et des paiements, catastrophes ou semaines dans un abri. Tout dans votre poche avant d’en avoir besoin.
+Pensé pour le pire : pannes, guerres, chute d’internet et des paiements ou catastrophes.
 
 MODE SENTINELLE (BÊTA)
-• Laissez un vieux téléphone surveiller votre maison, votre commerce ou votre camp : il entend les bruits et les coups et voit le mouvement avec la caméra, dans la zone choisie.
-• Il prévient aussitôt votre téléphone par le Wi-Fi, son propre point d’accès ou le réseau hors ligne d’OffArk, même écran éteint.
+• Un vieux téléphone surveille votre maison, votre commerce ou votre camp : bruits, coups et mouvement à la caméra, dans la zone choisie.
+• Il prévient aussitôt votre téléphone par Wi-Fi, son point d’accès ou le réseau hors ligne d’OffArk, même écran éteint.
+• Historique chiffré, photo de chaque alarme, armement programmé et babyphone.
 
 192 GUIDES PAS À PAS
-• Que faire maintenant : décisions guidées : panne de courant, sans eau, sans internet ou sans paiements.
+• Que faire maintenant : panne de courant, sans eau, sans internet ou sans paiements.
 • Premiers secours et santé sans médecin : hémorragies, RCP, fractures, brûlures, accouchement d’urgence.
 • Eau, nourriture, feu et énergie : potabiliser, conserver sans frigo, solaire 12 V, groupe électrogène.
 • Abri, évacuation, accident nucléaire, nuage toxique, épidémies.
@@ -15,36 +16,36 @@ MODE SENTINELLE (BÊTA)
 • Long terme : semences, conserves, réparations, soudure, savon, troc, organiser le voisinage.
 • Lecture facile avec pictogrammes, lecture à voix haute et calculatrices dans les guides.
 
-26 OUTILS SANS RÉSEAU
-• Urgence : métronome RCP, SOS et Morse, lampe torche, sifflet et alarme, suivi de garrot.
+29 OUTILS SANS RÉSEAU
+• Urgence : métronome RCP, SOS et Morse (lu aussi par la caméra), panneau wifi, balise Bluetooth, lampe, sifflet, garrot.
 • Orientation et météo : boussole, GPS avec « retour au point », baromètre et altimètre, soleil et lune, carte des étoiles.
 • Mesurer et calculer : niveau et inclinomètre, podomètre, luxmètre, calculatrices d’eau de Javel, rations et unités.
-• S’organiser : minuteurs, médicaments, garde-manger avec dates de péremption, journal.
-• Communiquer : messages, tableau d’annonces, radio d’urgence de 34 pays, phrases d’urgence en 12 langues, traducteur, 99 pictogrammes, tableau blanc.
+• S’organiser : minuteurs, médicaments, garde-manger avec dates de péremption, journal, documents importants chiffrés.
+• Communiquer : messages ; textes et photos par le son, aussi par talkie-walkie ; fichiers par QR ; annonces ; radio d’urgence de 34 pays et texte des ondes courtes ; phrases en 12 langues, traducteur, 99 pictogrammes, tableau blanc.
 
 CARTES HORS LIGNE
 • Carte du monde incluse. Téléchargez votre zone, un pays ou un continent : rues, numéros, pharmacies et points d’eau.
 • Relief et courbes de niveau, recherche hors ligne, hôpital, eau ou abri le plus proche.
-• Enregistrez des itinéraires, marquez rendez-vous, caches et dangers, importez et exportez du GPX.
+• Enregistrez des itinéraires, marquez rendez-vous, caches et dangers, import et export GPX.
 
 MESSAGES SANS RÉSEAU
 • Réseau entre téléphones par Bluetooth : les messages passent de poche en poche jusqu’à destination, chiffrés pour que seul le destinataire les lise.
-• « Je vais bien » et « SOS avec position », messages QR sur papier et tableau d’annonces de proximité.
+• « Je vais bien » et « SOS avec position », messages QR sur papier et annonces de proximité.
 
 PACKS OPTIONNELS : LE SAVOIR DU MONDE, HORS LIGNE
 Sur le téléphone, une carte SD ou une clé USB :
 • Une ou plusieurs langues : français, anglais, espagnol, portugais.
 • Wikipédia complète et Wikipédia médecine, MDWiki, Wikilivres, Vikidia.
-• Manuels de survie et d’agriculture (FEMA, armée américaine), iFixit, Appropedia, conserves maison (USDA) et des milliers de livres du Projet Gutenberg.
+• Manuels de survie et d’agriculture (FEMA, armée américaine), iFixit, Appropedia, conserves (USDA) et des milliers de livres du Projet Gutenberg.
 • Traducteurs hors ligne : espagnol, français, portugais, ukrainien et arabe ↔ anglais.
-• IA dans le téléphone, en trois niveaux selon votre appareil : discutez, résumez ou interrogez un guide ou un article. Rien ne quitte le téléphone.
+• IA dans le téléphone, en trois niveaux : discutez, résumez ou interrogez un guide ou un article. Rien ne quitte le téléphone.
 
 PARTAGEZ SANS INTERNET
-Transmettez OffArk, les cartes et les packs à d’autres téléphones par son propre Wi-Fi avec un QR, Quick Share, Bluetooth ou une clé USB. Une personne préparée peut préparer tout son groupe.
+Transmettez OffArk, les cartes et les packs par son propre Wi-Fi avec un QR, Quick Share, Bluetooth ou une clé USB. Une personne préparée peut préparer tout son groupe.
 
 CONFIDENTIALITÉ ET SÉCURITÉ
 • Aucune donnée collectée, envoyée ni vendue. Code source ouvert.
-• Plan familial, points de rendez-vous et fiche médicale chiffrés ; la fiche médicale aussi sur l’écran de verrouillage.
+• Plan familial, points de rendez-vous et fiche médicale chiffrés ; la fiche aussi sur l’écran de verrouillage.
 • PIN ou empreinte, PIN de panique qui efface vos données et effacement d’urgence.
 • Mode nuit rouge pour préserver la vision nocturne.
 

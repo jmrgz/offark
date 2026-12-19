@@ -1,6 +1,6 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 792 pruebas automáticas, 0 fallos.
+Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 793 pruebas automáticas, 0 fallos.
 
 ## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4
 
@@ -14,9 +14,19 @@
     inicio al encender. **Falta la declaración de Play Console** (la hace el dueño).
   - **F71 cartel wifi, F72 baliza Bluetooth, F73 archivos por QR, F74 modo discreto por ultrasonido, F75 APRS, F76 tonos DTMF,
     F78 RTTY/PSK31**: hechos en código (ver BACKLOG). F77 aplazado. F74–F78 solo recibir donde hace falta licencia.
-    Nuevo permiso `ACCESS_WIFI_STATE` (de instalación, sin diálogo) por F71. Al publicar la 0.1.4: la ficha dice «26
-    herramientas» y ahora son 27 (Archivos por QR), y la web lista lo de la 0.1.4 (actualizar `NEXT` en `tools/build-site.py`).
-  - **Pruebas pendientes con el móvil** (el cable no estaba conectado): ver «Pruebas pendientes» en el resumen al dueño.
+    Nuevo permiso `ACCESS_WIFI_STATE` (de instalación, sin diálogo) por F71. Al publicar la 0.1.4: la web lista lo de la 0.1.4
+    (quitar de `NEXT` en `tools/build-site.py` lo que ya salga en la ficha).
+  - **Mañana del 19 dic, pruebas en el móvil** (móvil de pruebas, release, sonidos desde los altavoces del PC):
+    DTMF ✅ (arreglado: una bajada del sonido repetía la tecla), mensaje normal ✅, **modo discreto (ultrasonido) ✅**,
+    PSK31 ✅ salvo la primera letra y RTTY ✅ entero (arreglado: se perdía el principio; ahora relee los últimos 4 s).
+    **APRS no descodificó** ni con auricular ni a 10 cm (el canal emborrona el tono de 1200 Hz ~0,7 ms y lo distorsiona):
+    **oculto** por decisión del dueño (`APRS_ENABLED = false`), fuera de la web y la política. Faltan: archivos por QR
+    con la cámara (se quedó a medias: el dueño salió), cartel wifi (`netsh wlan show networks`) y las de dos móviles.
+  - **Ficha de Play preparada para la 0.1.4** (sin publicar): descripción en 4 idiomas con **29 herramientas** (no 27:
+    contando como la 0.1.3, que tenía 28 entradas y decía 26, la 0.1.4 suma Mensajes por sonido, Documentos y Archivos por
+    QR), centinela 2, cartel wifi, baliza, Morse con cámara, documentos, sonido, QR y onda corta; todas por debajo de 4000
+    caracteres. Novedades en `changelogs/6.txt` (se supone versionCode 6: cambiarlo si es otro). La versión sigue en
+    0.1.3 / 5 en `build.gradle.kts`. Ojo: `tools/build-site.py` lee esta descripción; no regenerar la web antes de publicar.
 
 - **Centinela 2 (F46), parte A: historial** (19 dic, probado en el móvil): cada móvil (centinela y guardia) guarda su historial
   **cifrado** (`SentinelLog` sobre SecurePlanStore; 500 entradas o 30 días; se borra con el PIN de pánico y «Borrar mis datos»).
