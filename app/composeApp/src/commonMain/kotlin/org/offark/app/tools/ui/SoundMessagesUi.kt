@@ -37,6 +37,7 @@ import org.offark.app.platform.nowMillis
 import org.offark.app.platform.shareText
 import org.offark.app.tools.KeepScreenOn
 import org.offark.app.tools.ModemAudio
+import org.offark.app.tools.algo.Aprs
 import org.offark.app.tools.algo.Dtmf
 import org.offark.app.tools.algo.SoundModem
 import org.offark.app.tools.algo.UltraModem
@@ -93,6 +94,9 @@ fun SoundMessagesTool() {
     // F76: keypad tones (DTMF) heard on the same microphone
     val dtmf = remember { Dtmf.Decoder() }
     var keysHeard by remember { mutableStateOf("") }
+    // F75: APRS packets of radio amateurs, heard through a walkie on the same microphone
+    val aprs = remember { Aprs.Receiver() }
+    val packets = remember { mutableStateListOf<Pair<Long, Aprs.Packet>>() }
     val ask = rememberMicPermissionRequest { ok, _ -> denied = !ok; if (ok) listening = true }
     // F70: photos by sound (SSTV Robot36), sent and received alongside the text messages
     val sstv = remember { SstvReceiver() }
@@ -136,6 +140,11 @@ fun SoundMessagesTool() {
             var peak = 0
             for (s in piece) peak = maxOf(peak, abs(s.toInt()))
             level = peak / 32768f
+            if (m === SoundModem) {
+                val heard = withContext(Dispatchers.Default) { aprs.feed(piece) }
+                heard.forEach { packets.add(0, nowMillis() to it) }
+                while (packets.size > APRS_KEEP) packets.removeAt(packets.lastIndex)
+            }
             if (m === SoundModem) dtmf.feed(piece).let { if (it.isNotEmpty()) keysHeard = (keysHeard + it).takeLast(DTMF_KEEP) }
             if (m === SoundModem) {
             // Photos: the SSTV receiver reads the same sound as it comes
@@ -275,6 +284,7 @@ fun SoundMessagesTool() {
                 TextButton(onClick = { keysHeard = "" }) { Text(stringResource(Res.string.dtmf_clear)) }
             }
         }
+        packets.forEach { (at, pk) -> AprsCard(at, pk, lang) }
         photos.forEach { (at, px) -> ReceivedPhoto(at, px) }
         received.forEach { (at, msg) ->
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer), modifier = Modifier.fillMaxWidth()) {
@@ -286,6 +296,7 @@ fun SoundMessagesTool() {
             }
         }
         NoteCard(stringResource(Res.string.sound_tip))
+        NoteCard(stringResource(Res.string.aprs_note))
         Text(stringResource(Res.string.sound_privacy), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -411,5 +422,26 @@ private fun DtmfKeypad(enabled: Boolean, onPlay: (String) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(onClick = { onPlay(seq) }, enabled = enabled && seq.isNotEmpty()) { Text(stringResource(Res.string.dtmf_play)) }
         TextButton(onClick = { seq = "" }, enabled = seq.isNotEmpty()) { Text(stringResource(Res.string.dtmf_clear)) }
+    }
+}
+
+private const val APRS_KEEP = 50
+
+/** F75: one APRS packet heard: who, to whom, the text, and the place on the map when it has one. */
+@Composable
+private fun AprsCard(at: Long, p: Aprs.Packet, lang: String) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp)) {
+            Text("📡 APRS · " + formatDateTime(at, lang), style = MaterialTheme.typography.bodySmall)
+            Text(p.source + (p.to?.let { " → $it" } ?: ""), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            if (p.text.isNotBlank()) Text(p.text, style = MaterialTheme.typography.bodyLarge)
+            val la = p.lat; val lo = p.lon
+            if (la != null && lo != null) {
+                Text(org.offark.app.tools.algo.Coords.fixed(la, 5) + ", " + org.offark.app.tools.algo.Coords.fixed(lo, 5), style = MaterialTheme.typography.bodyMedium)
+                TextButton(onClick = {
+                    org.offark.app.maps.ui.MapNav.open("tool:mapa?v=ver&lat=${org.offark.app.tools.algo.Coords.fixed(la, 6)}&lon=${org.offark.app.tools.algo.Coords.fixed(lo, 6)}")
+                }) { Text(stringResource(Res.string.aprs_map)) }
+            }
+        }
     }
 }

@@ -43,4 +43,6 @@
     <string name="dtmf_clear">Effacer</string>
     <string name="sound_discreet">Mode discret (ultrasons)</string>
     <string name="sound_discreet_note">Le texte part en tonalités très aiguës que la plupart des adultes n’entendent pas (les enfants et certains jeunes, si). Seulement à quelques mètres, et tous les téléphones ne peuvent pas les émettre ou les entendre : essayez d’abord. Les deux téléphones doivent avoir ce bouton activé. Les photos et les tonalités du clavier restent audibles.</string>
+    <string name="aprs_map">Voir sur la carte</string>
+    <string name="aprs_note">L’écoute lit aussi l’APRS, les paquets de positions et de messages des radioamateurs : placez le téléphone près du haut-parleur d’un talkie-walkie sur 144,800 MHz (Europe) ou 144,390 MHz (Amérique du Nord). Réception seulement : émettre sur les bandes radioamateur exige une licence.</string>
 </resources>

@@ -43,4 +43,6 @@
     <string name="dtmf_clear">Apagar</string>
     <string name="sound_discreet">Modo discreto (ultrassom)</string>
     <string name="sound_discreet_note">O texto vai em tons muito agudos que a maioria dos adultos não ouve (crianças e alguns jovens podem ouvir). Só a poucos metros, e nem todo celular consegue emitir ou ouvir: teste antes. Os dois celulares precisam deste botão ligado. As fotos e os tons do teclado continuam audíveis.</string>
+    <string name="aprs_map">Ver no mapa</string>
+    <string name="aprs_note">A escuta também lê APRS, os pacotes com posições e mensagens que os radioamadores enviam: coloque o celular perto do alto-falante de um walkie-talkie em 144,800 MHz (Europa) ou 144,390 MHz (América do Norte). Só receber: transmitir em bandas de radioamador exige licença.</string>
 </resources>
