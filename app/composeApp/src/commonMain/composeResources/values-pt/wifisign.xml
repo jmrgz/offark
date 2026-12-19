@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ws_title">Placa wifi</string>
+    <string name="ws_explain">Seu aviso aparece como nome de uma rede Wi-Fi: qualquer celular por perto lê na lista de redes, sem instalar nada. Ninguém consegue se conectar.</string>
+    <string name="ws_text">Aviso (curto)</string>
+    <string name="ws_left">Restam %1$d letras</string>
+    <string name="ws_preview">Assim vai aparecer na lista de Wi-Fi:</string>
+    <string name="ws_start">Mostrar a placa</string>
+    <string name="ws_stop">Tirar a placa</string>
+    <string name="ws_on">A placa está no ar. Deixe esta tela aberta (a tela pode apagar).</string>
+    <string name="ws_wifi_off">Não deu certo: ligue o Wi-Fi do celular e tente de novo.</string>
+    <string name="ws_busy">O Wi-Fi está ocupado (compartilhando o OffArk ou com a sentinela?). Tente em alguns segundos.</string>
+    <string name="ws_perm">É preciso a permissão de dispositivos próximos para criar a rede.</string>
+    <string name="ws_failed">Este celular não permite criar a placa.</string>
+    <string name="ws_unsupported">Precisa do Android 10 ou superior com Wi-Fi Direct.</string>
+    <string name="ws_note">Alguns celulares mostram «DIRECT-» antes do aviso. Alcança uns 30–50 m; para ir mais longe, coloque o celular no alto ou perto de uma janela. Os acentos são retirados.</string>
+    <string name="ws_t1">SOS 2 feridos porta 3</string>
+    <string name="ws_t2">Agua potavel aqui</string>
+    <string name="ws_t3">Abrigo aqui comida</string>
+    <string name="ws_t4">Preciso medico andar 2</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ws_title">Panneau wifi</string>
+    <string name="ws_explain">Votre avis apparaît comme nom d’un réseau wifi : n’importe quel téléphone à proximité le lit dans sa liste de réseaux, sans rien installer. Personne ne peut s’y connecter.</string>
+    <string name="ws_text">Avis (court)</string>
+    <string name="ws_left">Il reste %1$d caractères</string>
+    <string name="ws_preview">Voici ce qu’on verra dans la liste wifi :</string>
+    <string name="ws_start">Afficher le panneau</string>
+    <string name="ws_stop">Retirer le panneau</string>
+    <string name="ws_on">Le panneau est diffusé. Laissez cet écran ouvert (l’écran peut s’éteindre).</string>
+    <string name="ws_wifi_off">Échec : activez le wifi du téléphone et réessayez.</string>
+    <string name="ws_busy">Le wifi est occupé (partage d’OffArk ou sentinelle ?). Réessayez dans quelques secondes.</string>
+    <string name="ws_perm">L’autorisation « appareils à proximité » est nécessaire pour créer le réseau.</string>
+    <string name="ws_failed">Ce téléphone ne permet pas de créer le panneau.</string>
+    <string name="ws_unsupported">Nécessite Android 10 ou plus avec le wifi direct.</string>
+    <string name="ws_note">Certains téléphones affichent « DIRECT- » devant l’avis. Portée d’environ 30 à 50 m ; pour aller plus loin, placez le téléphone en hauteur ou près d’une fenêtre. Les accents sont retirés.</string>
+    <string name="ws_t1">SOS 2 blesses porte 3</string>
+    <string name="ws_t2">Eau potable ici</string>
+    <string name="ws_t3">Abri ici nourriture</string>
+    <string name="ws_t4">Besoin medecin etage 2</string>
+</resources>

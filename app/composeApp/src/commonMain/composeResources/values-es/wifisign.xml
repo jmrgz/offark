@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ws_title">Cartel wifi</string>
+    <string name="ws_explain">Tu aviso aparece como nombre de una red wifi: cualquier móvil cerca lo lee en su lista de redes, sin instalar nada. Nadie puede conectarse.</string>
+    <string name="ws_text">Aviso (corto)</string>
+    <string name="ws_left">Quedan %1$d letras</string>
+    <string name="ws_preview">Así se verá en la lista de wifi:</string>
+    <string name="ws_start">Mostrar el cartel</string>
+    <string name="ws_stop">Quitar el cartel</string>
+    <string name="ws_on">El cartel está en el aire. Deja esta pantalla abierta (la pantalla puede apagarse).</string>
+    <string name="ws_wifi_off">No se pudo: enciende el wifi del móvil y vuelve a probar.</string>
+    <string name="ws_busy">El wifi está ocupado (¿compartiendo OffArk o con el centinela?). Prueba en unos segundos.</string>
+    <string name="ws_perm">Hace falta el permiso de dispositivos cercanos para crear la red.</string>
+    <string name="ws_failed">Este móvil no permite crear el cartel.</string>
+    <string name="ws_unsupported">Necesita Android 10 o superior con wifi directo.</string>
+    <string name="ws_note">Algunos móviles muestran «DIRECT-» delante del aviso. Llega a unos 30–50 m; para que llegue más lejos, pon el móvil en alto o junto a una ventana. Las tildes se quitan.</string>
+    <string name="ws_t1">SOS 2 heridos portal 3</string>
+    <string name="ws_t2">Agua potable aqui</string>
+    <string name="ws_t3">Refugio aqui comida</string>
+    <string name="ws_t4">Necesito medico piso 2</string>
+</resources>

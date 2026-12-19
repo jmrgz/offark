@@ -226,6 +226,7 @@ fun SignalsTool(initialText: String?) {
         ) { Text(stringResource(Res.string.morse_send)) }
         NoteCard(stringResource(Res.string.sos_flash_note))
         if (running == null) { HorizontalDivider(); MorseCameraReader() }
+        if (running == null) { HorizontalDivider(); WifiSignCard() }
     }
 
     pendingStart?.let { msg ->

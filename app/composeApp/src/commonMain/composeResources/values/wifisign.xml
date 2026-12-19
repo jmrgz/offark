@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ws_title">Wi-Fi sign</string>
+    <string name="ws_explain">Your notice appears as the name of a Wi-Fi network: any phone nearby reads it in its list of networks, without installing anything. Nobody can connect to it.</string>
+    <string name="ws_text">Notice (short)</string>
+    <string name="ws_left">%1$d characters left</string>
+    <string name="ws_preview">How it will look in the Wi-Fi list:</string>
+    <string name="ws_start">Show the sign</string>
+    <string name="ws_stop">Take the sign down</string>
+    <string name="ws_on">The sign is on the air. Leave this screen open (the screen may turn off).</string>
+    <string name="ws_wifi_off">It did not work: turn on the phone\'s Wi-Fi and try again.</string>
+    <string name="ws_busy">Wi-Fi is busy (sharing OffArk or the sentinel?). Try again in a few seconds.</string>
+    <string name="ws_perm">The nearby devices permission is needed to create the network.</string>
+    <string name="ws_failed">This phone does not allow creating the sign.</string>
+    <string name="ws_unsupported">Needs Android 10 or later with Wi-Fi Direct.</string>
+    <string name="ws_note">Some phones show “DIRECT-” before the notice. It reaches about 30–50 m; to go further, put the phone up high or by a window. Accents are left out.</string>
+    <string name="ws_t1">SOS 2 injured door 3</string>
+    <string name="ws_t2">Drinking water here</string>
+    <string name="ws_t3">Shelter here food</string>
+    <string name="ws_t4">Need doctor floor 2</string>
+</resources>

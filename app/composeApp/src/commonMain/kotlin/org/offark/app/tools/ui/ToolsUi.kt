@@ -76,7 +76,7 @@ enum class ToolId(
     val icon: DrawableResource,
 ) {
     CPR("metronomo", setOf("rcp", "cpr", "metronome"), Res.string.tool_cpr, Res.string.tool_cpr_sub, Res.drawable.tool_cpr),
-    SIGNALS("sos", setOf("morse", "senales", "signals", "estroboscopio", "strobe"), Res.string.tool_sos, Res.string.tool_sos_sub, Res.drawable.tool_sos),
+    SIGNALS("sos", setOf("morse", "senales", "signals", "estroboscopio", "strobe", "cartel-wifi", "wifi-sign"), Res.string.tool_sos, Res.string.tool_sos_sub, Res.drawable.tool_sos),
     FLASHLIGHT("linterna", setOf("flashlight", "torch", "pantalla", "luz"), Res.string.tool_flashlight, Res.string.tool_flashlight_sub, Res.drawable.tool_flashlight),
     WHISTLE("silbato", setOf("whistle", "alarma", "alarm", "sirena", "siren"), Res.string.tool_whistle, Res.string.tool_whistle_sub, Res.drawable.tool_whistle),
     COMPASS("brujula", setOf("compass", "declinacion", "declination"), Res.string.tool_compass, Res.string.tool_compass_sub, Res.drawable.tool_compass),
