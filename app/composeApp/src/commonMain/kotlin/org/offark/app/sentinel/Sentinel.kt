@@ -97,6 +97,18 @@ object SentinelGuard {
         scope.launch { runCatching { log.load(); log.add(LogEntry(at, kind, detail, who)) } }
     }
 
+    /** F46 B: the photo of the alarm on screen (it comes a few seconds after the alarm), and its id. */
+    var alarmPhoto by mutableStateOf<ByteArray?>(null); private set
+    private val photoParts = PhotoChunks.Assembler()
+
+    private fun takePhotoPiece(from: String, body: String) {
+        val (id, sealed) = photoParts.add(body) ?: return
+        val jpeg = PhotoChunks.unseal(key(), id, sealed) ?: run { SentinelPlatform.log("guard: photo $id did not open"); return }
+        SentinelPlatform.log("guard: photo $id from $from, ${jpeg.size} bytes")
+        if (alarm?.from == from) alarmPhoto = jpeg
+        scope.launch { runCatching { log.load(); log.addPhoto(LogEntry(nowMillis(), "photo", "", from), id, jpeg) } }
+    }
+
     /** When this guard last ordered arming, and when the sentinel last said its schedule acts: who armed it. */
     private var armOrderedAt = 0L
     private var schedAt = 0L
@@ -311,6 +323,10 @@ object SentinelGuard {
                     raise(Alarm(e, p.name))
                 }
                 "MESH" -> if (f.body.matches(MeshAddress.ADDRESS)) KeyValueStore.put(K_SENTINEL_MESH, f.body)
+                "PHOTO" -> {
+                    peer = p.copy(connected = true, lastHeard = nowMillis())
+                    takePhotoPiece(p.name, f.body)
+                }
                 // Its schedule (F64): "on" before arming itself, "off" before disarming (expected, no alarm)
                 "SCHED" -> {
                     peer = p.copy(connected = true, lastHeard = nowMillis())
@@ -369,6 +385,7 @@ object SentinelGuard {
     fun silence() {
         alarm?.let { a -> if (a.event == null) dismissedSilence = peer?.lastHeard ?: -1L }
         alarm = null
+        alarmPhoto = null
         stopOutputs()
         SentinelPlatform.alarmNotice(null)
     }
@@ -386,6 +403,9 @@ object SentinelWatch {
     private const val K_NOISE = "sentinel.watch.noise"
     private const val K_KNOCK = "sentinel.watch.knock"
     private const val K_CAMERA = "sentinel.watch.camera"
+    private const val K_PHOTO = "sentinel.watch.photo"
+    /** At most one photo every 20 s: a person walking about trips the alarm again and again. */
+    private const val PHOTO_EVERY_MS = 20_000L
     private const val K_SENS = "sentinel.watch.sens"
     private const val K_ZONE = "sentinel.watch.zone"
     private const val K_GUARD_MESH = "sentinel.watch.guardMesh"
@@ -408,6 +428,9 @@ object SentinelWatch {
     var knockOn by mutableStateOf(KeyValueStore.get(K_KNOCK) != "0"); private set
     /** Off by default: the camera is asked for only when the user turns it on. */
     var cameraOn by mutableStateOf(KeyValueStore.get(K_CAMERA) == "1"); private set
+    /** F46 B: a photo of each alarm to the guard (needs the camera on). Off by default: it is the only thing sent that shows the home. */
+    var photoOn by mutableStateOf(KeyValueStore.get(K_PHOTO) == "1"); private set
+    private var photoAt = 0L
     var sensitivity by mutableStateOf(Sensitivity.of(KeyValueStore.get(K_SENS))); private set
     var exitDelay by mutableStateOf(KeyValueStore.get(K_DELAY)?.toIntOrNull()?.takeIf { it in DELAYS } ?: 30); private set
     /** F64: arms itself every day at a time and disarms at another (off by default). */
@@ -463,6 +486,7 @@ object SentinelWatch {
     fun updateNoise(on: Boolean) { noiseOn = on; KeyValueStore.put(K_NOISE, if (on) "1" else "0"); restartMic() }
     fun updateKnock(on: Boolean) { knockOn = on; KeyValueStore.put(K_KNOCK, if (on) "1" else "0") }
     fun updateCamera(on: Boolean) { cameraOn = on; KeyValueStore.put(K_CAMERA, if (on) "1" else "0"); restartCamera() }
+    fun updatePhoto(on: Boolean) { photoOn = on; KeyValueStore.put(K_PHOTO, if (on) "1" else "0"); restartCamera() }
     fun updateSensitivity(s: Sensitivity) { sensitivity = s; noise.sensitivity = s; knock.sensitivity = s; sight.sensitivity = s; KeyValueStore.put(K_SENS, s.key) }
     fun toggleZoneCell(c: Int) {
         zone = if (c in zone) zone - c else zone + c
@@ -559,7 +583,7 @@ object SentinelWatch {
             var wait = 5_000L
             while (isActive) {
                 var got = false
-                SentinelPlatform.cameraFrames().collect { px ->
+                SentinelPlatform.cameraFrames(photos = photoOn).collect { px ->
                     got = true
                     val m = sight.feed(px, nowMillis())
                     motion = sight.last
@@ -615,8 +639,26 @@ object SentinelWatch {
         val e = SentinelEvent(kind, detail, nowMillis())
         record(kind, detail, e.at)
         if (!sendNow("EVENT", "$kind|$detail")) unsent.addLast(e)
+        if (photoOn && cameraOn && camJob != null && e.at - photoAt >= PHOTO_EVERY_MS) {
+            photoAt = e.at
+            scope.launch { runCatching { sendPhoto() } }
+        }
         // The guard out of reach: also by the mesh, if the guard's address is known
         if (link != Link.CONNECTED || nowMillis() - guardHeard > MESH_AFTER_MS) scope.launch { runCatching { meshAlarm(e) } }
+    }
+
+    /** F46 B: a photo now, sealed with the pairing key, in pieces to the guard. Not kept on this phone. */
+    private suspend fun sendPhoto() {
+        val jpeg = SentinelPlatform.snapshot() ?: run { SentinelPlatform.log("watch: no photo"); return }
+        val key = pairing?.key ?: return
+        val c = conn ?: return
+        val ch = channel ?: return
+        val id = PhotoChunks.newId()
+        val sealed = PhotoChunks.seal(key, id, jpeg)
+        if (sealed.size > PhotoChunks.MAX_BYTES) return
+        for (piece in PhotoChunks.split(id, sealed)) if (!ch.sendOn(c, "PHOTO", piece)) { c.close(); return }
+        record("photo_sent", "${jpeg.size / 1024} KB")
+        SentinelPlatform.log("watch: photo $id sent, ${jpeg.size} bytes")
     }
 
     private suspend fun meshAlarm(e: SentinelEvent) {

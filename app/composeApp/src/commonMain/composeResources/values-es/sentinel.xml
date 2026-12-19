@@ -133,4 +133,10 @@
     <string name="sen_clear">Borrar historial</string>
     <string name="sen_clear_sure">¿Borrar todo el historial? Toca otra vez para confirmar</string>
     <string name="sen_history_note">Se guarda cifrado en este móvil 30 días (hasta 500 entradas).</string>
+    <string name="sen_w_photo">Foto de cada alarma al guardia</string>
+    <string name="sen_w_photo_note">Al saltar una alarma hace una foto y se la envía al guardia, cifrada con este emparejamiento (como mucho una cada 20 s). No se guarda en este móvil; el guardia la guarda cifrada en su historial.</string>
+    <string name="sen_kind_photo">foto</string>
+    <string name="sen_kind_photo_sent">foto enviada al guardia</string>
+    <string name="sen_photo_show">📷 Ver foto</string>
+    <string name="sen_photo_hide">Ocultar foto</string>
 </resources>

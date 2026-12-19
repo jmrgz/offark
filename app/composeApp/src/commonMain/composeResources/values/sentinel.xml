@@ -133,4 +133,10 @@
     <string name="sen_clear">Clear history</string>
     <string name="sen_clear_sure">Clear all the history? Tap again to confirm</string>
     <string name="sen_history_note">Kept encrypted on this phone for 30 days (up to 500 entries).</string>
+    <string name="sen_w_photo">Photo of each alarm to the guard</string>
+    <string name="sen_w_photo_note">On an alarm it takes a photo and sends it to the guard, encrypted with this pairing (one every 20 s at most). It is not kept on this phone; the guard keeps it encrypted in its history.</string>
+    <string name="sen_kind_photo">photo</string>
+    <string name="sen_kind_photo_sent">photo sent to the guard</string>
+    <string name="sen_photo_show">📷 See photo</string>
+    <string name="sen_photo_hide">Hide photo</string>
 </resources>

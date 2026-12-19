@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlin.io.encoding.Base64
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
@@ -31,6 +32,7 @@ interface LogTextStore {
  * house is empty) and wiped with everything else by the panic PIN or "Delete my data". Bounded: the last [max]
  * entries and nothing older than [keepMs].
  */
+@OptIn(kotlin.io.encoding.ExperimentalEncodingApi::class)
 class SentinelLog(
     private val store: LogTextStore,
     private val id: String,
@@ -50,17 +52,40 @@ class SentinelLog(
         entries = trim(entries + saved)
         loaded = true
         if (early) store.write(id, json.encodeToString(LIST, entries))
+        dropPhotos(saved - entries.toSet())
     }
 
     /** Adds [e] on top and saves. */
     suspend fun add(e: LogEntry) = lock.withLock {
+        val before = entries
         entries = trim(listOf(e) + entries)
         if (loaded) store.write(id, json.encodeToString(LIST, entries))
+        dropPhotos(before - entries.toSet())
     }
 
+    /**
+     * F46 B: a photo of an alarm, kept encrypted next to the history; an entry of kind "photo" with the photo's id as
+     * detail points to it. It goes away with its entry (30 days, the cap, or "Clear history").
+     */
+    suspend fun addPhoto(e: LogEntry, photoId: String, jpeg: ByteArray) {
+        store.write(photoKey(photoId), Base64.encode(jpeg))
+        add(e.copy(kind = "photo", detail = photoId))
+    }
+
+    suspend fun photo(photoId: String): ByteArray? =
+        runCatching { store.read(photoKey(photoId))?.let { Base64.decode(it) } }.getOrNull()
+
     suspend fun clear() = lock.withLock {
+        val before = entries
         entries = emptyList()
         store.delete(id)
+        dropPhotos(before)
+    }
+
+    private fun photoKey(photoId: String) = "$id-photo-$photoId"
+
+    private suspend fun dropPhotos(gone: Collection<LogEntry>) {
+        gone.filter { it.kind == "photo" }.forEach { runCatching { store.delete(photoKey(it.detail)) } }
     }
 
     /** Forgets what is in memory (its file was already wiped with everything else). */
@@ -68,12 +93,16 @@ class SentinelLog(
 
     private fun trim(list: List<LogEntry>): List<LogEntry> {
         val oldest = now() - keepMs
+        var photos = 0
+        // At most MAX_PHOTOS photos (~100 KB each): the oldest ones go first
         return list.filter { it.at >= oldest }.sortedByDescending { it.at }.take(max)
+            .filter { it.kind != "photo" || ++photos <= MAX_PHOTOS }
     }
 
     companion object {
         const val MAX = 500
         const val KEEP_MS = 30L * 24 * 3600_000
+        const val MAX_PHOTOS = 40
         /** Kinds that are an alarm (the rest is arming, disarming and the link coming and going). */
         val ALARMS = setOf("noise", "knock", "motion", "off_restart", "off_local", "mesh", "silent", "link_lost")
         private val json = Json { ignoreUnknownKeys = true }

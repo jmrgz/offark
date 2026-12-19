@@ -1,6 +1,11 @@
 package org.offark.app.sentinel.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import org.jetbrains.compose.resources.decodeToImageBitmap
+import org.offark.app.sentinel.LogEntry
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
@@ -222,6 +227,8 @@ private fun kindText(kind: String) = when (kind) {
     "link_lost" -> stringResource(Res.string.sen_kind_link_lost)
     "link_back" -> stringResource(Res.string.sen_kind_link_back)
     "mesh_sent" -> stringResource(Res.string.sen_kind_mesh_sent)
+    "photo" -> stringResource(Res.string.sen_kind_photo)
+    "photo_sent" -> stringResource(Res.string.sen_kind_photo_sent)
     else -> kind
 }
 
@@ -284,6 +291,7 @@ private fun History(log: SentinelLog, showWho: Boolean) {
             "sched" -> stringResource(Res.string.sen_by_sched)
             else -> e.detail.ifBlank { null }
         }
+        if (e.kind == "photo") { PhotoEntry(log, e, showWho, lang); return@forEach }
         Text(
             iconOf(e.kind) + "  " + formatTime(e.at, lang) + " · " +
                 listOfNotNull(e.who.takeIf { showWho && it.isNotBlank() }, kindText(e.kind), detail).joinToString(" · "),
@@ -299,11 +307,32 @@ private fun History(log: SentinelLog, showWho: Boolean) {
     }) { Text(stringResource(if (sure) Res.string.sen_clear_sure else Res.string.sen_clear), color = if (sure) MaterialTheme.colorScheme.error else Color.Unspecified) }
 }
 
+/** F46 B: a photo in the history: closed until tapped (it is the inside of a home), read from its encrypted file. */
+@Composable
+private fun PhotoEntry(log: SentinelLog, e: LogEntry, showWho: Boolean, lang: String) {
+    var open by remember(e.detail) { mutableStateOf(false) }
+    TextButton(onClick = { open = !open }, modifier = Modifier.heightIn(min = 48.dp)) {
+        Text(
+            formatTime(e.at, lang) + " · " + listOfNotNull(e.who.takeIf { showWho && it.isNotBlank() }).joinToString("") { "$it · " } +
+                stringResource(if (open) Res.string.sen_photo_hide else Res.string.sen_photo_show),
+        )
+    }
+    if (open) {
+        val img by produceState<ImageBitmap?>(null, e.detail) { value = log.photo(e.detail)?.let { runCatching { it.decodeToImageBitmap() }.getOrNull() } }
+        img?.let { AlarmPhoto(it) }
+    }
+}
+
+@Composable
+private fun AlarmPhoto(img: ImageBitmap) {
+    Image(img, null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().aspectRatio(img.width.toFloat() / img.height.coerceAtLeast(1)))
+}
+
 private fun iconOf(kind: String) = when (kind) {
     "noise" -> "🔊"; "knock" -> "💥"; "motion" -> "👁️"
     "armed", "sched_on" -> "🔒"; "disarmed", "sched_off" -> "🔓"
     "off_restart", "off_local" -> "⚠️"; "silent" -> "🔇"
-    "link_lost" -> "📵"; "link_back" -> "📶"; "mesh", "mesh_sent" -> "📨"
+    "link_lost" -> "📵"; "link_back" -> "📶"; "mesh", "mesh_sent" -> "📨"; "photo", "photo_sent" -> "📷"
     else -> "•"
 }
 
@@ -370,6 +399,10 @@ private fun GuardScreen(onStop: () -> Unit) {
                         else stringResource(Res.string.sen_alarm_event, alarm.from, (if (e.kind == "mesh") e.detail + " " + kindText(e.kind) else kindText(e.kind) + " " + e.detail).trim(), formatTime(e.at, lang)),
                         style = MaterialTheme.typography.titleLarge,
                     )
+                    SentinelGuard.alarmPhoto?.let { bytes ->
+                        val img = remember(bytes) { runCatching { bytes.decodeToImageBitmap() }.getOrNull() }
+                        img?.let { AlarmPhoto(it) }
+                    }
                     BigButton(stringResource(Res.string.sen_silence), onClick = { SentinelGuard.silence() }, modifier = Modifier.fillMaxWidth().height(72.dp))
                 }
             }
@@ -455,12 +488,14 @@ private fun WatchScreen(onStop: () -> Unit) {
         }
     }
     var micDenied by remember { mutableStateOf(false) }
-    val askMic = rememberMicPermissionRequest { granted, _ -> micDenied = !granted; if (granted) SentinelWatch.restartMic() }
+    // Each answer from a permission dialog: read the permissions again (granting does not redraw the screen by itself)
+    var answers by remember { mutableIntStateOf(0) }
+    val askMic = rememberMicPermissionRequest { granted, _ -> micDenied = !granted; answers++; if (granted) SentinelWatch.restartMic() }
     var camDenied by remember { mutableStateOf(false) }
-    val askCam = org.offark.app.sentinel.rememberCameraPermissionRequest { granted -> camDenied = !granted; if (granted) SentinelWatch.restartCamera() }
-    val camNow = SentinelPlatform.cameraPermission()
+    val askCam = org.offark.app.sentinel.rememberCameraPermissionRequest { granted -> camDenied = !granted; answers++; if (granted) SentinelWatch.restartCamera() }
+    val camNow = answers.let { SentinelPlatform.cameraPermission() }
     // Permission given outside the dialog (the app's settings): pick it up when back on screen
-    val micNow = SentinelPlatform.micPermission()
+    val micNow = answers.let { SentinelPlatform.micPermission() }
     // Started (or the service redone with the microphone once allowed); goes on with the screen off until "Detener"
     // Again when a permission arrives or the camera is switched: the service declares what it uses
     LaunchedEffect(micNow, camNow, SentinelWatch.cameraOn, SentinelWatch.stoppedInBackground) {
@@ -575,6 +610,11 @@ private fun WatchScreen(onStop: () -> Unit) {
                     )
                     Text(stringResource(Res.string.sen_w_cam_note), style = MaterialTheme.typography.bodyMedium)
                     SentinelWatch.picture?.let { ZoneEditor(it) }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(Res.string.sen_w_photo), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                        Switch(SentinelWatch.photoOn, { SentinelWatch.updatePhoto(it) })
+                    }
+                    Text(stringResource(Res.string.sen_w_photo_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

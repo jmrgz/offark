@@ -133,4 +133,10 @@
     <string name="sen_clear">Apagar histórico</string>
     <string name="sen_clear_sure">Apagar todo o histórico? Toque de novo para confirmar</string>
     <string name="sen_history_note">Guardado cifrado neste celular por 30 dias (até 500 entradas).</string>
+    <string name="sen_w_photo">Foto de cada alarme para o guarda</string>
+    <string name="sen_w_photo_note">Ao disparar um alarme, tira uma foto e envia ao guarda, cifrada com este pareamento (no máximo uma a cada 20 s). Não fica guardada neste celular; o guarda a guarda cifrada no seu histórico.</string>
+    <string name="sen_kind_photo">foto</string>
+    <string name="sen_kind_photo_sent">foto enviada ao guarda</string>
+    <string name="sen_photo_show">📷 Ver foto</string>
+    <string name="sen_photo_hide">Ocultar foto</string>
 </resources>

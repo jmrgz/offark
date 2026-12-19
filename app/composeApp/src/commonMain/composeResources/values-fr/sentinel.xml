@@ -133,4 +133,10 @@
     <string name="sen_clear">Effacer l’historique</string>
     <string name="sen_clear_sure">Effacer tout l’historique ? Touchez encore pour confirmer</string>
     <string name="sen_history_note">Gardé chiffré sur ce téléphone 30 jours (jusqu’à 500 entrées).</string>
+    <string name="sen_w_photo">Photo de chaque alarme au gardien</string>
+    <string name="sen_w_photo_note">À chaque alarme, il prend une photo et l’envoie au gardien, chiffrée avec cet appairage (une toutes les 20 s au plus). Elle n’est pas gardée sur ce téléphone ; le gardien la garde chiffrée dans son historique.</string>
+    <string name="sen_kind_photo">photo</string>
+    <string name="sen_kind_photo_sent">photo envoyée au gardien</string>
+    <string name="sen_photo_show">📷 Voir la photo</string>
+    <string name="sen_photo_hide">Masquer la photo</string>
 </resources>

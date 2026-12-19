@@ -138,7 +138,8 @@ actual object SentinelPlatform {
     actual fun cameraPermission(): Boolean =
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
 
-    actual fun cameraFrames(): Flow<ByteArray> = if (cameraPermission()) SentinelCamera.frames(ctx) else kotlinx.coroutines.flow.emptyFlow()
+    actual fun cameraFrames(photos: Boolean): Flow<ByteArray> = if (cameraPermission()) SentinelCamera.frames(ctx, photos = photos) else kotlinx.coroutines.flow.emptyFlow()
+    actual suspend fun snapshot(): ByteArray? = SentinelCamera.snapshot(cameraRotation())
     actual fun fastCameraFrames(w: Int, h: Int): Flow<ByteArray> =
         if (cameraPermission()) SentinelCamera.frames(ctx, w, h, frameMs = 30, fast = true) else kotlinx.coroutines.flow.emptyFlow()
 

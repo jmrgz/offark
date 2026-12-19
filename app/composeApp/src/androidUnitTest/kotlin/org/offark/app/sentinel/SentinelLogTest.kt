@@ -37,6 +37,28 @@ class SentinelLogTest {
     }
 
     @Test
+    fun photosGoWithTheirEntry() = runBlocking {
+        val m = Memory()
+        var now = 50 * day
+        val log = SentinelLog(m, "g", now = { now })
+        log.load()
+        val jpeg = byteArrayOf(1, 2, 3, -1)
+        log.addPhoto(LogEntry(now, "photo", "", "Salón"), "aaaaaaaaaaaaaaaa", jpeg)
+        assertEquals("photo", log.entries.first().kind)
+        assertTrue(log.photo("aaaaaaaaaaaaaaaa")!!.contentEquals(jpeg))
+        // Cap on photos: the oldest photo goes, with its file
+        repeat(SentinelLog.MAX_PHOTOS) { log.addPhoto(LogEntry(now + 1 + it, "photo"), it.toString(16).padStart(16, '0'), jpeg) }
+        assertNull(log.photo("aaaaaaaaaaaaaaaa"))
+        assertEquals(SentinelLog.MAX_PHOTOS, log.entries.count { it.kind == "photo" })
+        // 30 days later, all gone with their entries
+        now += 31 * day
+        log.add(LogEntry(now, "armed"))
+        assertEquals(setOf("g"), m.map.keys, "only the history file is left")
+        log.clear()
+        assertTrue(m.map.isEmpty())
+    }
+
+    @Test
     fun boundedClearedAndSafe() = runBlocking {
         val m = Memory()
         val log = SentinelLog(m, "log", max = 5, now = { 10 * day })

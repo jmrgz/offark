@@ -1,6 +1,6 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 760 pruebas automáticas, 0 fallos.
+Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 764 pruebas automáticas, 0 fallos.
 
 ## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4
 
@@ -9,7 +9,14 @@
   Además de los avisos, apunta armado/desarmado y desde dónde (guardia, el propio centinela o su horario), conexión perdida y
   recuperada estando armado, «dejó de oírse» y el aviso enviado por la red sin internet. Pantalla: por días, icono por tipo,
   alarmas en rojo, filtro «Todo / Solo alarmas», «Ver más» y «Borrar historial» con confirmación. Nuevo `formatDate`.
-  Siguiente: **B (foto del movimiento al guardia)** y luego **C (vigilabebés)**; orden decidido por el dueño. B y C cambian la
+- **Centinela 2 (F46), parte B: foto de la alarma al guardia** (19 dic, probado: emulador de centinela → móvil de guardia por
+  wifi). Interruptor «Foto de cada alarma al guardia» (apagado por defecto; requiere la cámara). Al saltar cualquier alarma
+  hace una foto (segunda salida JPEG de la misma sesión Camera2, solo cuando se pide; si la cámara no admite dos salidas,
+  sigue vigilando sin fotos), la reduce a ~960 px y la gira, la **cifra con la clave del emparejamiento** (AES-CBC + HMAC: el
+  canal firmado no cifra) y la manda en trozos firmados (`PhotoChunks`, 2400 caracteres por trozo). Como mucho una cada 20 s.
+  No se guarda en el centinela; el guardia la muestra en la tarjeta roja y la guarda cifrada en su historial (como mucho 40;
+  se van con su entrada). Arreglado de paso: al dar el permiso de cámara o micrófono la pantalla no se actualizaba.
+  Siguiente: **C (vigilabebés)**; orden decidido por el dueño. B y C cambian la
   declaración de Play («no se graba ni envía foto ni audio»): actualizar declaración y política de privacidad antes de publicar.
   Después: página web de funciones en GitHub Pages, en 4 idiomas, generada desde el código (mostrar en local antes de publicar).
 
