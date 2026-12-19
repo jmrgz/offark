@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storm_channel">Storm warning</string>
+    <string name="storm_title">The pressure is falling fast</string>
+    <string name="storm_text">It has dropped %1$s hPa in 3 hours: strong wind or a storm may be coming. It is a hint, not a forecast.</string>
+</resources>

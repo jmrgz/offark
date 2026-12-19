@@ -15,6 +15,7 @@ object NotificationIds {
     const val ZIM_TEXT = 4717
     const val SENTINEL = 4718
     const val SENTINEL_ALARM = 4719
+    const val STORM = 4720
 
     /** Mesh message notices: MESH_NEWS + 0..255, + 300.., + 600.. (MeshService.notifyNews). */
     const val MESH_NEWS = 5000

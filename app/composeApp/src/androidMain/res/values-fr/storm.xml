@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storm_channel">Alerte tempête</string>
+    <string name="storm_title">La pression baisse vite</string>
+    <string name="storm_text">Elle a baissé de %1$s hPa en 3 heures : vent fort ou tempête possibles. C’est un indice, pas une prévision.</string>
+</resources>

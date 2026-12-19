@@ -130,3 +130,9 @@ expect fun rememberStepPermissionRequest(onResult: (Boolean) -> Unit): () -> Uni
 object TorchState {
     var on by mutableStateOf(false)
 }
+
+/** Background barometer for the storm warning (F69): a periodic job on Android, nothing elsewhere. */
+expect object StormWatchPlatform {
+    val supported: Boolean
+    fun schedule(on: Boolean)
+}

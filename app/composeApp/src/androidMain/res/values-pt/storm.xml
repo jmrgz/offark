@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storm_channel">Aviso de tempestade</string>
+    <string name="storm_title">A pressão está caindo rápido</string>
+    <string name="storm_text">Caiu %1$s hPa em 3 horas: pode vir vento forte ou tempestade. É um indício, não uma previsão.</string>
+</resources>

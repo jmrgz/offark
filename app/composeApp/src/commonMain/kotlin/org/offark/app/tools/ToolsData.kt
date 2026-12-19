@@ -126,6 +126,16 @@ object ToolsData {
 
     fun clearPressureLog() { pressureLog = emptyList(); KeyValueStore.put("tools.baro", null) }
 
+    /** F69: read the barometer every ~15 min with OffArk closed and warn of a quick fall (off by default). */
+    var stormWatch by mutableStateOf(KeyValueStore.get("tools.storm") == "1")
+        private set
+
+    fun updateStormWatch(on: Boolean) {
+        stormWatch = on
+        KeyValueStore.put("tools.storm", if (on) "1" else null)
+        StormWatchPlatform.schedule(on)
+    }
+
     var qnh by mutableStateOf(KeyValueStore.get("tools.qnh")?.toDoubleOrNull() ?: Pressure.STANDARD_HPA)
         private set
 

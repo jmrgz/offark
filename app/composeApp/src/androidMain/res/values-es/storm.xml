@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storm_channel">Aviso de tormenta</string>
+    <string name="storm_title">La presión baja deprisa</string>
+    <string name="storm_text">Ha bajado %1$s hPa en 3 horas: puede venir viento fuerte o tormenta. Es un indicio, no una previsión.</string>
+</resources>

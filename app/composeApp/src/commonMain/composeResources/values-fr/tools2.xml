@@ -284,4 +284,6 @@
     <string name="diary_none_found">Rien ne correspond à la recherche.</string>
     <string name="diary_delete_q">Supprimer cette note ?</string>
     <string name="diary_link">Noter dans le journal</string>
+    <string name="baro_storm_watch">M\'avertir des tempêtes, OffArk fermé</string>
+    <string name="baro_storm_watch_text">Lit le baromètre toutes les 15 minutes et vous avertit si la pression baisse vite. Consomme très peu de batterie.</string>
 </resources>

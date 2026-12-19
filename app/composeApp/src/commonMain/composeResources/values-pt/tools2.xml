@@ -281,4 +281,6 @@
     <string name="diary_none_found">Nada corresponde à busca.</string>
     <string name="diary_delete_q">Apagar esta anotação?</string>
     <string name="diary_link">Anotar no diário</string>
+    <string name="baro_storm_watch">Avisar de tempestades com o OffArk fechado</string>
+    <string name="baro_storm_watch_text">Lê o barômetro a cada 15 minutos e avisa se a pressão cair rápido. Gasta muito pouca bateria.</string>
 </resources>

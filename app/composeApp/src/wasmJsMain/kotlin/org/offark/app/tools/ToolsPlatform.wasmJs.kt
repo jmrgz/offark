@@ -162,3 +162,8 @@ actual fun rememberLocationPermissionRequest(onResult: (LocationPermission) -> U
 
 @Composable
 actual fun rememberStepPermissionRequest(onResult: (Boolean) -> Unit): () -> Unit = { onResult(false) }
+
+actual object StormWatchPlatform {
+    actual val supported: Boolean = false
+    actual fun schedule(on: Boolean) {}
+}

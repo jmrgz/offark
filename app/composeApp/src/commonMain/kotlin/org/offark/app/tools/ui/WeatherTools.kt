@@ -59,9 +59,9 @@ import kotlin.math.cos
 // ---------------------------------------------------------------------------
 
 /**
- * Pressure, altitude and the 3-hour trend. No background work: a reading is stored every 10 min
- * ONLY while this screen is open (optionally with the screen kept on), so the trend needs the
- * tool to be open now and then. See README "Tools pack".
+ * Pressure, altitude and the 3-hour trend. A reading is stored every 10 min while this screen is open
+ * (optionally with the screen kept on) and, if the user turns on the storm warning (F69), every ~15 min
+ * with OffArk closed (StormWatchPlatform). See README "Tools pack".
  */
 @Composable
 fun BarometerTool() {
@@ -100,6 +100,7 @@ fun BarometerTool() {
                 Text(stringResource(Res.string.tp_keep_screen), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                 Switch(checked = keepOn, onCheckedChange = { keepOn = it })
             }
+            StormWatchRow()
             HorizontalDivider()
             QnhCard(p)
         }
@@ -412,5 +413,20 @@ private fun MoonDisc(phase: SunMoon.MoonPhase, south: Boolean, modifier: Modifie
         path.close()
         drawPath(path, lit)
         drawCircle(edge, r, c, style = Stroke(width = 1.5.dp.toPx()))
+    }
+}
+
+/** F69: the storm warning with OffArk closed; asks for notifications first (Android 13+), works the same if denied. */
+@Composable
+private fun StormWatchRow() {
+    if (!org.offark.app.tools.StormWatchPlatform.supported) return
+    val on = ToolsData.stormWatch
+    val ask = org.offark.app.kit.rememberNotificationPermissionRequest { ToolsData.updateStormWatch(true) }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(Res.string.baro_storm_watch), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(Res.string.baro_storm_watch_text), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Switch(checked = on, onCheckedChange = { if (it) ask() else ToolsData.updateStormWatch(false) })
     }
 }

@@ -281,4 +281,6 @@
     <string name="diary_none_found">Nothing matches the search.</string>
     <string name="diary_delete_q">Delete this entry?</string>
     <string name="diary_link">Write in the diary</string>
+    <string name="baro_storm_watch">Warn me of storms with OffArk closed</string>
+    <string name="baro_storm_watch_text">Reads the barometer every 15 minutes and notifies you if the pressure falls fast. Uses very little battery.</string>
 </resources>

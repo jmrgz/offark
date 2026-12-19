@@ -202,6 +202,11 @@
             android:exported="false"
             android:foregroundServiceType="dataSync" />
         <!-- F44: continues a half-done library index build while the app is closed (system job, see the comment above) -->
+        <!-- F69: storm warning, a periodic job that reads the barometer with OffArk closed (only if the user turned it on). -->
+        <service
+            android:name=".tools.StormJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
         <service
             android:name=".zim.ZimTextJobService"
             android:exported="false"
