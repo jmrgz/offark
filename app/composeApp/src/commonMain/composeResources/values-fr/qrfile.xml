@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_qrfiles">Fichiers par QR</string>
+    <string name="tool_qrfiles_sub">Un fichier de l’écran à la caméra : PDF, contact ou carte, sans réseau ni appairage</string>
+    <string name="qf_intro">Un téléphone affiche le fichier en une boucle de codes QR ; l’autre les lit avec la caméra. Sans réseau, sans son et sans appairage. Idéal pour de petits fichiers : un contact, une liste, une carte ou un PDF court.</string>
+    <string name="qf_send_tab">Envoyer</string>
+    <string name="qf_receive_tab">Recevoir</string>
+    <string name="qf_web">Seulement dans l’appli Android.</string>
+    <string name="qf_pick">Choisir un fichier</string>
+    <string name="qf_too_big">Trop volumineux : jusqu’à %1$d Ko.</string>
+    <string name="qf_info">%1$s · %2$d codes</string>
+    <string name="qf_speed">Vitesse :</string>
+    <string name="qf_per_second">%1$d par seconde</string>
+    <string name="qf_turn">Un tour dure environ %1$d s ; l’autre téléphone a souvent besoin de deux ou trois tours.</string>
+    <string name="qf_show">Afficher les codes</string>
+    <string name="qf_showing">Code %1$d sur %2$d</string>
+    <string name="qf_stop">Arrêter</string>
+    <string name="qf_start_camera">Lire avec la caméra</string>
+    <string name="qf_denied">Sans la caméra, les codes ne peuvent pas être lus.</string>
+    <string name="qf_aim">Visez l’autre écran, à 20–30 cm, jusqu’à ce qu’il remplisse presque toute l’image.</string>
+    <string name="qf_waiting">Recherche de codes…</string>
+    <string name="qf_progress">%1$d codes sur %2$d</string>
+    <string name="qf_damaged">Le fichier est arrivé endommagé et se relit. Tenez le téléphone plus immobile.</string>
+    <string name="qf_stop_camera">Arrêter la caméra</string>
+    <string name="qf_received">Fichier reçu et vérifié :</string>
+    <string name="qf_size">Taille : %1$s</string>
+    <string name="qf_save">Enregistrer le fichier</string>
+    <string name="qf_saved">Enregistré.</string>
+    <string name="qf_save_failed">Impossible d’enregistrer.</string>
+    <string name="qf_another">En recevoir un autre</string>
+    <string name="qf_note">Les codes se répètent : un code manqué repasse. Le fichier n’est donné que lorsque tous les codes sont arrivés et que sa vérification concorde. Augmentez la luminosité et évitez les reflets.</string>
+</resources>

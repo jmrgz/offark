@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_qrfiles">Archivos por QR</string>
+    <string name="tool_qrfiles_sub">Un archivo de pantalla a cámara: PDF, contacto o mapa, sin red ni emparejar</string>
+    <string name="qf_intro">Un móvil muestra el archivo como una serie de códigos QR que se repite; el otro los lee con la cámara. Sin red, sin sonido y sin emparejar. Mejor para archivos pequeños: un contacto, una lista, un mapa o un PDF corto.</string>
+    <string name="qf_send_tab">Enviar</string>
+    <string name="qf_receive_tab">Recibir</string>
+    <string name="qf_web">Solo en la app de Android.</string>
+    <string name="qf_pick">Elegir archivo</string>
+    <string name="qf_too_big">Demasiado grande: hasta %1$d KB.</string>
+    <string name="qf_info">%1$s · %2$d códigos</string>
+    <string name="qf_speed">Velocidad:</string>
+    <string name="qf_per_second">%1$d por segundo</string>
+    <string name="qf_turn">Una vuelta dura unos %1$d s; el otro móvil suele necesitar dos o tres vueltas.</string>
+    <string name="qf_show">Mostrar los códigos</string>
+    <string name="qf_showing">Código %1$d de %2$d</string>
+    <string name="qf_stop">Parar</string>
+    <string name="qf_start_camera">Leer con la cámara</string>
+    <string name="qf_denied">Sin la cámara no se pueden leer los códigos.</string>
+    <string name="qf_aim">Apunta la cámara a la otra pantalla, a unos 20–30 cm, hasta que ocupe casi toda la imagen.</string>
+    <string name="qf_waiting">Buscando códigos…</string>
+    <string name="qf_progress">%1$d de %2$d códigos</string>
+    <string name="qf_damaged">El archivo llegó dañado y se vuelve a leer. Sujeta el móvil más quieto.</string>
+    <string name="qf_stop_camera">Parar la cámara</string>
+    <string name="qf_received">Archivo recibido y comprobado:</string>
+    <string name="qf_size">Tamaño: %1$s</string>
+    <string name="qf_save">Guardar el archivo</string>
+    <string name="qf_saved">Guardado.</string>
+    <string name="qf_save_failed">No se pudo guardar.</string>
+    <string name="qf_another">Recibir otro</string>
+    <string name="qf_note">Los códigos se repiten, así que el que se pierde vuelve a pasar. El archivo solo se da cuando han llegado todos y su comprobación cuadra. Sube el brillo de la pantalla y evita reflejos.</string>
+</resources>

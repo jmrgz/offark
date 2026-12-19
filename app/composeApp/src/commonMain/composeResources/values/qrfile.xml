@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_qrfiles">Files by QR</string>
+    <string name="tool_qrfiles_sub">A file from screen to camera: PDF, contact or map, with no network or pairing</string>
+    <string name="qf_intro">One phone shows the file as a loop of QR codes; the other reads them with the camera. No network, no sound and no pairing. Best for small files: a contact, a list, a map or a short PDF.</string>
+    <string name="qf_send_tab">Send</string>
+    <string name="qf_receive_tab">Receive</string>
+    <string name="qf_web">Only in the Android app.</string>
+    <string name="qf_pick">Choose a file</string>
+    <string name="qf_too_big">Too big: up to %1$d KB.</string>
+    <string name="qf_info">%1$s · %2$d codes</string>
+    <string name="qf_speed">Speed:</string>
+    <string name="qf_per_second">%1$d a second</string>
+    <string name="qf_turn">One turn takes about %1$d s; the other phone usually needs two or three turns.</string>
+    <string name="qf_show">Show the codes</string>
+    <string name="qf_showing">Code %1$d of %2$d</string>
+    <string name="qf_stop">Stop</string>
+    <string name="qf_start_camera">Read with the camera</string>
+    <string name="qf_denied">Without the camera the codes cannot be read.</string>
+    <string name="qf_aim">Point the camera at the other screen, about 20–30 cm away, until it fills most of the picture.</string>
+    <string name="qf_waiting">Looking for codes…</string>
+    <string name="qf_progress">%1$d of %2$d codes</string>
+    <string name="qf_damaged">The file arrived damaged and is being read again. Hold the phone steadier.</string>
+    <string name="qf_stop_camera">Stop the camera</string>
+    <string name="qf_received">File received and checked:</string>
+    <string name="qf_size">Size: %1$s</string>
+    <string name="qf_save">Save the file</string>
+    <string name="qf_saved">Saved.</string>
+    <string name="qf_save_failed">It could not be saved.</string>
+    <string name="qf_another">Receive another</string>
+    <string name="qf_note">The codes repeat, so any missed one comes back. The file is only given when every code is in and its checksum matches. Turn the screen brightness up and avoid reflections.</string>
+</resources>
