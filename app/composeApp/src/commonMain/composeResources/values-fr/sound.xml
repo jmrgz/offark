@@ -41,4 +41,6 @@
     <string name="dtmf_play">Jouer la séquence</string>
     <string name="dtmf_heard">Tonalités du clavier entendues :</string>
     <string name="dtmf_clear">Effacer</string>
+    <string name="sound_discreet">Mode discret (ultrasons)</string>
+    <string name="sound_discreet_note">Le texte part en tonalités très aiguës que la plupart des adultes n’entendent pas (les enfants et certains jeunes, si). Seulement à quelques mètres, et tous les téléphones ne peuvent pas les émettre ou les entendre : essayez d’abord. Les deux téléphones doivent avoir ce bouton activé. Les photos et les tonalités du clavier restent audibles.</string>
 </resources>

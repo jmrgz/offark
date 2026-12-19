@@ -41,4 +41,6 @@
     <string name="dtmf_play">Tocar la secuencia</string>
     <string name="dtmf_heard">Tonos de teclado oídos:</string>
     <string name="dtmf_clear">Borrar</string>
+    <string name="sound_discreet">Modo discreto (ultrasonido)</string>
+    <string name="sound_discreet_note">El texto va en tonos muy agudos que la mayoría de los adultos no oye (los niños y algunos jóvenes sí pueden). Solo a pocos metros, y no todos los móviles pueden emitirlos u oírlos: pruébalo antes. Los dos móviles necesitan este interruptor encendido. Las fotos y los tonos del teclado siguen sonando normal.</string>
 </resources>

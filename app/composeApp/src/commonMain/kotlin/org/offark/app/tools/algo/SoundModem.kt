@@ -12,29 +12,40 @@ import kotlin.math.sin
  *
  * Frame: preamble (8 tones) + sync (6) + length byte + text (UTF-8, up to [MAX_BYTES]) + CRC-16/CCITT.
  */
-object SoundModem {
+object SoundModem : FskModem(rate = 16_000, symbol = 640, tones = doubleArrayOf(1200.0, 1650.0, 2100.0, 2550.0), rampSamples = 40) {
     const val RATE = 16_000
     const val SYMBOL = 640 // samples: 40 ms
-    val TONES = doubleArrayOf(1200.0, 1650.0, 2100.0, 2550.0)
-    const val MAX_BYTES = 120
+    val TONES get() = tones
+}
+
+/**
+ * F74: the same messages, discreet: tones at 18-19.4 kHz, which most adults do not hear (children and some young
+ * people may). Only a few metres, and not every phone's speaker and microphone carry them: the screen says so.
+ * Long fades in and out (20 ms) so the start and end do not click.
+ */
+object UltraModem : FskModem(rate = 48_000, symbol = 1_920, tones = doubleArrayOf(18_000.0, 18_450.0, 18_900.0, 19_350.0), rampSamples = 960)
+
+/** The 4-FSK modem itself, for one set of tones, sample rate and tone length. */
+open class FskModem(val rate: Int, val symbol: Int, val tones: DoubleArray, private val rampSamples: Int) {
+    val MAX_BYTES = 120
     private val PREAMBLE = intArrayOf(0, 3, 0, 3, 0, 3, 0, 3)
     private val SYNC = intArrayOf(1, 2, 2, 1, 3, 0)
 
-    /** The message as sound, mono 16-bit samples at [RATE], with 100 ms of silence each side. */
+    /** The message as sound, mono 16-bit samples at [rate], with 100 ms of silence each side. */
     fun encode(text: String, amplitude: Double = 0.7): ShortArray {
         val bytes = text.encodeToByteArray().let { if (it.size > MAX_BYTES) trimUtf8(it, MAX_BYTES) else it }
         val frame = byteArrayOf(bytes.size.toByte()) + bytes + crc16(byteArrayOf(bytes.size.toByte()) + bytes).let { byteArrayOf((it shr 8).toByte(), it.toByte()) }
         val symbols = PREAMBLE.toList() + SYNC.toList() + frame.flatMap { b -> (3 downTo 0).map { (b.toInt() shr (it * 2)) and 3 } }
-        val pad = RATE / 10
-        val out = ShortArray(pad * 2 + symbols.size * SYMBOL)
+        val pad = rate / 10
+        val out = ShortArray(pad * 2 + symbols.size * symbol)
         var phase = 0.0
-        val ramp = SYMBOL / 16
+        val ramp = rampSamples
         symbols.forEachIndexed { si, s ->
-            val step = 2 * PI * TONES[s] / RATE
-            for (i in 0 until SYMBOL) {
+            val step = 2 * PI * tones[s] / rate
+            for (i in 0 until symbol) {
                 // Fade in at the start and out at the end of the whole message only (the phase is continuous between tones)
-                val n = si * SYMBOL + i
-                val total = symbols.size * SYMBOL
+                val n = si * symbol + i
+                val total = symbols.size * symbol
                 val env = minOf(1.0, n.toDouble() / ramp, (total - n).toDouble() / ramp)
                 out[pad + n] = (sin(phase) * amplitude * env * Short.MAX_VALUE).toInt().toShort()
                 phase += step
@@ -47,13 +58,13 @@ object SoundModem {
     /** Seconds the message takes to send. */
     fun seconds(text: String): Double {
         val n = minOf(text.encodeToByteArray().size, MAX_BYTES)
-        return (PREAMBLE.size + SYNC.size + (n + 3) * 4) * SYMBOL / RATE.toDouble() + 0.2
+        return (PREAMBLE.size + SYNC.size + (n + 3) * 4) * symbol / rate.toDouble() + 0.2
     }
 
     /** A message found in a recording: its text and the sample just after it (to look on from there). */
     data class Found(val text: String, val end: Int)
 
-    /** Every message in [samples] (mono at [RATE]), in order. */
+    /** Every message in [samples] (mono at [rate]), in order. */
     fun decodeAll(samples: ShortArray): List<Found> {
         val out = ArrayList<Found>()
         var from = 0
@@ -66,19 +77,19 @@ object SoundModem {
     /** The first message in [samples] from [from] on, or null. */
     fun decode(samples: ShortArray, from: Int = 0): Found? {
         val x = FloatArray(samples.size) { samples[it] / 32768f }
-        val coarse = SYMBOL / 8
+        val coarse = symbol / 8
         // Look for the sync at every eighth of a tone; the first full, valid frame wins
         var best: Found? = null
-        for (off in 0 until SYMBOL step coarse) {
+        for (off in 0 until symbol step coarse) {
             val syms = ArrayList<Int>()
             var p = from + off
-            while (p + SYMBOL <= x.size) { syms += strongest(x, p).first; p += SYMBOL }
+            while (p + symbol <= x.size) { syms += strongest(x, p).first; p += symbol }
             var i = 2
             while (i + SYNC.size <= syms.size) {
                 if (matchesSync(syms, i)) {
                     val base = from + off
-                    val gain = gains(x, base + (i - 2) * SYMBOL)
-                    val f = readFrame(x, base + (i + SYNC.size) * SYMBOL, gain)
+                    val gain = gains(x, base + (i - 2) * symbol)
+                    val f = readFrame(x, base + (i + SYNC.size) * symbol, gain)
                     if (f != null && (best == null || f.end < best.end)) best = f
                     if (f != null) break
                 }
@@ -105,15 +116,15 @@ object SoundModem {
      * against its own loudness, not against the others'.
      */
     private fun gains(x: FloatArray, at: Int): DoubleArray {
-        val sum = DoubleArray(TONES.size)
-        val n = IntArray(TONES.size)
+        val sum = DoubleArray(tones.size)
+        val n = IntArray(tones.size)
         for (k in KNOWN.indices) {
-            val p = at + k * SYMBOL
-            if (p < 0 || p + SYMBOL > x.size) continue
+            val p = at + k * symbol
+            if (p < 0 || p + symbol > x.size) continue
             val t = KNOWN[k]
             sum[t] += energies(x, p)[t]; n[t]++
         }
-        val g = DoubleArray(TONES.size) { if (n[it] == 0) 0.0 else sum[it] / n[it] }
+        val g = DoubleArray(tones.size) { if (n[it] == 0) 0.0 else sum[it] / n[it] }
         val top = g.max()
         // A tone that did not come through at all keeps a floor, so it cannot win just by being divided by ~0
         return DoubleArray(g.size) { maxOf(g[it], top * 0.002, 1e-12) }
@@ -122,9 +133,9 @@ object SoundModem {
     /** Reads length, text and CRC from [start], following the timing as the clocks of both phones drift apart. */
     private fun readFrame(x: FloatArray, start: Int, gain: DoubleArray): Found? {
         var p = start
-        val nudge = SYMBOL / 16
+        val nudge = symbol / 16
         fun next(): Int? {
-            if (p + SYMBOL + nudge > x.size) return null
+            if (p + symbol + nudge > x.size) return null
             // Of a little earlier, here and a little later, the one with the purest tone
             var bestAt = p; var bestSym = 0; var bestPurity = -1.0
             for (d in intArrayOf(0, -nudge, nudge)) {
@@ -133,7 +144,7 @@ object SoundModem {
                 val (s, purity) = strongest(x, at, gain)
                 if (purity > bestPurity + 0.02) { bestPurity = purity; bestSym = s; bestAt = at }
             }
-            p = bestAt + SYMBOL
+            p = bestAt + symbol
             return bestSym
         }
         fun byte(): Int? {
@@ -153,9 +164,9 @@ object SoundModem {
 
     /** The energy of each tone in the tone starting at [at] (its middle 3/4). */
     private fun energies(x: FloatArray, at: Int): DoubleArray {
-        val a = at + SYMBOL / 8
-        val n = SYMBOL * 3 / 4
-        return DoubleArray(TONES.size) { goertzel(x, a, n, TONES[it]) }
+        val a = at + symbol / 8
+        val n = symbol * 3 / 4
+        return DoubleArray(tones.size) { goertzel(x, a, n, tones[it]) }
     }
 
     private val FLAT = DoubleArray(4) { 1.0 }
@@ -164,7 +175,7 @@ object SoundModem {
     private fun strongest(x: FloatArray, at: Int, gain: DoubleArray = FLAT): Pair<Int, Double> {
         val e = energies(x, at)
         var best = 0; var bestE = -1.0; var sum = 0.0
-        for (t in TONES.indices) {
+        for (t in tones.indices) {
             val v = e[t] / gain[t]
             sum += v
             if (v > bestE) { bestE = v; best = t }
@@ -173,7 +184,7 @@ object SoundModem {
     }
 
     private fun goertzel(x: FloatArray, from: Int, n: Int, freq: Double): Double {
-        val w = 2 * PI * freq / RATE
+        val w = 2 * PI * freq / rate
         val c = 2 * cos(w)
         var s1 = 0.0; var s2 = 0.0
         val end = minOf(from + n, x.size)

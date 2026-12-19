@@ -27,12 +27,12 @@ actual object ModemAudio {
     actual fun micPermission(): Boolean =
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
-    actual suspend fun play(samples: ShortArray) {
+    actual suspend fun play(samples: ShortArray, rate: Int) {
         val track = withContext(Dispatchers.IO) {
             runCatching {
                 AudioTrack.Builder()
                     .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
-                    .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(SoundModem.RATE).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+                    .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(rate).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
                     .setBufferSizeInBytes(samples.size * 2)
                     .setTransferMode(AudioTrack.MODE_STATIC)
                     .build()
@@ -41,7 +41,7 @@ actual object ModemAudio {
         } ?: return
         try {
             track.play()
-            delay(samples.size * 1000L / SoundModem.RATE + 150)
+            delay(samples.size * 1000L / rate + 150)
         } finally {
             runCatching { track.stop() }
             track.release()
@@ -50,14 +50,13 @@ actual object ModemAudio {
 
     /** VOICE_RECOGNITION: no noise suppression or echo cancelling, which would eat the tones. */
     @SuppressLint("MissingPermission")
-    actual fun listen(): Flow<ShortArray> = flow {
+    actual fun listen(rate: Int): Flow<ShortArray> = flow {
         if (!micPermission()) return@flow
-        val rate = SoundModem.RATE
         val piece = rate / 4
         val min = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         if (min <= 0) return@flow
         val rec = runCatching {
-            AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, piece * 4))
+            AudioRecord(source(rate), rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, piece * 4))
         }.getOrNull() ?: return@flow
         if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); return@flow }
         try {
@@ -77,4 +76,12 @@ actual object ModemAudio {
             rec.release()
         }
     }.flowOn(Dispatchers.IO)
+
+    /** VOICE_RECOGNITION for normal tones; for ultrasound the unprocessed microphone if there is one, else the plain one. */
+    private fun source(rate: Int): Int {
+        if (rate <= SoundModem.RATE) return MediaRecorder.AudioSource.VOICE_RECOGNITION
+        val am = ctx.getSystemService(android.media.AudioManager::class.java)
+        val raw = am?.getProperty(android.media.AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED) == "true"
+        return if (raw) MediaRecorder.AudioSource.UNPROCESSED else MediaRecorder.AudioSource.MIC
+    }
 }

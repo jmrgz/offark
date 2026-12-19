@@ -41,4 +41,6 @@
     <string name="dtmf_play">Play the sequence</string>
     <string name="dtmf_heard">Keypad tones heard:</string>
     <string name="dtmf_clear">Clear</string>
+    <string name="sound_discreet">Discreet mode (ultrasound)</string>
+    <string name="sound_discreet_note">The text goes in very high tones that most adults do not hear (children and some young people may). Only a few metres, and not every phone can play or hear them: try it first. Both phones need this switch on. Photos and keypad tones stay audible.</string>
 </resources>

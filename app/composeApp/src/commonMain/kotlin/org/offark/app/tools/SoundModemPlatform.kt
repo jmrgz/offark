@@ -9,8 +9,11 @@ import kotlinx.coroutines.flow.Flow
 expect object ModemAudio {
     val supported: Boolean
     fun micPermission(): Boolean
-    /** Plays [samples] (mono, 16 kHz) and returns when they have been heard. */
-    suspend fun play(samples: ShortArray)
-    /** Microphone samples (mono, 16 kHz) in pieces of a quarter of a second while collected. */
-    fun listen(): Flow<ShortArray>
+    /** Plays [samples] (mono, at [rate] Hz) and returns when they have been heard. */
+    suspend fun play(samples: ShortArray, rate: Int = org.offark.app.tools.algo.SoundModem.RATE)
+    /**
+     * Microphone samples (mono, at [rate] Hz) in pieces of a quarter of a second while collected. Above 16 kHz (F74,
+     * ultrasound) the unprocessed microphone is used where the phone has it: the usual path cuts the high tones.
+     */
+    fun listen(rate: Int = org.offark.app.tools.algo.SoundModem.RATE): Flow<ShortArray>
 }

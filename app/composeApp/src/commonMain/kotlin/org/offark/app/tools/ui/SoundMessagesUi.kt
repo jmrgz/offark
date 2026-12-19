@@ -39,6 +39,7 @@ import org.offark.app.tools.KeepScreenOn
 import org.offark.app.tools.ModemAudio
 import org.offark.app.tools.algo.Dtmf
 import org.offark.app.tools.algo.SoundModem
+import org.offark.app.tools.algo.UltraModem
 import org.offark.app.tools.algo.Sstv
 import org.offark.app.tools.algo.SstvReceiver
 import org.offark.app.tools.DocCategory
@@ -83,6 +84,9 @@ fun SoundMessagesTool() {
     var text by remember { mutableStateOf("") }
     var sending by remember { mutableStateOf<Job?>(null) }
     var listening by remember { mutableStateOf(false) }
+    // F74: discreet mode, the text messages in ultrasound (photos and keypad tones stay audible)
+    var discreet by remember { mutableStateOf(false) }
+    val modem = if (discreet) UltraModem else SoundModem
     var denied by remember { mutableStateOf(false) }
     var level by remember { mutableFloatStateOf(0f) }
     val received = remember { mutableStateListOf<Pair<Long, String>>() }
@@ -117,11 +121,12 @@ fun SoundMessagesTool() {
     }
     if (sending != null || listening) KeepScreenOn()
 
-    if (listening) LaunchedEffect(Unit) {
-        val buf = ShortArray(SoundModem.RATE * LISTEN_SECONDS)
+    if (listening) LaunchedEffect(discreet) {
+        val m = modem
+        val buf = ShortArray(m.rate * LISTEN_SECONDS)
         var filled = 0
         var sinceDecode = 0
-        ModemAudio.listen().collect { piece ->
+        ModemAudio.listen(m.rate).collect { piece ->
             // Keep the last LISTEN_SECONDS of sound
             if (filled + piece.size > buf.size) {
                 val drop = filled + piece.size - buf.size
@@ -131,7 +136,8 @@ fun SoundMessagesTool() {
             var peak = 0
             for (s in piece) peak = maxOf(peak, abs(s.toInt()))
             level = peak / 32768f
-            dtmf.feed(piece).let { if (it.isNotEmpty()) keysHeard = (keysHeard + it).takeLast(DTMF_KEEP) }
+            if (m === SoundModem) dtmf.feed(piece).let { if (it.isNotEmpty()) keysHeard = (keysHeard + it).takeLast(DTMF_KEEP) }
+            if (m === SoundModem) {
             // Photos: the SSTV receiver reads the same sound as it comes
             val done = sstv.completed
             withContext(Dispatchers.Default) { sstv.add(piece) }
@@ -144,11 +150,12 @@ fun SoundMessagesTool() {
                 val px = sstv.pixels.copyOf()
                 rxPreview = withContext(Dispatchers.Default) { bitmapOf(px) }
             }
+            }
             sinceDecode += piece.size
-            if (sinceDecode >= SoundModem.RATE) {
+            if (sinceDecode >= m.rate) {
                 sinceDecode = 0
                 val snapshot = buf.copyOf(filled)
-                val found = withContext(Dispatchers.Default) { SoundModem.decodeAll(snapshot) }
+                val found = withContext(Dispatchers.Default) { m.decodeAll(snapshot) }
                 if (found.isNotEmpty()) {
                     found.forEach { f -> if (f.text.isNotBlank()) received.add(0, nowMillis() to f.text) }
                     // Forget the sound up to the end of the last message: it is not read twice
@@ -165,11 +172,16 @@ fun SoundMessagesTool() {
         Text(stringResource(Res.string.sound_intro), style = MaterialTheme.typography.bodyLarge)
 
         SectionTitle(stringResource(Res.string.sound_send_title))
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Text(stringResource(Res.string.sound_discreet), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            androidx.compose.material3.Switch(checked = discreet, enabled = sending == null, onCheckedChange = { discreet = it })
+        }
+        if (discreet) NoteCard(stringResource(Res.string.sound_discreet_note))
         val bytes = text.encodeToByteArray().size
         OutlinedTextField(
-            text, { if (it.encodeToByteArray().size <= SoundModem.MAX_BYTES) text = it }, minLines = 2,
+            text, { if (it.encodeToByteArray().size <= modem.MAX_BYTES) text = it }, minLines = 2,
             label = { Text(stringResource(Res.string.sound_text)) }, placeholder = { Text(stringResource(Res.string.sound_text_hint)) },
-            supportingText = { Text("$bytes / ${SoundModem.MAX_BYTES} · ≈ " + stringResource(Res.string.sound_seconds, SoundModem.seconds(text).roundToInt())) },
+            supportingText = { Text("$bytes / ${modem.MAX_BYTES} · ≈ " + stringResource(Res.string.sound_seconds, modem.seconds(text).roundToInt())) },
             modifier = Modifier.fillMaxWidth(),
         )
         if (sending == null) {
@@ -177,10 +189,11 @@ fun SoundMessagesTool() {
                 stringResource(Res.string.sound_send), enabled = text.isNotBlank() && !listening, modifier = Modifier.fillMaxWidth(),
                 onClick = {
                     val msg = text.trim()
+                    val m = modem
                     sending = scope.launch {
                         try {
-                            val sound = withContext(Dispatchers.Default) { SoundModem.encode(msg) }
-                            ModemAudio.play(sound)
+                            val sound = withContext(Dispatchers.Default) { m.encode(msg) }
+                            ModemAudio.play(sound, m.rate)
                         } finally { sending = null }
                     }
                 },

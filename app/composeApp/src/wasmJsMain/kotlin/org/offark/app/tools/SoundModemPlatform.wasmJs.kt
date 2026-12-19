@@ -6,6 +6,6 @@ import kotlinx.coroutines.flow.emptyFlow
 actual object ModemAudio {
     actual val supported = false
     actual fun micPermission() = false
-    actual suspend fun play(samples: ShortArray) {}
-    actual fun listen(): Flow<ShortArray> = emptyFlow()
+    actual suspend fun play(samples: ShortArray, rate: Int) {}
+    actual fun listen(rate: Int): Flow<ShortArray> = emptyFlow()
 }

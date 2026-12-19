@@ -41,4 +41,6 @@
     <string name="dtmf_play">Tocar a sequência</string>
     <string name="dtmf_heard">Tons do teclado ouvidos:</string>
     <string name="dtmf_clear">Apagar</string>
+    <string name="sound_discreet">Modo discreto (ultrassom)</string>
+    <string name="sound_discreet_note">O texto vai em tons muito agudos que a maioria dos adultos não ouve (crianças e alguns jovens podem ouvir). Só a poucos metros, e nem todo celular consegue emitir ou ouvir: teste antes. Os dois celulares precisam deste botão ligado. As fotos e os tons do teclado continuam audíveis.</string>
 </resources>
