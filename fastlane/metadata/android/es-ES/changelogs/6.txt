@@ -4,4 +4,5 @@
 • Leer Morse con la cámara y texto de la onda corta.
 • Documentos importantes cifrados.
 • Centinela: historial, foto de la alarma, horario y vigilabebés.
+• Guías de plantas y setas peligrosas por regiones (beta).
 • Biblioteca por wifi para cualquier navegador.

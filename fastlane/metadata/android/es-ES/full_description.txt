@@ -36,7 +36,7 @@ PACKS OPCIONALES: EL CONOCIMIENTO DEL MUNDO, OFFLINE
 En el móvil, en una tarjeta SD o en un pendrive:
 • Elige uno o varios idiomas: español, inglés, francés y portugués.
 • Wikipedia entera y Wikipedia de medicina, MDWiki, Wikilibros, Vikidia.
-• Manuales de supervivencia y de campo (FEMA, Ejército de EE. UU.), iFixit, Appropedia, conservas (USDA) y miles de libros de Project Gutenberg.
+• Manuales de supervivencia y de campo (FEMA, Ejército de EE. UU.), plantas y setas peligrosas, iFixit, Appropedia, conservas (USDA) y Project Gutenberg.
 • Traductores sin internet: español, francés, portugués, ucraniano y árabe ↔ inglés.
 • IA en el propio móvil, en tres niveles según tu teléfono: charla, resume o pregunta sobre una guía o un artículo. Nada sale del móvil.
 

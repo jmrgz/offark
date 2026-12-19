@@ -4,4 +4,5 @@
 • Read Morse with the camera, and short-wave text.
 • Encrypted important documents.
 • Sentinel: history, alarm photo, schedule and baby monitor.
+• Guides to dangerous plants and mushrooms by region (beta).
 • Library over Wi-Fi for any browser.

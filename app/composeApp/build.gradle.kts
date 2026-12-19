@@ -88,8 +88,8 @@ android {
         applicationId = "org.offark.app"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 5
-        versionName = "0.1.3" + if (meshTestBuild) "-mesh-prueba" else ""
+        versionCode = 6
+        versionName = "0.1.4" + if (meshTestBuild) "-mesh-prueba" else ""
         // Test build: "Modo prueba de la mesh" starts switched on (Settings; off by default otherwise).
         buildConfigField("boolean", "MESH_TEST", meshTestBuild.toString())
         // MapLibre ships native code for 4 ABIs (~10-13 MB each, uncompressed). Phones: ARM 64 and 32 bit.

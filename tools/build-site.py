@@ -105,6 +105,7 @@ NEXT = {
         "Tonos del teclado (DTMF): toca y lee los tonos que usan walkies, repetidores y centralitas.",
         "Modo discreto: los mensajes por sonido en ultrasonido, casi inaudibles para los adultos, a pocos metros.",
         "Texto de la onda corta: lee RTTY y PSK31 desde el altavoz de un receptor (solo recibir).",
+        "Plantas y setas peligrosas (beta): guías por regiones con fotos, con qué se confunden y qué hacer si alguien se intoxica.",
     ],
     "en": [
         "Photos by sound (SSTV): send and receive pictures through the speaker, a walkie-talkie or a radio.",
@@ -119,6 +120,7 @@ NEXT = {
         "Keypad tones (DTMF): play and read the tones used by walkie-talkies, repeaters and switchboards.",
         "Discreet mode: sound messages in ultrasound, nearly inaudible to adults, over a few metres.",
         "Short-wave text: reads RTTY and PSK31 from a receiver’s speaker (receive only).",
+        "Dangerous plants and mushrooms (beta): guides by region with photos, what they are mistaken for and what to do if someone is poisoned.",
     ],
     "fr": [
         "Photos par le son (SSTV) : envoyez et recevez des images par le haut-parleur, un talkie-walkie ou une radio.",
@@ -133,6 +135,7 @@ NEXT = {
         "Tonalités du clavier (DTMF) : jouez et lisez les tonalités des talkies-walkies, relais et standards.",
         "Mode discret : les messages par le son en ultrasons, presque inaudibles pour les adultes, à quelques mètres.",
         "Texte des ondes courtes : lit le RTTY et le PSK31 depuis le haut-parleur d’un récepteur (réception seulement).",
+        "Plantes et champignons dangereux (bêta) : guides par région avec photos, ce avec quoi on les confond et que faire en cas d’intoxication.",
     ],
     "pt": [
         "Fotos por som (SSTV): envie e receba imagens pelo alto-falante, por um walkie-talkie ou por rádio.",
@@ -147,6 +150,7 @@ NEXT = {
         "Tons do teclado (DTMF): toque e leia os tons usados por walkie-talkies, repetidoras e centrais.",
         "Modo discreto: as mensagens por som em ultrassom, quase inaudíveis para adultos, a poucos metros.",
         "Texto das ondas curtas: lê RTTY e PSK31 pelo alto-falante de um receptor (só receber).",
+        "Plantas e cogumelos perigosos (beta): guias por região com fotos, com o que se confundem e o que fazer se alguém se intoxicar.",
     ],
 }
 

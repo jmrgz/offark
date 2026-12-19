@@ -4,4 +4,5 @@
 • Lire le Morse avec la caméra et le texte des ondes courtes.
 • Documents importants chiffrés.
 • Sentinelle : historique, photo de l’alarme, horaire et babyphone.
+• Guides des plantes et champignons dangereux par région (bêta).
 • Bibliothèque par Wi-Fi pour tout navigateur.
