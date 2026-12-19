@@ -418,6 +418,9 @@ fun UsbScreen(onPrepare: () -> Unit = {}, onShare: (() -> Unit)? = null) {
                 if (status == DriveStatus.READY) item(key = "outside") {
                     NoteCard(stringResource(Res.string.usb_outside_text), title = stringResource(Res.string.usb_outside_title), icon = Res.drawable.ic_drive)
                 }
+                // The whole OffArk folder in the system file manager (owner, 19 dec 2026): moving, copying or deleting
+                // anything by hand, without a file explorer of our own (F79).
+                if (status == DriveStatus.READY) item(key = "folder") { OpenFolderLink() }
             } else if (localItems.isNotEmpty()) {
                 val local = localItems
                 run {
@@ -786,4 +789,16 @@ internal fun UsbFooter(guide: Guide, onSetup: () -> Unit) {
             }
         }
     }
+}
+
+/** "Open the OffArk folder in Files": the system file manager on the kit's folder; a message if there is none. */
+@Composable
+private fun OpenFolderLink() {
+    var failed by remember { mutableStateOf(false) }
+    TextButton(onClick = { failed = !UsbDrive.openFilesApp("") }, modifier = Modifier.fillMaxWidth()) {
+        Icon(painterResource(Res.drawable.ic_drive), null, Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(stringResource(Res.string.pk_open_folder))
+    }
+    if (failed) DriveDialog(title = null, text = stringResource(Res.string.usb_files_failed), onDismiss = { failed = false })
 }

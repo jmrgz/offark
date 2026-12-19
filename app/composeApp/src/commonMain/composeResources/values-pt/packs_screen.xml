@@ -23,4 +23,5 @@
     <string name="pk_bundle_count_translate">%1$d idiomas</string>
     <string name="pk_bundle_count_plants">%1$d regiões</string>
     <string name="pk_bundle_on_phone">%1$d no celular</string>
+    <string name="pk_open_folder">Abrir a pasta OffArk em Arquivos</string>
 </resources>
