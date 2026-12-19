@@ -254,6 +254,7 @@ class SstvReceiver {
 
     private companion object {
         const val LOST_LINES = 10
+        const val EDGE_MS = 0.7
         const val MIN_LINES = 40
         const val T1100 = 0; const val T1200 = 1; const val T1300 = 2; const val T1500 = 3; const val T1900 = 4; const val T2300 = 5
     }
@@ -343,6 +344,18 @@ class SstvReceiver {
     /** Mean frequency of the sound at absolute samples [a, b) (the FM filter delays it by half its length). */
     private fun mean(a: Double, b: Double): Double = meanRaw(a + fmDelay, b + fmDelay)
     private val fmDelay = (taps.size - 1) / 2.0
+
+    /**
+     * Mean frequency over [a, b), kept [EDGE_MS] inside the stretch [from, to): the FM filter blurs each moment with
+     * the millisecond around it, so the pixels at the very edge would take on the tone next door (the next line's
+     * 1200 Hz pulse turned the last column green). They take the nearest clean reading instead.
+     */
+    private fun within(a: Double, b: Double, from: Double, to: Double): Double {
+        val lo = from + ms(EDGE_MS); val hi = to - ms(EDGE_MS)
+        val w = maxOf(1.0, b - a)
+        val ca = a.coerceIn(lo, hi - w); val cb = b.coerceIn(lo + w, hi)
+        return mean(minOf(ca, cb - 1), cb)
+    }
 
     private fun meanRaw(a: Double, b: Double): Double {
         val ia = (a.toLong() - base).toInt().coerceIn(0, count); val ib = (b.toLong() - base).toInt().coerceIn(0, count)
@@ -483,13 +496,13 @@ class SstvReceiver {
         val r = lines
         for (c in 0 until Sstv.W) {
             val a = p + ms(Sstv.Y_AT + Sstv.Y_MS * c / Sstv.W)
-            yLine[c] = Sstv.valueOf(mean(a, a + ms(Sstv.Y_MS / Sstv.W)))
+            yLine[c] = Sstv.valueOf(within(a, a + ms(Sstv.Y_MS / Sstv.W), p + ms(Sstv.Y_AT), p + ms(Sstv.SEP_AT)))
         }
         val even = r % 2 == 0 // even lines carry R-Y, odd ones B-Y
         val ch = if (even) cr else cb
         for (c in 0 until Sstv.W / 2) {
             val a = p + ms(Sstv.C_AT + Sstv.C_MS * c / (Sstv.W / 2))
-            ch[c] = Sstv.valueOf(mean(a, a + ms(Sstv.C_MS / (Sstv.W / 2))))
+            ch[c] = Sstv.valueOf(within(a, a + ms(Sstv.C_MS / (Sstv.W / 2)), p + ms(Sstv.C_AT), p + ms(Sstv.LINE_MS)))
         }
         if (even) { yLine.copyInto(yPrev); havePrev = true; if (r == Sstv.H - 1) paint(r, yLine) }
         else {

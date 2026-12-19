@@ -65,6 +65,20 @@ class SstvTest {
     }
 
     @Test
+    fun edgesKeepTheirColour() {
+        // An even colour everywhere: the first and last columns must not take on the tones next to the picture
+        // (the next line's 1200 Hz pulse once turned the right edge green)
+        val flat = IntArray(Sstv.W * Sstv.H) { (0xFF shl 24) or (0x60 shl 16) or (0x80 shl 8) or 0xA0 }
+        val r = receive(hear(Sstv.encode(flat), delay = 500))
+        assertEquals(1, r.completed)
+        for (c in intArrayOf(0, 1, 2, Sstv.W - 3, Sstv.W - 2, Sstv.W - 1)) {
+            var e = 0
+            for (y in 0 until Sstv.H) { val p = r.pixels[y * Sstv.W + c]; for (sh in intArrayOf(16, 8, 0)) e += abs(((p shr sh) and 255) - ((flat[0] shr sh) and 255)) }
+            assertTrue(e / (Sstv.H * 3) < 10, "column $c: mean error ${e / (Sstv.H * 3)}")
+        }
+    }
+
+    @Test
     fun noiseAndDriftingClocks() {
         val sound = Sstv.encode(picture)
         for ((clock, noise) in listOf(1.002 to 0.0, 0.998 to 0.0, 1.0 to 0.05, 1.0015 to 0.03)) {

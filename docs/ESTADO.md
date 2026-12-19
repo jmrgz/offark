@@ -1,6 +1,6 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 757 pruebas automáticas, 0 fallos.
+Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 758 pruebas automáticas, 0 fallos.
 
 ## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4
 
