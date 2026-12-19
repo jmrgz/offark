@@ -20,8 +20,11 @@
     DTMF ✅ (arreglado: una bajada del sonido repetía la tecla), mensaje normal ✅, **modo discreto (ultrasonido) ✅**,
     PSK31 ✅ salvo la primera letra y RTTY ✅ entero (arreglado: se perdía el principio; ahora relee los últimos 4 s).
     **APRS no descodificó** ni con auricular ni a 10 cm (el canal emborrona el tono de 1200 Hz ~0,7 ms y lo distorsiona):
-    **oculto** por decisión del dueño (`APRS_ENABLED = false`), fuera de la web y la política. Faltan: archivos por QR
-    con la cámara (se quedó a medias: el dueño salió), cartel wifi (`netsh wlan show networks`) y las de dos móviles.
+    **oculto** por decisión del dueño (`APRS_ENABLED = false`), fuera de la web y la política. Archivos por QR ✅
+    (cámara a la pantalla del PC, 18 códigos, SHA-256 comprobado). Cartel wifi ✅ tras dos arreglos (`e4d6b94`): Android
+    quita a los 10 s un grupo wifi directo sin clientes (la app lo recrea, ~1 s de hueco) y, con el permiso ya concedido,
+    el botón mandaba el texto vacío. Se ve desde el PC (para `netsh wlan` Windows pide la ubicación: se miró a mano).
+    Faltan las de dos móviles.
   - **Ficha de Play preparada para la 0.1.4** (sin publicar): descripción en 4 idiomas con **29 herramientas** (no 27:
     contando como la 0.1.3, que tenía 28 entradas y decía 26, la 0.1.4 suma Mensajes por sonido, Documentos y Archivos por
     QR), centinela 2, cartel wifi, baliza, Morse con cámara, documentos, sonido, QR y onda corta; todas por debajo de 4000
