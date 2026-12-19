@@ -1,6 +1,6 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 782 pruebas automáticas, 0 fallos.
+Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 792 pruebas automáticas, 0 fallos.
 
 ## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4
 
@@ -12,7 +12,8 @@
   - **Política de privacidad al día y publicada** (4 idiomas, 19 dic): centinela (micrófono, cámara, foto y escucha en directo
     cifradas solo al móvil emparejado), documentos, mensajes y fotos por sonido, Morse con la cámara, biblioteca por wifi,
     inicio al encender. **Falta la declaración de Play Console** (la hace el dueño).
-  - **F71 cartel wifi, F72 baliza Bluetooth, F73 archivos por QR, F76 tonos DTMF**: hechos en código (ver BACKLOG). F77 aplazado.
+  - **F71 cartel wifi, F72 baliza Bluetooth, F73 archivos por QR, F74 modo discreto por ultrasonido, F75 APRS, F76 tonos DTMF,
+    F78 RTTY/PSK31**: hechos en código (ver BACKLOG). F77 aplazado. F74–F78 solo recibir donde hace falta licencia.
     Nuevo permiso `ACCESS_WIFI_STATE` (de instalación, sin diálogo) por F71. Al publicar la 0.1.4: la ficha dice «26
     herramientas» y ahora son 27 (Archivos por QR), y la web lista lo de la 0.1.4 (actualizar `NEXT` en `tools/build-site.py`).
   - **Pruebas pendientes con el móvil** (el cable no estaba conectado): ver «Pruebas pendientes» en el resumen al dueño.

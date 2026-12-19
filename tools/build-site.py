@@ -103,6 +103,9 @@ NEXT = {
         "Baliza SOS por Bluetooth: tu móvil dice «estoy aquí» y otro con OffArk la encuentra y te guía hasta ella.",
         "Archivos por QR: pasa un PDF, un contacto o un mapa de pantalla a cámara, sin red ni emparejar.",
         "Tonos del teclado (DTMF): toca y lee los tonos que usan walkies, repetidores y centralitas.",
+        "Modo discreto: los mensajes por sonido en ultrasonido, casi inaudibles para los adultos, a pocos metros.",
+        "APRS por walkie: lee las posiciones y mensajes de los radioaficionados y los muestra en el mapa (solo recibir).",
+        "Texto de la onda corta: lee RTTY y PSK31 desde el altavoz de un receptor (solo recibir).",
     ],
     "en": [
         "Photos by sound (SSTV): send and receive pictures through the speaker, a walkie-talkie or a radio.",
@@ -115,6 +118,9 @@ NEXT = {
         "Bluetooth SOS beacon: your phone says “I am here” and another with OffArk finds it and guides you to it.",
         "Files by QR: pass a PDF, a contact or a map from screen to camera, with no network or pairing.",
         "Keypad tones (DTMF): play and read the tones used by walkie-talkies, repeaters and switchboards.",
+        "Discreet mode: sound messages in ultrasound, nearly inaudible to adults, over a few metres.",
+        "APRS by walkie-talkie: reads radio amateurs’ positions and messages and shows them on the map (receive only).",
+        "Short-wave text: reads RTTY and PSK31 from a receiver’s speaker (receive only).",
     ],
     "fr": [
         "Photos par le son (SSTV) : envoyez et recevez des images par le haut-parleur, un talkie-walkie ou une radio.",
@@ -127,6 +133,9 @@ NEXT = {
         "Balise SOS Bluetooth : votre téléphone dit « je suis là » et un autre avec OffArk la trouve et vous y guide.",
         "Fichiers par QR : passez un PDF, un contact ou une carte de l’écran à la caméra, sans réseau ni appairage.",
         "Tonalités du clavier (DTMF) : jouez et lisez les tonalités des talkies-walkies, relais et standards.",
+        "Mode discret : les messages par le son en ultrasons, presque inaudibles pour les adultes, à quelques mètres.",
+        "APRS par talkie-walkie : lit les positions et messages des radioamateurs et les affiche sur la carte (réception seulement).",
+        "Texte des ondes courtes : lit le RTTY et le PSK31 depuis le haut-parleur d’un récepteur (réception seulement).",
     ],
     "pt": [
         "Fotos por som (SSTV): envie e receba imagens pelo alto-falante, por um walkie-talkie ou por rádio.",
@@ -139,6 +148,9 @@ NEXT = {
         "Baliza SOS por Bluetooth: seu celular diz «estou aqui» e outro com o OffArk a encontra e guia você até ela.",
         "Arquivos por QR: passe um PDF, um contato ou um mapa da tela para a câmera, sem rede nem pareamento.",
         "Tons do teclado (DTMF): toque e leia os tons usados por walkie-talkies, repetidoras e centrais.",
+        "Modo discreto: as mensagens por som em ultrassom, quase inaudíveis para adultos, a poucos metros.",
+        "APRS por walkie-talkie: lê as posições e mensagens dos radioamadores e mostra no mapa (só receber).",
+        "Texto das ondas curtas: lê RTTY e PSK31 pelo alto-falante de um receptor (só receber).",
     ],
 }
 
