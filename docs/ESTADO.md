@@ -467,3 +467,5 @@ probado aún en un móvil real.
 - Commits como `jmrgz <38158507+jmrgz@users.noreply.github.com>`, sin atribución a Claude.
 - Nada de código GPL (libzim, kiwix, Xapian, Stellarium). No tocar `KitNetworkIsolationTest` sin el dueño.
 - Informes: HTML autocontenido en local, nunca en claude.ai salvo que se pida.
+
+**0.1.5 (rama `feat/0.1.5`, 20 dic 2026; no va a `main` hasta que la 0.1.4 esté en Play):** F79 (enlace a Archivos ya en la 0.1.4; Packs rehace su índice si la carpeta cambió fuera de la app; Compartir y Quitar en Documentos), progreso al comprobar las fuentes («Comprobando 12 de 46 · título»; una comprobación normal tarda ~10 s), plantas: solo la región del país del móvil y ya en Esencial, F69 aviso de tormenta con la app cerrada (sin probar en un móvil con barómetro: el de pruebas no tiene y el emulador se quedó «offline»). versionCode 7; AAB en `..\entrega-0.1.5\offark-0.1.5.aab` (misma firma). 812 pruebas.

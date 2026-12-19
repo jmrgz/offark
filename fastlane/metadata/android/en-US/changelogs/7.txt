@@ -1,0 +1,6 @@
+• Storm warning with the app closed, if your phone has a barometer.
+• Clearer packs: what is read from your packs and what is copied to the phone, and "Remove from phone".
+• Open your packs folder in Files; share or remove documents.
+• The packs list updates if you change files outside the app.
+• While downloading, you see what is being checked.
+• Plant guides tick your country's region and open in your language.

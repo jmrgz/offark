@@ -1,0 +1,6 @@
+• Alerte tempête app fermée, si votre téléphone a un baromètre.
+• Packs plus clairs : ce qui se lit depuis vos packs et ce qui se copie sur le téléphone, et « Retirer du téléphone ».
+• Ouvrez le dossier de vos packs dans Fichiers ; partagez ou retirez des documents.
+• La liste des packs se met à jour si vous changez des fichiers hors de l’app.
+• Au téléchargement, vous voyez ce qui est vérifié.
+• Les guides des plantes cochent la région de votre pays et s’ouvrent dans votre langue.
