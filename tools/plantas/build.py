@@ -497,7 +497,7 @@ def build(region, html_only=False):
         "metadata": {
             "Name": reg["name"], "Title": reg["short"], "Description": reg["title"]["es"][:80],
             "LongDescription": T["es"]["intro"] + " " + T["en"]["intro"], "Language": "mul",
-            "Creator": "OffArk; fotos de Wikimedia Commons e iNaturalist (CC0, CC BY, CC BY-SA)", "Publisher": "OffArk",
+            "Creator": "Fotos de Wikimedia Commons e iNaturalist", "Publisher": "OffArk",
             "Date": reg["date"] + "-19", "Tags": "_category:other;plants;mushrooms;safety;offark",
             "License": "CC BY-SA 4.0 (texto); CC0, CC BY y CC BY-SA (fotos)",
             "Source": "https://github.com/jmrgz/offark/tree/main/tools/plantas",
