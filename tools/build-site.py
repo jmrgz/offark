@@ -99,6 +99,10 @@ NEXT = {
         "Documentos importantes: fotos del DNI, pasaporte, seguros o recetas, guardadas cifradas.",
         "Centinela: historial cifrado, foto de la alarma, armado por horario y vigilabebés (avisa del llanto y deja escuchar en directo si lo permites).",
         "Biblioteca por wifi: cualquier navegador de tu red lee las bibliotecas de tu móvil.",
+        "Cartel wifi: tu aviso aparece como nombre de una red wifi y cualquier móvil cerca lo lee sin instalar nada.",
+        "Baliza SOS por Bluetooth: tu móvil dice «estoy aquí» y otro con OffArk la encuentra y te guía hasta ella.",
+        "Archivos por QR: pasa un PDF, un contacto o un mapa de pantalla a cámara, sin red ni emparejar.",
+        "Tonos del teclado (DTMF): toca y lee los tonos que usan walkies, repetidores y centralitas.",
     ],
     "en": [
         "Photos by sound (SSTV): send and receive pictures through the speaker, a walkie-talkie or a radio.",
@@ -107,6 +111,10 @@ NEXT = {
         "Important documents: photos of your ID, passport, insurance or prescriptions, stored encrypted.",
         "Sentinel: encrypted history, a photo with each alarm, scheduled arming and a baby monitor (warns of crying and lets you listen live if you allow it).",
         "Library over Wi-Fi: any browser on your network can read the libraries on your phone.",
+        "Wi-Fi sign: your notice appears as the name of a Wi-Fi network and any phone nearby reads it without installing anything.",
+        "Bluetooth SOS beacon: your phone says “I am here” and another with OffArk finds it and guides you to it.",
+        "Files by QR: pass a PDF, a contact or a map from screen to camera, with no network or pairing.",
+        "Keypad tones (DTMF): play and read the tones used by walkie-talkies, repeaters and switchboards.",
     ],
     "fr": [
         "Photos par le son (SSTV) : envoyez et recevez des images par le haut-parleur, un talkie-walkie ou une radio.",
@@ -115,6 +123,10 @@ NEXT = {
         "Documents importants : photos de la carte d’identité, du passeport, des assurances ou des ordonnances, gardées chiffrées.",
         "Sentinelle : historique chiffré, photo de l’alarme, armement programmé et babyphone (prévient des pleurs et permet d’écouter en direct si vous l’autorisez).",
         "Bibliothèque par Wi-Fi : n’importe quel navigateur de votre réseau lit les bibliothèques de votre téléphone.",
+        "Panneau wifi : votre avis apparaît comme nom d’un réseau wifi et tout téléphone proche le lit sans rien installer.",
+        "Balise SOS Bluetooth : votre téléphone dit « je suis là » et un autre avec OffArk la trouve et vous y guide.",
+        "Fichiers par QR : passez un PDF, un contact ou une carte de l’écran à la caméra, sans réseau ni appairage.",
+        "Tonalités du clavier (DTMF) : jouez et lisez les tonalités des talkies-walkies, relais et standards.",
     ],
     "pt": [
         "Fotos por som (SSTV): envie e receba imagens pelo alto-falante, por um walkie-talkie ou por rádio.",
@@ -123,6 +135,10 @@ NEXT = {
         "Documentos importantes: fotos do RG, passaporte, seguros ou receitas, guardadas criptografadas.",
         "Sentinela: histórico criptografado, foto do alarme, ativação programada e babá eletrônica (avisa do choro e deixa ouvir ao vivo se você permitir).",
         "Biblioteca por Wi-Fi: qualquer navegador da sua rede lê as bibliotecas do seu celular.",
+        "Placa wifi: seu aviso aparece como nome de uma rede Wi-Fi e qualquer celular por perto lê sem instalar nada.",
+        "Baliza SOS por Bluetooth: seu celular diz «estou aqui» e outro com o OffArk a encontra e guia você até ela.",
+        "Arquivos por QR: passe um PDF, um contato ou um mapa da tela para a câmera, sem rede nem pareamento.",
+        "Tons do teclado (DTMF): toque e leia os tons usados por walkie-talkies, repetidoras e centrais.",
     ],
 }
 
