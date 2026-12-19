@@ -37,6 +37,7 @@ import org.offark.app.platform.nowMillis
 import org.offark.app.platform.shareText
 import org.offark.app.tools.KeepScreenOn
 import org.offark.app.tools.ModemAudio
+import org.offark.app.tools.algo.Dtmf
 import org.offark.app.tools.algo.SoundModem
 import org.offark.app.tools.algo.Sstv
 import org.offark.app.tools.algo.SstvReceiver
@@ -85,6 +86,9 @@ fun SoundMessagesTool() {
     var denied by remember { mutableStateOf(false) }
     var level by remember { mutableFloatStateOf(0f) }
     val received = remember { mutableStateListOf<Pair<Long, String>>() }
+    // F76: keypad tones (DTMF) heard on the same microphone
+    val dtmf = remember { Dtmf.Decoder() }
+    var keysHeard by remember { mutableStateOf("") }
     val ask = rememberMicPermissionRequest { ok, _ -> denied = !ok; if (ok) listening = true }
     // F70: photos by sound (SSTV Robot36), sent and received alongside the text messages
     val sstv = remember { SstvReceiver() }
@@ -127,6 +131,7 @@ fun SoundMessagesTool() {
             var peak = 0
             for (s in piece) peak = maxOf(peak, abs(s.toInt()))
             level = peak / 32768f
+            dtmf.feed(piece).let { if (it.isNotEmpty()) keysHeard = (keysHeard + it).takeLast(DTMF_KEEP) }
             // Photos: the SSTV receiver reads the same sound as it comes
             val done = sstv.completed
             withContext(Dispatchers.Default) { sstv.add(piece) }
@@ -223,6 +228,16 @@ fun SoundMessagesTool() {
         }
 
         HorizontalDivider()
+        DtmfKeypad(enabled = sending == null && !listening, onPlay = { keys ->
+            sending = scope.launch {
+                try {
+                    val sound = withContext(Dispatchers.Default) { Dtmf.sequence(keys) }
+                    ModemAudio.play(sound)
+                } finally { sending = null }
+            }
+        })
+
+        HorizontalDivider()
         SectionTitle(stringResource(Res.string.sound_listen_title))
         if (!listening) {
             OutlinedButton(
@@ -239,6 +254,13 @@ fun SoundMessagesTool() {
         rxPreview?.let { img ->
             Text(stringResource(Res.string.sound_photo_receiving, rxLines, Sstv.H), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
             Image(img, null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3))
+        }
+        if (keysHeard.isNotEmpty()) Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer), modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(12.dp)) {
+                Text(stringResource(Res.string.dtmf_heard), style = MaterialTheme.typography.bodySmall)
+                Text(keysHeard.toList().joinToString(" "), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
+                TextButton(onClick = { keysHeard = "" }) { Text(stringResource(Res.string.dtmf_clear)) }
+            }
         }
         photos.forEach { (at, px) -> ReceivedPhoto(at, px) }
         received.forEach { (at, msg) ->
@@ -349,4 +371,32 @@ private fun PhotoFramer(src: SourcePhoto, framing: MutableState<Sstv.Framing>, p
         }
     }
     TextButton(onClick = onRemove, enabled = enabled) { Text(stringResource(Res.string.sound_photo_remove)) }
+}
+
+private const val DTMF_KEEP = 64
+
+/** F76: a phone keypad that plays its tones, one key at a time or a whole sequence. */
+@Composable
+private fun DtmfKeypad(enabled: Boolean, onPlay: (String) -> Unit) {
+    var seq by remember { mutableStateOf("") }
+    SectionTitle(stringResource(Res.string.dtmf_title))
+    Text(stringResource(Res.string.dtmf_text), style = MaterialTheme.typography.bodyMedium)
+    for (row in Dtmf.KEYS) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            for (k in row) {
+                OutlinedButton(
+                    onClick = { seq = (seq + k).takeLast(DTMF_KEEP); onPlay(k.toString()) }, enabled = enabled,
+                    modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+                ) { Text(k.toString(), style = MaterialTheme.typography.titleLarge) }
+            }
+        }
+    }
+    OutlinedTextField(
+        seq, { v -> seq = v.uppercase().filter { it in Dtmf.ALL }.takeLast(DTMF_KEEP) }, singleLine = true,
+        label = { Text(stringResource(Res.string.dtmf_seq)) }, modifier = Modifier.fillMaxWidth(),
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(onClick = { onPlay(seq) }, enabled = enabled && seq.isNotEmpty()) { Text(stringResource(Res.string.dtmf_play)) }
+        TextButton(onClick = { seq = "" }, enabled = seq.isNotEmpty()) { Text(stringResource(Res.string.dtmf_clear)) }
+    }
 }

@@ -35,4 +35,10 @@
     <string name="sound_photo_zoom">Zoom</string>
     <string name="sound_photo_drag">Arraste a foto para escolher a parte enviada.</string>
     <string name="sound_photo_remove">Remover foto</string>
+    <string name="dtmf_title">Tons do teclado (DTMF)</string>
+    <string name="dtmf_text">Os tons do teclado de um telefone: os walkie-talkies usam para chamadas seletivas e repetidoras, e as centrais telefônicas para seus menus. Toque as teclas para soar; ao ouvir, as teclas ouvidas aparecem abaixo.</string>
+    <string name="dtmf_seq">Sequência</string>
+    <string name="dtmf_play">Tocar a sequência</string>
+    <string name="dtmf_heard">Tons do teclado ouvidos:</string>
+    <string name="dtmf_clear">Apagar</string>
 </resources>
