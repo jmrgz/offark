@@ -47,6 +47,13 @@ REGIONS = {
     "na": {"name": "offark_plantas_na_mul", "date": "2026-12", "short": "Plantas y setas · Norteamérica",
            "title": {"es": "Plantas y setas peligrosas · Norteamérica", "en": "Dangerous plants and mushrooms · North America",
                      "fr": "Plantes et champignons dangereux · Amérique du Nord", "pt": "Plantas e cogumelos perigosos · América do Norte"}},
+    "la": {"name": "offark_plantas_la_mul", "date": "2026-12", "short": "Plantas y setas · Latinoamérica",
+           "title": {"es": "Plantas y setas peligrosas · Latinoamérica", "en": "Dangerous plants and mushrooms · Latin America",
+                     "fr": "Plantes et champignons dangereux · Amérique latine", "pt": "Plantas e cogumelos perigosos · América Latina"}},
+    "oc": {"name": "offark_plantas_oc_mul", "date": "2026-12", "short": "Plantas y setas · Oceanía",
+           "title": {"es": "Plantas y setas peligrosas · Australia y Nueva Zelanda", "en": "Dangerous plants and mushrooms · Australia and New Zealand",
+                     "fr": "Plantes et champignons dangereux · Australie et Nouvelle-Zélande",
+                     "pt": "Plantas e cogumelos perigosos · Austrália e Nova Zelândia"}},
 }
 
 T = {
@@ -104,6 +111,26 @@ T = {
                    "Não provoque o vómito, salvo se lho disserem. Guarde o que restar da planta ou do cogumelo, ou tire-lhe uma foto.",
                    "Com cogumelos, sintomas que surgem depois de mais de 6 horas são os mais perigosos (fígado ou rim): vá ao hospital mesmo que pareça melhorar.",
                    "Se várias pessoas comeram, avise todas, mesmo sem sintomas."]},
+}
+# The first two first-aid steps depend on the region: who to call (the rest of T[lang]["aid"] is the same everywhere).
+AID = {
+    "eu": {"call": {"es": "Llama al 112 o al centro de toxicología.", "en": "Call 112 or a poison centre.",
+                    "fr": "Appelez le 112 ou un centre antipoison.", "pt": "Ligue para o 112 ou para o centro de intoxicações."},
+           "phones": {"es": "España: Instituto Nacional de Toxicología, 91 562 04 20 (24 h). Portugal: CIAV, 800 250 250. Francia: centros "
+                            "antivenenos (centres-antipoison.net) o el 15. Bélgica: 070 245 245. Suiza: 145. Reino Unido: NHS 111.",
+                      "en": "Spain: 91 562 04 20 (24 h). Portugal: CIAV, 800 250 250. France: poison centres (centres-antipoison.net) or 15. "
+                            "Belgium: 070 245 245. Switzerland: 145. UK: NHS 111.",
+                      "fr": "France : centres antipoison (numéro sur centres-antipoison.net) ou le 15. Belgique : 070 245 245. Suisse : 145. "
+                            "Espagne : 91 562 04 20. Portugal : 800 250 250. Royaume-Uni : NHS 111.",
+                      "pt": "Portugal: CIAV, 800 250 250. Espanha: 91 562 04 20 (24 h). França: centros antivenenos (centres-antipoison.net) "
+                            "ou o 15. Bélgica: 070 245 245. Suíça: 145. Reino Unido: NHS 111."}},
+    "na": {"call": {"es": "Llama al 911 o al centro de toxicología.", "en": "Call 911 or a poison centre.",
+                    "fr": "Appelez le 911 ou un centre antipoison.", "pt": "Ligue para o 911 ou para o centro de intoxicações."},
+           "phones": {"es": "EE. UU.: Poison Help, 1-800-222-1222 (24 h, también en español). Canadá: 1-844-764-7669 o el centro de tu provincia.",
+                      "en": "USA: Poison Help, 1-800-222-1222 (24 h). Canada: 1-844-764-7669 or your provincial poison centre.",
+                      "fr": "États-Unis : Poison Help, 1-800-222-1222 (24 h). Canada : 1-844-764-7669 ou le centre antipoison de votre province "
+                            "(Québec : 1-800-463-5060).",
+                      "pt": "EUA: Poison Help, 1-800-222-1222 (24 h). Canadá: 1-844-764-7669 ou o centro da sua província."}},
 }
 DANGER_ORDER = ["deadly", "severe", "toxic", "contact", "edible"]
 DANGER_COLOR = {"deadly": "#b71c1c", "severe": "#d84315", "toxic": "#ef6c00", "contact": "#6a1b9a", "edible": "#2e7d32"}
@@ -429,7 +456,7 @@ def build(region, html_only=False):
         body.append(f"<p class=\"m\"><a href=\"../creditos.html\">{e(t['credits'])}</a></p>")
         (out / lang / "index.html").write_text(page(lang, reg["title"][lang], "".join(body)), encoding="utf-8")
         entries.append({"path": f"{lang}/index.html", "title": f"{reg['title'][lang]}", "mime": "text/html", "file": str(out / lang / "index.html"), "front": True})
-        aid = "".join(f"<li>{e(x)}</li>" for x in t["aid"])
+        aid = "".join(f"<li>{e(x)}</li>" for x in [AID[region]["call"][lang], AID[region]["phones"][lang]] + t["aid"][2:])
         (out / lang / "auxilio.html").write_text(page(lang, t["poisoned"], f"{nav}<h1>🆘 {e(t['poisoned'])}</h1><ol>{aid}</ol>"
                                                        f"<p class=\"beta\">⚠ {e(t['beta'])}</p>"), encoding="utf-8")
         entries.append({"path": f"{lang}/auxilio.html", "title": f"{t['poisoned']} ({lang})", "mime": "text/html", "file": str(out / lang / "auxilio.html"), "front": True})
