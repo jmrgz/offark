@@ -1,8 +1,21 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 768 pruebas automáticas, 0 fallos.
+Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 782 pruebas automáticas, 0 fallos.
 
 ## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4
+
+- **Noche del 19 dic (modo automático, el dueño fuera)**:
+  - **Web de funciones publicada** en GitHub Pages (rama `gh-pages`, con OK del dueño): `index.html` (inglés) + `es/fr/pt.html`,
+    funciones y capturas de la ficha de Play, **todos los packs** del catálogo por categoría y novedades por versión (0.1.4 como
+    «en preparación»). Se genera con `python tools/build-site.py`; para publicar, copiar `site/` a la rama `gh-pages`.
+    El hook de commit admite ahora imágenes en `site/img/` (y `img/` en gh-pages), decisión del dueño.
+  - **Política de privacidad al día y publicada** (4 idiomas, 19 dic): centinela (micrófono, cámara, foto y escucha en directo
+    cifradas solo al móvil emparejado), documentos, mensajes y fotos por sonido, Morse con la cámara, biblioteca por wifi,
+    inicio al encender. **Falta la declaración de Play Console** (la hace el dueño).
+  - **F71 cartel wifi, F72 baliza Bluetooth, F73 archivos por QR, F76 tonos DTMF**: hechos en código (ver BACKLOG). F77 aplazado.
+    Nuevo permiso `ACCESS_WIFI_STATE` (de instalación, sin diálogo) por F71. Al publicar la 0.1.4: la ficha dice «26
+    herramientas» y ahora son 27 (Archivos por QR), y la web lista lo de la 0.1.4 (actualizar `NEXT` en `tools/build-site.py`).
+  - **Pruebas pendientes con el móvil** (el cable no estaba conectado): ver «Pruebas pendientes» en el resumen al dueño.
 
 - **Centinela 2 (F46), parte A: historial** (19 dic, probado en el móvil): cada móvil (centinela y guardia) guarda su historial
   **cifrado** (`SentinelLog` sobre SecurePlanStore; 500 entradas o 30 días; se borra con el PIN de pánico y «Borrar mis datos»).
