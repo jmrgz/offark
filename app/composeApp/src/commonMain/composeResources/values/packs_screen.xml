@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Packs tab: what is read from the packs and what is copied to the phone (19 dec 2026). -->
+<resources>
+    <string name="pk_from_pack">Read from your packs, without taking space on the phone</string>
+    <string name="pk_copy_on_use">Copied to the phone the first time you use it</string>
+    <string name="pk_map_copy">Copied to the phone to show it on the map</string>
+    <string name="pk_on_phone">✓ On the phone: works without your packs</string>
+    <string name="pk_use_translate">Use in Translate</string>
+    <string name="pk_use_ai">Use in Ask</string>
+    <string name="pk_add_map">Add to map</string>
+    <string name="pk_show_map">Show on map</string>
+    <string name="pk_remove_phone">Remove from phone</string>
+    <string name="pk_remove_phone_title">Remove “%1$s” from the phone?</string>
+    <string name="pk_remove_phone_text">The copy on the phone is deleted and %1$s are freed. It stays in your packs: you can copy it again whenever you like.</string>
+    <string name="pk_remove_phone_away">Your packs are not connected now: to use it again you will have to connect them.</string>
+    <string name="pk_note_libraries">Read straight from your packs: keep them connected.</string>
+    <string name="pk_note_maps">Copied to the phone so they keep working if you remove the USB drive or the card.</string>
+    <string name="pk_note_translate">Each language is copied to the phone the first time you use it in Translate.</string>
+    <string name="pk_note_ai">Copied to the phone to use it in Ask.</string>
+    <string name="pk_on_phone_total">On the phone: %1$s</string>
+    <string name="pk_bundle_translate">Offline translator</string>
+    <string name="pk_bundle_plants">Dangerous plants and mushrooms</string>
+    <string name="pk_bundle_count_translate">%1$d languages</string>
+    <string name="pk_bundle_count_plants">%1$d regions</string>
+    <string name="pk_bundle_on_phone">%1$d on the phone</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Packs tab: what is read from the packs and what is copied to the phone (19 dec 2026). -->
+<resources>
+    <string name="pk_from_pack">Lu depuis vos packs, sans prendre de place sur le téléphone</string>
+    <string name="pk_copy_on_use">Copié sur le téléphone la première fois que vous l’utilisez</string>
+    <string name="pk_map_copy">Copié sur le téléphone pour l’afficher sur la carte</string>
+    <string name="pk_on_phone">✓ Sur le téléphone : marche sans vos packs</string>
+    <string name="pk_use_translate">Utiliser dans Traduire</string>
+    <string name="pk_use_ai">Utiliser dans Demander</string>
+    <string name="pk_add_map">Ajouter à la carte</string>
+    <string name="pk_show_map">Voir sur la carte</string>
+    <string name="pk_remove_phone">Retirer du téléphone</string>
+    <string name="pk_remove_phone_title">Retirer « %1$s » du téléphone ?</string>
+    <string name="pk_remove_phone_text">La copie sur le téléphone est supprimée et %1$s sont libérés. Elle reste dans vos packs : vous pouvez la recopier quand vous voulez.</string>
+    <string name="pk_remove_phone_away">Vos packs ne sont pas connectés : pour l’utiliser à nouveau, il faudra les connecter.</string>
+    <string name="pk_note_libraries">Lues directement depuis vos packs : gardez-les connectés.</string>
+    <string name="pk_note_maps">Copiées sur le téléphone pour qu’elles marchent même si vous retirez la clé USB ou la carte.</string>
+    <string name="pk_note_translate">Chaque langue est copiée sur le téléphone la première fois que vous l’utilisez dans Traduire.</string>
+    <string name="pk_note_ai">Copiée sur le téléphone pour l’utiliser dans Demander.</string>
+    <string name="pk_on_phone_total">Sur le téléphone : %1$s</string>
+    <string name="pk_bundle_translate">Traducteur hors ligne</string>
+    <string name="pk_bundle_plants">Plantes et champignons dangereux</string>
+    <string name="pk_bundle_count_translate">%1$d langues</string>
+    <string name="pk_bundle_count_plants">%1$d régions</string>
+    <string name="pk_bundle_on_phone">%1$d sur le téléphone</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Packs tab: what is read from the packs and what is copied to the phone (19 dec 2026). -->
+<resources>
+    <string name="pk_from_pack">Se lee desde tus packs, sin ocupar espacio en el móvil</string>
+    <string name="pk_copy_on_use">Se copia al móvil la primera vez que lo usas</string>
+    <string name="pk_map_copy">Se copia al móvil para verlo en el mapa</string>
+    <string name="pk_on_phone">✓ En el móvil: funciona sin tus packs</string>
+    <string name="pk_use_translate">Usar en Traducir</string>
+    <string name="pk_use_ai">Usar en Preguntar</string>
+    <string name="pk_add_map">Añadir al mapa</string>
+    <string name="pk_show_map">Ver en el mapa</string>
+    <string name="pk_remove_phone">Quitar del móvil</string>
+    <string name="pk_remove_phone_title">¿Quitar «%1$s» del móvil?</string>
+    <string name="pk_remove_phone_text">Se borra la copia del móvil y se liberan %1$s. Sigue en tus packs: puedes volver a copiarla cuando quieras.</string>
+    <string name="pk_remove_phone_away">Ahora no tienes tus packs conectados: para volver a usarlo tendrás que conectarlos.</string>
+    <string name="pk_note_libraries">Se leen directamente desde tus packs: tenlos conectados.</string>
+    <string name="pk_note_maps">Se copian al móvil para que funcionen aunque quites el pendrive o la tarjeta.</string>
+    <string name="pk_note_translate">Cada idioma se copia al móvil la primera vez que lo usas en Traducir.</string>
+    <string name="pk_note_ai">Se copia al móvil para usarla en Preguntar.</string>
+    <string name="pk_on_phone_total">En el móvil: %1$s</string>
+    <string name="pk_bundle_translate">Traductor sin internet</string>
+    <string name="pk_bundle_plants">Plantas y setas peligrosas</string>
+    <string name="pk_bundle_count_translate">%1$d idiomas</string>
+    <string name="pk_bundle_count_plants">%1$d regiones</string>
+    <string name="pk_bundle_on_phone">%1$d en el móvil</string>
+</resources>

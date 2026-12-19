@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Packs tab: what is read from the packs and what is copied to the phone (19 dec 2026). -->
+<resources>
+    <string name="pk_from_pack">Lido direto dos seus packs, sem ocupar espaço no celular</string>
+    <string name="pk_copy_on_use">Copiado para o celular na primeira vez que você usa</string>
+    <string name="pk_map_copy">Copiado para o celular para vê-lo no mapa</string>
+    <string name="pk_on_phone">✓ No celular: funciona sem os seus packs</string>
+    <string name="pk_use_translate">Usar em Traduzir</string>
+    <string name="pk_use_ai">Usar em Perguntar</string>
+    <string name="pk_add_map">Adicionar ao mapa</string>
+    <string name="pk_show_map">Ver no mapa</string>
+    <string name="pk_remove_phone">Tirar do celular</string>
+    <string name="pk_remove_phone_title">Tirar “%1$s” do celular?</string>
+    <string name="pk_remove_phone_text">A cópia no celular é apagada e %1$s são liberados. Continua nos seus packs: você pode copiá-la de novo quando quiser.</string>
+    <string name="pk_remove_phone_away">Seus packs não estão conectados agora: para usar de novo, você terá que conectá-los.</string>
+    <string name="pk_note_libraries">Lidas direto dos seus packs: mantenha-os conectados.</string>
+    <string name="pk_note_maps">Copiados para o celular para funcionarem mesmo se você tirar o pendrive ou o cartão.</string>
+    <string name="pk_note_translate">Cada idioma é copiado para o celular na primeira vez que você o usa em Traduzir.</string>
+    <string name="pk_note_ai">Copiada para o celular para usá-la em Perguntar.</string>
+    <string name="pk_on_phone_total">No celular: %1$s</string>
+    <string name="pk_bundle_translate">Tradutor offline</string>
+    <string name="pk_bundle_plants">Plantas e cogumelos perigosos</string>
+    <string name="pk_bundle_count_translate">%1$d idiomas</string>
+    <string name="pk_bundle_count_plants">%1$d regiões</string>
+    <string name="pk_bundle_on_phone">%1$d no celular</string>
+</resources>

@@ -107,6 +107,94 @@ private fun itemIcon(item: DriveItem): DrawableResource = when (item.type) {
     else -> Res.drawable.ic_file
 }
 
+/** The map zone copied from this pack item, if it is in the app's map (maps are copied, never read from the packs). */
+private fun mapZoneOf(item: DriveItem): org.offark.app.maps.MapZone? =
+    if (item.type != "pmtiles") null
+    else org.offark.app.maps.MapZone.idFor(item.fileName).let { id ->
+        (org.offark.app.maps.MapZones.zones + org.offark.app.maps.MapZones.relief).firstOrNull { it.id == id }
+    }
+
+/** On the phone: a copy of all its files, or (maps) its zone in the app's map. Works without the packs. */
+private fun onPhone(group: List<DriveItem>): Boolean =
+    group.all { UsbDrive.hasLocalCopy(it) } || mapZoneOf(group.first()) != null
+
+/** What a section says under its title: read from the packs, or copied to the phone (owner, 19 dec 2026). */
+private fun sectionNote(s: DriveSection): StringResource? = when (s) {
+    DriveSection.LIBRARIES -> Res.string.pk_note_libraries
+    DriveSection.TRANSLATE -> Res.string.pk_note_translate
+    DriveSection.MAPS -> Res.string.pk_note_maps
+    DriveSection.AI -> Res.string.pk_note_ai
+    else -> null
+}
+
+/** Many packs of one kind show as one card that opens: every translator pair, every region of the plants guide. */
+private enum class Bundle(val title: StringResource, val count: StringResource, val icon: DrawableResource) {
+    TRANSLATE(Res.string.pk_bundle_translate, Res.string.pk_bundle_count_translate, Res.drawable.tool_translate),
+    PLANTS(Res.string.pk_bundle_plants, Res.string.pk_bundle_count_plants, Res.drawable.ic_book),
+}
+
+/**
+ * Inside a bundle its name is already said: "Plantas y setas peligrosas · Europa" -> "Europa",
+ * "Traductor árabe ↔ inglés" -> "Árabe ↔ inglés", "Spanish ↔ English translator" -> "Spanish ↔ English".
+ */
+internal fun shortTitle(title: String): String {
+    val t = if (" · " in title) title.substringAfterLast(" · ")
+    else title.replace(Regex("(?i)\\b(traductor|translator|traducteur|tradutor)\\b"), "").replace(Regex("\\s+"), " ").trim()
+    return t.replaceFirstChar { it.uppercase() }.ifBlank { title }
+}
+
+private fun bundleOf(item: DriveItem): Bundle? = when {
+    item.type == "mt" -> Bundle.TRANSLATE
+    item.type == "zim" && item.id.startsWith("plantas_") -> Bundle.PLANTS
+    else -> null
+}
+
+/** The cards of a list of groups, with the bundles of two or more groups folded into one card. */
+private fun androidx.compose.foundation.lazy.LazyListScope.packCards(groups: List<List<DriveItem>>, keyPrefix: String, open: (DriveItem) -> Unit) {
+    val byBundle = groups.groupBy { bundleOf(it.first()) }
+    val shown = mutableSetOf<Bundle>()
+    groups.forEach { g ->
+        val b = bundleOf(g.first())
+        val members = b?.let { byBundle[it] }.orEmpty()
+        if (b != null && members.size >= 2) {
+            if (shown.add(b)) item(key = keyPrefix + "b_" + b.name) { BundleCard(b, members, open) }
+        } else item(key = keyPrefix + "i_" + g.first().id) { ItemCard(g.first(), open, g) }
+    }
+}
+
+@Composable
+private fun BundleCard(bundle: Bundle, groups: List<List<DriveItem>>, open: (DriveItem) -> Unit) {
+    val lang = AppSettings.effectiveLanguage
+    @Suppress("UNUSED_VARIABLE") val v = DriveState.localVersion
+    @Suppress("UNUSED_VARIABLE") val z = org.offark.app.maps.MapZones.version
+    var expanded by remember { mutableStateOf(false) }
+    val local = if (DriveState.status == DriveStatus.DEMO) 0 else groups.count { onPhone(it) }
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        modifier = Modifier.fillMaxWidth().animateContentSize(),
+    ) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.fillMaxWidth().clickable { expanded = !expanded }, verticalAlignment = Alignment.CenterVertically) {
+                Icon(painterResource(bundle.icon), null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(bundle.title), style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        listOfNotNull(
+                            stringResource(bundle.count, groups.size),
+                            formatBytes(groups.sumOf { g -> g.sumOf { it.size } }, lang),
+                            if (local > 0) stringResource(Res.string.pk_bundle_on_phone, local) else null,
+                        ).joinToString(" · "),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(if (expanded) "▲" else "▼", color = MaterialTheme.colorScheme.primary)
+            }
+            if (expanded) groups.forEach { g -> ItemCard(g.first(), open, g, inBundle = true) }
+        }
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Opening items: shared by the Mi kit tab and the guide footer
 // ---------------------------------------------------------------------------
@@ -139,7 +227,7 @@ private fun rememberOpener(): (DriveItem, String) -> Unit {
     val open: (DriveItem, String) -> Unit = { item, doc ->
         if (item.type == "pmtiles") {
             // OffArk's own map zones: copy into the app's map (USB -> phone), then show the zone list.
-            org.offark.app.maps.MapZones.importFromDrive(item)
+            if (mapZoneOf(item) == null) org.offark.app.maps.MapZones.importFromDrive(item)
             org.offark.app.maps.ui.MapNav.zones()
         } else if (item.type == "mt") {
             // Translation models are not opened by another app: Traducir installs and uses them.
@@ -238,7 +326,7 @@ private val packsList = androidx.compose.foundation.lazy.LazyListState()
 fun UsbScreen(onPrepare: () -> Unit = {}, onShare: (() -> Unit)? = null) {
     val scope = rememberCoroutineScope()
     val refresh: () -> Unit = { scope.launch { DriveState.refresh() } }
-    LaunchedEffect(Unit) { DriveState.refresh() }
+    LaunchedEffect(Unit) { DriveState.refresh(); if (!org.offark.app.maps.MapZones.loaded) org.offark.app.maps.MapZones.reload() }
     ObserveDriveChanges(refresh)
     val pick = rememberDriveFolderPicker { chosen -> if (chosen) refresh() }
     val open = rememberOpener()
@@ -247,8 +335,8 @@ fun UsbScreen(onPrepare: () -> Unit = {}, onShare: (() -> Unit)? = null) {
     var hardware by remember { mutableStateOf(UsbHardware.UNKNOWN) }
     LaunchedEffect(status) { hardware = UsbDrive.usbHardware() }
     val localVersion = DriveState.localVersion
-    val localItems = remember(manifest, status, localVersion) {
-        if (status == DriveStatus.UNAVAILABLE) manifest?.items?.filter { UsbDrive.hasLocalCopy(it) }.orEmpty() else emptyList()
+    val localItems = remember(manifest, status, localVersion, org.offark.app.maps.MapZones.version) {
+        if (status == DriveStatus.UNAVAILABLE) manifest?.items?.filter { UsbDrive.hasLocalCopy(it) || mapZoneOf(it) != null }.orEmpty() else emptyList()
     }
 
     Centered {
@@ -317,8 +405,15 @@ fun UsbScreen(onPrepare: () -> Unit = {}, onShare: (() -> Unit)? = null) {
             }
             if (manifest != null && (status == DriveStatus.READY || status == DriveStatus.DEMO)) {
                 manifest.sections.forEach { (section, items) ->
-                    item(key = "s_" + section.name) { SectionTitle(stringResource(sectionTitle(section))) }
-                    manifest.groups(items).forEach { g -> item(key = "i_" + g.first().id) { ItemCard(g.first(), { open(it, "") }, g) } }
+                    item(key = "s_" + section.name) {
+                        Column {
+                            SectionTitle(stringResource(sectionTitle(section)))
+                            sectionNote(section)?.let {
+                                Text(stringResource(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                    packCards(manifest.groups(items), "") { open(it, "") }
                 }
                 if (status == DriveStatus.READY) item(key = "outside") {
                     NoteCard(stringResource(Res.string.usb_outside_text), title = stringResource(Res.string.usb_outside_title), icon = Res.drawable.ic_drive)
@@ -332,7 +427,7 @@ fun UsbScreen(onPrepare: () -> Unit = {}, onShare: (() -> Unit)? = null) {
                             Text(stringResource(Res.string.usb_offline_copies_text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    (manifest?.groups(local) ?: local.map { listOf(it) }).forEach { g -> item(key = "l_" + g.first().id) { ItemCard(g.first(), { open(it, "") }, g) } }
+                    packCards(manifest?.groups(local) ?: local.map { listOf(it) }, "l_") { open(it, "") }
                 }
             }
         }
@@ -406,6 +501,14 @@ private fun Summary(m: DriveManifest) {
                         (if (m.profile.isNotBlank() && m.profile != "custom") " · " + stringResource(Res.string.usb_profile, m.profile) else ""),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
+                // What the copies take on the phone (they work without the packs; each card can remove its own).
+                @Suppress("UNUSED_VARIABLE") val v = DriveState.localVersion
+                @Suppress("UNUSED_VARIABLE") val z = org.offark.app.maps.MapZones.version
+                val onPhoneBytes = m.items.sumOf { if (UsbDrive.hasLocalCopy(it)) it.size else mapZoneOf(it)?.size ?: 0L }
+                if (onPhoneBytes > 0) Text(
+                    stringResource(Res.string.pk_on_phone_total, formatBytes(onPhoneBytes, lang)),
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
             }
         }
     }
@@ -429,12 +532,16 @@ private fun Chip(text: String, strong: Boolean = false) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit, group: List<DriveItem> = listOf(item)) {
+private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit, group: List<DriveItem> = listOf(item), inBundle: Boolean = false) {
     val lang = AppSettings.effectiveLanguage
     val demo = DriveState.status == DriveStatus.DEMO
     val live = DriveState.live
     @Suppress("UNUSED_VARIABLE") val v = DriveState.localVersion // re-read local copies when they change
+    @Suppress("UNUSED_VARIABLE") val z = org.offark.app.maps.MapZones.version // and the map's zones
     val local = !demo && group.all { UsbDrive.hasLocalCopy(it) }
+    val zone = if (demo) null else mapZoneOf(item)
+    val phone = local || zone != null
+    var confirmPhone by remember { mutableStateOf(false) }
     val single = group.size == 1
     val installed = !demo && item.type == "apk" && item.packageName.isNotBlank() && UsbDrive.isInstalled(item.packageName)
     var expanded by remember { mutableStateOf(false) }
@@ -447,6 +554,9 @@ private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit, group: List<Dri
     val scope = rememberCoroutineScope()
     val copying = DriveState.copying[item.id]
     val verifying = DriveState.verifying[item.id]
+    val catalog by produceState<org.offark.app.kit.KitCatalog?>(null) { value = runCatching { org.offark.app.kit.KitCatalogs.bundled() }.getOrNull() }
+    val fullTitle = catalog?.taskTitle(item.id, item.displayTitle, lang) ?: item.displayTitle
+    val title = if (inBundle) shortTitle(fullTitle) else fullTitle
 
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -457,8 +567,7 @@ private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit, group: List<Dri
                 Icon(painterResource(itemIcon(item)), null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    val catalog by produceState<org.offark.app.kit.KitCatalog?>(null) { value = runCatching { org.offark.app.kit.KitCatalogs.bundled() }.getOrNull() }
-                    Text(catalog?.taskTitle(item.id, item.displayTitle, lang) ?: item.displayTitle, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     val meta = listOfNotNull(
                         formatBytes(group.sumOf { it.size }, lang),
                         item.lang.takeIf { it.isNotBlank() }?.uppercase(),
@@ -471,17 +580,34 @@ private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit, group: List<Dri
                 val label = when {
                     item.type == "apk" && installed -> stringResource(Res.string.usb_open_app)
                     item.type == "apk" -> stringResource(Res.string.usb_install)
-                    item.type == "pmtiles" -> stringResource(Res.string.map_zone_copy)
+                    item.type == "pmtiles" -> stringResource(if (zone != null) Res.string.pk_show_map else Res.string.pk_add_map)
+                    item.type == "mt" -> stringResource(Res.string.pk_use_translate)
+                    item.type == "gguf" -> stringResource(Res.string.pk_use_ai)
                     else -> stringResource(Res.string.usb_open)
                 }
-                Button(onClick = { open(item) }, enabled = !demo && (live || local), contentPadding = PaddingValues(horizontal = 14.dp)) {
-                    if (item.type != "apk" && !opensInOffArk(item)) { Icon(painterResource(Res.drawable.ic_external), null, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)) }
+                Button(onClick = { open(item) }, enabled = !demo && (live || phone), contentPadding = PaddingValues(horizontal = 14.dp)) {
+                    if (item.type != "apk" && item.type !in OWN_TYPES && !opensInOffArk(item)) { Icon(painterResource(Res.drawable.ic_external), null, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)) }
                     Text(label)
                 }
             }
-            if (item.critical || local || installed) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            // Where it is used from (owner, 19 dec 2026): read from the packs, copied when used, or already on the phone.
+            val where = when {
+                demo -> null
+                phone -> Res.string.pk_on_phone
+                item.type == "zim" -> Res.string.pk_from_pack
+                item.type == "pmtiles" -> Res.string.pk_map_copy
+                item.type == "mt" || item.type == "gguf" -> Res.string.pk_copy_on_use
+                else -> null
+            }
+            if (where != null) Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(where), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f),
+                    color = if (phone) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (phone && copying == null) TextButton(onClick = { confirmPhone = true }) { Text(stringResource(Res.string.pk_remove_phone)) }
+            }
+            if (item.critical || installed) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (item.critical) Chip(stringResource(Res.string.usb_critical), strong = true)
-                if (local) Chip(stringResource(Res.string.usb_on_phone))
                 if (installed) Chip(stringResource(Res.string.usb_installed))
             }
             if (copying != null) Progress(stringResource(Res.string.usb_copying, (copying * 100).toInt()), copying)
@@ -531,7 +657,6 @@ private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit, group: List<Dri
                         Icon(painterResource(Res.drawable.ic_download), null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
                         Text(stringResource(Res.string.usb_copy))
                     }
-                    if (local) TextButton(onClick = { group.forEach { DriveState.deleteCopy(it) }; message = null }) { Text(stringResource(Res.string.usb_delete_copy)) }
                     // "Quitar de mis packs" (owner, 29 nov 2026): only with the folder connected; asks first.
                     if (live && copying == null && verifying == null && !removing) TextButton(onClick = { confirmRemove = true }) {
                         Text(stringResource(Res.string.usb_remove), color = MaterialTheme.colorScheme.error)
@@ -539,6 +664,19 @@ private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit, group: List<Dri
                 }
                 if (removing) LinearProgressIndicator(Modifier.fillMaxWidth())
             }
+        }
+    }
+    if (confirmPhone) {
+        val bytes = zone?.size ?: group.sumOf { it.size }
+        DriveDialog(
+            title = stringResource(Res.string.pk_remove_phone_title, title),
+            text = stringResource(Res.string.pk_remove_phone_text, formatBytes(bytes, lang)) +
+                (if (!live) "\n\n" + stringResource(Res.string.pk_remove_phone_away) else ""),
+            onDismiss = { confirmPhone = false },
+            confirm = stringResource(Res.string.pk_remove_phone),
+        ) {
+            if (zone != null) org.offark.app.maps.MapZones.delete(zone) else group.forEach { DriveState.deleteCopy(it) }
+            message = null
         }
     }
     if (confirmRemove) {
