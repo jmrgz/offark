@@ -26,7 +26,7 @@
     el botón mandaba el texto vacío. Se ve desde el PC (para `netsh wlan` Windows pide la ubicación: se miró a mano).
     Faltan las de dos móviles.
   - **F68 plantas y setas peligrosas** (tarde del 19 dic): packs Europa y Norteamérica montados (ver BACKLOG). Generador `tools/plantas/build.py`;
-    `python -I tools/plantas/build.py eu|na` (fotos en ../plantas-cache, salida en ../plantas-build). Publicados en la release `plantas-2026-12` y en el catálogo (llegan con la 0.1.4). Noche: también Latinoamérica y Oceanía (`build.py la|oc`). 0.1.4 lista para Play: `..\entrega-0.1.4\offark-0.1.4.aab` (versionCode 6, misma firma que la 0.1.3).
+    `python -I tools/plantas/build.py eu|na` (fotos en ../plantas-cache, salida en ../plantas-build). Publicados en la release `plantas-2026-12` y en el catálogo (llegan con la 0.1.4). Noche: también Latinoamérica y Oceanía (`build.py la|oc`), probadas en el móvil con la 0.1.4 (búsqueda, ficha, enlace «se confunde con», teléfonos de la región). 0.1.4 lista para Play: `..\entrega-0.1.4\offark-0.1.4.aab` (versionCode 6, misma firma que la 0.1.3).
   - **Ficha de Play preparada para la 0.1.4** (sin publicar): descripción en 4 idiomas con **29 herramientas** (no 27:
     contando como la 0.1.3, que tenía 28 entradas y decía 26, la 0.1.4 suma Mensajes por sonido, Documentos y Archivos por
     QR), centinela 2, cartel wifi, baliza, Morse con cámara, documentos, sonido, QR y onda corta; todas por debajo de 4000
