@@ -115,6 +115,14 @@ Idea base: un **móvil viejo hace de centinela** (enchufado, en la puerta, venta
 | F65 | **Mensajes por sonido** (módem acústico, p. ej. ggwave, MIT): móvil a móvil y **por walkie/PMR** o llamada de voz. Hecho con módem propio (4-FSK, sin ggwave) | 0.1.6 · ✅ código (18 dic), faltan 2 móviles |
 | F66 | **Leer Morse con la cámara** (luz que parpadea → texto en directo) | 0.1.6 · ✅ código (18 dic), falta móvil |
 | F70 | ✅ código (19 dic; probado en el móvil: nítida con un auricular pegado, igual que la app Robot36; borrosa con altavoces de PC a 50 cm) **Fotos por sonido (SSTV, modo Robot36)**: una foto de 320×240 en color en ~36 s, por el aire o **por walkie**; estándar de radioaficionado (la reciben otras apps SSTV, p. ej. Robot36). Envío desde cámara o galería, recepción en la misma escucha que los mensajes por sonido, guardar en Documentos. Pedido por el dueño el 18 dic | 0.1.4 |
+| F71 | **Nombre de wifi como cartel**: punto de acceso llamado p. ej. «SOS-2 heridos-sin agua-portal 3»; cualquier móvil cerca lo ve en su lista de wifi, **sin app**. Plantillas cortas y aviso de límite de caracteres | Siguiente |
+| F72 | **Baliza SOS por Bluetooth (BLE)**: el móvil emite «estoy aquí» con un mensaje corto; OffArk (o cualquier escáner BLE) la encuentra y muestra lo cerca que está (búsqueda entre escombros o en una multitud) | Siguiente |
+| F73 | **Archivos por QR animado**: una pantalla muestra una secuencia de QR y la cámara del otro móvil la lee; pasa PDF, contacto o mapa sin red, sin sonido y sin emparejar | Siguiente |
+| F74 | **Mensajes discretos por ultrasonido** (~18–19 kHz, casi inaudibles): variante de F65, solo a poca distancia | Más adelante |
+| F75 | **APRS por walkie** (AFSK 1200): recibir posiciones y mensajes de radioaficionados en el mapa; transmitir en bandas de radioaficionado exige licencia | Más adelante |
+| F76 | **Tonos DTMF**: leer y emitir los tonos del teclado (llamada selectiva de walkies, centralitas, códigos de radio) | Más adelante |
+| F77 | **Más modos SSTV al recibir**: Martin, Scottie y PD (los que más usan los radioaficionados) | Más adelante |
+| F78 | **RTTY / PSK31**: modos de texto de radioaficionado, muy robustos por radio de largo alcance (recibir libre; transmitir con licencia) | Más adelante |
 | F10 | Meshtastic: sin hardware de momento (decisión del dueño); se puede avanzar contra `meshtasticd` por TCP sin radio | Más adelante |
 | F67 | **Identificar plantas con la cámara**: antes, prueba de concepto fuera de la app midiendo aciertos con fotos reales; nunca setas; siempre «no comer solo por la app» | Más adelante |
 | F68 | **Guías abiertas de plantas y setas con fotos** (comestibles, medicinales y, sobre todo, tóxicas y sus parecidas): buscar fuentes con licencia libre y montarlas como biblioteca (como la del campo) | A investigar |
