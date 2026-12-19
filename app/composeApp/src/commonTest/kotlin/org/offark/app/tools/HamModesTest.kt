@@ -90,6 +90,44 @@ class HamModesTest {
         assertTrue(got.contains(text.drop(1)), got) // the first letter may go while the receiver settles
     }
 
+    @Test fun pskThroughNoiseAndDrift() {
+        // a short-wave receiver drifting 6 Hz over the message, with a lot of noise
+        val text = "de EA4TST: agua y comida para 3 dias, todos bien"
+        val bits = StringBuilder("0".repeat(40))
+        for (c in text) bits.append(HamModes.VARICODE[c.code]).append("00")
+        bits.append("1".repeat(40))
+        val drift = ShortArray(bits.length * 512)
+        var sign = 1.0
+        var ph = 0.0
+        for ((i, b) in bits.withIndex()) {
+            val flip = b == '0'
+            for (k in 0 until 512) {
+                val n = i * 512 + k
+                ph += 2 * PI * (1200.0 + 6.0 * n / drift.size) / rate
+                val amp = if (flip) sign * cos(PI * k / 512) else sign
+                drift[n] = (amp * sin(ph) * 8_000).toInt().toShort()
+            }
+            if (flip) sign = -sign
+        }
+        val sound = noisy(drift, 0.35)
+        val f = HamModes.findPsk(spectrum(sound))
+        assertNotNull(f)
+        val rx = HamModes.Psk31(f)
+        val got = sound.toList().chunked(3000).joinToString("") { rx.feed(it.toShortArray()) }
+        assertTrue(got.contains(text.drop(1)), got)
+    }
+
+    @Test fun rttyOnTheOtherSideband() {
+        val text = "QTH VALENCIA WX LLUVIA 73"
+        // on LSB the tones come swapped: the mark is the upper one
+        val sound = noisy(rtty(text, 1445.0, shift = -170.0), 0.15)
+        val low = HamModes.findRtty(spectrum(sound))
+        assertNotNull(low); assertTrue(abs(low - 1275) < 10, "$low")
+        val rx = HamModes.Rtty(low, inverted = true)
+        val got = sound.toList().chunked(3000).joinToString("") { rx.feed(it.toShortArray()) }
+        assertEquals(text, got.trim())
+    }
+
     @Test fun noiseGivesNoLetters() {
         val r = Random(5)
         val noise = ShortArray(rate * 8) { (r.nextDouble(-1.0, 1.0) * 8000).toInt().toShort() }
