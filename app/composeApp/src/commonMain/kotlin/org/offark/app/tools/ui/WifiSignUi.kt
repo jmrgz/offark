@@ -12,6 +12,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,6 +23,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.offark.app.generated.resources.*
@@ -48,6 +50,18 @@ fun WifiSignCard() {
             result = r
             shown = if (r == WifiSignResult.OK) name else null
             working = false
+        }
+    }
+    // Android drops a group nobody joins after ~10 s: check often and put it back, so the sign stays up.
+    LaunchedEffect(shown) {
+        val on = shown ?: return@LaunchedEffect
+        var fails = 0
+        while (true) {
+            delay(WATCH_MS)
+            if (WifiSignOut.isUp(on)) { fails = 0; continue }
+            val r = WifiSignOut.start(on)
+            if (r == WifiSignResult.OK) fails = 0
+            else if (r != WifiSignResult.BUSY && ++fails >= 3) { result = r; shown = null } // e.g. Wi-Fi switched off
         }
     }
     val ask = rememberWifiSignPermission { granted -> if (granted) start() else result = WifiSignResult.NO_PERMISSION }
@@ -95,3 +109,5 @@ fun WifiSignCard() {
     }
     NoteCard(stringResource(Res.string.ws_note))
 }
+
+private const val WATCH_MS = 1_500L

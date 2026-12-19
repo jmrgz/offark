@@ -8,10 +8,13 @@ import android.net.wifi.p2p.WifiP2pConfig
 import android.net.wifi.p2p.WifiP2pManager
 import android.os.Build
 import android.os.Looper
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -43,9 +46,8 @@ actual object WifiSignOut {
         if (!permitted()) return WifiSignResult.NO_PERMISSION
         val ch = channel ?: try {
             m.initialize(ctx, Looper.getMainLooper(), null)?.also { channel = it } ?: return WifiSignResult.FAILED
-        } catch (_: SecurityException) {
-            return WifiSignResult.FAILED
-        } catch (_: RuntimeException) {
+        } catch (e: RuntimeException) { // SecurityException included
+            Log.w(TAG, "initialize failed", e)
             return WifiSignResult.FAILED
         }
         val config = try {
@@ -54,13 +56,16 @@ actual object WifiSignOut {
                 .setPassphrase(randomPassphrase())
                 .setGroupOperatingBand(WifiP2pConfig.GROUP_OWNER_BAND_2GHZ) // the band every phone sees
                 .build()
-        } catch (_: IllegalArgumentException) {
+        } catch (e: IllegalArgumentException) {
+            Log.w(TAG, "bad config", e)
             return WifiSignResult.FAILED
         }
         return try {
             call { l -> m.removeGroup(ch, l) } // ours from before, if any; failing here is normal
             delay(300)
-            when (call { l -> m.createGroup(ch, config, l) }) {
+            val reason = call { l -> m.createGroup(ch, config, l) }
+            if (reason != null) Log.w(TAG, "createGroup failed: $reason")
+            when (reason) {
                 null -> WifiSignResult.OK
                 WifiP2pManager.BUSY -> WifiSignResult.BUSY
                 WifiP2pManager.P2P_UNSUPPORTED -> WifiSignResult.FAILED
@@ -68,6 +73,19 @@ actual object WifiSignOut {
             }
         } catch (_: SecurityException) {
             WifiSignResult.NO_PERMISSION
+        }
+    }
+
+    @SuppressLint("MissingPermission") // only after start() worked, which needs the permission
+    actual suspend fun isUp(name: String): Boolean {
+        val m = manager ?: return false
+        val ch = channel ?: return false
+        return try {
+            suspendCancellableCoroutine { cont ->
+                m.requestGroupInfo(ch) { g -> if (cont.isActive) cont.resume(g != null && g.isGroupOwner && g.networkName == name) }
+            }
+        } catch (_: SecurityException) {
+            false
         }
     }
 
@@ -92,17 +110,21 @@ actual object WifiSignOut {
     }
 }
 
+private const val TAG = "OffArkWifiSign"
+
 private fun wifiSignPermission(): String =
     if (Build.VERSION.SDK_INT >= 33) Manifest.permission.NEARBY_WIFI_DEVICES else Manifest.permission.ACCESS_FINE_LOCATION
 
 @Composable
 actual fun rememberWifiSignPermission(onResult: (Boolean) -> Unit): () -> Unit {
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { onResult(it) }
+    // The caller's lambda changes with what is typed: always call the latest one, never the first.
+    val latest by rememberUpdatedState(onResult)
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { latest(it) }
     return remember(launcher) {
         {
             val p = wifiSignPermission()
-            if (ContextCompat.checkSelfPermission(AndroidPlatform.appContext, p) == PackageManager.PERMISSION_GRANTED) onResult(true)
-            else runCatching { launcher.launch(p) }.onFailure { onResult(false) }
+            if (ContextCompat.checkSelfPermission(AndroidPlatform.appContext, p) == PackageManager.PERMISSION_GRANTED) latest(true)
+            else runCatching { launcher.launch(p) }.onFailure { latest(false) }
         }
     }
 }

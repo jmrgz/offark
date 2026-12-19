@@ -273,15 +273,16 @@ actual object LocalShare {
 
     @Composable
     actual fun rememberHotspotPermission(onResult: (Boolean) -> Unit): () -> Unit {
+        val latest = androidx.compose.runtime.rememberUpdatedState(onResult)
         val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (!granted) update { it.copy(problem = ShareProblem.PERMISSION) }
-            onResult(granted)
+            latest.value(granted)
         }
         return remember(launcher) {
             {
                 val p = hotspotPermission()
-                if (ContextCompat.checkSelfPermission(AndroidPlatform.appContext, p) == PackageManager.PERMISSION_GRANTED) onResult(true)
-                else runCatching { launcher.launch(p) }.onFailure { onResult(false) }
+                if (ContextCompat.checkSelfPermission(AndroidPlatform.appContext, p) == PackageManager.PERMISSION_GRANTED) latest.value(true)
+                else runCatching { launcher.launch(p) }.onFailure { latest.value(false) }
             }
         }
     }
