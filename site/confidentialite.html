@@ -11,7 +11,7 @@
 <nav class="langs"><a href="privacidad.html">Español</a> · <a href="privacy.html">English</a> · <a href="confidentialite.html" aria-current="page">Français</a> · <a href="privacidade.html">Português</a></nav>
 
 <h1>Politique de confidentialité d’OffArk</h1>
-<p class="date">Dernière mise à jour : 1er décembre 2026</p>
+<p class="date">Dernière mise à jour : 19 décembre 2026</p>
 
 <div class="summary">
 <p><strong>En bref :</strong> OffArk ne collecte, n’envoie et ne vend aucune de vos données. Il n’y a ni comptes, ni publicités, ni statistiques d’utilisation, ni traceurs. Ce que vous écrivez ou enregistrez dans l’application reste sur votre téléphone.</p>
@@ -27,6 +27,7 @@
 <li>Votre <strong>plan familial, vos contacts d’urgence et votre fiche médicale</strong>. Ils sont enregistrés <strong>chiffrés</strong>.</li>
 <li>Vos notes, journal, garde-manger, listes cochées, tableaux, réglages et ce que vous lisez.</li>
 <li>Les <strong>messages</strong> que vous envoyez ou recevez par le réseau entre téléphones.</li>
+<li>Vos <strong>documents</strong> (photos de la carte d’identité, du passeport, des assurances…) et l’<strong>historique de la sentinelle</strong>, avec les photos de ses alarmes. Ils sont enregistrés <strong>chiffrés</strong>.</li>
 </ul>
 <p>Vous pouvez tout effacer depuis les paramètres d’Android (Effacer les données de l’application) ou en désinstallant OffArk. Si vous faites une copie ou exportez quelque chose (par exemple, votre plan), c’est vous qui décidez où cela va.</p>
 
@@ -35,9 +36,11 @@
 <tr><th>Autorisation</th><th>À quoi elle sert</th></tr>
 <tr><td>Position</td><td>Afficher votre position sur la carte et dans l’outil GPS, enregistrer vos itinéraires, centrer « Ma zone » et ajouter votre position à un SOS. Seulement pendant que vous utilisez ces fonctions ; elle ne quitte jamais le téléphone, sauf si vous l’envoyez dans un message.</td></tr>
 <tr><td>Bluetooth et wifi à proximité</td><td>Envoyer et recevoir des messages avec des téléphones proches sans internet, jouer entre téléphones et partager OffArk ou les packs.</td></tr>
-<tr><td>Micro</td><td>Poser des questions à voix haute, seulement lorsque vous appuyez sur le bouton. La voix est reconnue par le téléphone lui-même : toujours sur Android 13 ou supérieur, et sur les versions antérieures, il est demandé au système de le faire hors connexion. OffArk n’enregistre ni n’envoie l’audio.</td></tr>
+<tr><td>Micro</td><td>Poser des questions à voix haute, seulement lorsque vous appuyez sur le bouton ; la voix est reconnue par le téléphone lui-même. En <strong>mode sentinelle</strong>, entendre les bruits et, si vous l’activez, les pleurs d’un bébé : le son est analysé sur le moment et n’est pas enregistré. Si vous activez « Permettre au gardien d’écouter en direct » sur le téléphone sentinelle, l’autre téléphone appairé peut écouter en direct ; la sentinelle l’affiche en grand tant que cela dure et l’audio part chiffré uniquement vers ce téléphone. Aussi pour recevoir des messages et des photos par le son lorsque cet écran est ouvert. OffArk n’enregistre pas l’audio et ne l’envoie à personne d’autre.</td></tr>
+<tr><td>Caméra</td><td>En mode sentinelle, voir les mouvements : les images sont comparées sur le moment et ne sont pas enregistrées. Si vous activez « Photo de chaque alarme au gardien », une photo chiffrée est envoyée à votre téléphone appairé, qui la garde chiffrée dans son historique. Aussi pour lire le Morse avec la caméra et photographier vos documents, gardés chiffrés sur le téléphone.</td></tr>
 <tr><td>Activité physique</td><td>Compter les pas dans le podomètre.</td></tr>
-<tr><td>Notifications et service au premier plan</td><td>Afficher la progression d’un téléchargement, d’un itinéraire en cours d’enregistrement ou du réseau entre téléphones.</td></tr>
+<tr><td>Notifications et service au premier plan</td><td>Afficher la progression d’un téléchargement, d’un itinéraire en cours d’enregistrement ou du réseau entre téléphones, et faire fonctionner la sentinelle écran éteint.</td></tr>
+<tr><td>Démarrer à l’allumage du téléphone</td><td>Relancer la sentinelle si elle était active au redémarrage du téléphone.</td></tr>
 <tr><td>Ignorer l’optimisation de la batterie</td><td>Seulement si vous activez le réseau entre téléphones, pour qu’il continue de recevoir des messages écran éteint. Vous pouvez la refuser.</td></tr>
 <tr><td>Internet</td><td>Seulement pour les téléchargements que vous demandez (voir le point 4).</td></tr>
 <tr><td>Empreinte ou code PIN du téléphone</td><td>Protéger vos données sensibles par un verrouillage, si vous l’activez.</td></tr>
@@ -48,6 +51,8 @@
 
 <h2>5. Entre téléphones</h2>
 <p>Les messages du réseau entre téléphones sont <strong>chiffrés</strong> d’un téléphone à l’autre et peuvent passer par d’autres téléphones proches équipés d’OffArk, qui ne peuvent pas les lire. Lorsque vous partagez OffArk ou un pack par wifi local, le fichier va directement d’un téléphone à l’autre.</p>
+<p><strong>Sentinelle :</strong> c’est vous qui appairez le téléphone qui surveille et celui qui reçoit les alertes. Les alertes, les photos et l’audio en direct vont directement entre ces deux téléphones par votre wifi, son point d’accès ou le réseau entre téléphones, signés et, pour les photos et l’audio, chiffrés. Ils ne passent par aucun serveur.</p>
+<p><strong>Bibliothèque par wifi :</strong> si vous cochez cette case en partageant (elle est décochée par défaut), n’importe quel navigateur de votre réseau local peut lire les bibliothèques de votre téléphone tant qu’elle est active.</p>
 
 <h2>6. IA et traducteur</h2>
 <p>L’IA et le traducteur fonctionnent <strong>sur votre téléphone</strong>. Ce que vous leur demandez ou écrivez n’en sort pas.</p>
