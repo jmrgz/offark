@@ -140,7 +140,7 @@ fun SoundMessagesTool() {
             var peak = 0
             for (s in piece) peak = maxOf(peak, abs(s.toInt()))
             level = peak / 32768f
-            if (m === SoundModem) {
+            if (APRS_ENABLED && m === SoundModem) {
                 val heard = withContext(Dispatchers.Default) { aprs.feed(piece) }
                 heard.forEach { packets.add(0, nowMillis() to it) }
                 while (packets.size > APRS_KEEP) packets.removeAt(packets.lastIndex)
@@ -296,7 +296,7 @@ fun SoundMessagesTool() {
             }
         }
         NoteCard(stringResource(Res.string.sound_tip))
-        NoteCard(stringResource(Res.string.aprs_note))
+        if (APRS_ENABLED) NoteCard(stringResource(Res.string.aprs_note))
         Text(stringResource(Res.string.sound_privacy), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -426,6 +426,12 @@ private fun DtmfKeypad(enabled: Boolean, onPlay: (String) -> Unit) {
 }
 
 private const val APRS_KEEP = 50
+
+/**
+ * F75 APRS is hidden (owner's decision, 19 Dec 2026): through PC speakers it did not decode on the phone, and it is
+ * of little use to most people. Turn it on only after it reads packets from a real walkie-talkie.
+ */
+private const val APRS_ENABLED = false
 
 /** F75: one APRS packet heard: who, to whom, the text, and the place on the map when it has one. */
 @Composable
