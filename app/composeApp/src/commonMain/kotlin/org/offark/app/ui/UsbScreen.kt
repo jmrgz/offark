@@ -609,6 +609,13 @@ private fun ItemCard(item: DriveItem, open: (DriveItem) -> Unit, group: List<Dri
                 )
                 if (phone && copying == null) TextButton(onClick = { confirmPhone = true }) { Text(stringResource(Res.string.pk_remove_phone)) }
             }
+            // Documents (F79): share and remove in sight, not behind the expanded card.
+            if (single && !demo && DriveSection.of(item.type) == DriveSection.DOCS && copying == null && !removing) Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(onClick = { if (!UsbDrive.share(item)) scope.launch { message = getString(Res.string.usb_files_failed) } }, enabled = live || local) {
+                    Text(stringResource(Res.string.pk_share))
+                }
+                if (live) TextButton(onClick = { confirmRemove = true }) { Text(stringResource(Res.string.usb_remove), color = MaterialTheme.colorScheme.error) }
+            }
             if (item.critical || installed) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (item.critical) Chip(stringResource(Res.string.usb_critical), strong = true)
                 if (installed) Chip(stringResource(Res.string.usb_installed))

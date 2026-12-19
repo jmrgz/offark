@@ -14,9 +14,11 @@ actual object UsbDrive {
     actual fun launchApp(pkg: String): Boolean = false
     actual fun open(item: DriveItem): OpenOutcome = OpenOutcome.NOT_FOUND
     actual fun openFilesApp(folder: String): Boolean = false
+    actual fun share(item: DriveItem): Boolean = false
     actual fun hasLocalCopy(item: DriveItem): Boolean = false
     actual fun deleteLocalCopy(item: DriveItem) {}
     actual suspend fun removeFromPacks(paths: List<String>): RemoveOutcome = RemoveOutcome.FAILED
+    actual suspend fun reindexIfChanged(): Boolean = false
     actual suspend fun freeBytes(): Long = 0
     actual fun requestSpace(bytes: Long) {}
     actual suspend fun copyToPhone(item: DriveItem, progress: (Float) -> Unit): CopyOutcome = CopyOutcome.Failed("browser")

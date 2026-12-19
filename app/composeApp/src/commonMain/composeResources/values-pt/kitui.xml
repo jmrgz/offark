@@ -307,4 +307,6 @@
     <string name="kitui_ai_recommended">Recomendada para este celular</string>
     <string name="kitui_ai_too_big">Não neste celular: ele tem uns %1$s GB de RAM e esta precisa de %2$s GB</string>
     <string name="kitui_ai_none_fits">Este celular tem pouca RAM para a IA local (uns %1$s GB). O resto do OffArk funciona igual.</string>
+    <string name="kitui_resolving_count">Verificando %1$d de %2$d</string>
+    <string name="kitui_st_checking">Verificando…</string>
 </resources>

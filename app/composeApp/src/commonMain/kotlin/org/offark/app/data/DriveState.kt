@@ -47,10 +47,11 @@ object DriveState {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val mutex = Mutex()
     private var loaded = false
+    private var reindexing = false
 
     suspend fun ensureLoaded() { if (!loaded) refresh() }
 
-    suspend fun refresh() = mutex.withLock {
+    suspend fun refresh(): Unit = mutex.withLock {
         loaded = true
         if (!UsbDrive.supported) { loadDemo(); return@withLock }
         when (val a = UsbDrive.read()) {
@@ -60,7 +61,11 @@ object DriveState {
             is DriveAccess.Manifest -> {
                 folderName = a.folderName
                 when (val p = DriveManifests.parse(a.text)) {
-                    is ManifestParse.Ok -> { KeyValueStore.put(KEY_LAST, a.text); set(DriveStatus.READY, p.manifest) }
+                    is ManifestParse.Ok -> {
+                        KeyValueStore.put(KEY_LAST, a.text); set(DriveStatus.READY, p.manifest)
+                        // Changed outside the app (file manager, PC)? Rewrite the manifest and show it (F79).
+                        if (!reindexing) { reindexing = true; scope.launch { try { if (runCatching { UsbDrive.reindexIfChanged() }.getOrDefault(false)) refresh() } finally { reindexing = false } } }
+                    }
                     is ManifestParse.TooNew -> set(DriveStatus.TOO_NEW, null, p.format.toString())
                     is ManifestParse.Invalid -> set(DriveStatus.INVALID, null, p.reason)
                 }

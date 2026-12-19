@@ -73,6 +73,8 @@ data class KitFileState(
     val rejected: Int = 0,
     /** Replaces an older version already in the kit (kept until this one is complete and verified). */
     val update: Boolean = false,
+    /** Being looked up right now ("Buscando las últimas versiones…", one at a time). */
+    val checking: Boolean = false,
 )
 
 /** "Actualizar kit": what a prepared run would change in a kit that already has files (F37). */

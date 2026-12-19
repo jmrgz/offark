@@ -33,4 +33,23 @@ internal object PackRemoval {
             .getOrElse { return@withContext RemoveOutcome.FAILED }
         RemoveOutcome.DONE
     }
+
+    /**
+     * Files added or deleted outside the app (the system file manager, a PC) left Packs out of date until the next
+     * download (owner, 19 dec 2026, F79): when what is in the folder no longer matches offark-manifest.json, the
+     * manifest is written again. True when it was rewritten. Needs write access; a new big file gets hashed once.
+     */
+    suspend fun reindexIfChanged(): Boolean = withContext(Dispatchers.IO) {
+        val ctx = AndroidPlatform.appContext
+        val tree = UsbDrive.kitTree() ?: return@withContext false
+        val perm = ctx.contentResolver.persistedUriPermissions.firstOrNull { it.uri == tree }
+        if (perm == null || !perm.isWritePermission) return@withContext false
+        val kit = runCatching { SafKitStorage.open(ctx, tree) }.getOrNull() ?: return@withContext false
+        val text = runCatching { kit.readText(KitManifest.FILE_NAME) }.getOrNull() ?: return@withContext false
+        val manifest = (DriveManifests.parse(text) as? ManifestParse.Ok)?.manifest ?: return@withContext false
+        val onDisk = runCatching { kit.list() }.getOrNull()?.filter { KitManifest.included(it.path) } ?: return@withContext false
+        if (!PackIndex.changed(manifest.items.associate { it.path to it.size }, onDisk.associate { it.path to it.size })) return@withContext false
+        val catalog = KitCatalogs.bundled()
+        runCatching { KitRunner(KitHttp(), kit, catalog, KitEngine.platform).writeManifest(manifest.profile.takeIf { it in catalog.profiles } ?: "custom") }.isSuccess
+    }
 }

@@ -24,4 +24,5 @@
     <string name="pk_bundle_count_plants">%1$d régions</string>
     <string name="pk_bundle_on_phone">%1$d sur le téléphone</string>
     <string name="pk_open_folder">Ouvrir le dossier OffArk dans Fichiers</string>
+    <string name="pk_share">Partager</string>
 </resources>

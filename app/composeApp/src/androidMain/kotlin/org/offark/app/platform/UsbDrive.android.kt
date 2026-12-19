@@ -312,6 +312,7 @@ actual object UsbDrive {
     }
 
     actual suspend fun removeFromPacks(paths: List<String>): RemoveOutcome = org.offark.app.kit.PackRemoval.remove(paths)
+    actual suspend fun reindexIfChanged(): Boolean = org.offark.app.kit.PackRemoval.reindexIfChanged()
 
     actual suspend fun sha256(item: DriveItem, progress: (Float) -> Unit): String? = withContext(Dispatchers.IO) {
         val uri = driveUri(item) ?: localUri(item) ?: return@withContext null
@@ -370,6 +371,16 @@ actual object UsbDrive {
             if (launchApp(pkg)) return OpenOutcome.LAUNCHED
         }
         return OpenOutcome.NO_APP
+    }
+
+    actual fun share(item: DriveItem): Boolean {
+        val uri = driveUri(item) ?: localUri(item) ?: return false
+        val send = Intent(Intent.ACTION_SEND).setType(item.mime.ifBlank { "application/octet-stream" })
+            .putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        return runCatching {
+            ctx.startActivity(Intent.createChooser(send, item.displayTitle)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)); true
+        }.getOrDefault(false)
     }
 
     actual fun openFilesApp(folder: String): Boolean {

@@ -62,6 +62,8 @@ expect object UsbDrive {
     fun open(item: DriveItem): OpenOutcome
     /** Opens the system Files app, at [folder] (relative to OffArk/) when the device allows it. */
     fun openFilesApp(folder: String): Boolean
+    /** Shares a file of the packs with another app (Documents, F79); false if it is not there. */
+    fun share(item: DriveItem): Boolean
 
     fun hasLocalCopy(item: DriveItem): Boolean
     fun deleteLocalCopy(item: DriveItem)
@@ -78,6 +80,8 @@ expect object UsbDrive {
      * and rewrites offark-manifest.json without them. Needs write access to the folder.
      */
     suspend fun removeFromPacks(paths: List<String>): RemoveOutcome
+    /** Rewrites the manifest when the folder changed outside the app (F79); true if it did. */
+    suspend fun reindexIfChanged(): Boolean
 }
 
 enum class RemoveOutcome { DONE, NO_WRITE, FAILED }

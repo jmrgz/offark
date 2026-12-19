@@ -1213,7 +1213,18 @@ private fun RunView(s: KitState, onOpenKit: () -> Unit) {
     when (s.phase) {
         KitPhase.RESOLVING -> Paged(bottom = { CancelButton() }) {
             Title(stringResource(Res.string.kitui_resolving))
-            LinearProgressIndicator(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)))
+            // Which one and how many (owner, 19 dec 2026: minutes on an indeterminate bar looked frozen).
+            val checked = s.files.count { it.path.isNotEmpty() || it.status != KitFileStatus.PENDING }
+            val current = s.files.firstOrNull { it.checking }
+            if (s.files.isNotEmpty()) {
+                Text(
+                    stringResource(Res.string.kitui_resolving_count, minOf(checked + 1, s.files.size), s.files.size) +
+                        (current?.let { " · " + shownTitle(it.catalogId, it.title) } ?: ""),
+                    style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2, overflow = TextOverflow.Ellipsis,
+                )
+                LinearProgressIndicator(progress = { checked.toFloat() / s.files.size }, modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)))
+            } else LinearProgressIndicator(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)))
             InternetNotice()
             FileList(s, finished = false)
         }
@@ -1452,6 +1463,7 @@ private fun FileRow(f: KitFileState, finished: Boolean, running: Boolean) {
             Chip(
                 when {
                     inFlight && !running -> stringResource(Res.string.kitui_st_paused)
+                    f.checking -> stringResource(Res.string.kitui_st_checking)
                     f.status == KitFileStatus.PENDING && f.update -> stringResource(Res.string.kitui_st_update)
                     else -> stringResource(statusText(f.status))
                 }, good = good, warn = bad,

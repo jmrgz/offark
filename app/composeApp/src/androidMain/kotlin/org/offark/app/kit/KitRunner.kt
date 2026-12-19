@@ -134,17 +134,22 @@ class KitRunner(
         val existing = storage.list()
         for (t in plan.tasks) {
             currentCoroutineContext().ensureActive()
+            set(t.key) { it.copy(checking = true) }
+            notify(true)
+            val started = System.currentTimeMillis()
             val r = try {
                 resolveTask(t, existing)
-            } catch (e: CancellationException) { throw e } catch (e: KitNoNetworkException) { throw e } catch (e: Exception) {
-                set(t.key) { it.copy(status = KitFileStatus.UNRESOLVED, message = e.message ?: e.javaClass.simpleName) }
+            } catch (e: CancellationException) { set(t.key) { it.copy(checking = false) }; throw e } catch (e: KitNoNetworkException) { set(t.key) { it.copy(checking = false) }; throw e } catch (e: Exception) {
+                set(t.key) { it.copy(status = KitFileStatus.UNRESOLVED, message = e.message ?: e.javaClass.simpleName, checking = false) }
                 notify(); continue
+            } finally {
+                android.util.Log.i("OffArkKit", "resolve ${t.key} ${System.currentTimeMillis() - started} ms")
             }
             resolved[t.key] = r
             val present = isPresent(r, existing)
             set(t.key) {
                 it.copy(path = r.path, size = r.size, version = r.version, verified = r.sha256 != null,
-                    status = if (present) KitFileStatus.PRESENT else KitFileStatus.PENDING,
+                    status = if (present) KitFileStatus.PRESENT else KitFileStatus.PENDING, checking = false,
                     update = !present && r.replaces.isNotEmpty(), source = r.via,
                     done = if (present) maxOf(r.size, 0) else storage.size(r.path + ".part").coerceAtLeast(0).coerceAtMost(maxOf(r.size, 0)))
             }
