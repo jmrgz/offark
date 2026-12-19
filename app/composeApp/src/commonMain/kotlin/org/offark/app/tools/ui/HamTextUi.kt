@@ -58,6 +58,9 @@ fun HamTextReader() {
         var psk31: HamModes.Psk31? = null
         var rtty: HamModes.Rtty? = null
         var since = 0
+        // the last seconds of sound: when a signal is found, the reader starts from them, so its beginning is not lost
+        val history = ArrayDeque<ShortArray>()
+        var historySize = 0
         tone = null
         try {
             ModemAudio.listen(HamModes.RATE).collect { piece ->
@@ -77,10 +80,15 @@ fun HamTextReader() {
                     if (found != null && (now == null || abs(found - now) > if (psk) 25.0 else 40.0)) {
                         tone = found
                         if (psk) psk31 = HamModes.Psk31(found) else rtty = HamModes.Rtty(found, inverted = inverted)
+                        val past = ShortArray(historySize).also { var at = 0; for (h in history) { h.copyInto(it, at); at += h.size } }
+                        val early = withContext(Dispatchers.Default) { psk31?.feed(past) ?: rtty?.feed(past) ?: "" }
+                        if (early.isNotEmpty()) text = (text + early).takeLast(TEXT_KEEP)
                     }
                 }
                 val got = withContext(Dispatchers.Default) { psk31?.feed(piece) ?: rtty?.feed(piece) ?: "" }
                 if (got.isNotEmpty()) text = (text + got).takeLast(TEXT_KEEP)
+                history.addLast(piece.copyOf()); historySize += piece.size
+                while (historySize - history.first().size >= HamModes.RATE * HISTORY_SECONDS) historySize -= history.removeFirst().size
             }
         } finally { level = 0f }
     }
@@ -121,6 +129,7 @@ fun HamTextReader() {
 }
 
 private const val TEXT_KEEP = 3000
+private const val HISTORY_SECONDS = 4
 
 @Composable
 private fun HorizontalDividerSpaced() = androidx.compose.material3.HorizontalDivider(Modifier.padding(vertical = 4.dp))
