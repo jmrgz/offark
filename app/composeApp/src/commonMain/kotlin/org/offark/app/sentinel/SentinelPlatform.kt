@@ -3,6 +3,12 @@ package org.offark.app.sentinel
 import kotlinx.coroutines.flow.Flow
 import org.offark.app.tools.algo.Vec3
 
+/** Sound played as it arrives; [write] does not block (a backlog is dropped: live, not late). */
+interface SoundOut {
+    fun write(samples: ShortArray)
+    fun close()
+}
+
 /** One open connection, line by line (UTF-8, '\n'). */
 interface LineLink {
     /** The other side's address, for the screen. */
@@ -27,8 +33,13 @@ expect object SentinelPlatform {
     val supported: Boolean
     fun hasMicrophone(): Boolean
     fun micPermission(): Boolean
-    /** Sound level in dBFS every ~100 ms while collected (needs [micPermission]). Nothing is recorded. */
-    fun noiseLevels(): Flow<Double>
+    /**
+     * The microphone in 100 ms pieces (mono, 16 kHz) while collected (needs [micPermission]). Measured for noise and
+     * crying and dropped; only sent, live, while the guard listens and this sentinel allows it (F46 C). Not recorded.
+     */
+    fun micPieces(): Flow<ShortArray>
+    /** F46 C: a speaker for live sound at [rate] Hz (the guard listening); null if there is none. */
+    fun speaker(rate: Int): SoundOut?
     fun hasCamera(): Boolean
     fun cameraPermission(): Boolean
     /**

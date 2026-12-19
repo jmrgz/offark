@@ -139,4 +139,18 @@
     <string name="sen_kind_photo_sent">photo sent to the guard</string>
     <string name="sen_photo_show">📷 See photo</string>
     <string name="sen_photo_hide">Hide photo</string>
+    <string name="sen_w_cry">Baby crying (baby monitor)</string>
+    <string name="sen_w_cry_note">Alarm when it hears a baby cry: a high, voiced sound for more than a second and a half. It counts while armed, like the rest; leave the phone near the cot. Adult voices and noise do not set it off.</string>
+    <string name="sen_w_cry_now">Now: %1$s</string>
+    <string name="sen_w_cry_yes">👶 sounds like crying</string>
+    <string name="sen_w_cry_no">no crying</string>
+    <string name="sen_w_listen">Allow the guard to listen live</string>
+    <string name="sen_w_listen_note">The guard can hear this microphone live, encrypted with this pairing. While it does, this screen says so in big letters and it stays in the history. Nothing is recorded.</string>
+    <string name="sen_w_listened">🎧 The guard is listening</string>
+    <string name="sen_g_listen">🎧 Listen live</string>
+    <string name="sen_g_listen_stop">Stop listening</string>
+    <string name="sen_g_listening">Listening to %1$s · %2$s</string>
+    <string name="sen_g_listen_refused">The sentinel does not allow listening: turn on «Allow the guard to listen live» on its screen.</string>
+    <string name="sen_kind_cry">crying</string>
+    <string name="sen_kind_listened">the guard listened live</string>
 </resources>

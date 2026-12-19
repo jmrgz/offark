@@ -139,4 +139,18 @@
     <string name="sen_kind_photo_sent">foto enviada al guardia</string>
     <string name="sen_photo_show">📷 Ver foto</string>
     <string name="sen_photo_hide">Ocultar foto</string>
+    <string name="sen_w_cry">Llanto de bebé (vigilabebés)</string>
+    <string name="sen_w_cry_note">Avisa si oye llorar a un bebé: un sonido agudo y seguido de más de segundo y medio. Cuenta armado, como lo demás; deja el móvil cerca de la cuna. Las voces de adultos y los ruidos no lo disparan.</string>
+    <string name="sen_w_cry_now">Ahora: %1$s</string>
+    <string name="sen_w_cry_yes">👶 suena a llanto</string>
+    <string name="sen_w_cry_no">sin llanto</string>
+    <string name="sen_w_listen">Permitir escuchar en directo desde el guardia</string>
+    <string name="sen_w_listen_note">El guardia podrá oír este micrófono en directo, cifrado con este emparejamiento. Mientras lo hace, esta pantalla lo dice en grande y queda en el historial. No se graba nada.</string>
+    <string name="sen_w_listened">🎧 El guardia está escuchando</string>
+    <string name="sen_g_listen">🎧 Escuchar en directo</string>
+    <string name="sen_g_listen_stop">Dejar de escuchar</string>
+    <string name="sen_g_listening">Escuchando a %1$s · %2$s</string>
+    <string name="sen_g_listen_refused">El centinela no permite escuchar: activa «Permitir escuchar en directo desde el guardia» en su pantalla.</string>
+    <string name="sen_kind_cry">llanto</string>
+    <string name="sen_kind_listened">el guardia escuchó en directo</string>
 </resources>

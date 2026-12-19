@@ -198,6 +198,7 @@ object SentinelGuard {
         SentinelPlatform.keepRunning(null)
         stopHotspot()
         watchdog?.cancel()
+        if (listening) listen(false)
         link?.close(); link = null; channel = null
         SentinelPlatform.stopListening()
         peer = null
@@ -264,11 +265,41 @@ object SentinelGuard {
         }
     }
 
-    private fun send(type: String) {
+    private fun send(type: String, body: String = "") {
         SentinelPlatform.log("guard send $type link=${link != null}")
         val l = link ?: return
         val ch = channel ?: return
-        scope.launch { ch.sendOn(l, type) }
+        scope.launch { ch.sendOn(l, type, body) }
+    }
+
+    /** F46 C: hearing the sentinel live, now; its loudness 0..1 for the meter; refused = it does not allow it. */
+    var listening by mutableStateOf(false); private set
+    var listenLevel by mutableStateOf(0.0); private set
+    var listenRefused by mutableStateOf(false); private set
+    private var speaker: SoundOut? = null
+    private var listenJob: Job? = null
+
+    /** Asks the sentinel for its sound and keeps asking every 20 s (it stops by itself 45 s after the last ask). */
+    fun listen(on: Boolean) {
+        listenJob?.cancel(); listenJob = null
+        speaker?.close(); speaker = null
+        listenLevel = 0.0
+        listening = on && link != null
+        if (!listening) { send("LISTEN", "off"); return }
+        listenRefused = false
+        speaker = SentinelPlatform.speaker(LiveAudio.RATE)
+        listenJob = scope.launch { while (isActive) { send("LISTEN", "on"); delay(20_000) } }
+    }
+
+    @OptIn(kotlin.io.encoding.ExperimentalEncodingApi::class)
+    private fun takeAudio(body: String) {
+        if (!listening) return
+        val id = body.substringBefore('|')
+        val sealed = runCatching { kotlin.io.encoding.Base64.decode(body.substringAfter('|')) }.getOrNull() ?: return
+        val bytes = PhotoChunks.unseal(key(), id, sealed) ?: return
+        val samples = LiveAudio.decode(bytes)
+        listenLevel = LiveAudio.peak(samples)
+        speaker?.write(samples)
     }
 
     private suspend fun handle(l: LineLink) {
@@ -327,6 +358,8 @@ object SentinelGuard {
                     peer = p.copy(connected = true, lastHeard = nowMillis())
                     takePhotoPiece(p.name, f.body)
                 }
+                "AUDIO" -> { peer = p.copy(connected = true, lastHeard = nowMillis()); takeAudio(f.body) }
+                "LISTENING" -> if (f.body == "refused" && listening) { listen(false); listenRefused = true }
                 // Its schedule (F64): "on" before arming itself, "off" before disarming (expected, no alarm)
                 "SCHED" -> {
                     peer = p.copy(connected = true, lastHeard = nowMillis())
@@ -342,6 +375,7 @@ object SentinelGuard {
         }
         pinger.cancel()
         if (link === l) {
+            if (listening) listen(false)
             link = null; channel = null
             peer?.let { if (WatchState.isOn(it.state)) record(it.name, "link_lost"); peer = it.copy(connected = false) }
         }
@@ -354,7 +388,7 @@ object SentinelGuard {
         // Also as a notification: seen on the lock screen with the screen off (updated by each new alarm)
         scope.launch {
             val e = a.event
-            val kind = when (e?.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "motion" -> getString(Res.string.sen_kind_motion); "off_restart" -> getString(Res.string.sen_kind_off_restart); "off_local" -> getString(Res.string.sen_kind_off_local); "mesh" -> getString(Res.string.sen_kind_mesh); else -> e?.kind.orEmpty() }
+            val kind = when (e?.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "motion" -> getString(Res.string.sen_kind_motion); "cry" -> getString(Res.string.sen_kind_cry); "off_restart" -> getString(Res.string.sen_kind_off_restart); "off_local" -> getString(Res.string.sen_kind_off_local); "mesh" -> getString(Res.string.sen_kind_mesh); else -> e?.kind.orEmpty() }
             SentinelPlatform.alarmNotice(
                 getString(Res.string.sen_alarm_title),
                 if (e == null) getString(Res.string.sen_alarm_silent, a.from) else getString(Res.string.sen_alarm_event, a.from,
@@ -404,6 +438,10 @@ object SentinelWatch {
     private const val K_KNOCK = "sentinel.watch.knock"
     private const val K_CAMERA = "sentinel.watch.camera"
     private const val K_PHOTO = "sentinel.watch.photo"
+    private const val K_CRY = "sentinel.watch.cry"
+    private const val K_LISTEN = "sentinel.watch.listen"
+    /** The guard asks again every 20 s while it listens; without it, the sound stops after this. */
+    private const val LISTEN_MS = 45_000L
     /** At most one photo every 20 s: a person walking about trips the alarm again and again. */
     private const val PHOTO_EVERY_MS = 20_000L
     private const val K_SENS = "sentinel.watch.sens"
@@ -430,6 +468,18 @@ object SentinelWatch {
     var cameraOn by mutableStateOf(KeyValueStore.get(K_CAMERA) == "1"); private set
     /** F46 B: a photo of each alarm to the guard (needs the camera on). Off by default: it is the only thing sent that shows the home. */
     var photoOn by mutableStateOf(KeyValueStore.get(K_PHOTO) == "1"); private set
+    /** F46 C: a baby crying is an alarm (off by default). */
+    var cryOn by mutableStateOf(KeyValueStore.get(K_CRY) == "1"); private set
+    /** F46 C: the guard may listen live (off by default: it is the microphone, sent). */
+    var listenAllowed by mutableStateOf(KeyValueStore.get(K_LISTEN) == "1"); private set
+    /** The last piece sounded like crying (the screen's test meter). */
+    var crying by mutableStateOf(false); private set
+    /** The guard is listening now: shown big on this screen. */
+    var listened by mutableStateOf(false); private set
+    private var listenUntil = 0L
+    private val cry = CryDetector()
+    private var audioOut = ByteArray(0)
+    private var audioSeq = 0L
     private var photoAt = 0L
     var sensitivity by mutableStateOf(Sensitivity.of(KeyValueStore.get(K_SENS))); private set
     var exitDelay by mutableStateOf(KeyValueStore.get(K_DELAY)?.toIntOrNull()?.takeIf { it in DELAYS } ?: 30); private set
@@ -487,6 +537,12 @@ object SentinelWatch {
     fun updateKnock(on: Boolean) { knockOn = on; KeyValueStore.put(K_KNOCK, if (on) "1" else "0") }
     fun updateCamera(on: Boolean) { cameraOn = on; KeyValueStore.put(K_CAMERA, if (on) "1" else "0"); restartCamera() }
     fun updatePhoto(on: Boolean) { photoOn = on; KeyValueStore.put(K_PHOTO, if (on) "1" else "0"); restartCamera() }
+    fun updateCry(on: Boolean) { cryOn = on; KeyValueStore.put(K_CRY, if (on) "1" else "0"); restartMic() }
+    fun updateListen(on: Boolean) {
+        listenAllowed = on; KeyValueStore.put(K_LISTEN, if (on) "1" else "0")
+        if (!on) { listenUntil = 0; listened = false; sendNow("LISTENING", "refused") }
+        restartMic()
+    }
     fun updateSensitivity(s: Sensitivity) { sensitivity = s; noise.sensitivity = s; knock.sensitivity = s; sight.sensitivity = s; KeyValueStore.put(K_SENS, s.key) }
     fun toggleZoneCell(c: Int) {
         zone = if (c in zone) zone - c else zone + c
@@ -563,13 +619,28 @@ object SentinelWatch {
     /** The microphone again (permission just granted, or switched on/off). */
     fun restartMic() {
         micJob?.cancel(); micJob = null
-        level = null
-        if (!running || !noiseOn || !SentinelPlatform.micPermission()) return
+        level = null; crying = false; listened = false
+        if (!running || !(noiseOn || cryOn || listenAllowed) || !SentinelPlatform.micPermission()) return
         micJob = scope.launch {
-            SentinelPlatform.noiseLevels().collect { db ->
-                val over = noise.feed(db, nowMillis())
-                level = db; background = noise.background
-                if (over != null) trip("noise", "+${over.toInt()} dB")
+            SentinelPlatform.micPieces().collect { piece ->
+                val now = nowMillis()
+                val db = levelOf(piece)
+                level = db
+                if (noiseOn) {
+                    val over = noise.feed(db, now)
+                    background = noise.background
+                    if (over != null) trip("noise", "+${over.toInt()} dB")
+                }
+                if (cryOn) {
+                    if (cry.feed(piece, now)) trip("cry", "")
+                    crying = cry.last
+                }
+                val hearing = listenAllowed && now < listenUntil && link == Link.CONNECTED
+                if (hearing != listened) {
+                    listened = hearing
+                    if (hearing) record("listened") else audioOut = ByteArray(0)
+                }
+                if (hearing) sendAudio(LiveAudio.encode(piece))
             }
         }
     }
@@ -647,6 +718,17 @@ object SentinelWatch {
         if (link != Link.CONNECTED || nowMillis() - guardHeard > MESH_AFTER_MS) scope.launch { runCatching { meshAlarm(e) } }
     }
 
+    /** F46 C: live sound in 200 ms lines, sealed with the pairing key (as the photos). */
+    @OptIn(kotlin.io.encoding.ExperimentalEncodingApi::class)
+    private fun sendAudio(bytes: ByteArray) {
+        audioOut += bytes
+        if (audioOut.size < 1_600) return
+        val key = pairing?.key ?: return
+        val id = (++audioSeq).toString(16).padStart(16, '0')
+        sendNow("AUDIO", id + "|" + kotlin.io.encoding.Base64.encode(PhotoChunks.seal(key, id, audioOut)))
+        audioOut = ByteArray(0)
+    }
+
     /** F46 B: a photo now, sealed with the pairing key, in pieces to the guard. Not kept on this phone. */
     private suspend fun sendPhoto() {
         val jpeg = SentinelPlatform.snapshot() ?: run { SentinelPlatform.log("watch: no photo"); return }
@@ -666,7 +748,7 @@ object SentinelWatch {
         if (nowMillis() - meshSentAt < MESH_EVERY_MS || !Messages.available) return
         if (!Messages.loaded) Messages.load()
         if (Messages.identity == null) return
-        val kind = when (e.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "motion" -> getString(Res.string.sen_kind_motion); else -> e.kind }
+        val kind = when (e.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "motion" -> getString(Res.string.sen_kind_motion); "cry" -> getString(Res.string.sen_kind_cry); else -> e.kind }
         val text = getString(Res.string.sen_mesh_text, name.ifBlank { "Centinela" }, "$kind ${e.detail}".trim(), formatTime(e.at, AppSettings.effectiveLanguage))
         Messages.compose(Contact(g.substringBefore(':'), g.substringAfter(':'), "", 0), MsgKind.SENTINEL, text)
         meshSentAt = nowMillis()
@@ -710,11 +792,17 @@ object SentinelWatch {
                 when (f.type) {
                     "ARM" -> arm("guard")
                     "DISARM" -> disarm("guard")
+                    "LISTEN" -> when {
+                        f.body != "on" -> listenUntil = 0
+                        listenAllowed && micJob != null -> listenUntil = nowMillis() + LISTEN_MS
+                        else -> ch.sendOn(c, "LISTENING", "refused")
+                    }
                     "PING" -> ch.sendOn(c, "PONG", f.body)
                     "MESH" -> if (f.body.matches(MeshAddress.FULL)) { KeyValueStore.put(K_GUARD_MESH, f.body); meshReady = true }
                 }
             }
             beat.cancel()
+            listenUntil = 0
             if (conn === c) { conn = null; channel = null }
             if (running && state == WatchState.ARMED && !lostWhileArmed) { record("link_lost"); lostWhileArmed = true }
             if (running) { link = Link.FAILED; delay(2_000) }

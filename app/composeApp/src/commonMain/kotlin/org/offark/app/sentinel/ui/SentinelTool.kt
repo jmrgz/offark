@@ -228,6 +228,8 @@ private fun kindText(kind: String) = when (kind) {
     "link_back" -> stringResource(Res.string.sen_kind_link_back)
     "mesh_sent" -> stringResource(Res.string.sen_kind_mesh_sent)
     "photo" -> stringResource(Res.string.sen_kind_photo)
+    "cry" -> stringResource(Res.string.sen_kind_cry)
+    "listened" -> stringResource(Res.string.sen_kind_listened)
     "photo_sent" -> stringResource(Res.string.sen_kind_photo_sent)
     else -> kind
 }
@@ -329,7 +331,7 @@ private fun AlarmPhoto(img: ImageBitmap) {
 }
 
 private fun iconOf(kind: String) = when (kind) {
-    "noise" -> "🔊"; "knock" -> "💥"; "motion" -> "👁️"
+    "noise" -> "🔊"; "knock" -> "💥"; "motion" -> "👁️"; "cry" -> "👶"; "listened" -> "🎧"
     "armed", "sched_on" -> "🔒"; "disarmed", "sched_off" -> "🔓"
     "off_restart", "off_local" -> "⚠️"; "silent" -> "🔇"
     "link_lost" -> "📵"; "link_back" -> "📶"; "mesh", "mesh_sent" -> "📨"; "photo", "photo_sent" -> "📷"
@@ -427,6 +429,16 @@ private fun GuardScreen(onStop: () -> Unit) {
                     enabled = peer.connected && WatchState.isOn(peer.state), emergency = true)
             }
             SentinelGuard.unanswered?.let { Text(stringResource(Res.string.sen_g_unanswered), color = MaterialTheme.colorScheme.error) }
+            // F46 C: hear the sentinel live (if it allows it)
+            OutlinedButton(onClick = { SentinelGuard.listen(!SentinelGuard.listening) }, enabled = peer.connected || SentinelGuard.listening,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                Text(stringResource(if (SentinelGuard.listening) Res.string.sen_g_listen_stop else Res.string.sen_g_listen), style = MaterialTheme.typography.titleMedium)
+            }
+            if (SentinelGuard.listening) Text(
+                stringResource(Res.string.sen_g_listening, peer.name, "🔊 " + "▮".repeat((SentinelGuard.listenLevel * 20).toInt().coerceIn(0, 10)).ifEmpty { "·" }),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            if (SentinelGuard.listenRefused) Text(stringResource(Res.string.sen_g_listen_refused), color = MaterialTheme.colorScheme.error)
         } else {
             SectionTitle(stringResource(Res.string.sen_g_waiting))
         }
@@ -526,6 +538,9 @@ private fun WatchScreen(onStop: () -> Unit) {
             stateLine(Modifier)
             armButton(Modifier.fillMaxWidth().height(80.dp))
         }
+        if (SentinelWatch.listened) Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer), modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(Res.string.sen_w_listened), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.padding(16.dp))
+        }
         // What it senses right now, in one line (the detailed meters are further down)
         val live = buildList {
             if (SentinelWatch.noiseOn) SentinelWatch.level?.let { add("🔊 ${it.toInt()} dB") }
@@ -586,6 +601,26 @@ private fun WatchScreen(onStop: () -> Unit) {
                 val b = SentinelWatch.background
                 if (l != null && b != null) Text(stringResource(Res.string.sen_w_noise_level, l.toInt(), b.toInt()), style = MaterialTheme.typography.bodyLarge)
             }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(Res.string.sen_w_cry), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Switch(SentinelWatch.cryOn, { SentinelWatch.updateCry(it); if (it && !SentinelPlatform.micPermission()) askMic() })
+        }
+        if (SentinelWatch.cryOn) {
+            Text(stringResource(Res.string.sen_w_cry_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (SentinelPlatform.micPermission()) Text(stringResource(Res.string.sen_w_cry_now,
+                stringResource(if (SentinelWatch.crying) Res.string.sen_w_cry_yes else Res.string.sen_w_cry_no)), style = MaterialTheme.typography.bodyLarge)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(Res.string.sen_w_listen), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Switch(SentinelWatch.listenAllowed, { SentinelWatch.updateListen(it); if (it && !SentinelPlatform.micPermission()) askMic() })
+        }
+        if (SentinelWatch.listenAllowed) Text(stringResource(Res.string.sen_w_listen_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // Crying or listening without the noise switch: the microphone is still needed
+        if (!SentinelWatch.noiseOn && (SentinelWatch.cryOn || SentinelWatch.listenAllowed) && !SentinelPlatform.micPermission()) {
+            Text(stringResource(Res.string.sen_w_mic_needed), style = MaterialTheme.typography.bodyMedium)
+            OutlinedButton(onClick = askMic) { Text(stringResource(Res.string.sen_w_mic_allow)) }
+            if (micDenied) Text(stringResource(Res.string.sen_w_mic_denied), color = MaterialTheme.colorScheme.error)
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(Res.string.sen_w_knock), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))

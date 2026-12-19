@@ -1,6 +1,6 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 764 pruebas automáticas, 0 fallos.
+Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 768 pruebas automáticas, 0 fallos.
 
 ## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4
 
@@ -16,7 +16,17 @@
   canal firmado no cifra) y la manda en trozos firmados (`PhotoChunks`, 2400 caracteres por trozo). Como mucho una cada 20 s.
   No se guarda en el centinela; el guardia la muestra en la tarjeta roja y la guarda cifrada en su historial (como mucho 40;
   se van con su entrada). Arreglado de paso: al dar el permiso de cámara o micrófono la pantalla no se actualizaba.
-  Siguiente: **C (vigilabebés)**; orden decidido por el dueño. B y C cambian la
+- **Centinela 2 (F46), parte C: vigilabebés** (19 dic). Un solo micrófono reparte trozos de 100 ms (`micPieces`) para el ruido,
+  el llanto y el directo. `CryDetector`: sonido sonoro y agudo (fundamental 300-800 Hz por autocorrelación, por encima de la voz
+  adulta), 12 dB sobre el fondo, 15 de 40 trozos (1,5 s en 4 s); luego 30 s de descanso. «Escuchar en directo» desde el guardia
+  solo si el centinela lo permite (apagado por defecto): 8 kHz mu-law, cifrado con la clave del emparejamiento, en líneas de
+  200 ms; se corta solo 45 s después de la última petición; el centinela lo muestra en grande y lo apunta en su historial.
+  Probado: llanto sintético por los altavoces del PC → móvil real armado → alarma 👶 (con el fondo de la habitación a -30 dB
+  no llegaba a los 12 dB; a -43 dB sí). Voces sintéticas de Windows: sin falsa alarma, pero llegaban flojas (prueba parcial).
+  Directo: estados y rechazo probados (emulador ↔ móvil), pero el emulador no recibe el micrófono del PC: **el sonido en sí
+  falta oírlo con dos móviles reales**.
+  **Centinela 2 completo.** Antes de publicar: declaración de Play (servicio en primer plano con micrófono y cámara que ahora
+  SÍ envían foto y sonido si se activa) y política de privacidad (`site/privacidad*.html`). B y C cambian la
   declaración de Play («no se graba ni envía foto ni audio»): actualizar declaración y política de privacidad antes de publicar.
   Después: página web de funciones en GitHub Pages, en 4 idiomas, generada desde el código (mostrar en local antes de publicar).
 

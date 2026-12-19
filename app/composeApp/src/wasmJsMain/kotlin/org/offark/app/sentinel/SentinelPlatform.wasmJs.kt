@@ -12,7 +12,8 @@ actual object SentinelPlatform {
     actual val supported: Boolean = false
     actual fun hasMicrophone(): Boolean = false
     actual fun micPermission(): Boolean = false
-    actual fun noiseLevels(): Flow<Double> = emptyFlow()
+    actual fun micPieces(): Flow<ShortArray> = emptyFlow()
+    actual fun speaker(rate: Int): SoundOut? = null
     actual fun acceleration(): Flow<Vec3> = emptyFlow()
     actual fun lanAddresses(): List<String> = emptyList()
     actual fun listen(port: Int, onLink: (LineLink) -> Unit): Int = -1

@@ -20,8 +20,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.isActive
 import kotlin.coroutines.coroutineContext
-import kotlin.math.log10
-import kotlin.math.sqrt
 import org.offark.app.platform.AndroidPlatform
 import org.offark.app.tools.algo.Vec3
 
@@ -37,9 +35,8 @@ actual object SentinelPlatform {
 
     /** 16 kHz mono; one RMS level per 1600 samples. The samples are dropped right after: nothing is kept. */
     @SuppressLint("MissingPermission")
-    private const val SLICE = 320 // 20 ms at 16 kHz
 
-    actual fun noiseLevels(): Flow<Double> = flow {
+    actual fun micPieces(): Flow<ShortArray> = flow {
         if (!micPermission()) return@flow
         val rate = 16_000
         val min = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
@@ -58,20 +55,44 @@ actual object SentinelPlatform {
                     if (n <= 0) return@flow
                     got += n
                 }
-                // The loudest 20 ms slice of the 100 ms: a clap or a bang is not diluted in the average
-                var rms = 0.0
-                for (start in 0 until buf.size step SLICE) {
-                    var sum = 0.0
-                    for (i in start until minOf(start + SLICE, buf.size)) sum += buf[i].toDouble() * buf[i]
-                    rms = maxOf(rms, sqrt(sum / SLICE))
-                }
-                emit(if (rms < 1.0) -96.0 else 20 * log10(rms / 32768.0))
+                emit(buf.copyOf())
             }
         } finally {
             runCatching { rec.stop() }
             rec.release()
         }
     }.flowOn(Dispatchers.IO)
+
+    actual fun speaker(rate: Int): SoundOut? = runCatching { LiveSpeaker(rate) }.getOrNull()
+
+    /** An AudioTrack fed from a short queue by its own thread: at most ~1 s behind, older pieces dropped. */
+    private class LiveSpeaker(rate: Int) : SoundOut {
+        private val queue = java.util.concurrent.LinkedBlockingQueue<ShortArray>()
+        @Volatile private var open = true
+        private val track = android.media.AudioTrack.Builder()
+            .setAudioAttributes(android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build())
+            .setAudioFormat(AudioFormat.Builder().setSampleRate(rate).setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                .setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
+            .setBufferSizeInBytes(maxOf(android.media.AudioTrack.getMinBufferSize(rate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT), rate / 2))
+            .setTransferMode(android.media.AudioTrack.MODE_STREAM)
+            .build().also { it.play() }
+        private val thread = Thread {
+            while (open) {
+                val s = runCatching { queue.poll(500, java.util.concurrent.TimeUnit.MILLISECONDS) }.getOrNull() ?: continue
+                runCatching { track.write(s, 0, s.size) }
+            }
+            runCatching { track.stop() }; track.release()
+        }.apply { name = "sentinel-speaker"; isDaemon = true; start() }
+
+        override fun write(samples: ShortArray) {
+            if (!open) return
+            while (queue.size > 6) queue.poll()
+            queue.offer(samples)
+        }
+
+        override fun close() { open = false }
+    }
 
     actual fun acceleration(): Flow<Vec3> = callbackFlow {
         val sm = ctx.getSystemService(Context.SENSOR_SERVICE) as? SensorManager

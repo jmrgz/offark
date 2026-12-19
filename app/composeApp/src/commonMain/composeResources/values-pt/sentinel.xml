@@ -139,4 +139,18 @@
     <string name="sen_kind_photo_sent">foto enviada ao guarda</string>
     <string name="sen_photo_show">📷 Ver foto</string>
     <string name="sen_photo_hide">Ocultar foto</string>
+    <string name="sen_w_cry">Choro de bebê (babá eletrônica)</string>
+    <string name="sen_w_cry_note">Avisa se ouvir um bebê chorar: um som agudo e contínuo de mais de um segundo e meio. Conta quando armado, como o resto; deixe o celular perto do berço. Vozes de adultos e ruídos não o disparam.</string>
+    <string name="sen_w_cry_now">Agora: %1$s</string>
+    <string name="sen_w_cry_yes">👶 parece choro</string>
+    <string name="sen_w_cry_no">sem choro</string>
+    <string name="sen_w_listen">Permitir que o guarda ouça ao vivo</string>
+    <string name="sen_w_listen_note">O guarda poderá ouvir este microfone ao vivo, cifrado com este pareamento. Enquanto isso, esta tela mostra em grande e fica no histórico. Nada é gravado.</string>
+    <string name="sen_w_listened">🎧 O guarda está ouvindo</string>
+    <string name="sen_g_listen">🎧 Ouvir ao vivo</string>
+    <string name="sen_g_listen_stop">Parar de ouvir</string>
+    <string name="sen_g_listening">Ouvindo %1$s · %2$s</string>
+    <string name="sen_g_listen_refused">O sentinela não permite ouvir: ative «Permitir que o guarda ouça ao vivo» na tela dele.</string>
+    <string name="sen_kind_cry">choro</string>
+    <string name="sen_kind_listened">o guarda ouviu ao vivo</string>
 </resources>

@@ -104,7 +104,7 @@ class SentinelLog(
         const val KEEP_MS = 30L * 24 * 3600_000
         const val MAX_PHOTOS = 40
         /** Kinds that are an alarm (the rest is arming, disarming and the link coming and going). */
-        val ALARMS = setOf("noise", "knock", "motion", "off_restart", "off_local", "mesh", "silent", "link_lost")
+        val ALARMS = setOf("noise", "knock", "motion", "cry", "off_restart", "off_local", "mesh", "silent", "link_lost")
         private val json = Json { ignoreUnknownKeys = true }
         private val LIST = ListSerializer(LogEntry.serializer())
 

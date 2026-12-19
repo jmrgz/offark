@@ -139,4 +139,18 @@
     <string name="sen_kind_photo_sent">photo envoyée au gardien</string>
     <string name="sen_photo_show">📷 Voir la photo</string>
     <string name="sen_photo_hide">Masquer la photo</string>
+    <string name="sen_w_cry">Pleurs de bébé (babyphone)</string>
+    <string name="sen_w_cry_note">Alerte s’il entend un bébé pleurer : un son aigu et continu de plus d’une seconde et demie. Compte quand il est armé, comme le reste ; posez le téléphone près du berceau. Les voix d’adultes et les bruits ne le déclenchent pas.</string>
+    <string name="sen_w_cry_now">Maintenant : %1$s</string>
+    <string name="sen_w_cry_yes">👶 on dirait des pleurs</string>
+    <string name="sen_w_cry_no">pas de pleurs</string>
+    <string name="sen_w_listen">Permettre au gardien d’écouter en direct</string>
+    <string name="sen_w_listen_note">Le gardien pourra entendre ce micro en direct, chiffré avec cet appairage. Pendant ce temps, cet écran l’affiche en grand et cela reste dans l’historique. Rien n’est enregistré.</string>
+    <string name="sen_w_listened">🎧 Le gardien écoute</string>
+    <string name="sen_g_listen">🎧 Écouter en direct</string>
+    <string name="sen_g_listen_stop">Arrêter d’écouter</string>
+    <string name="sen_g_listening">À l’écoute de %1$s · %2$s</string>
+    <string name="sen_g_listen_refused">La sentinelle ne permet pas l’écoute : activez « Permettre au gardien d’écouter en direct » sur son écran.</string>
+    <string name="sen_kind_cry">pleurs</string>
+    <string name="sen_kind_listened">le gardien a écouté en direct</string>
 </resources>
