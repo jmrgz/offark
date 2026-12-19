@@ -73,8 +73,9 @@ object Dtmf {
 
         private fun step(key: Char?): Char? {
             if (key == null) {
-                // two silent blocks (about 25 ms) end the key: the same key can then come again
-                if (++quiet >= 2) reported = null
+                // three silent blocks (about 38 ms, the shortest pause the DTMF standard allows) end the key: the
+                // same key can then come again. Fewer, and a dip of the sound in the middle of a key read it twice
+                if (++quiet >= 3) reported = null
                 candidate = null; held = 0
                 return null
             }

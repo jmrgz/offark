@@ -35,6 +35,14 @@ class DtmfTest {
         assertEquals("0612*", read(noisy(s, 0.03)))
     }
 
+    @Test fun aDipInsideAKeyReadsItOnce() {
+        // a speaker or the room drops the sound for 20 ms in the middle of a long key
+        val s = Dtmf.sequence("D", ms = 400, gapMs = 100)
+        val start = 16_000 * 300 / 1000
+        for (i in start until start + 320) s[i] = 0
+        assertEquals("D", read(s))
+    }
+
     @Test fun otherSoundsMakeNoKeys() {
         assertEquals("", read(SoundModem.encode("Hola, estamos bien en el refugio")))
         val whistle = ShortArray(16_000 * 2) { (sin(2 * PI * 1000.0 * it / 16_000) * 20000).toInt().toShort() }
