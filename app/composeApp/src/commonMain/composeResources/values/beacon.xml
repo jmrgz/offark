@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bc_title">Bluetooth SOS beacon</string>
+    <string name="bc_explain">Your phone says «I am here» over Bluetooth with a short message. Another phone with OffArk finds it and shows how near it is: to search among rubble, in a building or in a crowd.</string>
+    <string name="bc_unsupported">This phone has no Bluetooth.</string>
+    <string name="bc_text">Message (very short)</string>
+    <string name="bc_send">Send the beacon</string>
+    <string name="bc_sending">Sending the beacon «%1$s». Leave this screen open (the screen may turn off).</string>
+    <string name="bc_stop">Stop the beacon</string>
+    <string name="bc_search">Search for beacons</string>
+    <string name="bc_searching">Searching for beacons…</string>
+    <string name="bc_sonar">Search beep (faster when nearer)</string>
+    <string name="bc_none">None yet. Walk slowly and turn around: the body blocks the signal.</string>
+    <string name="bc_very_near">Very near (0–2 m)</string>
+    <string name="bc_near">Near (2–10 m)</string>
+    <string name="bc_far">Far (10–30 m)</string>
+    <string name="bc_very_far">Very far</string>
+    <string name="bc_closer">getting closer</string>
+    <string name="bc_farther">getting farther</string>
+    <string name="bc_same">steady</string>
+    <string name="bc_stop_search">Stop searching</string>
+    <string name="bc_bt_off">Turn on Bluetooth and try again.</string>
+    <string name="bc_perm">The Bluetooth (nearby devices) permission is needed.</string>
+    <string name="bc_cannot">This phone can search for beacons but cannot send one.</string>
+    <string name="bc_failed">Bluetooth stopped or failed. Try again.</string>
+    <string name="bc_note">Distances are rough: walls, rubble and bodies weaken the signal. Move and watch whether it gets closer. The beacon uses little battery, but Bluetooth must stay on.</string>
+</resources>

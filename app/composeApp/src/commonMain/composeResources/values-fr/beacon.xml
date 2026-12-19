@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bc_title">Balise SOS Bluetooth</string>
+    <string name="bc_explain">Votre téléphone dit « je suis là » par Bluetooth avec un message court. Un autre téléphone avec OffArk la trouve et montre à quelle distance elle est : pour chercher sous des décombres, dans un bâtiment ou dans une foule.</string>
+    <string name="bc_unsupported">Ce téléphone n’a pas de Bluetooth.</string>
+    <string name="bc_text">Message (très court)</string>
+    <string name="bc_send">Émettre la balise</string>
+    <string name="bc_sending">Balise « %1$s » en cours. Laissez cet écran ouvert (l’écran peut s’éteindre).</string>
+    <string name="bc_stop">Arrêter la balise</string>
+    <string name="bc_search">Chercher des balises</string>
+    <string name="bc_searching">Recherche de balises…</string>
+    <string name="bc_sonar">Bip de recherche (plus rapide quand on s’approche)</string>
+    <string name="bc_none">Aucune pour l’instant. Marchez lentement et tournez sur vous-même : le corps masque le signal.</string>
+    <string name="bc_very_near">Très près (0–2 m)</string>
+    <string name="bc_near">Près (2–10 m)</string>
+    <string name="bc_far">Loin (10–30 m)</string>
+    <string name="bc_very_far">Très loin</string>
+    <string name="bc_closer">vous approchez</string>
+    <string name="bc_farther">vous vous éloignez</string>
+    <string name="bc_same">stable</string>
+    <string name="bc_stop_search">Arrêter la recherche</string>
+    <string name="bc_bt_off">Activez le Bluetooth et réessayez.</string>
+    <string name="bc_perm">L’autorisation Bluetooth (appareils à proximité) est nécessaire.</string>
+    <string name="bc_cannot">Ce téléphone peut chercher des balises mais pas en émettre.</string>
+    <string name="bc_failed">Le Bluetooth s’est arrêté ou a échoué. Réessayez.</string>
+    <string name="bc_note">Les distances sont approximatives : murs, décombres et corps affaiblissent le signal. Déplacez-vous et regardez si vous vous approchez. La balise consomme peu, mais le Bluetooth doit rester activé.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bc_title">Baliza SOS por Bluetooth</string>
+    <string name="bc_explain">Seu celular diz «estou aqui» por Bluetooth com uma mensagem curta. Outro celular com o OffArk a encontra e mostra a que distância está: para procurar sob escombros, num prédio ou numa multidão.</string>
+    <string name="bc_unsupported">Este celular não tem Bluetooth.</string>
+    <string name="bc_text">Mensagem (bem curta)</string>
+    <string name="bc_send">Enviar a baliza</string>
+    <string name="bc_sending">Enviando a baliza «%1$s». Deixe esta tela aberta (a tela pode apagar).</string>
+    <string name="bc_stop">Parar a baliza</string>
+    <string name="bc_search">Procurar balizas</string>
+    <string name="bc_searching">Procurando balizas…</string>
+    <string name="bc_sonar">Bipe de busca (mais rápido quanto mais perto)</string>
+    <string name="bc_none">Nenhuma ainda. Ande devagar e gire: o corpo bloqueia o sinal.</string>
+    <string name="bc_very_near">Muito perto (0–2 m)</string>
+    <string name="bc_near">Perto (2–10 m)</string>
+    <string name="bc_far">Longe (10–30 m)</string>
+    <string name="bc_very_far">Muito longe</string>
+    <string name="bc_closer">chegando perto</string>
+    <string name="bc_farther">se afastando</string>
+    <string name="bc_same">estável</string>
+    <string name="bc_stop_search">Parar de procurar</string>
+    <string name="bc_bt_off">Ligue o Bluetooth e tente de novo.</string>
+    <string name="bc_perm">É preciso a permissão de Bluetooth (dispositivos próximos).</string>
+    <string name="bc_cannot">Este celular pode procurar balizas, mas não enviar.</string>
+    <string name="bc_failed">O Bluetooth parou ou falhou. Tente de novo.</string>
+    <string name="bc_note">As distâncias são aproximadas: paredes, escombros e corpos enfraquecem o sinal. Mova-se e veja se está chegando perto. A baliza gasta pouca bateria, mas o Bluetooth precisa ficar ligado.</string>
+</resources>
