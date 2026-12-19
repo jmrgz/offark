@@ -1,0 +1,1065 @@
+# F68 · Lote B · plantas de Europa. Texto propio de OffArk (CC BY-SA 4.0). Formato: ver especies.yaml.
+
+especies:
+
+- id: cicuta-virosa
+  sci: "Cicuta virosa"
+  kind: plant
+  danger: deadly
+  regions: [eu]
+  names:
+    es: "Cicuta acuática, cicuta virosa"
+    en: "Cowbane, northern water hemlock"
+    fr: "Cicutaire vireuse, ciguë aquatique"
+    pt: "Cicuta-aquática"
+  recognise:
+    es: ["Planta de 1–1,5 m que crece con los pies en el agua o en el barro.", "Tallo liso y hueco, sin manchas ni pelos.", "Hojas divididas en hojitas largas y estrechas con dientes.", "Base gruesa del tallo: cortada a lo largo se ve hueca y partida en cámaras por tabiques, y suelta un jugo amarillento."]
+    en: ["Plant 1–1.5 m tall that grows with its feet in water or mud.", "Smooth, hollow stem with no blotches and no hairs.", "Leaves split into long, narrow, toothed leaflets.", "Thick stem base: cut lengthways it is hollow and divided into chambers by cross walls, and it oozes a yellowish juice."]
+    fr: ["Plante de 1 à 1,5 m qui pousse les pieds dans l’eau ou la vase.", "Tige lisse et creuse, sans taches ni poils.", "Feuilles divisées en folioles longues, étroites et dentées.", "Base épaisse de la tige : coupée en long, elle est creuse et cloisonnée en chambres, et laisse couler un jus jaunâtre."]
+    pt: ["Planta de 1–1,5 m que cresce com os pés na água ou na lama.", "Caule liso e oco, sem manchas nem pelos.", "Folhas divididas em folíolos compridos, estreitos e dentados.", "Base grossa do caule: cortada ao comprido é oca e dividida em câmaras por septos, e solta um suco amarelado."]
+  effects:
+    es: "Una de las plantas más venenosas de Europa. Toda la planta es tóxica, sobre todo la base del tallo y la raíz: un solo bocado puede matar. En menos de una hora: vómitos y dolor de tripa, luego temblores y convulsiones que pueden parar la respiración."
+    en: "One of the most poisonous plants in Europe. The whole plant is toxic, above all the stem base and root: a single bite can kill. Within an hour: vomiting and stomach pain, then trembling and seizures that can stop breathing."
+    fr: "L’une des plantes les plus toxiques d’Europe. Toute la plante est toxique, surtout la base de la tige et la racine : une seule bouchée peut tuer. En moins d’une heure : vomissements et maux de ventre, puis tremblements et convulsions qui peuvent arrêter la respiration."
+    pt: "Uma das plantas mais venenosas da Europa. Toda a planta é tóxica, sobretudo a base do caule e a raiz: uma só dentada pode matar. Em menos de uma hora: vómitos e dores de barriga, depois tremores e convulsões que podem parar a respiração."
+  where:
+    es: "Orillas de lagos y estanques, pantanos y zanjas con agua, sobre todo en el centro y norte de Europa; rara en el sur. Florece en verano."
+    en: "Edges of lakes and ponds, marshes and wet ditches, mainly in central and northern Europe; rare in the south. Flowers in summer."
+    fr: "Bords de lacs et d’étangs, marais et fossés inondés, surtout en Europe centrale et du Nord ; rare dans le sud. Fleurit en été."
+    pt: "Margens de lagos e charcos, pântanos e valas com água, sobretudo no centro e norte da Europa; rara no sul. Floresce no verão."
+  lookalikes:
+  - id: apium-graveolens
+    diff:
+      es: "El apio silvestre tiene el tallo con surcos y hojas brillantes con segmentos anchos, no hojitas largas y estrechas, y no tiene la base hueca con cámaras. Ambas crecen en sitios húmedos y huelen parecido: si no estás seguro, no la comas."
+      en: "Wild celery has a grooved stem and glossy leaves with broad segments, not long narrow leaflets, and no hollow chambered base. Both grow in wet places and smell alike: if you are not sure, do not eat it."
+      fr: "Le céleri sauvage a une tige cannelée et des feuilles brillantes à segments larges, pas de folioles longues et étroites, ni de base creuse cloisonnée. Les deux poussent dans l’humide et sentent pareil : dans le doute, n’en mange pas."
+      pt: "O aipo-bravo tem o caule com sulcos e folhas brilhantes com segmentos largos, não folíolos compridos e estreitos, e não tem a base oca com câmaras. Ambos crescem em sítios húmidos e cheiram parecido: se não tens a certeza, não comas."
+  - id: pastinaca-sativa
+    diff:
+      es: "La chirivía tiene flores amarillas, no blancas, y una sola raíz larga como una zanahoria pálida. La cicuta acuática tiene flores blancas y la base del tallo hueca con cámaras. Ninguna raíz silvestre de esta familia es segura sin un experto."
+      en: "Wild parsnip has yellow flowers, not white, and a single long root like a pale carrot. Cowbane has white flowers and a hollow, chambered stem base. No wild root of this family is safe without an expert."
+      fr: "Le panais a des fleurs jaunes, pas blanches, et une seule longue racine comme une carotte pâle. La cicutaire a des fleurs blanches et une base de tige creuse cloisonnée. Aucune racine sauvage de cette famille n’est sûre sans un expert."
+      pt: "A pastinaga tem flores amarelas, não brancas, e uma só raiz comprida como uma cenoura pálida. A cicuta-aquática tem flores brancas e a base do caule oca com câmaras. Nenhuma raiz selvagem desta família é segura sem um especialista."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Cicuta_virosa"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC12005235"
+  - "https://link.springer.com/referenceworkentry/10.1007%2F978-3-319-20790-2_85-1"
+
+- id: oenanthe-crocata
+  sci: "Oenanthe crocata"
+  kind: plant
+  danger: deadly
+  regions: [eu]
+  names:
+    es: "Nabo del diablo, embude"
+    en: "Hemlock water-dropwort, dead man’s fingers"
+    fr: "Œnanthe safranée"
+    pt: "Embude"
+  recognise:
+    es: ["Planta de hasta 1,5 m con flores blancas en sombrilla, junto al agua.", "Tallo hueco y con surcos, sin manchas.", "Debajo, un manojo de raíces gruesas en forma de dedos o zanahorias pálidas.", "Al cortarla suelta un jugo amarillento. Huele a perejil o apio, y eso engaña."]
+    en: ["Plant up to 1.5 m tall with white flowers in umbrellas, beside water.", "Hollow, grooved stem with no blotches.", "Below ground, a bunch of thick roots shaped like fingers or pale carrots.", "When cut it oozes a yellowish juice. It smells of parsley or celery, which is misleading."]
+    fr: ["Plante jusqu’à 1,5 m à fleurs blanches en ombelles, au bord de l’eau.", "Tige creuse et cannelée, sans taches.", "Sous terre, un bouquet de grosses racines en forme de doigts ou de carottes pâles.", "Coupée, elle laisse couler un jus jaunâtre. Elle sent le persil ou le céleri, et c’est trompeur."]
+    pt: ["Planta até 1,5 m com flores brancas em umbela, junto à água.", "Caule oco e com sulcos, sem manchas.", "Debaixo da terra, um molho de raízes grossas em forma de dedos ou de cenouras pálidas.", "Cortada, solta um suco amarelado. Cheira a salsa ou a aipo, e isso engana."]
+  effects:
+    es: "Toda la planta es muy venenosa, sobre todo las raíces. En pocas horas: vómitos, convulsiones y confusión, que pueden matar. Cocida, los síntomas pueden tardar más (hasta unas 10 horas), pero sigue siendo venenosa."
+    en: "The whole plant is very poisonous, above all the roots. Within a few hours: vomiting, seizures and confusion, which can kill. If cooked, symptoms can come later (up to about 10 hours), but it is still poisonous."
+    fr: "Toute la plante est très toxique, surtout les racines. En quelques heures : vomissements, convulsions et confusion, qui peuvent tuer. Cuite, les symptômes peuvent tarder (jusqu’à environ 10 heures), mais elle reste toxique."
+    pt: "Toda a planta é muito venenosa, sobretudo as raízes. Em poucas horas: vómitos, convulsões e confusão, que podem matar. Cozida, os sintomas podem demorar mais (até cerca de 10 horas), mas continua venenosa."
+  where:
+    es: "Orillas de ríos y arroyos, acequias, marismas y prados encharcados de la Europa atlántica y mediterránea (muy común en Galicia, Portugal y las islas británicas). Florece a finales de primavera y en verano."
+    en: "Banks of rivers and streams, ditches, marshes and waterlogged meadows in Atlantic and Mediterranean Europe (very common in Britain, Ireland, Portugal and north-west Spain). Flowers in late spring and summer."
+    fr: "Bords de rivières et de ruisseaux, fossés, marais et prairies inondées de l’Europe atlantique et méditerranéenne (très commune en Bretagne et dans les îles britanniques). Fleurit de fin de printemps en été."
+    pt: "Margens de rios e ribeiros, valas, sapais e prados encharcados da Europa atlântica e mediterrânica (muito comum em Portugal e na Galiza). Floresce no fim da primavera e no verão."
+  lookalikes:
+  - id: apium-graveolens
+    diff:
+      es: "Las dos huelen a apio y crecen junto al agua: el olor no sirve. El nabo del diablo tiene un manojo de raíces gruesas como dedos y jugo amarillo al cortarlo. Es una confusión traicionera: no comas apio silvestre si no lo ha visto un experto."
+      en: "Both smell of celery and grow by water: smell is no help. Hemlock water-dropwort has a bunch of thick finger-like roots and yellow juice when cut. This is a treacherous mix-up: do not eat wild celery unless an expert has checked it."
+      fr: "Les deux sentent le céleri et poussent au bord de l’eau : l’odeur ne sert à rien. L’œnanthe a un bouquet de grosses racines en doigts et un jus jaune quand on la coupe. Confusion traîtresse : ne mange pas de céleri sauvage sans l’avis d’un expert."
+      pt: "Os dois cheiram a aipo e crescem junto à água: o cheiro não serve. O embude tem um molho de raízes grossas como dedos e suco amarelo ao cortar. É uma confusão traiçoeira: não comas aipo-bravo sem um especialista o ver."
+  - id: pastinaca-sativa
+    diff:
+      es: "La chirivía tiene flores amarillas y una sola raíz, no un manojo de raíces como dedos. Las raíces del nabo del diablo se han comido por error creyendo que eran chirivías, con muertes."
+      en: "Wild parsnip has yellow flowers and a single root, not a bunch of finger-like roots. Hemlock water-dropwort roots have been eaten by mistake as parsnips, with deaths."
+      fr: "Le panais a des fleurs jaunes et une seule racine, pas un bouquet de racines en doigts. Des racines d’œnanthe ont été mangées par erreur à la place du panais, avec des décès."
+      pt: "A pastinaga tem flores amarelas e uma só raiz, não um molho de raízes como dedos. Raízes de embude já foram comidas por engano como pastinagas, com mortes."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Oenanthe_crocata"
+  - "https://emj.bmj.com/content/emermed/19/5/472.full.pdf"
+  - "https://comum.rcaap.pt/server/api/core/bitstreams/f8586d99-9137-47e7-b557-97c0899b6f9b/content"
+  - "https://www.discoverwildlife.com/plant-facts/hemlock-water-dropwort-what"
+
+- id: aconitum-napellus
+  sci: "Aconitum napellus"
+  kind: plant
+  danger: deadly
+  regions: [eu]
+  names:
+    es: "Acónito, matalobos, napelo"
+    en: "Monkshood, aconite, wolfsbane"
+    fr: "Aconit napel, casque de Jupiter"
+    pt: "Acónito, capuz-de-frade"
+  recognise:
+    es: ["Planta de 0,5–1,5 m con un racimo alto de flores azul violeta.", "Cada flor tiene forma de casco o capucha de monje.", "Hojas oscuras y brillantes, muy cortadas en tiras, como una mano abierta.", "Raíz gruesa y oscura, como un nabo pequeño."]
+    en: ["Plant 0.5–1.5 m tall with a tall spike of violet-blue flowers.", "Each flower is shaped like a helmet or a monk’s hood.", "Dark, glossy leaves deeply cut into strips, like an open hand.", "Thick, dark root, like a small turnip."]
+    fr: ["Plante de 0,5 à 1,5 m avec une haute grappe de fleurs bleu violet.", "Chaque fleur a la forme d’un casque ou d’une capuche de moine.", "Feuilles foncées et brillantes, profondément découpées en lanières, comme une main ouverte.", "Racine épaisse et sombre, comme un petit navet."]
+    pt: ["Planta de 0,5–1,5 m com um cacho alto de flores azul-violeta.", "Cada flor tem forma de capacete ou de capuz de frade.", "Folhas escuras e brilhantes, muito recortadas em tiras, como uma mão aberta.", "Raiz grossa e escura, como um nabo pequeno."]
+  effects:
+    es: "Una de las plantas más venenosas de Europa. Toda la planta es tóxica, sobre todo la raíz. De minutos a 2 horas: hormigueo y adormecimiento de boca y cara, vómitos y latido irregular que puede matar. También pasa a través de la piel (sobre todo si hay heridas): no la toques sin guantes."
+    en: "One of the most poisonous plants in Europe. The whole plant is toxic, especially the root. Within minutes to 2 hours: tingling and numbness of the mouth and face, vomiting and an irregular heartbeat that can kill. It also passes through the skin (especially broken skin): do not touch it without gloves."
+    fr: "L’une des plantes les plus toxiques d’Europe. Toute la plante est toxique, surtout la racine. De quelques minutes à 2 heures : fourmillements et engourdissement de la bouche et du visage, vomissements et battements irréguliers du cœur qui peuvent tuer. Elle passe aussi par la peau (surtout si elle est blessée) : ne la touche pas sans gants."
+    pt: "Uma das plantas mais venenosas da Europa. Toda a planta é tóxica, sobretudo a raiz. De minutos a 2 horas: formigueiro e dormência da boca e da cara, vómitos e batimento irregular que pode matar. Também passa pela pele (sobretudo se houver feridas): não lhe toques sem luvas."
+  where:
+    es: "Prados húmedos de montaña, orillas de arroyos y bordes de bosque (Pirineos, Alpes y otras montañas); también en jardines. Florece en verano."
+    en: "Damp mountain meadows, streamsides and woodland edges (Pyrenees, Alps and other mountains); also in gardens. Flowers in summer."
+    fr: "Prairies humides de montagne, bords de ruisseaux et lisières (Pyrénées, Alpes et autres montagnes) ; aussi dans les jardins. Fleurit en été."
+    pt: "Prados húmidos de montanha, margens de ribeiros e orlas de bosque (Pirenéus, Alpes e outras montanhas); também em jardins. Floresce no verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Aconitum_napellus"
+  - "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/monkshood/"
+  - "https://www.poison.org/articles/why-is-monkshood-considered-a-poison--174"
+  - "https://emergencycarebc.ca/wp-content/uploads/2022/09/Plants_Aconitine.pdf"
+
+- id: digitalis-purpurea
+  sci: "Digitalis purpurea"
+  kind: plant
+  danger: deadly
+  regions: [eu, na]
+  names:
+    es: "Dedalera, digital, chupamieles"
+    en: "Foxglove"
+    fr: "Digitale pourpre"
+    pt: "Dedaleira, abeloura"
+  recognise:
+    es: ["El primer año solo es una roseta de hojas blandas, aterciopeladas y grisáceas, con el borde dentado.", "El segundo año saca un tallo de 1–1,5 m con muchas flores en campana colgando hacia un lado.", "Flores rosa púrpura (a veces blancas), con manchas oscuras por dentro.", "Por debajo, las hojas tienen una red de nervios muy marcada."]
+    en: ["In its first year it is only a rosette of soft, velvety, greyish leaves with toothed edges.", "In its second year it sends up a 1–1.5 m stem with many bell flowers hanging to one side.", "Pinkish-purple flowers (sometimes white), with dark spots inside.", "Underneath, the leaves have a strongly marked net of veins."]
+    fr: ["La première année, ce n’est qu’une rosette de feuilles douces, veloutées et grisâtres, à bord denté.", "La deuxième année, elle monte une tige de 1 à 1,5 m avec de nombreuses fleurs en clochette pendant d’un côté.", "Fleurs rose pourpre (parfois blanches), tachetées de sombre à l’intérieur.", "Dessous, les feuilles ont un réseau de nervures très marqué."]
+    pt: ["No primeiro ano é só uma roseta de folhas moles, aveludadas e acinzentadas, com a margem dentada.", "No segundo ano lança um caule de 1–1,5 m com muitas flores em campânula penduradas para um lado.", "Flores rosa-púrpura (às vezes brancas), com manchas escuras por dentro.", "Por baixo, as folhas têm uma rede de nervuras muito marcada."]
+  effects:
+    es: "Toda la planta es venenosa, sobre todo las hojas: actúa sobre el corazón. En pocas horas: náuseas, vómitos y mareo; luego pulso lento o irregular, confusión y visión amarilla o con halos. Ha matado a gente que la confundió con otras hojas."
+    en: "The whole plant is poisonous, especially the leaves: it acts on the heart. Within a few hours: nausea, vomiting and dizziness; then a slow or irregular pulse, confusion and yellowish or haloed vision. It has killed people who mistook it for other leaves."
+    fr: "Toute la plante est toxique, surtout les feuilles : elle agit sur le cœur. En quelques heures : nausées, vomissements et vertiges ; puis pouls lent ou irrégulier, confusion et vision jaune ou avec des halos. Elle a tué des personnes qui l’avaient confondue avec d’autres feuilles."
+    pt: "Toda a planta é venenosa, sobretudo as folhas: atua sobre o coração. Em poucas horas: náuseas, vómitos e tonturas; depois pulso lento ou irregular, confusão e visão amarelada ou com halos. Já matou pessoas que a confundiram com outras folhas."
+  where:
+    es: "Claros de bosque, taludes, brezales y bordes de caminos en suelos ácidos; muy común en el oeste de Europa y plantada en jardines. Florece a finales de primavera y en verano."
+    en: "Woodland clearings, banks, heaths and path edges on acid soils; very common in western Europe and planted in gardens. Flowers in late spring and summer."
+    fr: "Clairières, talus, landes et bords de chemins sur sol acide ; très commune dans l’ouest de l’Europe et plantée dans les jardins. Fleurit de fin de printemps en été."
+    pt: "Clareiras, taludes, urzais e bermas de caminhos em solos ácidos; muito comum no oeste da Europa e plantada em jardins. Floresce no fim da primavera e no verão."
+  lookalikes:
+  - id: borago-officinalis
+    diff:
+      es: "La borraja está cubierta de pelos duros que pinchan, huele a pepino y tiene flores azules en estrella. La dedalera tiene hojas suaves como terciopelo, sin olor, y flores en campana rosas. Antes de florecer, la roseta de dedalera engaña: no comas hojas que no conozcas."
+      en: "Borage is covered in stiff hairs that prick, smells of cucumber and has blue star-shaped flowers. Foxglove has leaves soft as velvet, no smell, and pink bell flowers. Before flowering, a foxglove rosette is deceptive: do not eat leaves you do not know."
+      fr: "La bourrache est couverte de poils raides qui piquent, sent le concombre et a des fleurs bleues en étoile. La digitale a des feuilles douces comme du velours, sans odeur, et des fleurs roses en clochette. Avant la floraison, la rosette de digitale trompe : ne mange pas de feuilles inconnues."
+      pt: "A borragem está coberta de pelos duros que picam, cheira a pepino e tem flores azuis em estrela. A dedaleira tem folhas macias como veludo, sem cheiro, e flores cor-de-rosa em campânula. Antes de florir, a roseta da dedaleira engana: não comas folhas que não conheces."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Digitalis_purpurea"
+  - "https://poisonousplants.ansci.cornell.edu/digitalis.html"
+  - "https://medlineplus.gov/ency/article/002878.htm"
+  - "https://wd.vghtpe.gov.tw/jcma/files/7302_97.pdf"
+
+- id: convallaria-majalis
+  sci: "Convallaria majalis"
+  kind: plant
+  danger: severe
+  regions: [eu, na]
+  names:
+    es: "Lirio de los valles, muguete, convalaria"
+    en: "Lily of the valley"
+    fr: "Muguet"
+    pt: "Lírio-do-vale, lírio-convale"
+  recognise:
+    es: ["Normalmente dos hojas anchas por planta, envueltas juntas en una vaina en la base.", "Florecillas blancas en campana, colgando a un lado de un tallo, con olor dulce.", "Las hojas no huelen a ajo al frotarlas.", "En verano, bolitas rojas brillantes."]
+    en: ["Usually two broad leaves per plant, wrapped together in a sheath at the base.", "Small white bell flowers hanging to one side of a stem, with a sweet scent.", "The leaves do not smell of garlic when rubbed.", "In summer, shiny red berries."]
+    fr: ["Habituellement deux feuilles larges par plante, enveloppées ensemble dans une gaine à la base.", "Petites clochettes blanches pendant d’un côté d’une tige, au parfum sucré.", "Les feuilles ne sentent pas l’ail quand on les frotte.", "En été, petites baies rouges brillantes."]
+    pt: ["Normalmente duas folhas largas por planta, envolvidas juntas numa bainha na base.", "Florzinhas brancas em campânula, penduradas para um lado de um caule, com cheiro doce.", "As folhas não cheiram a alho quando esfregadas.", "No verão, bagas vermelhas brilhantes."]
+  effects:
+    es: "Toda la planta es tóxica, sobre todo flores, hojas y bayas: actúa sobre el corazón. En pocas horas: vómitos y diarrea; en casos graves, pulso lento o irregular, mareo y confusión. Necesita hospital."
+    en: "The whole plant is toxic, especially the flowers, leaves and berries: it acts on the heart. Within a few hours: vomiting and diarrhoea; in severe cases, a slow or irregular pulse, dizziness and confusion. Needs hospital."
+    fr: "Toute la plante est toxique, surtout les fleurs, les feuilles et les baies : elle agit sur le cœur. En quelques heures : vomissements et diarrhée ; dans les cas graves, pouls lent ou irrégulier, vertiges et confusion. Il faut aller à l’hôpital."
+    pt: "Toda a planta é tóxica, sobretudo flores, folhas e bagas: atua sobre o coração. Em poucas horas: vómitos e diarreia; nos casos graves, pulso lento ou irregular, tonturas e confusão. Precisa de hospital."
+  where:
+    es: "Bosques caducifolios sombríos, a menudo en grandes manchas, y jardines. Florece en primavera (mayo), cuando también sale el ajo de oso."
+    en: "Shady broadleaf woods, often in large patches, and gardens. Flowers in spring (May), at the same time as wild garlic."
+    fr: "Bois de feuillus ombragés, souvent en grandes taches, et jardins. Fleurit au printemps (mai), en même temps que l’ail des ours."
+    pt: "Bosques caducifólios sombrios, muitas vezes em grandes manchas, e jardins. Floresce na primavera (maio), ao mesmo tempo que o alho-de-urso."
+  lookalikes:
+  - id: allium-ursinum
+    diff:
+      es: "El ajo de oso huele a ajo al frotar la hoja, cada hoja sale sola con su rabillo, y sus flores son estrellas blancas en bola. El lirio de los valles no huele, sus dos hojas salen juntas envueltas en una vaina y sus flores son campanitas. Ojo: la mano que ha tocado ajo huele a ajo y engaña."
+      en: "Wild garlic smells of garlic when a leaf is rubbed, each leaf grows alone on its own stalk, and its flowers are white stars in a ball. Lily of the valley has no smell, its two leaves come out together wrapped in a sheath and its flowers are little bells. Beware: a hand that has touched garlic smells of it and fools you."
+      fr: "L’ail des ours sent l’ail quand on frotte la feuille, chaque feuille sort seule avec son pétiole, et ses fleurs sont des étoiles blanches en boule. Le muguet ne sent rien, ses deux feuilles sortent ensemble dans une gaine et ses fleurs sont des clochettes. Attention : une main qui a touché de l’ail sent l’ail et trompe."
+      pt: "O alho-de-urso cheira a alho ao esfregar a folha, cada folha sai sozinha com o seu pecíolo, e as flores são estrelas brancas numa bola. O lírio-do-vale não cheira, as suas duas folhas saem juntas numa bainha e as flores são campainhas. Atenção: a mão que tocou alho cheira a alho e engana."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Convallaria_majalis"
+  - "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/lily-of-the-valley/"
+  - "https://www.helsenorge.no/en/poison-information/planter-og-bar-a-a/how-to-avoid-mistaking-lily-of-the-valley-for-wild-garlic"
+  - "https://medlineplus.gov/ency/article/002882.htm"
+
+- id: veratrum-album
+  sci: "Veratrum album"
+  kind: plant
+  danger: deadly
+  regions: [eu]
+  names:
+    es: "Vedegambre, eléboro blanco"
+    en: "White false hellebore, white hellebore"
+    fr: "Vératre blanc"
+    pt: "Veratro-branco, heléboro-branco"
+  recognise:
+    es: ["Planta robusta de 0,5–1,5 m de los pastos de montaña.", "Hojas grandes, anchas, plegadas a lo largo como un acordeón, con pelillos por debajo.", "Las hojas salen alternas, en espiral alrededor del tallo (no por parejas enfrentadas).", "En verano, un gran racimo ramificado de flores en estrella verde blanquecinas."]
+    en: ["Sturdy plant 0.5–1.5 m tall of mountain pastures.", "Large, broad leaves pleated lengthways like an accordion, with fine hairs underneath.", "The leaves grow alternately, spiralling round the stem (not in facing pairs).", "In summer, a large branched spike of greenish-white star-shaped flowers."]
+    fr: ["Plante robuste de 0,5 à 1,5 m des pâturages de montagne.", "Grandes feuilles larges, plissées en long comme un accordéon, avec de fins poils dessous.", "Les feuilles sont alternes, en spirale autour de la tige (pas par paires face à face).", "En été, une grande grappe ramifiée de fleurs en étoile blanc verdâtre."]
+    pt: ["Planta robusta de 0,5–1,5 m dos pastos de montanha.", "Folhas grandes e largas, plissadas ao comprido como um acordeão, com pelinhos por baixo.", "As folhas são alternas, em espiral à volta do caule (não aos pares frente a frente).", "No verão, um grande cacho ramificado de flores em estrela branco-esverdeadas."]
+  effects:
+    es: "Toda la planta es muy tóxica, sobre todo la raíz. De 30 minutos a 4 horas: boca que quema, vómitos, mareo, problemas de visión, pulso muy lento y tensión muy baja. Puede matar."
+    en: "The whole plant is very toxic, especially the root. Within 30 minutes to 4 hours: burning mouth, vomiting, dizziness, vision problems, a very slow pulse and very low blood pressure. It can kill."
+    fr: "Toute la plante est très toxique, surtout la racine. De 30 minutes à 4 heures : brûlure de la bouche, vomissements, vertiges, troubles de la vue, pouls très lent et tension très basse. Elle peut tuer."
+    pt: "Toda a planta é muito tóxica, sobretudo a raiz. De 30 minutos a 4 horas: boca a arder, vómitos, tonturas, problemas de visão, pulso muito lento e tensão muito baixa. Pode matar."
+  where:
+    es: "Prados y pastos húmedos de montaña (Pirineos, cordillera Cantábrica, Alpes), a menudo junto a la genciana. Florece en verano."
+    en: "Damp mountain meadows and pastures (Pyrenees, Cantabrian mountains, Alps), often next to yellow gentian. Flowers in summer."
+    fr: "Prairies et pâturages humides de montagne (Pyrénées, Alpes, Massif central), souvent à côté de la gentiane jaune. Fleurit en été."
+    pt: "Prados e pastos húmidos de montanha (Pirenéus, cordilheira Cantábrica, Alpes), muitas vezes junto à genciana. Floresce no verão."
+  lookalikes:
+  - id: gentiana-lutea
+    diff:
+      es: "La genciana tiene las hojas por parejas enfrentadas, lisas y sin pelos por las dos caras, y flores amarillas. El vedegambre tiene las hojas en espiral, con pelillos por debajo, y flores verde blanquecinas. Sin flores se parecen mucho y crecen juntas."
+      en: "Yellow gentian has its leaves in facing pairs, smooth and hairless on both sides, and yellow flowers. White false hellebore has its leaves in a spiral, with fine hairs underneath, and greenish-white flowers. Without flowers they look very alike and grow together."
+      fr: "La gentiane a des feuilles opposées par paires, lisses et sans poils sur les deux faces, et des fleurs jaunes. Le vératre a des feuilles en spirale, avec de fins poils dessous, et des fleurs blanc verdâtre. Sans fleurs, elles se ressemblent beaucoup et poussent ensemble."
+      pt: "A genciana tem as folhas aos pares frente a frente, lisas e sem pelos nas duas faces, e flores amarelas. O veratro tem as folhas em espiral, com pelinhos por baixo, e flores branco-esverdeadas. Sem flores parecem-se muito e crescem juntas."
+  - id: allium-ursinum
+    diff:
+      es: "El ajo de oso huele a ajo, tiene hojas lisas y planas que salen solas del suelo con un rabillo. El vedegambre no huele a ajo y sus hojas están plegadas en acordeón y suben por un tallo."
+      en: "Wild garlic smells of garlic and has smooth, flat leaves that come out of the ground alone on a stalk. White false hellebore has no garlic smell and its leaves are pleated like an accordion and climb a stem."
+      fr: "L’ail des ours sent l’ail et a des feuilles lisses et plates qui sortent seules du sol avec un pétiole. Le vératre ne sent pas l’ail et ses feuilles sont plissées en accordéon le long d’une tige."
+      pt: "O alho-de-urso cheira a alho e tem folhas lisas e planas que saem sozinhas do chão com um pecíolo. O veratro não cheira a alho e as folhas são plissadas em acordeão e sobem por um caule."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Veratrum_album"
+  - "https://pubmed.ncbi.nlm.nih.gov/21171854/"
+  - "https://pubmed.ncbi.nlm.nih.gov/4073696/"
+
+- id: atropa-belladonna
+  sci: "Atropa belladonna"
+  kind: plant
+  danger: deadly
+  regions: [eu]
+  names:
+    es: "Belladona"
+    en: "Deadly nightshade, belladonna"
+    fr: "Belladone"
+    pt: "Beladona"
+  recognise:
+    es: ["Mata de 0,5–1,5 m, sin espinas, con hojas ovaladas grandes, a menudo una grande junto a otra pequeña.", "Flores sueltas en campana, de color marrón violáceo.", "Bayas negras y brillantes del tamaño de una cereza, cada una sobre una estrella verde de cinco puntas.", "Las bayas tienen sabor dulce, y eso atrae a los niños."]
+    en: ["Bush 0.5–1.5 m tall, without thorns, with large oval leaves, often one large beside one small.", "Single bell-shaped flowers, purplish brown.", "Shiny black berries the size of a cherry, each sitting on a green five-pointed star.", "The berries taste sweet, which attracts children."]
+    fr: ["Buisson de 0,5 à 1,5 m, sans épines, à grandes feuilles ovales, souvent une grande à côté d’une petite.", "Fleurs isolées en clochette, brun violacé.", "Baies noires et brillantes de la taille d’une cerise, chacune posée sur une étoile verte à cinq pointes.", "Les baies ont un goût sucré, ce qui attire les enfants."]
+    pt: ["Arbusto de 0,5–1,5 m, sem espinhos, com folhas ovais grandes, muitas vezes uma grande ao lado de uma pequena.", "Flores soltas em campânula, castanho-arroxeadas.", "Bagas pretas e brilhantes do tamanho de uma cereja, cada uma assente numa estrela verde de cinco pontas.", "As bagas têm sabor doce, o que atrai as crianças."]
+  effects:
+    es: "Toda la planta es venenosa, sobre todo hojas, raíz y semillas; pocas bayas pueden intoxicar gravemente a un niño. En la primera hora o dos: boca seca, pupilas muy dilatadas, piel roja y caliente, corazón acelerado, habla sin sentido, agitación y alucinaciones. Puede llevar al coma."
+    en: "The whole plant is poisonous, especially the leaves, root and seeds; a few berries can seriously poison a child. Within the first hour or two: dry mouth, very wide pupils, red hot skin, racing heart, meaningless speech, agitation and hallucinations. It can lead to coma."
+    fr: "Toute la plante est toxique, surtout les feuilles, la racine et les graines ; quelques baies peuvent gravement intoxiquer un enfant. Dans la première heure ou deux : bouche sèche, pupilles très dilatées, peau rouge et chaude, cœur qui s’emballe, propos incohérents, agitation et hallucinations. Elle peut mener au coma."
+    pt: "Toda a planta é venenosa, sobretudo folhas, raiz e sementes; poucas bagas podem intoxicar gravemente uma criança. Na primeira hora ou duas: boca seca, pupilas muito dilatadas, pele vermelha e quente, coração acelerado, fala sem sentido, agitação e alucinações. Pode levar ao coma."
+  where:
+    es: "Claros y bordes de bosque, sobre todo hayedos, y ruinas, en suelos calizos. Bayas de julio a octubre."
+    en: "Woodland clearings and edges, especially beech woods, and ruins, on limestone soils. Berries from July to October."
+    fr: "Clairières et lisières, surtout de hêtraies, et ruines, sur sol calcaire. Baies de juillet à octobre."
+    pt: "Clareiras e orlas de bosque, sobretudo faiais, e ruínas, em solos calcários. Bagas de julho a outubro."
+  lookalikes:
+  - id: vaccinium-myrtillus
+    diff:
+      es: "El arándano es una mata baja (menos de 60 cm) con bayas pequeñas (5–8 mm), azuladas, con polvillo y una coronita en la punta. La belladona es mucho más alta y sus bayas son grandes, negras, brillantes y apoyadas en una estrella verde."
+      en: "Bilberry is a low shrub (under 60 cm) with small berries (5–8 mm), bluish, with a dusty bloom and a little crown on top. Deadly nightshade is much taller and its berries are large, black, shiny and sit on a green star."
+      fr: "La myrtille est un petit arbrisseau (moins de 60 cm) à petites baies (5 à 8 mm), bleutées, poudrées, avec une petite couronne au sommet. La belladone est bien plus haute et ses baies sont grosses, noires, brillantes et posées sur une étoile verte."
+      pt: "O mirtilo é um arbusto baixo (menos de 60 cm) com bagas pequenas (5–8 mm), azuladas, com pó e uma coroazinha na ponta. A beladona é muito mais alta e as bagas são grandes, pretas, brilhantes e assentes numa estrela verde."
+  - id: prunus-spinosa
+    diff:
+      es: "El endrino es un arbusto lleno de espinas, con frutos azul oscuro cubiertos de polvillo blanco y un solo hueso dentro. La belladona no tiene espinas y sus bayas son negras, brillantes y llenas de semillas pequeñas."
+      en: "Blackthorn is a very thorny shrub with dark blue fruits covered in a white bloom and a single stone inside. Deadly nightshade has no thorns and its berries are black, shiny and full of small seeds."
+      fr: "Le prunellier est un arbuste plein d’épines, aux fruits bleu foncé couverts d’une pruine blanche avec un seul noyau. La belladone n’a pas d’épines et ses baies sont noires, brillantes et pleines de petites graines."
+      pt: "O abrunheiro é um arbusto cheio de espinhos, com frutos azul-escuros cobertos de pó branco e um só caroço. A beladona não tem espinhos e as bagas são pretas, brilhantes e cheias de sementes pequenas."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Atropa_belladonna"
+  - "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/black-belladonna/"
+  - "https://pubmed.ncbi.nlm.nih.gov/14992329/"
+
+- id: mandragora-autumnalis
+  sci: "Mandragora autumnalis"
+  kind: plant
+  danger: severe
+  regions: [eu]
+  names:
+    es: "Mandrágora, mandrágora de otoño"
+    en: "Autumn mandrake, mandrake"
+    fr: "Mandragore d’automne"
+    pt: "Mandrágora"
+  recognise:
+    es: ["Sin tallo: una roseta grande de hojas arrugadas, verde oscuro, pegada al suelo.", "Flores violetas en campana en el centro de la roseta, de otoño a invierno.", "Frutos amarillos o anaranjados, como tomatitos ovalados, en primavera.", "Raíz gruesa y profunda, a veces partida en dos."]
+    en: ["No stem: a large rosette of wrinkled, dark green leaves lying flat on the ground.", "Violet bell flowers in the centre of the rosette, from autumn to winter.", "Yellow or orange fruits, like small oval tomatoes, in spring.", "Thick, deep root, sometimes forked in two."]
+    fr: ["Pas de tige : une grande rosette de feuilles ridées, vert foncé, plaquée au sol.", "Fleurs violettes en clochette au centre de la rosette, de l’automne à l’hiver.", "Fruits jaunes ou orangés, comme de petites tomates ovales, au printemps.", "Racine épaisse et profonde, parfois fourchue."]
+    pt: ["Sem caule: uma roseta grande de folhas enrugadas, verde-escuras, rente ao chão.", "Flores violeta em campânula no centro da roseta, do outono ao inverno.", "Frutos amarelos ou alaranjados, como tomatinhos ovais, na primavera.", "Raiz grossa e funda, às vezes bifurcada."]
+  effects:
+    es: "Hojas, raíz y frutos son tóxicos, con el mismo veneno que la belladona. En las horas siguientes: boca seca, pupilas dilatadas, visión borrosa, corazón acelerado, mareo, confusión y alucinaciones. Necesita hospital."
+    en: "Leaves, root and fruits are toxic, with the same poison as deadly nightshade. Over the following hours: dry mouth, wide pupils, blurred vision, racing heart, dizziness, confusion and hallucinations. Needs hospital."
+    fr: "Feuilles, racine et fruits sont toxiques, avec le même poison que la belladone. Dans les heures qui suivent : bouche sèche, pupilles dilatées, vision floue, cœur qui s’emballe, vertiges, confusion et hallucinations. Il faut aller à l’hôpital."
+    pt: "Folhas, raiz e frutos são tóxicos, com o mesmo veneno da beladona. Nas horas seguintes: boca seca, pupilas dilatadas, visão turva, coração acelerado, tonturas, confusão e alucinações. Precisa de hospital."
+  where:
+    es: "Campos abandonados, olivares, bordes de caminos y pastos secos del Mediterráneo (sur de España y Portugal, Italia, Grecia). Florece de otoño a invierno."
+    en: "Abandoned fields, olive groves, path edges and dry pastures around the Mediterranean (southern Spain and Portugal, Italy, Greece). Flowers from autumn to winter."
+    fr: "Champs abandonnés, oliveraies, bords de chemins et pâturages secs de la Méditerranée (sud de l’Espagne et du Portugal, Italie, Grèce). Fleurit de l’automne à l’hiver."
+    pt: "Campos abandonados, olivais, bermas de caminhos e pastos secos do Mediterrâneo (sul de Portugal e Espanha, Itália, Grécia). Floresce do outono ao inverno."
+  lookalikes:
+  - id: borago-officinalis
+    diff:
+      es: "La borraja tiene pelos duros que pinchan, un tallo que se levanta y flores azules en estrella. Las hojas de mandrágora están en roseta pegadas al suelo, arrugadas y casi sin pelos. Hay intoxicaciones de gente que recogió mandrágora por borraja."
+      en: "Borage has stiff, prickly hairs, a stem that stands up and blue star-shaped flowers. Mandrake leaves form a rosette flat on the ground, wrinkled and almost hairless. People have been poisoned after picking mandrake for borage."
+      fr: "La bourrache a des poils raides qui piquent, une tige dressée et des fleurs bleues en étoile. Les feuilles de mandragore forment une rosette plaquée au sol, ridées et presque sans poils. Des gens se sont intoxiqués en cueillant de la mandragore pour de la bourrache."
+      pt: "A borragem tem pelos duros que picam, um caule que se levanta e flores azuis em estrela. As folhas da mandrágora estão em roseta rente ao chão, enrugadas e quase sem pelos. Há intoxicações de pessoas que apanharam mandrágora por borragem."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Mandragora_autumnalis"
+  - "https://pubmed.ncbi.nlm.nih.gov/29753868/"
+  - "https://casesjournal.biomedcentral.com/articles/10.1186/1757-1626-2-9331"
+
+- id: datura-stramonium
+  sci: "Datura stramonium"
+  kind: plant
+  danger: deadly
+  regions: [eu, na, la, oc]
+  names:
+    es: "Estramonio, higuera del infierno, toloache, chamico"
+    en: "Jimsonweed, thorn apple"
+    fr: "Datura stramoine, pomme épineuse"
+    pt: "Estramónio, figueira-do-inferno"
+  recognise:
+    es: ["Hierba de 0,5–1,5 m con hojas grandes dentadas que huelen mal al estrujarlas.", "Flores grandes en trompeta (6–10 cm), blancas o lilas.", "Fruto verde cubierto de pinchos, del tamaño de una nuez, que se abre en cuatro.", "Dentro, muchas semillas negras pequeñas."]
+    en: ["Herb 0.5–1.5 m tall with large toothed leaves that smell bad when crushed.", "Large trumpet flowers (6–10 cm), white or lilac.", "Green fruit covered in spines, the size of a walnut, that splits into four.", "Inside, many small black seeds."]
+    fr: ["Herbe de 0,5 à 1,5 m à grandes feuilles dentées qui sentent mauvais quand on les écrase.", "Grandes fleurs en trompette (6 à 10 cm), blanches ou lilas.", "Fruit vert couvert d’épines, de la taille d’une noix, qui s’ouvre en quatre.", "Dedans, de nombreuses petites graines noires."]
+    pt: ["Erva de 0,5–1,5 m com folhas grandes dentadas que cheiram mal quando esmagadas.", "Flores grandes em trombeta (6–10 cm), brancas ou lilases.", "Fruto verde coberto de picos, do tamanho de uma noz, que abre em quatro.", "Lá dentro, muitas sementes pretas pequenas."]
+  effects:
+    es: "Toda la planta es venenosa, sobre todo las semillas. En 30–60 minutos: boca muy seca, sed, pupilas dilatadas, piel roja y caliente, fiebre, corazón acelerado, agitación y alucinaciones. Puede durar 1–2 días y ha causado muertes."
+    en: "The whole plant is poisonous, especially the seeds. Within 30–60 minutes: very dry mouth, thirst, wide pupils, red hot skin, fever, racing heart, agitation and hallucinations. It can last 1–2 days and has caused deaths."
+    fr: "Toute la plante est toxique, surtout les graines. En 30 à 60 minutes : bouche très sèche, soif, pupilles dilatées, peau rouge et chaude, fièvre, cœur qui s’emballe, agitation et hallucinations. Cela peut durer 1 à 2 jours et a causé des décès."
+    pt: "Toda a planta é venenosa, sobretudo as sementes. Em 30–60 minutos: boca muito seca, sede, pupilas dilatadas, pele vermelha e quente, febre, coração acelerado, agitação e alucinações. Pode durar 1–2 dias e já causou mortes."
+  where:
+    es: "Escombreras, solares, bordes de cultivos y cunetas de casi todo el mundo. Florece en verano y otoño."
+    en: "Waste ground, vacant lots, field edges and roadsides almost worldwide. Flowers in summer and autumn."
+    fr: "Décombres, terrains vagues, bords de cultures et de routes, presque partout dans le monde. Fleurit en été et en automne."
+    pt: "Entulhos, terrenos baldios, bordas de culturas e bermas em quase todo o mundo. Floresce no verão e no outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Datura_stramonium"
+  - "https://www.cdc.gov/mmwr/preview/mmwrhtml/00035694.htm"
+  - "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/common-thorn-apple/"
+  - "https://medlineplus.gov/ency/article/002881.htm"
+
+- id: hyoscyamus-niger
+  sci: "Hyoscyamus niger"
+  kind: plant
+  danger: deadly
+  regions: [eu]
+  names:
+    es: "Beleño negro, beleño"
+    en: "Henbane, black henbane"
+    fr: "Jusquiame noire"
+    pt: "Meimendro-negro"
+  recognise:
+    es: ["Planta pegajosa y peluda, de 0,3–1 m, con un olor fuerte y desagradable.", "Hojas grandes con lóbulos irregulares, sin rabillo arriba.", "Flores amarillo pálido con una red de venas moradas y el centro oscuro.", "Frutos como pequeñas jarritas en fila a lo largo del tallo."]
+    en: ["Sticky, hairy plant 0.3–1 m tall, with a strong unpleasant smell.", "Large leaves with irregular lobes, stalkless higher up.", "Pale yellow flowers with a net of purple veins and a dark centre.", "Fruits like little urns in a row along the stem."]
+    fr: ["Plante collante et poilue, de 0,3 à 1 m, à l’odeur forte et désagréable.", "Grandes feuilles à lobes irréguliers, sans pétiole en haut.", "Fleurs jaune pâle avec un réseau de veines pourpres et le centre sombre.", "Fruits comme de petites urnes en rang le long de la tige."]
+    pt: ["Planta pegajosa e peluda, de 0,3–1 m, com um cheiro forte e desagradável.", "Folhas grandes com lóbulos irregulares, sem pecíolo em cima.", "Flores amarelo-pálidas com uma rede de veias roxas e o centro escuro.", "Frutos como pequenas jarras em fila ao longo do caule."]
+  effects:
+    es: "Toda la planta es venenosa, sobre todo hojas y semillas; también la raíz. De minutos a pocas horas: vómitos, boca seca, pupilas dilatadas, piel roja y caliente, corazón acelerado, delirio y alucinaciones. En dosis altas, convulsiones y muerte."
+    en: "The whole plant is poisonous, especially the leaves and seeds; the root too. Within minutes to a few hours: vomiting, dry mouth, wide pupils, red hot skin, racing heart, delirium and hallucinations. At high doses, seizures and death."
+    fr: "Toute la plante est toxique, surtout les feuilles et les graines ; la racine aussi. De quelques minutes à quelques heures : vomissements, bouche sèche, pupilles dilatées, peau rouge et chaude, cœur qui s’emballe, délire et hallucinations. À forte dose, convulsions et mort."
+    pt: "Toda a planta é venenosa, sobretudo folhas e sementes; a raiz também. De minutos a poucas horas: vómitos, boca seca, pupilas dilatadas, pele vermelha e quente, coração acelerado, delírio e alucinações. Em doses altas, convulsões e morte."
+  where:
+    es: "Escombreras, corrales, bordes de caminos y suelos removidos con mucho estiércol. Florece a finales de primavera y en verano."
+    en: "Waste ground, farmyards, path edges and disturbed soil rich in manure. Flowers in late spring and summer."
+    fr: "Décombres, abords des fermes, bords de chemins et sols remués riches en fumier. Fleurit de fin de printemps en été."
+    pt: "Entulhos, currais, bermas de caminhos e solos remexidos com muito estrume. Floresce no fim da primavera e no verão."
+  lookalikes:
+  - id: pastinaca-sativa
+    diff:
+      es: "La chirivía tiene hojas divididas en hojitas dentadas, flores amarillas en sombrilla y olor a chirivía. El beleño tiene hojas lobuladas pegajosas, huele mal y no forma sombrillas. Se han comido raíces de beleño joven, sin flores, creyendo que eran chirivías."
+      en: "Wild parsnip has leaves split into toothed leaflets, yellow flowers in umbrellas and a parsnip smell. Henbane has sticky lobed leaves, smells bad and makes no umbrellas. Roots of young henbane without flowers have been eaten as parsnips."
+      fr: "Le panais a des feuilles divisées en folioles dentées, des fleurs jaunes en ombelles et une odeur de panais. La jusquiame a des feuilles lobées collantes, sent mauvais et ne fait pas d’ombelles. Des racines de jeune jusquiame sans fleurs ont été mangées à la place du panais."
+      pt: "A pastinaga tem folhas divididas em folíolos dentados, flores amarelas em umbela e cheiro a pastinaga. O meimendro tem folhas lobadas pegajosas, cheira mal e não faz umbelas. Já se comeram raízes de meimendro jovem, sem flores, julgando que eram pastinagas."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Hyoscyamus_niger"
+  - "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/black-henbane/"
+  - "https://informahealthcare.com/doi/full/10.1080/24734306.2017.1408876"
+
+- id: bryonia-dioica
+  sci: "Bryonia dioica"
+  kind: plant
+  danger: "deadly"
+  regions: [eu]
+  names:
+    es: "Nueza, brionia, nueza blanca"
+    en: "White bryony, red bryony"
+    fr: "Bryone dioïque, navet du diable"
+    pt: "Briónia, norça-branca"
+  recognise:
+    es: ["Planta trepadora que se agarra con zarcillos enrollados como muelles.", "Hojas como de parra, con 5 lóbulos, ásperas y con pelos.", "Florecillas blanco verdosas con venas verdes.", "Bayas rojas del tamaño de un guisante en racimos; raíz blanca enorme, como un nabo."]
+    en: ["Climbing plant that holds on with tendrils coiled like springs.", "Vine-like leaves with 5 lobes, rough and hairy.", "Small greenish-white flowers with green veins.", "Red pea-sized berries in clusters; huge white root, like a turnip."]
+    fr: ["Plante grimpante qui s’accroche avec des vrilles enroulées comme des ressorts.", "Feuilles comme de vigne, à 5 lobes, rudes et poilues.", "Petites fleurs blanc verdâtre veinées de vert.", "Baies rouges de la taille d’un petit pois en grappes ; énorme racine blanche, comme un navet."]
+    pt: ["Planta trepadeira que se agarra com gavinhas enroladas como molas.", "Folhas como de videira, com 5 lóbulos, ásperas e com pelos.", "Florzinhas branco-esverdeadas com veias verdes.", "Bagas vermelhas do tamanho de uma ervilha em cachos; raiz branca enorme, como um nabo."]
+  effects:
+    es: "Toda la planta es tóxica, sobre todo la raíz y las bayas. Al comerla da vómitos y diarrea muy fuertes; en cantidad, mareo, delirio y colapso, y puede matar. El jugo irrita la piel y puede levantar ampollas."
+    en: "The whole plant is toxic, especially the root and berries. Eating it causes very strong vomiting and diarrhoea; in larger amounts, dizziness, delirium and collapse, and it can kill. The juice irritates the skin and can blister it."
+    fr: "Toute la plante est toxique, surtout la racine et les baies. La manger provoque des vomissements et une diarrhée très violents ; en quantité, vertiges, délire et collapsus, et elle peut tuer. Le jus irrite la peau et peut provoquer des cloques."
+    pt: "Toda a planta é tóxica, sobretudo a raiz e as bagas. Comê-la dá vómitos e diarreia muito fortes; em quantidade, tonturas, delírio e colapso, e pode matar. O suco irrita a pele e pode fazer bolhas."
+  where:
+    es: "Setos, zarzales, bordes de caminos y de bosque. Brota en primavera y da bayas a finales de verano y otoño."
+    en: "Hedges, bramble thickets, path and woodland edges. Sprouts in spring and has berries in late summer and autumn."
+    fr: "Haies, ronciers, bords de chemins et lisières. Pousse au printemps et porte des baies de fin d’été en automne."
+    pt: "Sebes, silvados, bermas de caminhos e orlas de bosque. Rebenta na primavera e dá bagas no fim do verão e no outono."
+  lookalikes:
+  - id: asparagus-acutifolius
+    diff:
+      es: "El espárrago silvestre es un brote liso y recto, sin hojas ni zarcillos, que sale de una mata con pinchos. Los brotes de nueza tienen zarcillos enrollados y hojitas peludas. No recojas brotes tiernos si no sabes de qué planta salen."
+      en: "Wild asparagus is a smooth, straight shoot with no leaves or tendrils, coming from a prickly bush. Bryony shoots have coiled tendrils and small hairy leaves. Do not pick tender shoots if you do not know which plant they come from."
+      fr: "L’asperge sauvage est une pousse lisse et droite, sans feuilles ni vrilles, qui sort d’un buisson piquant. Les pousses de bryone ont des vrilles enroulées et de petites feuilles poilues. Ne cueille pas de jeunes pousses si tu ne sais pas de quelle plante elles viennent."
+      pt: "O espargo-bravo é um rebento liso e direito, sem folhas nem gavinhas, que sai de uma moita com picos. Os rebentos de briónia têm gavinhas enroladas e folhinhas peludas. Não apanhes rebentos tenros se não sabes de que planta saem."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Bryonia_dioica"
+  - "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/white-bryony"
+  - "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5282084/"
+
+- id: coriaria-myrtifolia
+  sci: "Coriaria myrtifolia"
+  kind: plant
+  danger: deadly
+  regions: [eu]
+  names:
+    es: "Emborrachacabras, roldón, garapalo"
+    en: "Redoul, myrtle-leaved sumach"
+    fr: "Corroyère à feuilles de myrte, redoul"
+    pt: "Coriária, sumagre-dos-curtidores"
+  recognise:
+    es: ["Arbusto de 1–3 m sin espinas, con ramas largas y arqueadas.", "Hojas por parejas, sin rabillo, con tres nervios muy marcados a lo largo.", "Frutos de cinco gajos en estrella, primero rojos y luego negros y brillantes."]
+    en: ["Shrub 1–3 m tall with no thorns, with long arching branches.", "Leaves in pairs, stalkless, with three strongly marked veins running lengthways.", "Fruits of five segments in a star, first red and then shiny black."]
+    fr: ["Arbuste de 1 à 3 m sans épines, aux longues branches arquées.", "Feuilles par paires, sans pétiole, avec trois nervures bien marquées en long.", "Fruits à cinq quartiers en étoile, d’abord rouges puis noirs et brillants."]
+    pt: ["Arbusto de 1–3 m sem espinhos, com ramos compridos e arqueados.", "Folhas aos pares, sem pecíolo, com três nervuras muito marcadas ao comprido.", "Frutos de cinco gomos em estrela, primeiro vermelhos e depois pretos e brilhantes."]
+  effects:
+    es: "Los frutos son muy venenosos (también hojas y tallos). Unos pocos bastan. Hacia las 2–3 horas: vómitos, luego convulsiones, coma y parada de la respiración. Los niños, que los toman por moras, son las víctimas más frecuentes; ha causado muertes."
+    en: "The fruits are very poisonous (leaves and stems too). A few are enough. After about 2–3 hours: vomiting, then seizures, coma and breathing that stops. Children, who take them for blackberries, are the most frequent victims; it has caused deaths."
+    fr: "Les fruits sont très toxiques (feuilles et tiges aussi). Quelques-uns suffisent. Vers 2 à 3 heures : vomissements, puis convulsions, coma et arrêt de la respiration. Les enfants, qui les prennent pour des mûres, sont les victimes les plus fréquentes ; il a causé des décès."
+    pt: "Os frutos são muito venenosos (também folhas e caules). Bastam uns poucos. Por volta das 2–3 horas: vómitos, depois convulsões, coma e paragem da respiração. As crianças, que os tomam por amoras, são as vítimas mais frequentes; já causou mortes."
+  where:
+    es: "Orillas de ríos, barrancos, setos y matorrales del Mediterráneo occidental (España, sur de Francia, Italia, Marruecos). Frutos en verano."
+    en: "Riverbanks, ravines, hedges and scrub in the western Mediterranean (Spain, southern France, Italy, Morocco). Fruits in summer."
+    fr: "Bords de rivières, ravins, haies et garrigues de la Méditerranée occidentale (Espagne, sud de la France, Italie, Maroc). Fruits en été."
+    pt: "Margens de rios, barrancos, sebes e matos do Mediterrâneo ocidental (Espanha, sul de França, Itália, Marrocos). Frutos no verão."
+  lookalikes:
+  - id: rubus-fruticosus
+    diff:
+      es: "La zarzamora tiene espinas, hojas de 3 a 5 hojitas dentadas y moras hechas de muchas bolitas redondas. El emborrachacabras no pincha, tiene hojas enteras por parejas con tres nervios, y su fruto tiene cinco gajos en estrella."
+      en: "Bramble has thorns, leaves made of 3 to 5 toothed leaflets and blackberries made of many little round beads. Redoul has no thorns, simple paired leaves with three veins, and its fruit has five segments in a star."
+      fr: "La ronce a des épines, des feuilles de 3 à 5 folioles dentées et des mûres faites de nombreuses petites boules rondes. La corroyère ne pique pas, a des feuilles simples par paires à trois nervures, et son fruit a cinq quartiers en étoile."
+      pt: "A silva tem espinhos, folhas de 3 a 5 folíolos dentados e amoras feitas de muitas bolinhas redondas. A coriária não pica, tem folhas inteiras aos pares com três nervuras, e o fruto tem cinco gomos em estrela."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Coriaria_myrtifolia"
+  - "https://pubmed.ncbi.nlm.nih.gov/16165183/"
+  - "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5670800/"
+
+- id: sambucus-ebulus
+  sci: "Sambucus ebulus"
+  kind: plant
+  danger: toxic
+  regions: [eu]
+  names:
+    es: "Yezgo, saúco enano, sauquillo"
+    en: "Dwarf elder, danewort"
+    fr: "Hièble, sureau yèble"
+    pt: "Engos, sabugueirinho"
+  recognise:
+    es: ["Hierba alta (0,5–2 m) que se seca cada invierno y forma grandes manchas; no es leñosa.", "Hojas con 7–13 hojitas dentadas, con unas hojitas pequeñas en la base del rabillo.", "Ramilletes de flores blancas con puntas moradas, que miran hacia arriba y huelen mal.", "Racimos de bayas negras que se mantienen derechos, no colgando."]
+    en: ["Tall herb (0.5–2 m) that dies back every winter and forms large patches; it is not woody.", "Leaves with 7–13 toothed leaflets, with small leafy flaps at the base of the stalk.", "Clusters of white flowers with purple tips, facing upwards and smelling bad.", "Bunches of black berries that stay upright, not hanging."]
+    fr: ["Grande herbe (0,5 à 2 m) qui sèche chaque hiver et forme de grandes taches ; elle n’est pas ligneuse.", "Feuilles de 7 à 13 folioles dentées, avec de petites folioles à la base du pétiole.", "Bouquets de fleurs blanches à pointes pourpres, tournés vers le haut et malodorants.", "Grappes de baies noires qui restent dressées, non pendantes."]
+    pt: ["Erva alta (0,5–2 m) que seca todos os invernos e forma grandes manchas; não é lenhosa.", "Folhas com 7–13 folíolos dentados, com umas folhinhas pequenas na base do pecíolo.", "Ramalhetes de flores brancas com pontas roxas, virados para cima e com mau cheiro.", "Cachos de bagas pretas que ficam direitos, não pendentes."]
+  effects:
+    es: "Toda la planta es tóxica, también las bayas maduras. Da náuseas, vómitos y diarrea; hay casos de niños que comieron las bayas creyendo que eran arándanos."
+    en: "The whole plant is toxic, including the ripe berries. It causes nausea, vomiting and diarrhoea; there are cases of children who ate the berries thinking they were bilberries."
+    fr: "Toute la plante est toxique, y compris les baies mûres. Elle provoque nausées, vomissements et diarrhée ; des enfants en ont mangé en croyant que c’étaient des myrtilles."
+    pt: "Toda a planta é tóxica, também as bagas maduras. Dá náuseas, vómitos e diarreia; há casos de crianças que comeram as bagas julgando que eram mirtilos."
+  where:
+    es: "Cunetas, bordes de campos, linderos y claros húmedos, en grandes grupos. Florece en verano y da bayas a finales de verano y otoño."
+    en: "Roadsides, field edges, boundaries and damp clearings, in large groups. Flowers in summer, berries in late summer and autumn."
+    fr: "Bords de routes et de champs, talus et clairières humides, en grands groupes. Fleurit en été, baies de fin d’été en automne."
+    pt: "Bermas, bordas de campos, estremas e clareiras húmidas, em grandes grupos. Floresce no verão e dá bagas no fim do verão e no outono."
+  lookalikes:
+  - id: sambucus-nigra
+    diff:
+      es: "El saúco es un arbusto o árbol leñoso con corteza, de 5–7 hojitas, flores de olor dulce y racimos de bayas que cuelgan. El yezgo es una hierba que muere cada invierno, huele mal, tiene flores con puntas moradas y racimos derechos."
+      en: "Elder is a woody shrub or tree with bark, 5–7 leaflets, sweet-smelling flowers and hanging berry bunches. Dwarf elder is a herb that dies every winter, smells bad, has flowers with purple tips and upright bunches."
+      fr: "Le sureau noir est un arbuste ou un arbre ligneux avec écorce, 5 à 7 folioles, des fleurs au parfum doux et des grappes pendantes. L’hièble est une herbe qui meurt chaque hiver, sent mauvais, a des fleurs à pointes pourpres et des grappes dressées."
+      pt: "O sabugueiro é um arbusto ou árvore lenhosa com casca, 5–7 folíolos, flores de cheiro doce e cachos de bagas pendentes. Os engos são uma erva que morre todos os invernos, cheira mal, tem flores com pontas roxas e cachos direitos."
+  - id: vaccinium-myrtillus
+    diff:
+      es: "El arándano es una mata baja con bayas sueltas, una a una, con una coronita en la punta. El yezgo es una hierba alta con las bayas en racimos grandes."
+      en: "Bilberry is a low shrub with single berries, one by one, each with a small crown on top. Dwarf elder is a tall herb with its berries in large bunches."
+      fr: "La myrtille est un petit arbrisseau aux baies isolées, une à une, avec une petite couronne au sommet. L’hièble est une grande herbe aux baies en grosses grappes."
+      pt: "O mirtilo é um arbusto baixo com bagas soltas, uma a uma, com uma coroazinha na ponta. Os engos são uma erva alta com as bagas em cachos grandes."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Sambucus_ebulus"
+  - "https://www.fetoc.es/reuniones/Gitab/GITAB%20Dic%2013/Ingesta%20de%20sauco.pdf"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC4379516"
+
+- id: aesculus-hippocastanum
+  sci: "Aesculus hippocastanum"
+  kind: plant
+  danger: toxic
+  regions: [eu, na]
+  names:
+    es: "Castaño de Indias"
+    en: "Horse chestnut, conker tree"
+    fr: "Marronnier d’Inde"
+    pt: "Castanheiro-da-índia"
+  recognise:
+    es: ["Árbol grande de parques y calles.", "Hojas como una mano abierta: 5–7 hojitas que salen del mismo punto.", "En primavera, racimos de flores blancas derechos como velas.", "Fruto con una cáscara verde gruesa de pinchos cortos y separados, con 1–2 semillas grandes, redondas y lisas."]
+    en: ["Large tree of parks and streets.", "Leaves like an open hand: 5–7 leaflets coming from one point.", "In spring, upright clusters of white flowers like candles.", "Fruit with a thick green husk of short, scattered spikes, holding 1–2 large, round, smooth seeds."]
+    fr: ["Grand arbre des parcs et des rues.", "Feuilles comme une main ouverte : 5 à 7 folioles partant du même point.", "Au printemps, grappes de fleurs blanches dressées comme des chandelles.", "Fruit à épaisse bogue verte aux piquants courts et espacés, avec 1 ou 2 grosses graines rondes et lisses."]
+    pt: ["Árvore grande de parques e ruas.", "Folhas como uma mão aberta: 5–7 folíolos que saem do mesmo ponto.", "Na primavera, cachos de flores brancas direitos como velas.", "Fruto com uma casca verde grossa de picos curtos e espaçados, com 1–2 sementes grandes, redondas e lisas."]
+  effects:
+    es: "Las semillas (y todo el árbol) son tóxicas. De 15 minutos a 3 horas: dolor de tripa, náuseas, vómitos e irritación de garganta, que pueden durar 2–3 días. Los casos graves son raros."
+    en: "The seeds (and the whole tree) are toxic. Within 15 minutes to 3 hours: stomach pain, nausea, vomiting and a sore throat, which can last 2–3 days. Severe cases are rare."
+    fr: "Les graines (et tout l’arbre) sont toxiques. De 15 minutes à 3 heures : maux de ventre, nausées, vomissements et irritation de la gorge, qui peuvent durer 2 à 3 jours. Les cas graves sont rares."
+    pt: "As sementes (e toda a árvore) são tóxicas. De 15 minutos a 3 horas: dores de barriga, náuseas, vómitos e irritação da garganta, que podem durar 2–3 dias. Os casos graves são raros."
+  where:
+    es: "Plantado en parques, avenidas y jardines de toda Europa y Norteamérica; silvestre solo en los Balcanes. Frutos en otoño."
+    en: "Planted in parks, avenues and gardens throughout Europe and North America; wild only in the Balkans. Fruits in autumn."
+    fr: "Planté dans les parcs, avenues et jardins de toute l’Europe et de l’Amérique du Nord ; sauvage seulement dans les Balkans. Fruits en automne."
+    pt: "Plantado em parques, avenidas e jardins de toda a Europa e América do Norte; selvagem só nos Balcãs. Frutos no outono."
+  lookalikes:
+  - id: castanea-sativa
+    diff:
+      es: "La castaña comestible viene en un erizo lleno de pinchos largos y finos muy juntos, con 2–3 castañas planas por un lado y con una punta con pelillos. Sus hojas son alargadas, enteras y dentadas. La castaña de Indias es redonda, sin punta, y su cáscara tiene pocos pinchos cortos."
+      en: "The sweet chestnut comes in a burr covered in long, thin, crowded spines, with 2–3 nuts flat on one side and with a hairy tip. Its leaves are long, single and toothed. The horse chestnut is round, with no tip, and its husk has a few short spikes."
+      fr: "La châtaigne vient dans une bogue couverte de longues épines fines et serrées, avec 2 ou 3 fruits aplatis d’un côté et terminés par une pointe poilue. Ses feuilles sont allongées, simples et dentées. Le marron d’Inde est rond, sans pointe, et sa bogue a peu de piquants courts."
+      pt: "A castanha comestível vem num ouriço cheio de picos compridos e finos muito juntos, com 2–3 castanhas achatadas de um lado e com uma ponta com pelinhos. As folhas são compridas, inteiras e dentadas. A castanha-da-índia é redonda, sem ponta, e a casca tem poucos picos curtos."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Aesculus_hippocastanum"
+  - "https://www.anses.fr/en/news/how-avoid-confusing-horse-chestnuts-sweet-chestnuts"
+  - "https://poison.org/articles/horse-chestnuts-are-toxic-214"
+
+- id: nerium-oleander
+  sci: "Nerium oleander"
+  kind: plant
+  danger: deadly
+  regions: [eu, na, la, oc]
+  names:
+    es: "Adelfa, baladre, laurel rosa"
+    en: "Oleander"
+    fr: "Laurier-rose"
+    pt: "Loendro, cevadilha"
+  recognise:
+    es: ["Arbusto de 2–5 m siempre verde.", "Hojas largas, estrechas, duras y como de cuero, de tres en tres o por parejas, con un nervio central claro.", "Flores rosas, blancas o rojas en ramilletes, de primavera a otoño.", "Frutos en vaina larga y fina que suelta semillas con pelusa."]
+    en: ["Evergreen shrub 2–5 m tall.", "Long, narrow, stiff, leathery leaves in threes or pairs, with a pale central vein.", "Pink, white or red flowers in clusters, from spring to autumn.", "Fruit in a long thin pod that releases fluffy seeds."]
+    fr: ["Arbuste toujours vert de 2 à 5 m.", "Feuilles longues, étroites, dures et coriaces, par trois ou par deux, avec une nervure centrale claire.", "Fleurs roses, blanches ou rouges en bouquets, du printemps à l’automne.", "Fruit en longue gousse fine qui libère des graines duveteuses."]
+    pt: ["Arbusto de 2–5 m sempre verde.", "Folhas compridas, estreitas, duras e coriáceas, de três em três ou aos pares, com uma nervura central clara.", "Flores cor-de-rosa, brancas ou vermelhas em ramalhetes, da primavera ao outono.", "Frutos em vagem comprida e fina que solta sementes com penugem."]
+  effects:
+    es: "Toda la planta es muy venenosa, también la savia, y sigue siéndolo seca o hervida. Una sola hoja puede ser peligrosa para un niño. En pocas horas: vómitos, cólicos y diarrea; luego pulso lento o irregular que puede parar el corazón."
+    en: "The whole plant is very poisonous, including the sap, and stays so when dried or boiled. A single leaf can be dangerous for a child. Within a few hours: vomiting, cramps and diarrhoea; then a slow or irregular pulse that can stop the heart."
+    fr: "Toute la plante est très toxique, sève comprise, et le reste séchée ou bouillie. Une seule feuille peut être dangereuse pour un enfant. En quelques heures : vomissements, coliques et diarrhée ; puis pouls lent ou irrégulier qui peut arrêter le cœur."
+    pt: "Toda a planta é muito venenosa, também a seiva, e continua a sê-lo seca ou fervida. Uma só folha pode ser perigosa para uma criança. Em poucas horas: vómitos, cólicas e diarreia; depois pulso lento ou irregular que pode parar o coração."
+  where:
+    es: "Ramblas y cauces secos del Mediterráneo; muy plantada en jardines, medianas de carreteras y parques de todos los climas cálidos. Florece de primavera a otoño."
+    en: "Dry riverbeds and gullies around the Mediterranean; widely planted in gardens, road verges and parks in all warm climates. Flowers from spring to autumn."
+    fr: "Lits de rivières à sec et ravins de la Méditerranée ; très planté dans les jardins, terre-pleins et parcs de tous les climats chauds. Fleurit du printemps à l’automne."
+    pt: "Leitos de ribeiras secas e barrancos do Mediterrâneo; muito plantado em jardins, separadores de estradas e parques de todos os climas quentes. Floresce da primavera ao outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Nerium"
+  - "https://inchem.org/documents/pims/plant/pim366.htm"
+  - "https://medlineplus.gov/ency/article/002884.htm"
+
+- id: taxus-baccata
+  sci: "Taxus baccata"
+  kind: plant
+  danger: deadly
+  regions: [eu]
+  names:
+    es: "Tejo"
+    en: "Yew, English yew"
+    fr: "If commun"
+    pt: "Teixo"
+  recognise:
+    es: ["Árbol o arbusto siempre verde, de tronco rojizo que se pela en tiras.", "Hojas como agujas planas y blandas, verde oscuro por arriba y más claras por debajo, en dos filas.", "Frutos: una copita roja y carnosa abierta por arriba, con una semilla oscura dentro.", "No tiene piñas."]
+    en: ["Evergreen tree or shrub with a reddish trunk that peels in strips.", "Flat, soft needles, dark green above and paler below, in two rows.", "Fruits: a red, fleshy little cup open at the top, with a dark seed inside.", "It has no cones."]
+    fr: ["Arbre ou arbuste toujours vert, au tronc rougeâtre qui s’écaille en lanières.", "Aiguilles plates et souples, vert foncé dessus et plus claires dessous, sur deux rangs.", "Fruits : une petite coupe rouge et charnue ouverte en haut, avec une graine sombre dedans.", "Il n’a pas de cônes."]
+    pt: ["Árvore ou arbusto sempre verde, de tronco avermelhado que se descasca em tiras.", "Agulhas planas e moles, verde-escuras em cima e mais claras em baixo, em duas filas.", "Frutos: um copinho vermelho e carnudo aberto em cima, com uma semente escura dentro.", "Não tem pinhas."]
+  effects:
+    es: "Hojas, corteza y semillas son muy venenosas; solo la carne roja no lo es, pero la semilla que lleva dentro sí, sobre todo masticada. Da vómitos, pupilas dilatadas, mareo y un latido irregular que puede parar el corazón en pocas horas, a veces casi sin aviso."
+    en: "Needles, bark and seeds are very poisonous; only the red flesh is not, but the seed inside it is, especially when chewed. It causes vomiting, wide pupils, dizziness and an irregular heartbeat that can stop the heart within a few hours, sometimes with almost no warning."
+    fr: "Aiguilles, écorce et graines sont très toxiques ; seule la chair rouge ne l’est pas, mais la graine qu’elle contient l’est, surtout mâchée. Il provoque vomissements, pupilles dilatées, vertiges et battements irréguliers qui peuvent arrêter le cœur en quelques heures, parfois presque sans prévenir."
+    pt: "Agulhas, casca e sementes são muito venenosas; só a polpa vermelha não é, mas a semente lá dentro é, sobretudo mastigada. Dá vómitos, pupilas dilatadas, tonturas e um batimento irregular que pode parar o coração em poucas horas, às vezes quase sem aviso."
+  where:
+    es: "Bosques umbríos de montaña y barrancos, a menudo en grupos pequeños; muy plantado en jardines, setos, cementerios e iglesias. Frutos de finales de verano a otoño."
+    en: "Shady mountain woods and ravines, often in small groups; widely planted in gardens, hedges, churchyards and cemeteries. Fruits from late summer to autumn."
+    fr: "Forêts ombragées de montagne et ravins, souvent en petits groupes ; très planté dans les jardins, haies, cimetières et près des églises. Fruits de fin d’été en automne."
+    pt: "Bosques sombrios de montanha e barrancos, muitas vezes em pequenos grupos; muito plantado em jardins, sebes, cemitérios e igrejas. Frutos do fim do verão ao outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Taxus_baccata"
+  - "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/european-yew/"
+  - "https://poisonousplants.ansci.cornell.edu/yew.html"
+  - "https://medlineplus.gov/ency/article/002877.htm"
+
+- id: ricinus-communis
+  sci: "Ricinus communis"
+  kind: plant
+  danger: deadly
+  regions: [eu, na, la, oc]
+  names:
+    es: "Ricino, higuerilla, higuera infernal"
+    en: "Castor oil plant, castor bean"
+    fr: "Ricin"
+    pt: "Rícino, mamoneiro, carrapateiro"
+  recognise:
+    es: ["Arbusto de crecimiento rápido, de 1–4 m, a menudo rojizo.", "Hojas muy grandes en forma de mano abierta, con 5–11 lóbulos dentados.", "Frutos en racimo: cápsulas con pinchos blandos, verdes o rojas.", "Dentro, tres semillas brillantes y jaspeadas, como alubias pequeñas o garrapatas."]
+    en: ["Fast-growing shrub 1–4 m tall, often reddish.", "Very large leaves shaped like an open hand, with 5–11 toothed lobes.", "Fruits in clusters: capsules with soft spines, green or red.", "Inside, three shiny mottled seeds, like small beans or ticks."]
+    fr: ["Arbuste à croissance rapide, de 1 à 4 m, souvent rougeâtre.", "Très grandes feuilles en forme de main ouverte, à 5 à 11 lobes dentés.", "Fruits en grappe : capsules à épines molles, vertes ou rouges.", "Dedans, trois graines brillantes et marbrées, comme de petits haricots ou des tiques."]
+    pt: ["Arbusto de crescimento rápido, de 1–4 m, muitas vezes avermelhado.", "Folhas muito grandes em forma de mão aberta, com 5–11 lóbulos dentados.", "Frutos em cacho: cápsulas com picos moles, verdes ou vermelhas.", "Lá dentro, três sementes brilhantes e mosqueadas, como feijões pequenos ou carraças."]
+  effects:
+    es: "Las semillas son muy venenosas, sobre todo masticadas. Los síntomas pueden tardar horas: vómitos, dolor de tripa y diarrea fuertes (a veces con sangre) que deshidratan; en los días siguientes pueden fallar hígado, riñón y otros órganos. Ha causado muertes. Los niños las recogen porque son bonitas."
+    en: "The seeds are very poisonous, especially when chewed. Symptoms can take hours: strong vomiting, stomach pain and diarrhoea (sometimes bloody) that dehydrate; over the following days the liver, kidneys and other organs can fail. It has caused deaths. Children pick them up because they look pretty."
+    fr: "Les graines sont très toxiques, surtout mâchées. Les symptômes peuvent mettre des heures : vomissements, maux de ventre et diarrhée violents (parfois avec du sang) qui déshydratent ; les jours suivants, le foie, les reins et d’autres organes peuvent lâcher. Il a causé des décès. Les enfants les ramassent parce qu’elles sont jolies."
+    pt: "As sementes são muito venenosas, sobretudo mastigadas. Os sintomas podem demorar horas: vómitos, dores de barriga e diarreia fortes (às vezes com sangue) que desidratam; nos dias seguintes podem falhar o fígado, os rins e outros órgãos. Já causou mortes. As crianças apanham-nas porque são bonitas."
+  where:
+    es: "Ramblas, solares, cunetas y orillas de ríos en climas cálidos; también en jardines y macetas. Da fruto en verano y otoño."
+    en: "Dry riverbeds, vacant lots, roadsides and riverbanks in warm climates; also in gardens and pots. Fruits in summer and autumn."
+    fr: "Lits de rivières à sec, terrains vagues, bords de routes et berges des climats chauds ; aussi dans les jardins et en pot. Fruits en été et en automne."
+    pt: "Leitos de ribeiras, terrenos baldios, bermas e margens de rios em climas quentes; também em jardins e vasos. Dá fruto no verão e no outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Ricinus"
+  - "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/castor-oil-plant/"
+  - "https://poisonousplants.ansci.cornell.edu/toxicagents/ricin.html"
+  - "https://quality.healthfinder.fl.gov/health-encyclopedia/HIE/1/002768"
+
+- id: arum-maculatum
+  sci: "Arum maculatum"
+  kind: plant
+  danger: toxic
+  regions: [eu]
+  names:
+    es: "Aro, sarrillo, comida de culebra"
+    en: "Lords-and-ladies, cuckoo pint"
+    fr: "Gouet tacheté, arum tacheté"
+    pt: "Jarro, jarro-dos-campos"
+  recognise:
+    es: ["Hojas en forma de punta de flecha, brillantes, a veces con manchas negras, que salen del suelo.", "En primavera, una hoja verde pálido enrollada como una capucha, con un dedo morado o marrón dentro.", "En verano, las hojas desaparecen y queda un tallo corto con una mazorca de bayas naranja rojo."]
+    en: ["Glossy arrow-shaped leaves, sometimes with black spots, rising from the ground.", "In spring, a pale green leaf rolled like a hood, with a purple or brown finger inside.", "In summer the leaves die back, leaving a short stem with a cob of orange-red berries."]
+    fr: ["Feuilles brillantes en fer de flèche, parfois tachées de noir, qui sortent du sol.", "Au printemps, une feuille vert pâle enroulée comme un capuchon, avec un doigt pourpre ou brun dedans.", "En été, les feuilles disparaissent et il reste une tige courte avec un épi de baies rouge orangé."]
+    pt: ["Folhas brilhantes em forma de ponta de seta, às vezes com manchas pretas, que saem do chão.", "Na primavera, uma folha verde-pálida enrolada como um capuz, com um dedo roxo ou castanho dentro.", "No verão as folhas desaparecem e fica um caule curto com uma maçaroca de bagas vermelho-alaranjadas."]
+  effects:
+    es: "Toda la planta es tóxica, sobre todo las bayas, que atraen a los niños. Al morderla quema al instante: dolor, hinchazón y babeo en boca y garganta. Suele quedarse ahí, pero si la garganta se hincha y cuesta tragar o respirar, es urgente."
+    en: "The whole plant is toxic, especially the berries, which attract children. Biting it burns at once: pain, swelling and drooling in the mouth and throat. It usually stays at that, but if the throat swells and swallowing or breathing gets hard, it is urgent."
+    fr: "Toute la plante est toxique, surtout les baies, qui attirent les enfants. La mordre brûle aussitôt : douleur, gonflement et salivation dans la bouche et la gorge. Cela s’arrête souvent là, mais si la gorge gonfle et qu’avaler ou respirer devient difficile, c’est urgent."
+    pt: "Toda a planta é tóxica, sobretudo as bagas, que atraem as crianças. Ao trincá-la queima logo: dor, inchaço e baba na boca e na garganta. Costuma ficar por aí, mas se a garganta inchar e custar engolir ou respirar, é urgente."
+  where:
+    es: "Bosques húmedos, setos y orillas sombrías. Hojas desde finales de invierno; bayas en verano y otoño."
+    en: "Damp woods, hedges and shady banks. Leaves from late winter; berries in summer and autumn."
+    fr: "Bois humides, haies et talus ombragés. Feuilles dès la fin de l’hiver ; baies en été et en automne."
+    pt: "Bosques húmidos, sebes e taludes sombrios. Folhas desde o fim do inverno; bagas no verão e no outono."
+  lookalikes:
+  - id: rumex-acetosa
+    diff:
+      es: "Las hojas de acedera son finas y mates, con dos puntas que miran hacia abajo junto al rabillo, y una vaina fina donde la hoja abraza el tallo; luego sacan espigas rojizas. Las del aro son gruesas y brillantes, con nervios en red, salen del suelo y a veces tienen manchas negras."
+      en: "Sorrel leaves are thin and matt, with two points facing down beside the stalk, and a thin sheath where the leaf wraps the stem; later they send up reddish spikes. Lords-and-ladies leaves are thick and glossy, with net veins, rise from the ground and sometimes have black spots."
+      fr: "Les feuilles d’oseille sont fines et mates, avec deux pointes tournées vers le bas près du pétiole, et une fine gaine là où la feuille entoure la tige ; puis elle monte en épis rougeâtres. Celles du gouet sont épaisses et brillantes, à nervures en réseau, sortent du sol et sont parfois tachées de noir."
+      pt: "As folhas de azeda são finas e baças, com duas pontas viradas para baixo junto ao pecíolo, e uma bainha fina onde a folha abraça o caule; depois lançam espigas avermelhadas. As do jarro são grossas e brilhantes, com nervuras em rede, saem do chão e às vezes têm manchas pretas."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Arum_maculatum"
+  - "https://www.toxinfo.ch/arum_arum_maculatum_en"
+  - "https://plants.ces.ncsu.edu/plants/arum-maculatum/"
+
+- id: heracleum-mantegazzianum
+  sci: "Heracleum mantegazzianum"
+  kind: plant
+  danger: contact
+  regions: [eu, na]
+  names:
+    es: "Perejil gigante, hierba de Hércules gigante"
+    en: "Giant hogweed"
+    fr: "Berce du Caucase"
+    pt: "Branca-ursina-gigante"
+  recognise:
+    es: ["Planta enorme, de 2–5 m, mucho más alta que una persona.", "Tallo grueso (hasta 10 cm), hueco, con manchas moradas y pelos duros.", "Hojas gigantes, muy recortadas, de más de 1 m.", "Flores blancas en sombrillas de hasta 50 cm de ancho."]
+    en: ["Huge plant, 2–5 m tall, much taller than a person.", "Thick stem (up to 10 cm), hollow, with purple blotches and stiff hairs.", "Giant, deeply cut leaves, over 1 m long.", "White flowers in umbrellas up to 50 cm across."]
+    fr: ["Plante énorme, de 2 à 5 m, bien plus haute qu’une personne.", "Tige épaisse (jusqu’à 10 cm), creuse, tachée de pourpre et à poils raides.", "Feuilles géantes, très découpées, de plus de 1 m.", "Fleurs blanches en ombelles jusqu’à 50 cm de large."]
+    pt: ["Planta enorme, de 2–5 m, muito mais alta que uma pessoa.", "Caule grosso (até 10 cm), oco, com manchas roxas e pelos duros.", "Folhas gigantes, muito recortadas, com mais de 1 m.", "Flores brancas em umbelas até 50 cm de largura."]
+  effects:
+    es: "La savia, con la luz del sol, quema la piel: en 1–2 días salen ampollas y quemaduras que dejan marcas durante meses, y la piel queda sensible al sol mucho tiempo. En los ojos puede dejar ciego. Si te toca: lava con agua y jabón, tapa la zona del sol al menos 48 horas y ve al médico si salen ampollas o si fue en los ojos."
+    en: "The sap, with sunlight, burns the skin: within 1–2 days blisters and burns appear that leave marks for months, and the skin stays sensitive to sun for a long time. In the eyes it can cause blindness. If it touches you: wash with soap and water, keep the area out of the sun for at least 48 hours and see a doctor if blisters appear or it got in the eyes."
+    fr: "La sève, avec le soleil, brûle la peau : en 1 à 2 jours apparaissent des cloques et des brûlures qui laissent des marques pendant des mois, et la peau reste sensible au soleil longtemps. Dans les yeux, elle peut rendre aveugle. Si elle te touche : lave à l’eau et au savon, protège la zone du soleil au moins 48 heures et consulte si des cloques apparaissent ou si les yeux sont touchés."
+    pt: "A seiva, com a luz do sol, queima a pele: em 1–2 dias aparecem bolhas e queimaduras que deixam marcas durante meses, e a pele fica sensível ao sol muito tempo. Nos olhos pode cegar. Se te tocar: lava com água e sabão, tapa a zona do sol pelo menos 48 horas e vai ao médico se aparecerem bolhas ou se foi nos olhos."
+  where:
+    es: "Invasora en orillas de ríos, cunetas, vías del tren y solares, en el centro y norte de Europa y en Norteamérica. Florece en verano."
+    en: "Invasive on riverbanks, roadsides, railways and waste ground, in central and northern Europe and in North America. Flowers in summer."
+    fr: "Invasive au bord des rivières, des routes, des voies ferrées et sur les friches, en Europe centrale et du Nord et en Amérique du Nord. Fleurit en été."
+    pt: "Invasora em margens de rios, bermas, linhas de comboio e terrenos baldios, no centro e norte da Europa e na América do Norte. Floresce no verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Heracleum_mantegazzianum"
+  - "https://healthweb-back.health.ny.gov/environmental/outdoors/hogweed/giant_hogweed.htm"
+  - "https://www.quebec.ca/en/health/health-issues/a-z/burns-caused-by-giant-hogweed"
+  - "https://www.nature.scot/scots-warned-dangers-giant-hogweed"
+
+- id: ecballium-elaterium
+  sci: "Ecballium elaterium"
+  kind: plant
+  danger: toxic
+  regions: [eu]
+  names:
+    es: "Pepinillo del diablo, cohombrillo amargo"
+    en: "Squirting cucumber"
+    fr: "Concombre d’âne, ecballie"
+    pt: "Pepino-de-são-gregório"
+  recognise:
+    es: ["Planta rastrera, sin zarcillos, de tallos gruesos y ásperos.", "Hojas triangulares o de corazón, gris verdosas, muy ásperas y con pelos.", "Flores amarillas en estrella.", "Frutos verdes peludos como pepinillos de 4–5 cm que, maduros, revientan al tocarlos y lanzan jugo y semillas."]
+    en: ["Creeping plant, with no tendrils, with thick, rough stems.", "Triangular or heart-shaped leaves, greyish green, very rough and hairy.", "Yellow star-shaped flowers.", "Hairy green fruits like 4–5 cm gherkins that, when ripe, burst when touched and shoot out juice and seeds."]
+    fr: ["Plante rampante, sans vrilles, aux tiges épaisses et rudes.", "Feuilles triangulaires ou en cœur, vert grisâtre, très rudes et poilues.", "Fleurs jaunes en étoile.", "Fruits verts poilus comme des cornichons de 4 à 5 cm qui, mûrs, éclatent au toucher et projettent jus et graines."]
+    pt: ["Planta rasteira, sem gavinhas, de caules grossos e ásperos.", "Folhas triangulares ou em coração, verde-acinzentadas, muito ásperas e com pelos.", "Flores amarelas em estrela.", "Frutos verdes peludos como pepininhos de 4–5 cm que, maduros, rebentam ao tocar e lançam suco e sementes."]
+  effects:
+    es: "Toda la planta es tóxica, sobre todo el jugo del fruto, muy amargo. Tragado da vómitos y diarrea fuertes. El chorro en los ojos los irrita y puede dañarlos: lava enseguida con mucha agua. En la nariz ha causado hinchazón de garganta horas después."
+    en: "The whole plant is toxic, especially the fruit juice, which is very bitter. Swallowed, it causes strong vomiting and diarrhoea. A squirt in the eyes irritates them and can damage them: rinse at once with plenty of water. In the nose it has caused throat swelling hours later."
+    fr: "Toute la plante est toxique, surtout le jus du fruit, très amer. Avalé, il provoque vomissements et diarrhée violents. Le jet dans les yeux les irrite et peut les abîmer : rince tout de suite à grande eau. Dans le nez, il a causé un gonflement de la gorge des heures après."
+    pt: "Toda a planta é tóxica, sobretudo o suco do fruto, muito amargo. Engolido, dá vómitos e diarreia fortes. O jato nos olhos irrita-os e pode danificá-los: lava logo com muita água. No nariz causou inchaço da garganta horas depois."
+  where:
+    es: "Escombreras, solares, cunetas y arenales del Mediterráneo. Da fruto en verano y otoño."
+    en: "Waste ground, vacant lots, roadsides and sandy places around the Mediterranean. Fruits in summer and autumn."
+    fr: "Décombres, terrains vagues, bords de routes et sables de la Méditerranée. Fruits en été et en automne."
+    pt: "Entulhos, terrenos baldios, bermas e areais do Mediterrâneo. Dá fruto no verão e no outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Ecballium"
+  - "https://informahealthcare.com/doi/abs/10.1080/15563650601158834"
+  - "https://eprints.ugd.edu.mk/11963/12/Ecbalium%20elaterium.pdf"
+
+- id: laburnum-anagyroides
+  sci: "Laburnum anagyroides"
+  kind: plant
+  danger: severe
+  regions: [eu]
+  names:
+    es: "Lluvia de oro, codeso de los Alpes, ébano falso"
+    en: "Laburnum, golden chain"
+    fr: "Cytise aubour, faux ébénier"
+    pt: "Laburno, chuva-de-ouro"
+  recognise:
+    es: ["Arbolito de 3–7 m.", "Hojas de tres hojitas, como un trébol grande.", "En primavera, racimos colgantes de flores amarillas de 10–30 cm.", "Vainas planas como de guisante, que se vuelven marrones, con semillas negras."]
+    en: ["Small tree 3–7 m tall.", "Leaves of three leaflets, like a large clover.", "In spring, hanging clusters of yellow flowers 10–30 cm long.", "Flat pea-like pods that turn brown, with black seeds."]
+    fr: ["Petit arbre de 3 à 7 m.", "Feuilles à trois folioles, comme un grand trèfle.", "Au printemps, grappes pendantes de fleurs jaunes de 10 à 30 cm.", "Gousses plates comme de petits pois, qui brunissent, avec des graines noires."]
+    pt: ["Arvoreta de 3–7 m.", "Folhas de três folíolos, como um trevo grande.", "Na primavera, cachos pendentes de flores amarelas de 10–30 cm.", "Vagens achatadas como de ervilha, que ficam castanhas, com sementes pretas."]
+  effects:
+    es: "Toda la planta es tóxica, sobre todo semillas y vainas, verdes o maduras. De media hora a un par de horas: boca que quema, vómitos, mareo, sudor y agitación o somnolencia. En casos muy graves, convulsiones y parada de la respiración. La mayoría de los niños que las tocan o prueban solo tienen síntomas leves."
+    en: "The whole plant is toxic, especially the seeds and pods, green or ripe. Within half an hour to a couple of hours: burning mouth, vomiting, dizziness, sweating and agitation or drowsiness. In very severe cases, seizures and breathing that stops. Most children who handle or taste them only get mild symptoms."
+    fr: "Toute la plante est toxique, surtout les graines et les gousses, vertes ou mûres. D’une demi-heure à deux heures : brûlure de la bouche, vomissements, vertiges, sueurs et agitation ou somnolence. Dans les cas très graves, convulsions et arrêt de la respiration. La plupart des enfants qui en goûtent n’ont que des symptômes légers."
+    pt: "Toda a planta é tóxica, sobretudo sementes e vagens, verdes ou maduras. De meia hora a um par de horas: boca a arder, vómitos, tonturas, suores e agitação ou sonolência. Nos casos muito graves, convulsões e paragem da respiração. A maioria das crianças que lhes mexem ou provam só tem sintomas leves."
+  where:
+    es: "Muy plantado en jardines y parques; silvestre en bosques de montaña del centro y sur de Europa. Florece en primavera; vainas en verano."
+    en: "Widely planted in gardens and parks; wild in mountain woods of central and southern Europe. Flowers in spring; pods in summer."
+    fr: "Très planté dans les jardins et parcs ; sauvage dans les bois de montagne d’Europe centrale et du Sud. Fleurit au printemps ; gousses en été."
+    pt: "Muito plantado em jardins e parques; selvagem em bosques de montanha do centro e sul da Europa. Floresce na primavera; vagens no verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Laburnum_anagyroides"
+  - "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/common-laburnum/"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC1507435"
+
+- id: solanum-dulcamara
+  sci: "Solanum dulcamara"
+  kind: plant
+  danger: toxic
+  regions: [eu, na]
+  names:
+    es: "Dulcamara, uva del diablo, morella trepadora"
+    en: "Bittersweet, woody nightshade"
+    fr: "Morelle douce-amère"
+    pt: "Doce-amarga"
+  recognise:
+    es: ["Planta trepadora o rastrera, leñosa en la base.", "Hojas ovaladas, a menudo con dos lóbulos pequeños en la base.", "Flores moradas en estrella con un cono amarillo en el centro, como las de la patata.", "Bayas ovaladas en racimos colgantes, verdes y luego rojas brillantes."]
+    en: ["Climbing or sprawling plant, woody at the base.", "Oval leaves, often with two small lobes at the base.", "Purple star-shaped flowers with a yellow cone in the centre, like potato flowers.", "Oval berries in hanging clusters, green and then shiny red."]
+    fr: ["Plante grimpante ou rampante, ligneuse à la base.", "Feuilles ovales, souvent avec deux petits lobes à la base.", "Fleurs violettes en étoile avec un cône jaune au centre, comme celles de la pomme de terre.", "Baies ovales en grappes pendantes, vertes puis rouges et brillantes."]
+    pt: ["Planta trepadeira ou rasteira, lenhosa na base.", "Folhas ovais, muitas vezes com dois lóbulos pequenos na base.", "Flores roxas em estrela com um cone amarelo no centro, como as da batata.", "Bagas ovais em cachos pendentes, verdes e depois vermelhas brilhantes."]
+  effects:
+    es: "Toda la planta es tóxica, sobre todo las bayas verdes (las rojas también). Los síntomas pueden tardar varias horas: náuseas, vómitos, diarrea, dolor de tripa y a veces pupilas dilatadas. Los casos graves son raros."
+    en: "The whole plant is toxic, especially the green berries (the red ones too). Symptoms can take several hours: nausea, vomiting, diarrhoea, stomach pain and sometimes wide pupils. Severe cases are rare."
+    fr: "Toute la plante est toxique, surtout les baies vertes (les rouges aussi). Les symptômes peuvent mettre plusieurs heures : nausées, vomissements, diarrhée, maux de ventre et parfois pupilles dilatées. Les cas graves sont rares."
+    pt: "Toda a planta é tóxica, sobretudo as bagas verdes (as vermelhas também). Os sintomas podem demorar várias horas: náuseas, vómitos, diarreia, dores de barriga e às vezes pupilas dilatadas. Os casos graves são raros."
+  where:
+    es: "Setos húmedos, orillas de ríos, zanjas y bordes de bosque. Florece en verano; bayas a finales de verano y otoño."
+    en: "Damp hedges, riverbanks, ditches and woodland edges. Flowers in summer; berries in late summer and autumn."
+    fr: "Haies humides, berges, fossés et lisières. Fleurit en été ; baies de fin d’été en automne."
+    pt: "Sebes húmidas, margens de rios, valas e orlas de bosque. Floresce no verão; bagas no fim do verão e no outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Solanum_dulcamara"
+  - "https://medlineplus.gov/ency/article/002888.htm"
+  - "https://www.drugs.com/npp/bittersweet-nightshade.html"
+
+# --- Comestibles (solo como parecidas de una peligrosa) ---
+
+- id: apium-graveolens
+  sci: "Apium graveolens"
+  kind: plant
+  danger: edible
+  regions: [eu]
+  names:
+    es: "Apio silvestre, apio bravo"
+    en: "Wild celery"
+    fr: "Céleri sauvage, ache des marais"
+    pt: "Aipo-bravo"
+  recognise:
+    es: ["Huele mucho a apio al estrujarla.", "Tallo con surcos marcados.", "Hojas brillantes, divididas en segmentos anchos con dientes, como las del apio de huerta.", "Florecillas blanco verdosas en sombrillas pequeñas, casi sin rabillo."]
+    en: ["Smells strongly of celery when crushed.", "Stem with marked grooves.", "Glossy leaves, split into broad toothed segments, like garden celery.", "Tiny greenish-white flowers in small, almost stalkless umbrellas."]
+    fr: ["Sent fort le céleri quand on l’écrase.", "Tige à côtes marquées.", "Feuilles brillantes, divisées en segments larges et dentés, comme le céleri du potager.", "Petites fleurs blanc verdâtre en petites ombelles presque sans pédoncule."]
+    pt: ["Cheira muito a aipo quando esmagada.", "Caule com sulcos marcados.", "Folhas brilhantes, divididas em segmentos largos e dentados, como as do aipo da horta.", "Florzinhas branco-esverdeadas em umbelas pequenas, quase sem pé."]
+  where:
+    es: "Marismas, orillas salobres cerca del mar y zanjas húmedas, en verano: los mismos sitios húmedos que el nabo del diablo y la cicuta acuática."
+    en: "Salt marshes, brackish shores near the sea and wet ditches, in summer: the same wet places as hemlock water-dropwort and cowbane."
+    fr: "Marais salants, rives saumâtres près de la mer et fossés humides, en été : les mêmes lieux humides que l’œnanthe safranée et la cicutaire."
+    pt: "Sapais, margens salobras perto do mar e valas húmidas, no verão: os mesmos sítios húmidos do embude e da cicuta-aquática."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Celery"
+  - "https://en.wikipedia.org/wiki/Oenanthe_crocata"
+
+- id: foeniculum-vulgare
+  sci: "Foeniculum vulgare"
+  kind: plant
+  danger: edible
+  regions: [eu, na, la, oc]
+  names:
+    es: "Hinojo"
+    en: "Fennel"
+    fr: "Fenouil"
+    pt: "Funcho"
+  recognise:
+    es: ["Huele mucho a anís al tocarla.", "Hojas partidas en hilos muy finos, como plumas.", "Flores amarillas en sombrilla.", "Tallo liso, verde azulado, sin manchas moradas."]
+    en: ["Smells strongly of aniseed when touched.", "Leaves split into very fine threads, like feathers.", "Yellow flowers in umbrellas.", "Smooth, bluish-green stem with no purple blotches."]
+    fr: ["Sent fort l’anis quand on la touche.", "Feuilles divisées en fils très fins, comme des plumes.", "Fleurs jaunes en ombelles.", "Tige lisse, vert bleuté, sans taches pourpres."]
+    pt: ["Cheira muito a anis quando se toca.", "Folhas divididas em fios muito finos, como penas.", "Flores amarelas em umbela.", "Caule liso, verde-azulado, sem manchas roxas."]
+  where:
+    es: "Cunetas, solares, taludes y terrenos secos y soleados; común en todo el Mediterráneo y naturalizado en muchos países. Florece en verano."
+    en: "Roadsides, vacant lots, banks and dry sunny ground; common around the Mediterranean and naturalised in many countries. Flowers in summer."
+    fr: "Bords de routes, terrains vagues, talus et terrains secs et ensoleillés ; commun en Méditerranée et naturalisé dans de nombreux pays. Fleurit en été."
+    pt: "Bermas, terrenos baldios, taludes e terrenos secos e soalheiros; comum em todo o Mediterrâneo e naturalizado em muitos países. Floresce no verão."
+  lookalikes:
+  - id: conium-maculatum
+    diff:
+      es: "El hinojo tiene flores amarillas, hojas en hilos finos y huele a anís. La cicuta tiene flores blancas, hojas planas como de perejil, manchas moradas en el tallo y olor desagradable. Si las flores son blancas, no es hinojo."
+      en: "Fennel has yellow flowers, thread-like leaves and smells of aniseed. Poison hemlock has white flowers, flat parsley-like leaves, purple blotches on the stem and an unpleasant smell. If the flowers are white, it is not fennel."
+      fr: "Le fenouil a des fleurs jaunes, des feuilles en fils fins et sent l’anis. La grande ciguë a des fleurs blanches, des feuilles plates comme du persil, des taches pourpres sur la tige et une odeur désagréable. Si les fleurs sont blanches, ce n’est pas du fenouil."
+      pt: "O funcho tem flores amarelas, folhas em fios finos e cheira a anis. A cicuta tem flores brancas, folhas planas como salsa, manchas roxas no caule e cheiro desagradável. Se as flores são brancas, não é funcho."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Fennel"
+  - "https://pubmed.ncbi.nlm.nih.gov/29753868/"
+
+- id: gentiana-lutea
+  sci: "Gentiana lutea"
+  kind: plant
+  danger: edible
+  regions: [eu]
+  names:
+    es: "Genciana, genciana amarilla"
+    en: "Great yellow gentian"
+    fr: "Gentiane jaune"
+    pt: "Genciana-amarela"
+  recognise:
+    es: ["Ojo: no es un alimento, es una planta medicinal (su raíz amarga se usa en licores) y está protegida en muchos sitios.", "Planta de 1–1,5 m con hojas grandes, lisas y sin pelos, por parejas enfrentadas.", "Hojas verde azulado con nervios marcados a lo largo.", "En verano, flores amarillas en estrella agrupadas en pisos a lo largo del tallo."]
+    en: ["Beware: it is not a food, it is a medicinal plant (its bitter root is used in liqueurs) and it is protected in many places.", "Plant 1–1.5 m tall with large, smooth, hairless leaves in facing pairs.", "Bluish-green leaves with marked veins running lengthways.", "In summer, yellow star-shaped flowers grouped in tiers along the stem."]
+    fr: ["Attention : ce n’est pas un aliment, c’est une plante médicinale (sa racine amère sert pour des liqueurs) et elle est protégée en beaucoup d’endroits.", "Plante de 1 à 1,5 m à grandes feuilles lisses, sans poils, opposées par paires.", "Feuilles vert bleuté à nervures marquées en long.", "En été, fleurs jaunes en étoile groupées en étages le long de la tige."]
+    pt: ["Atenção: não é um alimento, é uma planta medicinal (a raiz amarga usa-se em licores) e está protegida em muitos sítios.", "Planta de 1–1,5 m com folhas grandes, lisas e sem pelos, aos pares frente a frente.", "Folhas verde-azuladas com nervuras marcadas ao comprido.", "No verão, flores amarelas em estrela agrupadas em andares ao longo do caule."]
+  where:
+    es: "Pastos y prados de montaña (Pirineos, cordillera Cantábrica, Alpes), a menudo junto al vedegambre. Florece en verano."
+    en: "Mountain pastures and meadows (Pyrenees, Cantabrian mountains, Alps), often next to white false hellebore. Flowers in summer."
+    fr: "Pâturages et prairies de montagne (Pyrénées, Alpes, Massif central), souvent à côté du vératre. Fleurit en été."
+    pt: "Pastos e prados de montanha (Pirenéus, cordilheira Cantábrica, Alpes), muitas vezes junto ao veratro. Floresce no verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Gentiana_lutea"
+  - "https://pubmed.ncbi.nlm.nih.gov/4073696/"
+
+- id: vaccinium-myrtillus
+  sci: "Vaccinium myrtillus"
+  kind: plant
+  danger: edible
+  regions: [eu]
+  names:
+    es: "Arándano, ráspano"
+    en: "Bilberry, European blueberry"
+    fr: "Myrtille"
+    pt: "Mirtilo"
+  recognise:
+    es: ["Mata baja, de 20–60 cm, con tallitos verdes y angulosos.", "Hojas pequeñas, ovaladas y finamente dentadas.", "Bayas sueltas de 5–8 mm, azul negruzco con polvillo, con una coronita en la punta.", "Por dentro, carne morada."]
+    en: ["Low shrub, 20–60 cm tall, with green, angled twigs.", "Small, oval, finely toothed leaves.", "Single berries 5–8 mm across, blue-black with a dusty bloom, with a little crown on top.", "Purple flesh inside."]
+    fr: ["Petit arbrisseau de 20 à 60 cm, aux rameaux verts et anguleux.", "Petites feuilles ovales et finement dentées.", "Baies isolées de 5 à 8 mm, bleu noir poudrées, avec une petite couronne au sommet.", "Chair violette à l’intérieur."]
+    pt: ["Arbusto baixo, de 20–60 cm, com raminhos verdes e angulosos.", "Folhas pequenas, ovais e finamente dentadas.", "Bagas soltas de 5–8 mm, azul-escuras com pó, com uma coroazinha na ponta.", "Por dentro, polpa roxa."]
+  where:
+    es: "Brezales, bosques de pinos y abetos y laderas de montaña con suelo ácido. Bayas en verano."
+    en: "Heaths, pine and fir woods and mountain slopes with acid soil. Berries in summer."
+    fr: "Landes, bois de pins et de sapins et pentes de montagne sur sol acide. Baies en été."
+    pt: "Urzais, bosques de pinheiros e abetos e encostas de montanha com solo ácido. Bagas no verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Vaccinium_myrtillus"
+  - "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/black-belladonna/"
+
+- id: prunus-spinosa
+  sci: "Prunus spinosa"
+  kind: plant
+  danger: edible
+  regions: [eu]
+  names:
+    es: "Endrino, arañón"
+    en: "Blackthorn, sloe"
+    fr: "Prunellier"
+    pt: "Abrunheiro-bravo"
+  recognise:
+    es: ["Arbusto denso de ramas oscuras llenas de espinas.", "Flores blancas a principios de primavera, antes de que salgan las hojas.", "Frutos redondos de 1–1,5 cm, azul oscuro con un polvillo blanco, con un solo hueso.", "Muy ásperos en la boca."]
+    en: ["Dense shrub with dark branches full of thorns.", "White flowers in early spring, before the leaves come out.", "Round fruits 1–1.5 cm across, dark blue with a white bloom, with a single stone.", "Very harsh in the mouth."]
+    fr: ["Arbuste dense aux branches sombres pleines d’épines.", "Fleurs blanches au début du printemps, avant les feuilles.", "Fruits ronds de 1 à 1,5 cm, bleu foncé à pruine blanche, avec un seul noyau.", "Très âpres en bouche."]
+    pt: ["Arbusto denso de ramos escuros cheios de espinhos.", "Flores brancas no início da primavera, antes de saírem as folhas.", "Frutos redondos de 1–1,5 cm, azul-escuros com pó branco, com um só caroço.", "Muito ásperos na boca."]
+  where:
+    es: "Setos, linderos y bordes de bosque. Frutos en otoño."
+    en: "Hedges, field boundaries and woodland edges. Fruits in autumn."
+    fr: "Haies, limites de champs et lisières. Fruits en automne."
+    pt: "Sebes, estremas e orlas de bosque. Frutos no outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Prunus_spinosa"
+  - "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/blackthorn/"
+
+- id: rubus-fruticosus
+  sci: "Rubus fruticosus"
+  kind: plant
+  danger: edible
+  regions: [eu]
+  names:
+    es: "Zarzamora, zarza, mora"
+    en: "Bramble, blackberry"
+    fr: "Ronce commune, mûre"
+    pt: "Silva, amora-silvestre"
+  recognise:
+    es: ["Arbusto de tallos largos y arqueados llenos de espinas.", "Hojas de 3 a 5 hojitas dentadas, que salen del mismo punto.", "Flores blancas o rosadas de cinco pétalos.", "Moras hechas de muchas bolitas redondas juntas, rojas y luego negras."]
+    en: ["Shrub with long arching stems covered in thorns.", "Leaves of 3 to 5 toothed leaflets coming from one point.", "White or pinkish flowers with five petals.", "Blackberries made of many little round beads together, red and then black."]
+    fr: ["Arbuste aux longues tiges arquées couvertes d’épines.", "Feuilles de 3 à 5 folioles dentées partant du même point.", "Fleurs blanches ou rosées à cinq pétales.", "Mûres faites de nombreuses petites boules rondes serrées, rouges puis noires."]
+    pt: ["Arbusto de caules compridos e arqueados cheios de espinhos.", "Folhas de 3 a 5 folíolos dentados que saem do mesmo ponto.", "Flores brancas ou rosadas de cinco pétalas.", "Amoras feitas de muitas bolinhas redondas juntas, vermelhas e depois pretas."]
+  where:
+    es: "Setos, cunetas, bordes de bosque y orillas de ríos, en casi toda Europa. Moras a finales de verano."
+    en: "Hedges, roadsides, woodland edges and riverbanks, almost all over Europe. Blackberries in late summer."
+    fr: "Haies, bords de routes, lisières et berges, presque partout en Europe. Mûres en fin d’été."
+    pt: "Sebes, bermas, orlas de bosque e margens de rios, em quase toda a Europa. Amoras no fim do verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Rubus_fruticosus"
+  - "https://pubmed.ncbi.nlm.nih.gov/16165183/"
+
+- id: sambucus-nigra
+  sci: "Sambucus nigra"
+  kind: plant
+  danger: edible
+  regions: [eu]
+  names:
+    es: "Saúco, sabuco"
+    en: "Elder, elderberry"
+    fr: "Sureau noir"
+    pt: "Sabugueiro"
+  recognise:
+    es: ["Arbusto o arbolito leñoso con corteza gris y corchosa; las ramas tienen médula blanca.", "Hojas de 5–7 hojitas dentadas.", "Ramilletes planos de flores color crema con olor dulce.", "Racimos de bayas negras que cuelgan. Ojo: hojas, corteza, tallos y frutos verdes o crudos sientan mal."]
+    en: ["Woody shrub or small tree with grey, corky bark; the branches have white pith.", "Leaves of 5–7 toothed leaflets.", "Flat clusters of cream flowers with a sweet scent.", "Hanging bunches of black berries. Beware: leaves, bark, stems and green or raw fruit make you ill."]
+    fr: ["Arbuste ou petit arbre ligneux à écorce grise et liégeuse ; les rameaux ont une moelle blanche.", "Feuilles de 5 à 7 folioles dentées.", "Bouquets plats de fleurs crème au parfum doux.", "Grappes pendantes de baies noires. Attention : feuilles, écorce, tiges et fruits verts ou crus rendent malade."]
+    pt: ["Arbusto ou arvoreta lenhosa com casca cinzenta e suberosa; os ramos têm medula branca.", "Folhas de 5–7 folíolos dentados.", "Ramalhetes planos de flores cor de creme com cheiro doce.", "Cachos de bagas pretas pendentes. Atenção: folhas, casca, caules e frutos verdes ou crus fazem mal."]
+  where:
+    es: "Setos, bordes de bosque, orillas de ríos y cerca de casas. Florece a finales de primavera; bayas a finales de verano."
+    en: "Hedges, woodland edges, riverbanks and near houses. Flowers in late spring; berries in late summer."
+    fr: "Haies, lisières, berges et près des maisons. Fleurit en fin de printemps ; baies en fin d’été."
+    pt: "Sebes, orlas de bosque, margens de rios e perto de casas. Floresce no fim da primavera; bagas no fim do verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Sambucus_nigra"
+  - "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/fruits/elderberry/"
+
+- id: castanea-sativa
+  sci: "Castanea sativa"
+  kind: plant
+  danger: edible
+  regions: [eu]
+  names:
+    es: "Castaño, castaña"
+    en: "Sweet chestnut"
+    fr: "Châtaignier, châtaigne"
+    pt: "Castanheiro, castanha"
+  recognise:
+    es: ["Árbol grande de bosque con hojas largas, enteras y con dientes en punta en el borde.", "Erizo cubierto de pinchos largos y finos muy apretados.", "Dentro, 2–3 castañas, planas por un lado, con una puntita con pelillos."]
+    en: ["Large forest tree with long, single leaves with pointed teeth along the edge.", "Burr covered in long, thin, tightly packed spines.", "Inside, 2–3 nuts, flat on one side, with a small hairy tip."]
+    fr: ["Grand arbre forestier aux feuilles longues, simples, bordées de dents pointues.", "Bogue couverte de longues épines fines très serrées.", "Dedans, 2 ou 3 châtaignes, plates d’un côté, avec une petite pointe poilue."]
+    pt: ["Árvore grande de bosque com folhas compridas, inteiras e com dentes em ponta na margem.", "Ouriço coberto de picos compridos e finos muito apertados.", "Lá dentro, 2–3 castanhas, achatadas de um lado, com uma pontinha com pelinhos."]
+  where:
+    es: "Bosques y sotos en suelos ácidos, sobre todo en el norte y oeste de la península ibérica, Francia e Italia. Castañas en otoño."
+    en: "Woods and groves on acid soils, especially in north-west Iberia, France and Italy. Nuts in autumn."
+    fr: "Forêts et châtaigneraies sur sol acide, surtout dans le nord-ouest de la péninsule Ibérique, en France et en Italie. Châtaignes en automne."
+    pt: "Bosques e soutos em solos ácidos, sobretudo no norte e oeste da Península Ibérica, França e Itália. Castanhas no outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Castanea_sativa"
+  - "https://www.anses.fr/en/news/how-avoid-confusing-horse-chestnuts-sweet-chestnuts"
+
+- id: borago-officinalis
+  sci: "Borago officinalis"
+  kind: plant
+  danger: edible
+  regions: [eu]
+  names:
+    es: "Borraja"
+    en: "Borage, starflower"
+    fr: "Bourrache"
+    pt: "Borragem"
+  recognise:
+    es: ["Toda la planta está cubierta de pelos duros que pinchan.", "Tallo carnoso que se levanta, de 30–60 cm.", "Flores azules en estrella con un cono negro en el centro.", "Huele a pepino."]
+    en: ["The whole plant is covered in stiff, prickly hairs.", "Fleshy stem that stands up, 30–60 cm tall.", "Blue star-shaped flowers with a black cone in the centre.", "Smells of cucumber."]
+    fr: ["Toute la plante est couverte de poils raides qui piquent.", "Tige charnue dressée, de 30 à 60 cm.", "Fleurs bleues en étoile avec un cône noir au centre.", "Sent le concombre."]
+    pt: ["Toda a planta está coberta de pelos duros que picam.", "Caule carnudo que se levanta, de 30–60 cm.", "Flores azuis em estrela com um cone preto no centro.", "Cheira a pepino."]
+  where:
+    es: "Huertas, campos, cunetas y solares del Mediterráneo; se cultiva en huertos. Florece de invierno a verano."
+    en: "Vegetable plots, fields, roadsides and vacant lots around the Mediterranean; grown in gardens. Flowers from winter to summer."
+    fr: "Potagers, champs, bords de routes et terrains vagues de la Méditerranée ; cultivée au jardin. Fleurit de l’hiver à l’été."
+    pt: "Hortas, campos, bermas e terrenos baldios do Mediterrâneo; cultiva-se em hortas. Floresce do inverno ao verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Borage"
+  - "https://pubmed.ncbi.nlm.nih.gov/29753868/"
+
+- id: rumex-acetosa
+  sci: "Rumex acetosa"
+  kind: plant
+  danger: edible
+  regions: [eu, na]
+  names:
+    es: "Acedera, vinagrera"
+    en: "Common sorrel"
+    fr: "Oseille sauvage, grande oseille"
+    pt: "Azeda, azedas"
+  recognise:
+    es: ["Hojas en forma de flecha, finas y mates, con dos puntas que miran hacia abajo junto al rabillo.", "Una vaina fina y transparente donde la hoja abraza el tallo.", "A finales de primavera, espigas de florecillas rojizas."]
+    en: ["Arrow-shaped leaves, thin and matt, with two points facing down beside the stalk.", "A thin, see-through sheath where the leaf wraps the stem.", "In late spring, spikes of small reddish flowers."]
+    fr: ["Feuilles en fer de flèche, fines et mates, avec deux pointes tournées vers le bas près du pétiole.", "Une fine gaine transparente là où la feuille entoure la tige.", "En fin de printemps, épis de petites fleurs rougeâtres."]
+    pt: ["Folhas em forma de seta, finas e baças, com duas pontas viradas para baixo junto ao pecíolo.", "Uma bainha fina e transparente onde a folha abraça o caule.", "No fim da primavera, espigas de florzinhas avermelhadas."]
+  where:
+    es: "Prados, pastos y bordes de caminos. Hojas de primavera a otoño."
+    en: "Meadows, pastures and path edges. Leaves from spring to autumn."
+    fr: "Prés, pâtures et bords de chemins. Feuilles du printemps à l’automne."
+    pt: "Prados, pastagens e bermas de caminhos. Folhas da primavera ao outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Rumex_acetosa"
+  - "https://www.toxinfo.ch/arum_arum_maculatum_en"
+
+- id: asparagus-acutifolius
+  sci: "Asparagus acutifolius"
+  kind: plant
+  danger: edible
+  regions: [eu]
+  names:
+    es: "Espárrago triguero, espárrago silvestre, esparraguera"
+    en: "Wild asparagus"
+    fr: "Asperge sauvage, asperge à feuilles aiguës"
+    pt: "Espargo-bravo, corruda"
+  recognise:
+    es: ["Mata leñosa y enmarañada con 'hojas' como agujitas verdes, duras y que pinchan.", "En primavera saca brotes finos, rectos y verde oscuro, sin hojas ni zarcillos, solo con escamitas.", "Bayas negras en otoño."]
+    en: ["Woody, tangled bush with 'leaves' like small green needles, stiff and prickly.", "In spring it sends up thin, straight, dark green shoots, with no leaves or tendrils, only tiny scales.", "Black berries in autumn."]
+    fr: ["Buisson ligneux et emmêlé aux « feuilles » en petites aiguilles vertes, dures et piquantes.", "Au printemps, pousses fines, droites et vert foncé, sans feuilles ni vrilles, juste de petites écailles.", "Baies noires en automne."]
+    pt: ["Moita lenhosa e emaranhada com 'folhas' como agulhinhas verdes, duras e que picam.", "Na primavera lança rebentos finos, direitos e verde-escuros, sem folhas nem gavinhas, só com escamazinhas.", "Bagas pretas no outono."]
+  where:
+    es: "Matorrales, encinares, olivares y setos del Mediterráneo. Brotes en primavera."
+    en: "Scrub, holm oak woods, olive groves and hedges around the Mediterranean. Shoots in spring."
+    fr: "Garrigues, chênaies vertes, oliveraies et haies de la Méditerranée. Pousses au printemps."
+    pt: "Matos, azinhais, olivais e sebes do Mediterrâneo. Rebentos na primavera."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Asparagus_acutifolius"
+  - "https://pubmed.ncbi.nlm.nih.gov/29753868/"

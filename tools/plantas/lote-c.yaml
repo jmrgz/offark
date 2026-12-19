@@ -1,0 +1,627 @@
+# F68 · Lote C · Setas de Norteamérica. Texto propio de OffArk (CC BY-SA 4.0). Formato: ver especies.yaml.
+
+especies:
+
+- id: amanita-bisporigera
+  sci: "Amanita bisporigera"
+  kind: fungus
+  danger: deadly
+  regions: [na]
+  names:
+    es: "Ángel destructor, amanita blanca mortal"
+    en: "Destroying angel, eastern destroying angel"
+    fr: "Ange destructeur, amanite bisporigère"
+    pt: "Anjo-destruidor"
+  recognise:
+    es: ["Seta entera blanca pura: sombrero, láminas, pie y anillo.", "Sombrero liso, de 3 a 13 cm, sin estrías en el borde.", "Anillo blanco en forma de falda en la parte alta del pie.", "Volva: una bolsa blanca en la base, a menudo enterrada. Hay que sacar la seta entera para verla."]
+    en: ["Whole mushroom pure white: cap, gills, stem and ring.", "Smooth cap, 3 to 13 cm, with no grooves at the edge.", "White skirt-like ring high on the stem.", "Volva: a white sac at the base, often buried. Dig the whole mushroom out to see it."]
+    fr: ["Champignon entièrement blanc pur : chapeau, lames, pied et anneau.", "Chapeau lisse, de 3 à 13 cm, sans stries au bord.", "Anneau blanc en jupe en haut du pied.", "Volve : un sac blanc à la base, souvent enterré. Il faut sortir le champignon entier pour la voir."]
+    pt: ["Cogumelo todo branco puro: chapéu, lâminas, pé e anel.", "Chapéu liso, de 3 a 13 cm, sem estrias na borda.", "Anel branco em forma de saia no alto do pé.", "Volva: um saco branco na base, muitas vezes enterrado. É preciso tirar o cogumelo inteiro para a ver."]
+  effects:
+    es: "Tiene las mismas toxinas que la oronja verde y es de las setas más mortales de Norteamérica: una sola puede matar a un adulto. Los síntomas tardan 6–24 h (vómitos y diarrea fuertes), luego parece mejorar y en 2–4 días falla el hígado. Cocinar, secar o congelar no sirve."
+    en: "It has the same toxins as the death cap and is one of the deadliest mushrooms in North America: a single one can kill an adult. Symptoms start after 6–24 h (severe vomiting and diarrhoea), then it seems to get better and the liver fails in 2–4 days. Cooking, drying or freezing does not help."
+    fr: "Elle contient les mêmes toxines que l’amanite phalloïde et compte parmi les champignons les plus mortels d’Amérique du Nord : un seul peut tuer un adulte. Les symptômes arrivent après 6 à 24 h (vomissements et diarrhée violents), puis une fausse amélioration, et le foie lâche en 2 à 4 jours. Cuire, sécher ou congeler ne sert à rien."
+    pt: "Tem as mesmas toxinas da cicuta-verde e é dos cogumelos mais mortais da América do Norte: um só pode matar um adulto. Os sintomas surgem após 6–24 h (vómitos e diarreia fortes), depois parece melhorar e o fígado falha em 2–4 dias. Cozinhar, secar ou congelar não serve de nada."
+  where:
+    es: "Bosques del este de Norteamérica, sobre todo cerca de robles; llega a México. Verano y principios de otoño."
+    en: "Woods of eastern North America, especially near oaks; reaches Mexico. Summer and early autumn."
+    fr: "Bois de l’est de l’Amérique du Nord, surtout près des chênes ; jusqu’au Mexique. Été et début d’automne."
+    pt: "Bosques do leste da América do Norte, sobretudo perto de carvalhos; chega ao México. Verão e início do outono."
+  lookalikes:
+  - id: agaricus-campestris
+    diff:
+      es: "El champiñón tiene láminas rosas que pasan a marrón chocolate y nunca volva. El ángel destructor tiene siempre las láminas blancas y una bolsa en la base."
+      en: "The field mushroom has pink gills that turn chocolate brown and never a volva. The destroying angel's gills stay white and it has a sac at the base."
+      fr: "Le rosé des prés a des lames roses puis brun chocolat et jamais de volve. L’ange destructeur garde des lames blanches et a un sac à la base."
+      pt: "O cogumelo-do-campo tem lâminas rosadas que passam a castanho-chocolate e nunca volva. O anjo-destruidor tem sempre lâminas brancas e um saco na base."
+  - id: calvatia-gigantea
+    diff:
+      es: "De joven, el ángel destructor es un huevo blanco que parece un bejín. Corta siempre de arriba abajo: el bejín es blanco y macizo por dentro, sin dibujo; si se ve la silueta de un sombrero y láminas, es una amanita."
+      en: "When young, the destroying angel is a white egg that looks like a puffball. Always cut from top to bottom: a puffball is solid white inside with no pattern; if you see the outline of a cap and gills, it is an amanita."
+      fr: "Jeune, l’ange destructeur est un œuf blanc qui ressemble à une vesse-de-loup. Coupez toujours de haut en bas : la vesse-de-loup est blanche et pleine, sans motif ; si on voit la silhouette d’un chapeau et de lames, c’est une amanite."
+      pt: "Em jovem, o anjo-destruidor é um ovo branco que parece uma bufa-de-lobo. Corte sempre de cima a baixo: a bufa-de-lobo é branca e maciça por dentro, sem desenho; se se vir o contorno de um chapéu e lâminas, é uma amanita."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Amanita_bisporigera"
+  - "https://namyco.org/interests/toxicology/mushroom-poisoning-syndromes/"
+  - "https://www.mushroomexpert.com/amanita_bisporigera.html"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC4863189"
+
+- id: amanita-ocreata
+  sci: "Amanita ocreata"
+  kind: fungus
+  danger: deadly
+  regions: [na]
+  names:
+    es: "Ángel destructor occidental"
+    en: "Western destroying angel"
+    fr: "Ange destructeur de l’Ouest"
+    pt: "Anjo-destruidor-ocidental"
+  recognise:
+    es: ["Sombrero blanco o blanco amarillento, a veces con el centro algo pardo, liso.", "Láminas blancas.", "Anillo blanco y fino en el pie, que a veces se cae.", "Volva grande: una bolsa blanca en la base, a menudo enterrada. Hay que sacar la seta entera para verla."]
+    en: ["Cap white or yellowish white, sometimes slightly brownish in the centre, smooth.", "White gills.", "Thin white ring on the stem, which sometimes falls off.", "Large volva: a white sac at the base, often buried. Dig the whole mushroom out to see it."]
+    fr: ["Chapeau blanc ou blanc jaunâtre, parfois un peu brun au centre, lisse.", "Lames blanches.", "Anneau blanc et fin sur le pied, qui tombe parfois.", "Grande volve : un sac blanc à la base, souvent enterré. Il faut sortir le champignon entier pour la voir."]
+    pt: ["Chapéu branco ou branco-amarelado, por vezes um pouco acastanhado no centro, liso.", "Lâminas brancas.", "Anel branco e fino no pé, que às vezes cai.", "Volva grande: um saco branco na base, muitas vezes enterrado. É preciso tirar o cogumelo inteiro para a ver."]
+  effects:
+    es: "Tiene las mismas toxinas que la oronja verde: medio sombrero puede matar a un adulto. Los síntomas tardan 6–24 h (vómitos y diarrea fuertes), luego parece mejorar y en los días siguientes fallan el hígado y los riñones. Cocinar, secar o congelar no sirve."
+    en: "It has the same toxins as the death cap: half a cap can kill an adult. Symptoms start after 6–24 h (severe vomiting and diarrhoea), then it seems to get better and over the following days the liver and kidneys fail. Cooking, drying or freezing does not help."
+    fr: "Elle contient les mêmes toxines que l’amanite phalloïde : un demi-chapeau peut tuer un adulte. Les symptômes arrivent après 6 à 24 h (vomissements et diarrhée violents), puis une fausse amélioration, et les jours suivants le foie et les reins lâchent. Cuire, sécher ou congeler ne sert à rien."
+    pt: "Tem as mesmas toxinas da cicuta-verde: meio chapéu pode matar um adulto. Os sintomas surgem após 6–24 h (vómitos e diarreia fortes), depois parece melhorar e nos dias seguintes falham o fígado e os rins. Cozinhar, secar ou congelar não serve de nada."
+  where:
+    es: "Costa del Pacífico, de Washington a Baja California, bajo encinas y robles. De enero a abril, tras las lluvias de invierno."
+    en: "Pacific coast, from Washington to Baja California, under live oaks and oaks. January to April, after the winter rains."
+    fr: "Côte pacifique, de l’État de Washington à la Basse-Californie, sous les chênes. De janvier à avril, après les pluies d’hiver."
+    pt: "Costa do Pacífico, de Washington à Baixa Califórnia, debaixo de azinheiras e carvalhos. De janeiro a abril, depois das chuvas de inverno."
+  lookalikes:
+  - id: agaricus-campestris
+    diff:
+      es: "El champiñón tiene láminas rosas que pasan a marrón chocolate y nunca volva. De joven, cuando aún no se ven las láminas, se confunden: no comas ninguna seta blanca cerrada."
+      en: "The field mushroom has pink gills that turn chocolate brown and never a volva. When young, before the gills show, they are confused: do not eat any closed white mushroom."
+      fr: "Le rosé des prés a des lames roses puis brun chocolat et jamais de volve. Jeunes, avant que les lames se voient, on les confond : ne mangez aucun champignon blanc encore fermé."
+      pt: "O cogumelo-do-campo tem lâminas rosadas que passam a castanho-chocolate e nunca volva. Em jovens, antes de se verem as lâminas, confundem-se: não coma nenhum cogumelo branco fechado."
+  - id: lycoperdon-perlatum
+    diff:
+      es: "De joven es un huevo blanco que parece un pedo de lobo. Corta de arriba abajo: el pedo de lobo es blanco y macizo por dentro; si se ve la silueta de un sombrero y láminas, es una amanita."
+      en: "When young it is a white egg that looks like a puffball. Cut from top to bottom: a puffball is solid white inside; if you see the outline of a cap and gills, it is an amanita."
+      fr: "Jeune, c’est un œuf blanc qui ressemble à une vesse-de-loup. Coupez de haut en bas : la vesse-de-loup est blanche et pleine ; si on voit la silhouette d’un chapeau et de lames, c’est une amanite."
+      pt: "Em jovem é um ovo branco que parece uma bufa-de-lobo. Corte de cima a baixo: a bufa-de-lobo é branca e maciça por dentro; se se vir o contorno de um chapéu e lâminas, é uma amanita."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Amanita_ocreata"
+  - "https://mykoweb.com/CAF/species/Amanita_ocreata.html"
+  - "https://www.cdph.ca.gov/Programs/CCDPHP/DEODC/EHIB/Pages/EIS/Poisonous-Mushrooms.aspx"
+  - "https://www.cdc.gov/mmwr/volumes/75/wr/mm7520a2.htm"
+  - "https://namyco.org/interests/toxicology/mushroom-poisoning-syndromes/"
+
+- id: pholiotina-rugosa
+  sci: "Pholiotina rugosa"
+  kind: fungus
+  danger: deadly
+  regions: [na, eu]
+  names:
+    es: "Conocibe de anillo"
+    en: "Fool's conecap, ringed conecap"
+    fr: "Conocybe à anneau"
+    pt: "Conocybe-de-anel"
+  recognise:
+    es: ["Seta pequeña y frágil: sombrero marrón de 1 a 3 cm, en forma de cono o campana.", "Láminas que pasan de crema a marrón óxido.", "Pie fino (2–3 mm) y marrón con un anillo pequeño que se mueve y a veces se cae.", "Es una de tantas «setitas marrones»: solo se identifica bien con microscopio."]
+    en: ["Small, fragile mushroom: brown cap 1 to 3 cm, cone- or bell-shaped.", "Gills that go from cream to rusty brown.", "Thin (2–3 mm) brown stem with a small ring that moves and sometimes falls off.", "One of many little brown mushrooms: it can only be identified properly with a microscope."]
+    fr: ["Petit champignon fragile : chapeau brun de 1 à 3 cm, en cône ou en cloche.", "Lames qui passent du crème au brun rouille.", "Pied fin (2–3 mm) et brun avec un petit anneau mobile qui tombe parfois.", "C’est un de ces nombreux petits champignons bruns : seul le microscope permet de l’identifier."]
+    pt: ["Cogumelo pequeno e frágil: chapéu castanho de 1 a 3 cm, em cone ou sino.", "Lâminas que passam de creme a castanho-ferrugem.", "Pé fino (2–3 mm) e castanho com um anel pequeno que se mexe e às vezes cai.", "É um dos muitos pequenos cogumelos castanhos: só se identifica bem ao microscópio."]
+  effects:
+    es: "Aunque es pequeña, tiene las mismas toxinas que la oronja verde y puede matar. Los síntomas tardan 6–24 h (vómitos y diarrea fuertes) y después falla el hígado. Cocinarla no la vuelve inocua."
+    en: "Although it is small, it has the same toxins as the death cap and can kill. Symptoms start after 6–24 h (severe vomiting and diarrhoea) and then the liver fails. Cooking does not make it safe."
+    fr: "Bien que petite, elle contient les mêmes toxines que l’amanite phalloïde et peut tuer. Les symptômes arrivent après 6 à 24 h (vomissements et diarrhée violents), puis le foie lâche. La cuisson ne la rend pas inoffensive."
+    pt: "Embora pequena, tem as mesmas toxinas da cicuta-verde e pode matar. Os sintomas surgem após 6–24 h (vómitos e diarreia fortes) e depois o fígado falha. Cozinhar não a torna inofensiva."
+  where:
+    es: "Astillas de madera de jardines, parterres, compost y céspedes, también en ciudad. Otoño e invierno suave; sobre todo en el noroeste del Pacífico y en Europa."
+    en: "Wood-chip mulch in gardens, flowerbeds, compost and lawns, also in towns. Autumn and mild winters; especially in the Pacific Northwest and Europe."
+    fr: "Copeaux de bois des jardins, massifs, compost et pelouses, même en ville. Automne et hiver doux ; surtout dans le nord-ouest du Pacifique et en Europe."
+    pt: "Aparas de madeira de jardins, canteiros, composto e relvados, também na cidade. Outono e inverno ameno; sobretudo no noroeste do Pacífico e na Europa."
+  lookalikes:
+  - id: marasmius-oreades
+    diff:
+      es: "La senderuela crece en corros en el césped, no tiene anillo, su pie es duro y se retuerce sin romperse, y sus láminas son claras y separadas. Ante cualquier seta pequeña y marrón con anillo, no la comas."
+      en: "The fairy ring mushroom grows in rings on lawns, has no ring on the stem, its stem is tough and twists without breaking, and its gills are pale and widely spaced. Never eat a small brown mushroom with a ring."
+      fr: "Le marasme des Oréades pousse en ronds dans l’herbe, n’a pas d’anneau, son pied est coriace et se tord sans casser, et ses lames sont claires et espacées. Ne mangez jamais un petit champignon brun à anneau."
+      pt: "O cogumelo-dos-círculos cresce em roda nos relvados, não tem anel, o pé é rijo e torce-se sem partir, e as lâminas são claras e afastadas. Nunca coma um cogumelo pequeno e castanho com anel."
+  - id: galerina-marginata
+    diff:
+      es: "Las dos son setitas marrones con anillo y con el mismo veneno mortal. La galerina crece sobre madera muerta o tocones; esta, en astillas y céspedes. No comas ninguna."
+      en: "Both are little brown mushrooms with a ring and the same deadly poison. Galerina grows on dead wood or stumps; this one on wood chips and lawns. Eat neither."
+      fr: "Ce sont deux petits champignons bruns à anneau, avec le même poison mortel. La galère pousse sur bois mort ou souches ; celle-ci sur copeaux et pelouses. Ne mangez ni l’une ni l’autre."
+      pt: "São ambos pequenos cogumelos castanhos com anel e o mesmo veneno mortal. A galerina cresce em madeira morta ou cepos; esta em aparas e relvados. Não coma nenhum."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Pholiotina_rugosa"
+  - "https://mykoweb.com/CAF/species/Pholiotina_rugosa.html"
+  - "https://namyco.org/interests/toxicology/mushroom-poisoning-syndromes/"
+
+- id: chlorophyllum-molybdites
+  sci: "Chlorophyllum molybdites"
+  kind: fungus
+  danger: severe
+  regions: [na, la, oc]
+  names:
+    es: "Parasol de esporas verdes, falso parasol"
+    en: "Green-spored parasol, false parasol, vomiter"
+    fr: "Lépiote à spores vertes"
+    pt: "Parasol-de-esporos-verdes, falso-frade"
+  recognise:
+    es: ["Seta grande (sombrero de 8 a 30 cm) blanca con escamas pardas, más densas en el centro.", "Láminas blancas de joven que se vuelven verde grisáceo al madurar.", "Esporada verde: dejada sobre un papel unas horas, la seta suelta un polvo verdoso. Ninguna otra seta grande lo hace.", "Anillo doble en el pie, que es liso y sin dibujo de piel de serpiente."]
+    en: ["Large mushroom (cap 8 to 30 cm), white with brown scales, densest in the centre.", "Gills white when young that turn greyish green as it matures.", "Green spore print: left on paper for a few hours, it drops a greenish powder. No other large mushroom does this.", "Double ring on the stem, which is smooth with no snakeskin pattern."]
+    fr: ["Grand champignon (chapeau de 8 à 30 cm), blanc à écailles brunes, plus serrées au centre.", "Lames blanches jeunes qui deviennent vert grisâtre à maturité.", "Sporée verte : laissé sur un papier quelques heures, il dépose une poudre verdâtre. Aucun autre grand champignon ne fait ça.", "Anneau double sur le pied, qui est lisse, sans motif en peau de serpent."]
+    pt: ["Cogumelo grande (chapéu de 8 a 30 cm), branco com escamas castanhas, mais densas no centro.", "Lâminas brancas em jovem que ficam verde-acinzentadas ao amadurecer.", "Esporada verde: deixado sobre um papel umas horas, larga um pó esverdeado. Nenhum outro cogumelo grande faz isto.", "Anel duplo no pé, que é liso e sem desenho de pele de cobra."]
+  effects:
+    es: "Es la seta venenosa que más se come por error en Norteamérica. De 30 min a 3 h después: vómitos y diarrea muy fuertes, a veces con sangre, que pueden deshidratar y llevar al hospital. Los niños pequeños corren más peligro. Cocinarla no la vuelve segura."
+    en: "It is the poisonous mushroom most often eaten by mistake in North America. From 30 min to 3 h later: very severe vomiting and diarrhoea, sometimes bloody, which can dehydrate and lead to hospital. Small children are most at risk. Cooking does not make it safe."
+    fr: "C’est le champignon toxique le plus souvent mangé par erreur en Amérique du Nord. De 30 min à 3 h après : vomissements et diarrhée très violents, parfois sanglants, qui peuvent déshydrater et mener à l’hôpital. Les jeunes enfants sont les plus exposés. La cuisson ne la rend pas sûre."
+    pt: "É o cogumelo venenoso mais comido por engano na América do Norte. De 30 min a 3 h depois: vómitos e diarreia muito fortes, por vezes com sangue, que podem desidratar e levar ao hospital. As crianças pequenas correm mais perigo. Cozinhar não o torna seguro."
+  where:
+    es: "Céspedes, parques y prados, a menudo en corros, tras las lluvias de verano y otoño. Común en el este y sur de Norteamérica y en zonas cálidas de todo el mundo."
+    en: "Lawns, parks and meadows, often in rings, after summer and autumn rain. Common in eastern and southern North America and in warm regions worldwide."
+    fr: "Pelouses, parcs et prés, souvent en ronds, après les pluies d’été et d’automne. Commune dans l’est et le sud de l’Amérique du Nord et dans les régions chaudes du monde."
+    pt: "Relvados, parques e prados, muitas vezes em roda, depois das chuvas de verão e outono. Comum no leste e sul da América do Norte e em zonas quentes de todo o mundo."
+  lookalikes:
+  - id: chlorophyllum-rhacodes
+    diff:
+      es: "Son casi iguales y las dos enrojecen al cortarlas. Solo las separa la esporada: blanca en el parasol desgreñado y verde en esta, y las láminas verdosas al madurar. De joven no se distinguen: no te fíes."
+      en: "They are almost identical and both turn reddish when cut. Only the spore print separates them: white in the shaggy parasol and green in this one, plus greenish gills when mature. Young ones cannot be told apart: do not trust it."
+      fr: "Elles sont presque identiques et rougissent toutes deux à la coupe. Seule la sporée les sépare : blanche chez la lépiote déguenillée, verte chez celle-ci, et des lames verdâtres à maturité. Jeunes, on ne les distingue pas : méfiance."
+      pt: "São quase iguais e ambas avermelham ao cortar. Só a esporada as separa: branca no parasol-desgrenhado e verde neste, e as lâminas esverdeadas ao amadurecer. Em jovens não se distinguem: não confie."
+  - id: macrolepiota-procera
+    diff:
+      es: "La galamperna tiene el pie alto con un dibujo de piel de serpiente, un anillo que se mueve como una arandela y esporada blanca. Esta tiene el pie liso y esporada verde."
+      en: "The parasol has a tall stem with a snakeskin pattern, a ring that slides like a washer and a white spore print. This one has a smooth stem and a green spore print."
+      fr: "La coulemelle a un grand pied tigré en peau de serpent, un anneau qui coulisse comme une rondelle et une sporée blanche. Celle-ci a le pied lisse et une sporée verte."
+      pt: "O frade tem o pé alto com desenho de pele de cobra, um anel que desliza como uma anilha e esporada branca. Este tem o pé liso e esporada verde."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Chlorophyllum_molybdites"
+  - "https://ask.ifas.ufl.edu/publication/pp324"
+  - "https://www.mushroomexpert.com/chlorophyllum_molybdites.html"
+  - "https://www.ncbi.nlm.nih.gov/books/NBK537111/"
+
+- id: omphalotus-illudens
+  sci: "Omphalotus illudens"
+  kind: fungus
+  danger: toxic
+  regions: [na]
+  names:
+    es: "Hongo linterna, falso rebozuelo"
+    en: "Jack-o'-lantern mushroom, eastern jack-o'-lantern"
+    fr: "Clitocybe lumineux américain"
+    pt: "Cogumelo-lanterna, falsa-cantarela"
+  recognise:
+    es: ["Color naranja calabaza brillante por fuera y también por dentro de la carne.", "Láminas verdaderas: finas, afiladas y apretadas, que bajan por el pie.", "Crece en racimos apretados sobre tocones, raíces enterradas o la base de árboles.", "Las láminas frescas brillan débilmente en verde en la oscuridad total."]
+    en: ["Bright pumpkin-orange outside and inside the flesh too.", "True gills: thin, sharp-edged and crowded, running down the stem.", "Grows in dense clusters on stumps, buried roots or the base of trees.", "Fresh gills glow faintly green in total darkness."]
+    fr: ["Orange citrouille vif dehors et aussi dans la chair.", "Vraies lames : fines, tranchantes et serrées, qui descendent sur le pied.", "Pousse en touffes serrées sur souches, racines enterrées ou pied des arbres.", "Les lames fraîches luisent faiblement en vert dans le noir complet."]
+    pt: ["Cor-de-laranja abóbora viva por fora e também na carne.", "Lâminas verdadeiras: finas, de aresta viva e apertadas, que descem pelo pé.", "Cresce em cachos apertados sobre cepos, raízes enterradas ou a base das árvores.", "As lâminas frescas brilham levemente a verde na escuridão total."]
+  effects:
+    es: "Toda la seta es tóxica, cruda o cocinada. En 1–3 h: vómitos repetidos, retortijones fuertes y diarrea, que pueden durar unos días. Rara vez es mortal en adultos sanos."
+    en: "The whole mushroom is toxic, raw or cooked. Within 1–3 h: repeated vomiting, strong cramps and diarrhoea, which can last a few days. It is rarely fatal in healthy adults."
+    fr: "Tout le champignon est toxique, cru ou cuit. En 1 à 3 h : vomissements répétés, fortes crampes et diarrhée, qui peuvent durer quelques jours. Rarement mortel chez l’adulte en bonne santé."
+    pt: "Todo o cogumelo é tóxico, cru ou cozinhado. Em 1–3 h: vómitos repetidos, cólicas fortes e diarreia, que podem durar alguns dias. Raramente é mortal em adultos saudáveis."
+  where:
+    es: "Sobre tocones y raíces de robles y otros árboles de hoja caduca, en el este de Norteamérica. De junio a noviembre."
+    en: "On stumps and roots of oaks and other broadleaf trees, in eastern North America. June to November."
+    fr: "Sur souches et racines de chênes et d’autres feuillus, dans l’est de l’Amérique du Nord. De juin à novembre."
+    pt: "Sobre cepos e raízes de carvalhos e outras árvores de folha caduca, no leste da América do Norte. De junho a novembro."
+  lookalikes:
+  - id: cantharellus-lateritius
+    diff:
+      es: "El rebozuelo liso sale suelto del suelo, no en racimo sobre madera, tiene la parte de abajo lisa o con pliegues romos (no láminas afiladas) y la carne blanca por dentro."
+      en: "The smooth chanterelle grows singly from the soil, not in clusters on wood, has an underside that is smooth or with blunt folds (not sharp gills) and white flesh inside."
+      fr: "La chanterelle lisse sort isolée du sol, pas en touffe sur le bois, a le dessous lisse ou à plis émoussés (pas de lames tranchantes) et la chair blanche."
+      pt: "A cantarela-lisa sai solta do chão, não em cacho sobre madeira, tem a parte de baixo lisa ou com pregas rombas (não lâminas afiadas) e a carne branca por dentro."
+  - id: laetiporus-sulphureus
+    diff:
+      es: "El políporo azufrado también es naranja y crece en madera, pero forma repisas sin pie y por debajo tiene poros amarillos, como una esponja fina, sin láminas."
+      en: "Chicken of the woods is also orange and grows on wood, but it forms stalkless shelves and its underside has yellow pores, like a fine sponge, with no gills."
+      fr: "Le polypore soufré est aussi orange et pousse sur le bois, mais il forme des consoles sans pied et son dessous porte des pores jaunes, comme une éponge fine, sans lames."
+      pt: "O políporo-sulfuroso também é laranja e cresce em madeira, mas forma prateleiras sem pé e por baixo tem poros amarelos, como uma esponja fina, sem lâminas."
+  - id: armillaria-mellea
+    diff:
+      es: "La armilaria también crece en racimos sobre madera, pero es color miel, tiene escamas oscuras en el centro del sombrero, anillo en el pie y láminas blancas o crema, no naranjas."
+      en: "Honey fungus also grows in clusters on wood, but it is honey-coloured, has dark scales in the centre of the cap, a ring on the stem and white or cream gills, not orange."
+      fr: "L’armillaire pousse aussi en touffes sur le bois, mais elle est couleur miel, a des écailles sombres au centre du chapeau, un anneau et des lames blanches ou crème, pas orange."
+      pt: "A armilária também cresce em cachos sobre madeira, mas é cor de mel, tem escamas escuras no centro do chapéu, anel no pé e lâminas brancas ou creme, não laranja."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Omphalotus_illudens"
+  - "https://mdc.mo.gov/discover-nature/field-guide/jack-o-lantern"
+  - "https://www.mushroomexpert.com/omphalotus_illudens.html"
+  - "https://blog.mycology.cornell.edu/2007/04/02/an-adventure-with-omphalotus"
+
+- id: omphalotus-olivascens
+  sci: "Omphalotus olivascens"
+  kind: fungus
+  danger: toxic
+  regions: [na]
+  names:
+    es: "Hongo linterna del oeste"
+    en: "Western jack-o'-lantern mushroom"
+    fr: "Clitocybe lumineux de l’Ouest"
+    pt: "Cogumelo-lanterna-ocidental"
+  recognise:
+    es: ["Naranja a pardo anaranjado con tonos verde oliva, sobre todo en las láminas y al envejecer.", "Sombrero de 4 a 18 cm, en forma de embudo.", "Láminas verdaderas, finas y afiladas, que bajan por el pie.", "Crece en racimos al pie de encinas, robles o eucaliptos; brilla débilmente en la oscuridad."]
+    en: ["Orange to orange-brown with olive-green tints, especially on the gills and as it ages.", "Cap 4 to 18 cm, funnel-shaped.", "True gills, thin and sharp-edged, running down the stem.", "Grows in clusters at the foot of live oaks, oaks or eucalyptus; glows faintly in the dark."]
+    fr: ["Orange à brun orangé avec des reflets vert olive, surtout sur les lames et en vieillissant.", "Chapeau de 4 à 18 cm, en entonnoir.", "Vraies lames, fines et tranchantes, qui descendent sur le pied.", "Pousse en touffes au pied des chênes ou des eucalyptus ; luit faiblement dans le noir."]
+    pt: ["Laranja a castanho-alaranjado com tons verde-oliva, sobretudo nas lâminas e ao envelhecer.", "Chapéu de 4 a 18 cm, em forma de funil.", "Lâminas verdadeiras, finas e afiadas, que descem pelo pé.", "Cresce em cachos ao pé de azinheiras, carvalhos ou eucaliptos; brilha levemente no escuro."]
+  effects:
+    es: "Tóxica cruda o cocinada. En pocas horas: retortijones muy fuertes, vómitos y diarrea. No se conocen muertes, pero se pasa muy mal."
+    en: "Toxic raw or cooked. Within a few hours: very strong cramps, vomiting and diarrhoea. No deaths are known, but it makes you very ill."
+    fr: "Toxique crue ou cuite. En quelques heures : très fortes crampes, vomissements et diarrhée. Pas de décès connus, mais on est très malade."
+    pt: "Tóxico cru ou cozinhado. Em poucas horas: cólicas muito fortes, vómitos e diarreia. Não há mortes conhecidas, mas fica-se muito mal."
+  where:
+    es: "California y zonas vecinas hasta Baja California, al pie de encinas, robles y eucaliptos. Finales de otoño e invierno."
+    en: "California and nearby areas down to Baja California, at the foot of live oaks, oaks and eucalyptus. Late autumn and winter."
+    fr: "Californie et régions voisines jusqu’en Basse-Californie, au pied des chênes et des eucalyptus. Fin d’automne et hiver."
+    pt: "Califórnia e zonas vizinhas até à Baixa Califórnia, ao pé de azinheiras, carvalhos e eucaliptos. Fim do outono e inverno."
+  lookalikes:
+  - id: cantharellus-formosus
+    diff:
+      es: "El rebozuelo sale suelto del suelo, no en racimo, tiene pliegues romos que se bifurcan en vez de láminas afiladas, carne blanca y nunca tonos oliva."
+      en: "The chanterelle grows singly from the soil, not in clusters, has blunt forking folds instead of sharp gills, white flesh and never olive tints."
+      fr: "La chanterelle sort isolée du sol, pas en touffe, a des plis émoussés et fourchus au lieu de lames tranchantes, une chair blanche et jamais de reflets olive."
+      pt: "A cantarela sai solta do chão, não em cacho, tem pregas rombas que se bifurcam em vez de lâminas afiadas, carne branca e nunca tons oliva."
+  - id: pleurotus-ostreatus
+    diff:
+      es: "La seta de ostra también crece en grupo sobre madera con láminas que bajan, pero es blanca, gris o parda, nunca naranja ni oliva, y forma repisas con pie corto o sin pie."
+      en: "The oyster mushroom also grows in groups on wood with gills running down, but it is white, grey or brown, never orange or olive, and forms shelves with a short stem or none."
+      fr: "Le pleurote pousse aussi en groupe sur le bois avec des lames décurrentes, mais il est blanc, gris ou brun, jamais orange ni olive, et forme des consoles à pied court ou sans pied."
+      pt: "O cogumelo-ostra também cresce em grupo sobre madeira com lâminas que descem, mas é branco, cinzento ou castanho, nunca laranja nem oliva, e forma prateleiras com pé curto ou sem pé."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Omphalotus_olivascens"
+  - "https://mykoweb.com/CAF/species/Omphalotus_olivascens.html"
+  - "https://namyco.org/interests/toxicology/mushroom-poisoning-syndromes/"
+
+- id: amanita-smithiana
+  sci: "Amanita smithiana"
+  kind: fungus
+  danger: severe
+  regions: [na]
+  names:
+    es: "Amanita de Smith"
+    en: "Smith's amanita"
+    fr: "Amanite de Smith"
+    pt: "Amanita-de-smith"
+  recognise:
+    es: ["Seta grande y blanca, con restos algodonosos o escamas blancas en el sombrero y el pie.", "Láminas blancas, libres del pie.", "Base del pie hinchada en forma de nabo o torpedo, que se hunde en el suelo.", "Restos de anillo algodonosos e irregulares; olor que pasa de suave a desagradable (lejía, carne pasada)."]
+    en: ["Large white mushroom, with cottony remnants or white scales on the cap and stem.", "White gills, free from the stem.", "Stem base swollen like a turnip or torpedo, going deep into the soil.", "Ragged cottony ring remnants; smell that goes from mild to unpleasant (bleach, old meat)."]
+    fr: ["Grand champignon blanc, avec des restes cotonneux ou des écailles blanches sur le chapeau et le pied.", "Lames blanches, libres du pied.", "Base du pied renflée en navet ou en torpille, qui s’enfonce dans le sol.", "Restes d’anneau cotonneux et irréguliers ; odeur d’abord faible puis désagréable (eau de Javel, viande avariée)."]
+    pt: ["Cogumelo grande e branco, com restos algodoados ou escamas brancas no chapéu e no pé.", "Lâminas brancas, livres do pé.", "Base do pé inchada em forma de nabo ou torpedo, que se enterra no solo.", "Restos de anel algodoados e irregulares; cheiro que passa de suave a desagradável (lixívia, carne estragada)."]
+  effects:
+    es: "Daña los riñones. De 1 a 12 h después (a veces antes): vómitos, diarrea y dolor de barriga. Entre 2 y 6 días más tarde los riñones pueden dejar de funcionar aunque la persona se sienta mejor, y puede hacer falta diálisis. Dos o tres setas bastan."
+    en: "It damages the kidneys. From 1 to 12 h later (sometimes sooner): vomiting, diarrhoea and stomach pain. Between 2 and 6 days later the kidneys can stop working even if the person feels better, and dialysis may be needed. Two or three mushrooms are enough."
+    fr: "Elle attaque les reins. De 1 à 12 h après (parfois plus tôt) : vomissements, diarrhée et maux de ventre. Entre 2 et 6 jours plus tard, les reins peuvent cesser de fonctionner même si la personne se sent mieux, et une dialyse peut être nécessaire. Deux ou trois champignons suffisent."
+    pt: "Ataca os rins. De 1 a 12 h depois (às vezes antes): vómitos, diarreia e dor de barriga. Entre 2 e 6 dias mais tarde os rins podem deixar de funcionar mesmo que a pessoa se sinta melhor, e pode ser preciso diálise. Dois ou três cogumelos bastam."
+  where:
+    es: "Bosques de coníferas del noroeste del Pacífico (abeto de Douglas, tsuga, pinos), de Columbia Británica a California. Finales de verano y otoño."
+    en: "Conifer forests of the Pacific Northwest (Douglas fir, hemlock, pines), from British Columbia to California. Late summer and autumn."
+    fr: "Forêts de conifères du nord-ouest du Pacifique (douglas, pruche, pins), de la Colombie-Britannique à la Californie. Fin d’été et automne."
+    pt: "Florestas de coníferas do noroeste do Pacífico (abeto-de-douglas, tsuga, pinheiros), da Colúmbia Britânica à Califórnia. Fim do verão e outono."
+  lookalikes:
+  - id: tricholoma-murrillianum
+    diff:
+      es: "El matsutake huele fuerte a canela con un fondo raro, es macizo y no se rompe al apretarlo, tiene un anillo grueso y entero, y su pie no termina en un bulbo que se hunde. La amanita se deshace al apretarla, tiene el pie en nabo y huele mal al envejecer. Ante la duda, no la comas."
+      en: "The matsutake smells strongly of cinnamon with an odd undertone, is very firm and does not break when squeezed, has a thick, complete ring, and its stem does not end in a sinking bulb. The amanita crumbles when squeezed, has a turnip-shaped base and smells bad as it ages. If in doubt, do not eat it."
+      fr: "Le matsutake sent fort la cannelle avec une note étrange, est très ferme et ne casse pas quand on le serre, a un anneau épais et entier, et son pied ne finit pas en bulbe enfoncé. L’amanite s’écrase sous les doigts, a une base en navet et sent mauvais en vieillissant. Dans le doute, ne la mangez pas."
+      pt: "O matsutake cheira muito a canela com um fundo estranho, é maciço e não parte ao apertar, tem um anel grosso e inteiro, e o pé não acaba num bolbo enterrado. A amanita desfaz-se ao apertar, tem o pé em nabo e cheira mal ao envelhecer. Na dúvida, não coma."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Amanita_smithiana"
+  - "https://explore.beatymuseum.ubc.ca/mushroomsup/A_smithiana.html"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC3550331"
+  - "https://namyco.org/interests/toxicology/mushroom-poisoning-syndromes/"
+  - "https://mykoweb.com/CAF/species/Amanita_smithiana.html"
+
+- id: russula-emetica
+  sci: "Russula emetica"
+  kind: fungus
+  danger: toxic
+  regions: [eu, na]
+  names:
+    es: "Rúsula emética, rúsula vomitiva"
+    en: "Sickener, emetic russula"
+    fr: "Russule émétique"
+    pt: "Rússula-emética"
+  recognise:
+    es: ["Sombrero rojo escarlata o cereza, de 3 a 10 cm, cuya piel se pela casi hasta el centro.", "Láminas blancas o crema y pie blanco, sin anillo y sin volva.", "Carne blanca que se rompe como la tiza y pica muchísimo en la lengua.", "Hay más de cien rúsulas rojas parecidas; algunas solo se separan al microscopio."]
+    en: ["Scarlet or cherry-red cap, 3 to 10 cm, whose skin peels almost to the centre.", "White or cream gills and a white stem, with no ring and no volva.", "White flesh that breaks like chalk and is extremely hot on the tongue.", "There are more than a hundred similar red russulas; some can only be separated with a microscope."]
+    fr: ["Chapeau rouge écarlate ou cerise, de 3 à 10 cm, dont la peau se pèle presque jusqu’au centre.", "Lames blanches ou crème et pied blanc, sans anneau ni volve.", "Chair blanche qui casse comme de la craie et pique très fort sur la langue.", "Il existe plus de cent russules rouges semblables ; certaines ne se séparent qu’au microscope."]
+    pt: ["Chapéu vermelho-escarlate ou cereja, de 3 a 10 cm, cuja pele se pela quase até ao centro.", "Lâminas brancas ou creme e pé branco, sem anel e sem volva.", "Carne branca que se parte como giz e pica muitíssimo na língua.", "Há mais de cem rússulas vermelhas parecidas; algumas só se separam ao microscópio."]
+  effects:
+    es: "Entre 30 min y 3 h después: náuseas, vómitos, diarrea y retortijones. Suele pasar sola en cuanto se expulsa la seta; no es mortal, pero sienta muy mal."
+    en: "Between 30 min and 3 h later: nausea, vomiting, diarrhoea and cramps. It usually passes once the mushroom is out of the body; it is not fatal, but it makes you very ill."
+    fr: "Entre 30 min et 3 h après : nausées, vomissements, diarrhée et crampes. Cela passe en général une fois le champignon évacué ; ce n’est pas mortel, mais on est très malade."
+    pt: "Entre 30 min e 3 h depois: náuseas, vómitos, diarreia e cólicas. Costuma passar sozinho quando o cogumelo sai do corpo; não é mortal, mas faz muito mal."
+  where:
+    es: "Bajo pinos y otras coníferas, a menudo entre musgo húmedo y cerca de turberas. De finales de verano a principios de invierno. En Norteamérica muchas citas son de especies rojas muy parecidas."
+    en: "Under pines and other conifers, often in damp moss and near bogs. Late summer to early winter. In North America many records are of very similar red species."
+    fr: "Sous les pins et autres conifères, souvent dans la mousse humide et près des tourbières. De la fin de l’été au début de l’hiver. En Amérique du Nord, beaucoup de mentions concernent des espèces rouges très proches."
+    pt: "Debaixo de pinheiros e outras coníferas, muitas vezes em musgo húmido e perto de turfeiras. Do fim do verão ao início do inverno. Na América do Norte muitos registos são de espécies vermelhas muito parecidas."
+  lookalikes:
+  - id: amanita-muscaria
+    diff:
+      es: "La matamoscas también es roja, pero tiene escamas blancas sobre el sombrero (la lluvia puede quitarlas), anillo en el pie y la base hinchada con anillos de restos blancos. La rúsula no tiene anillo y su pie se rompe como la tiza."
+      en: "Fly agaric is also red, but it has white flakes on the cap (rain can wash them off), a ring on the stem and a swollen base with rings of white remnants. The russula has no ring and its stem snaps like chalk."
+      fr: "L’amanite tue-mouches est aussi rouge, mais elle a des flocons blancs sur le chapeau (la pluie peut les enlever), un anneau et une base renflée cerclée de restes blancs. La russule n’a pas d’anneau et son pied casse comme de la craie."
+      pt: "O mata-moscas também é vermelho, mas tem flocos brancos no chapéu (a chuva pode tirá-los), anel no pé e base inchada com anéis de restos brancos. A rússula não tem anel e o pé parte-se como giz."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Russula_emetica"
+  - "https://explore.beatymuseum.ubc.ca/mushroomsup/R_emetica.html"
+  - "https://www.first-nature.com/fungi/russula-emetica.php"
+  - "https://mdc.mo.gov/discover-nature/field-guide/emetic-russula"
+
+- id: hebeloma-crustuliniforme
+  sci: "Hebeloma crustuliniforme"
+  kind: fungus
+  danger: toxic
+  regions: [eu, na]
+  names:
+    es: "Hebeloma de olor a rábano"
+    en: "Poison pie, fairy cakes"
+    fr: "Hébélome échaudé"
+    pt: "Hebeloma-crustuliforme"
+  recognise:
+    es: ["Sombrero color galleta o beis claro, de 3 a 11 cm, liso y algo pegajoso con humedad.", "Láminas claras que se vuelven marrones; con tiempo húmedo sueltan gotitas de agua en el borde.", "Pie blanquecino, sin anillo, con la parte alta como espolvoreada.", "Olor fuerte a rábano y sabor amargo. Esporada marrón."]
+    en: ["Biscuit-coloured or pale beige cap, 3 to 11 cm, smooth and a little sticky when damp.", "Pale gills that turn brown; in damp weather they weep small water droplets at the edge.", "Whitish stem, no ring, with the top looking dusted.", "Strong radish smell and bitter taste. Brown spore print."]
+    fr: ["Chapeau couleur biscuit ou beige pâle, de 3 à 11 cm, lisse et un peu collant par temps humide.", "Lames claires qui brunissent ; par temps humide, elles perlent de gouttelettes sur l’arête.", "Pied blanchâtre, sans anneau, comme poudré en haut.", "Forte odeur de radis et goût amer. Sporée brune."]
+    pt: ["Chapéu cor de bolacha ou bege-claro, de 3 a 11 cm, liso e um pouco pegajoso com humidade.", "Lâminas claras que ficam castanhas; com tempo húmido largam gotinhas de água na borda.", "Pé esbranquiçado, sem anel, com a parte de cima como polvilhada.", "Cheiro forte a rabanete e sabor amargo. Esporada castanha."]
+  effects:
+    es: "En pocas horas: vómitos, diarrea y retortijones, de leves a fuertes. No se conocen muertes."
+    en: "Within a few hours: vomiting, diarrhoea and cramps, from mild to severe. No deaths are known."
+    fr: "En quelques heures : vomissements, diarrhée et crampes, de légers à violents. Pas de décès connus."
+    pt: "Em poucas horas: vómitos, diarreia e cólicas, de leves a fortes. Não há mortes conhecidas."
+  where:
+    es: "Bosques abiertos, parques y brezales, junto a robles, abedules, pinos y otros árboles. Verano y otoño; en invierno en zonas suaves como California."
+    en: "Open woods, parks and heaths, near oaks, birches, pines and other trees. Summer and autumn; in winter in mild areas such as California."
+    fr: "Bois clairs, parcs et landes, près des chênes, bouleaux, pins et autres arbres. Été et automne ; en hiver dans les régions douces comme la Californie."
+    pt: "Bosques abertos, parques e charnecas, junto a carvalhos, bétulas, pinheiros e outras árvores. Verão e outono; no inverno em zonas amenas como a Califórnia."
+  lookalikes:
+  - id: agaricus-campestris
+    diff:
+      es: "El champiñón tiene anillo, láminas rosas de joven y marrón chocolate después, y huele agradable. El hebeloma no tiene anillo, sus láminas nunca son rosas y huele a rábano."
+      en: "The field mushroom has a ring, pink gills when young and chocolate brown later, and smells pleasant. The poison pie has no ring, its gills are never pink and it smells of radish."
+      fr: "Le rosé des prés a un anneau, des lames roses jeunes puis brun chocolat, et sent bon. L’hébélome n’a pas d’anneau, ses lames ne sont jamais roses et il sent le radis."
+      pt: "O cogumelo-do-campo tem anel, lâminas rosadas em jovem e castanho-chocolate depois, e cheira bem. O hebeloma não tem anel, as lâminas nunca são rosadas e cheira a rabanete."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Hebeloma_crustuliniforme"
+  - "https://mykoweb.com/CAF/species/Hebeloma_crustuliniforme.html"
+  - "https://www.first-nature.com/fungi/hebeloma-crustuliniforme.php"
+
+- id: turbinellus-floccosus
+  sci: "Turbinellus floccosus"
+  kind: fungus
+  danger: toxic
+  regions: [na]
+  names:
+    es: "Rebozuelo escamoso, trompeta, corneta"
+    en: "Scaly vase chanterelle, woolly chanterelle"
+    fr: "Chanterelle écailleuse"
+    pt: "Cantarela-escamosa"
+  recognise:
+    es: ["Forma de jarrón o trompeta, hueca por arriba, de hasta 30 cm de alto.", "Parte de arriba naranja rojiza cubierta de escamas gruesas.", "Por fuera y por debajo, pliegues y arrugas color crema, sin láminas verdaderas.", "Carne blanca y fibrosa."]
+    en: ["Vase or trumpet shape, hollow at the top, up to 30 cm tall.", "Reddish-orange top covered in coarse scales.", "On the outside and underneath, cream-coloured folds and wrinkles, with no true gills.", "White, fibrous flesh."]
+    fr: ["Forme de vase ou de trompette, creuse en haut, jusqu’à 30 cm de haut.", "Dessus orange rougeâtre couvert de grosses écailles.", "Dehors et dessous, plis et rides couleur crème, sans vraies lames.", "Chair blanche et fibreuse."]
+    pt: ["Forma de jarra ou trompete, oca em cima, até 30 cm de altura.", "Parte de cima laranja-avermelhada coberta de escamas grossas.", "Por fora e por baixo, pregas e rugas cor de creme, sem lâminas verdadeiras.", "Carne branca e fibrosa."]
+  effects:
+    es: "En muchas personas causa náuseas, vómitos y diarrea, que pueden tardar en aparecer hasta 8–14 h. Hay gente a la que no le hace nada, pero no se puede saber de antemano."
+    en: "In many people it causes nausea, vomiting and diarrhoea, which can take up to 8–14 h to appear. Some people are not affected, but there is no way to know beforehand."
+    fr: "Chez beaucoup de gens, elle provoque nausées, vomissements et diarrhée, qui peuvent mettre jusqu’à 8 à 14 h à apparaître. Certains n’ont rien, mais on ne peut pas le savoir à l’avance."
+    pt: "Em muitas pessoas causa náuseas, vómitos e diarreia, que podem demorar até 8–14 h a aparecer. Há quem não sinta nada, mas não é possível saber de antemão."
+  where:
+    es: "Bosques viejos de coníferas (abetos, abeto de Douglas, tsugas), sobre todo en el oeste de Norteamérica; también en México. Finales de verano y otoño."
+    en: "Old conifer forests (firs, Douglas fir, hemlocks), mainly in western North America; also in Mexico. Late summer and autumn."
+    fr: "Vieilles forêts de conifères (sapins, douglas, pruches), surtout dans l’ouest de l’Amérique du Nord ; aussi au Mexique. Fin d’été et automne."
+    pt: "Florestas velhas de coníferas (abetos, abeto-de-douglas, tsugas), sobretudo no oeste da América do Norte; também no México. Fim do verão e outono."
+  lookalikes:
+  - id: cantharellus-formosus
+    diff:
+      es: "El rebozuelo del Pacífico tiene el sombrero liso, sin escamas gruesas, amarillo anaranjado, y no forma un jarrón hueco y profundo."
+      en: "The Pacific golden chanterelle has a smooth cap without coarse scales, yellow-orange, and does not form a deep hollow vase."
+      fr: "La chanterelle du Pacifique a un chapeau lisse, sans grosses écailles, jaune orangé, et ne forme pas un vase creux et profond."
+      pt: "A cantarela-do-pacífico tem o chapéu liso, sem escamas grossas, amarelo-alaranjado, e não forma uma jarra oca e funda."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Turbinellus_floccosus"
+  - "https://explore.beatymuseum.ubc.ca/mushroomsup/T_floccosus.html"
+  - "https://mykoweb.com/CAF/species/Turbinellus_floccosus.html"
+  - "https://www.mushroomexpert.com/turbinellus_floccosus.html"
+
+# --- Comestibles (solo como parecidas de las peligrosas) ---
+
+- id: chlorophyllum-rhacodes
+  sci: "Chlorophyllum rhacodes"
+  kind: fungus
+  danger: edible
+  regions: [eu, na]
+  names:
+    es: "Parasol desgreñado, lepiota rojiza"
+    en: "Shaggy parasol"
+    fr: "Lépiote déguenillée"
+    pt: "Parasol-desgrenhado"
+  recognise:
+    es: ["Sombrero con escamas gruesas y levantadas, pardas sobre fondo blanco.", "La carne se vuelve naranja o rojiza al cortarla.", "Anillo doble que se mueve y base del pie con un bulbo marcado; pie liso, sin dibujo de serpiente.", "Esporada blanca. Algunas personas no la toleran."]
+    en: ["Cap with coarse, raised brown scales on a white background.", "Flesh turns orange or reddish when cut.", "Double ring that moves and a marked bulb at the stem base; smooth stem with no snakeskin pattern.", "White spore print. Some people do not tolerate it."]
+    fr: ["Chapeau à grosses écailles relevées, brunes sur fond blanc.", "La chair devient orange ou rougeâtre à la coupe.", "Anneau double mobile et bulbe marqué à la base ; pied lisse, sans motif de serpent.", "Sporée blanche. Certaines personnes ne la supportent pas."]
+    pt: ["Chapéu com escamas grossas e levantadas, castanhas sobre fundo branco.", "A carne fica laranja ou avermelhada ao cortar.", "Anel duplo que se mexe e base do pé com um bolbo marcado; pé liso, sem desenho de cobra.", "Esporada branca. Algumas pessoas não a toleram."]
+  where:
+    es: "Bosques de coníferas, setos, jardines y montones de restos vegetales, en verano y otoño."
+    en: "Conifer woods, hedges, gardens and heaps of plant debris, in summer and autumn."
+    fr: "Bois de conifères, haies, jardins et tas de débris végétaux, en été et en automne."
+    pt: "Bosques de coníferas, sebes, jardins e montes de restos vegetais, no verão e outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Chlorophyllum_rhacodes"
+  - "https://www.mushroomexpert.com/chlorophyllum_rhacodes.html"
+
+- id: cantharellus-formosus
+  sci: "Cantharellus formosus"
+  kind: fungus
+  danger: edible
+  regions: [na]
+  names:
+    es: "Rebozuelo del Pacífico"
+    en: "Pacific golden chanterelle"
+    fr: "Chanterelle du Pacifique"
+    pt: "Cantarela-do-pacífico"
+  recognise:
+    es: ["Sombrero amarillo anaranjado, a menudo en forma de embudo con el borde ondulado.", "Por debajo, pliegues romos que se bifurcan y bajan por el pie, no láminas afiladas; a veces con un tono rosado.", "Carne blanca por dentro.", "Crece suelta en el suelo del bosque, no en racimos sobre madera."]
+    en: ["Yellow-orange cap, often funnel-shaped with a wavy edge.", "Underneath, blunt forking folds that run down the stem, not sharp gills; sometimes with a pinkish tint.", "White flesh inside.", "Grows singly on the forest floor, not in clusters on wood."]
+    fr: ["Chapeau jaune orangé, souvent en entonnoir au bord ondulé.", "Dessous à plis émoussés et fourchus qui descendent sur le pied, pas de lames tranchantes ; parfois teintés de rose.", "Chair blanche à l’intérieur.", "Pousse isolée sur le sol de la forêt, pas en touffes sur le bois."]
+    pt: ["Chapéu amarelo-alaranjado, muitas vezes em funil com a borda ondulada.", "Por baixo, pregas rombas que se bifurcam e descem pelo pé, não lâminas afiadas; às vezes com tom rosado.", "Carne branca por dentro.", "Cresce solta no chão do bosque, não em cachos sobre madeira."]
+  where:
+    es: "Bosques de abeto de Douglas y tsuga del noroeste del Pacífico, de Columbia Británica al norte de California. Finales de verano y otoño."
+    en: "Douglas fir and hemlock forests of the Pacific Northwest, from British Columbia to northern California. Late summer and autumn."
+    fr: "Forêts de douglas et de pruches du nord-ouest du Pacifique, de la Colombie-Britannique au nord de la Californie. Fin d’été et automne."
+    pt: "Florestas de abeto-de-douglas e tsuga do noroeste do Pacífico, da Colúmbia Britânica ao norte da Califórnia. Fim do verão e outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Cantharellus_formosus"
+  - "https://explore.beatymuseum.ubc.ca/mushroomsup/C_formosus.html"
+  - "https://mykoweb.com/CAF/species/Cantharellus_formosus.html"
+
+- id: cantharellus-lateritius
+  sci: "Cantharellus lateritius"
+  kind: fungus
+  danger: edible
+  regions: [na]
+  names:
+    es: "Rebozuelo liso"
+    en: "Smooth chanterelle"
+    fr: "Chanterelle lisse"
+    pt: "Cantarela-lisa"
+  recognise:
+    es: ["Sombrero naranja yema de huevo, en embudo, con el borde ondulado.", "Por debajo casi liso o con arrugas muy suaves, sin láminas.", "Carne blanca; olor suave a albaricoque.", "Crece suelta en el suelo, no en racimos sobre madera."]
+    en: ["Egg-yolk orange cap, funnel-shaped, with a wavy edge.", "Underside almost smooth or with very faint wrinkles, no gills.", "White flesh; mild apricot smell.", "Grows singly on the ground, not in clusters on wood."]
+    fr: ["Chapeau orange jaune d’œuf, en entonnoir, au bord ondulé.", "Dessous presque lisse ou à rides très faibles, sans lames.", "Chair blanche ; légère odeur d’abricot.", "Pousse isolée sur le sol, pas en touffes sur le bois."]
+    pt: ["Chapéu laranja gema de ovo, em funil, com a borda ondulada.", "Por baixo quase liso ou com rugas muito suaves, sem lâminas.", "Carne branca; cheiro suave a alperce.", "Cresce solta no chão, não em cachos sobre madeira."]
+  where:
+    es: "Bosques de robles del este de Norteamérica, a menudo en suelos removidos o a orillas de caminos. Verano."
+    en: "Oak woods of eastern North America, often on disturbed ground or along paths. Summer."
+    fr: "Chênaies de l’est de l’Amérique du Nord, souvent sur sol remué ou au bord des chemins. Été."
+    pt: "Bosques de carvalhos do leste da América do Norte, muitas vezes em solo remexido ou à beira de caminhos. Verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Cantharellus_lateritius"
+  - "https://www.mushroomexpert.com/cantharellus_lateritius.html"
+
+- id: tricholoma-murrillianum
+  sci: "Tricholoma murrillianum"
+  kind: fungus
+  danger: edible
+  regions: [na]
+  names:
+    es: "Matsutake del oeste, hongo de pino"
+    en: "Western matsutake, pine mushroom"
+    fr: "Matsutake de l’Ouest"
+    pt: "Matsutake-ocidental"
+  recognise:
+    es: ["Seta blanca y muy maciza, con fibras o manchas pardas en el sombrero al crecer.", "Anillo grueso y algodonoso; por debajo, el pie con escamas que se estrecha hacia la base, sin bulbo ni volva.", "Olor fuerte y característico a canela con un fondo raro.", "Láminas blancas pegadas al pie."]
+    en: ["Very firm white mushroom, with brown fibres or stains on the cap as it grows.", "Thick cottony ring; below it, a scaly stem that narrows towards the base, with no bulb or volva.", "Strong, distinctive cinnamon smell with an odd undertone.", "White gills attached to the stem."]
+    fr: ["Champignon blanc et très ferme, avec des fibres ou taches brunes sur le chapeau en grandissant.", "Anneau épais et cotonneux ; dessous, un pied écailleux qui s’amincit vers la base, sans bulbe ni volve.", "Forte odeur caractéristique de cannelle avec une note étrange.", "Lames blanches attachées au pied."]
+    pt: ["Cogumelo branco e muito maciço, com fibras ou manchas castanhas no chapéu ao crescer.", "Anel grosso e algodoado; por baixo, o pé com escamas que se estreita para a base, sem bolbo nem volva.", "Cheiro forte e característico a canela com um fundo estranho.", "Lâminas brancas presas ao pé."]
+  where:
+    es: "Suelos arenosos bajo pinos, abetos de Douglas y tsugas del oeste de Norteamérica, a menudo semienterrado. Otoño."
+    en: "Sandy soil under pines, Douglas firs and hemlocks in western North America, often half-buried. Autumn."
+    fr: "Sols sableux sous les pins, douglas et pruches de l’ouest de l’Amérique du Nord, souvent à demi enterré. Automne."
+    pt: "Solos arenosos debaixo de pinheiros, abetos-de-douglas e tsugas do oeste da América do Norte, muitas vezes meio enterrado. Outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Tricholoma_murrillianum"
+  - "https://explore.beatymuseum.ubc.ca/mushroomsup/T_murrillianum.html"
+  - "https://mykoweb.com/CAF/species/Tricholoma_murrillianum.html"
+
+- id: calvatia-gigantea
+  sci: "Calvatia gigantea"
+  kind: fungus
+  danger: edible
+  regions: [eu, na]
+  names:
+    es: "Bejín gigante, pedo de lobo gigante"
+    en: "Giant puffball"
+    fr: "Vesse-de-loup géante"
+    pt: "Bufa-de-lobo-gigante"
+  recognise:
+    es: ["Bola blanca y lisa, sin pie ni sombrero, del tamaño de un melón o mayor.", "Partida de arriba abajo, por dentro es blanca, maciza y uniforme, sin ningún dibujo.", "Al madurar se vuelve amarillenta y luego parda por dentro, y suelta polvo."]
+    en: ["Smooth white ball, with no stem or cap, the size of a melon or bigger.", "Cut from top to bottom, it is white, solid and even inside, with no pattern at all.", "As it matures it turns yellowish then brown inside, and releases dust."]
+    fr: ["Boule blanche et lisse, sans pied ni chapeau, de la taille d’un melon ou plus.", "Coupée de haut en bas, elle est blanche, pleine et homogène, sans aucun motif.", "En mûrissant, elle jaunit puis brunit dedans et libère de la poussière."]
+    pt: ["Bola branca e lisa, sem pé nem chapéu, do tamanho de um melão ou maior.", "Cortada de cima a baixo, é branca, maciça e uniforme por dentro, sem qualquer desenho.", "Ao amadurecer fica amarelada e depois castanha por dentro, e solta pó."]
+  where:
+    es: "Prados, pastos, bordes de bosque y jardines, de finales de verano a otoño."
+    en: "Meadows, pastures, woodland edges and gardens, late summer to autumn."
+    fr: "Prés, pâtures, lisières et jardins, de la fin de l’été à l’automne."
+    pt: "Prados, pastagens, orlas de bosque e jardins, do fim do verão ao outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Calvatia_gigantea"
+  - "https://www.mushroomexpert.com/calvatia_gigantea.html"
+
+- id: laetiporus-sulphureus
+  sci: "Laetiporus sulphureus"
+  kind: fungus
+  danger: edible
+  regions: [eu, na]
+  names:
+    es: "Políporo azufrado, pollo del bosque"
+    en: "Chicken of the woods, sulphur shelf"
+    fr: "Polypore soufré"
+    pt: "Políporo-sulfuroso, frango-do-bosque"
+  recognise:
+    es: ["Repisas superpuestas sin pie, naranja intenso por arriba con el borde amarillo.", "Por debajo, amarillo azufre con poros diminutos, sin láminas.", "Carne blanda y jugosa de joven, que se vuelve dura y quebradiza con la edad.", "Crece sobre troncos y tocones, sobre todo de robles."]
+    en: ["Overlapping stalkless shelves, bright orange on top with a yellow edge.", "Underneath, sulphur yellow with tiny pores, no gills.", "Soft, juicy flesh when young, becoming tough and brittle with age.", "Grows on trunks and stumps, especially of oaks."]
+    fr: ["Consoles superposées sans pied, orange vif dessus avec la marge jaune.", "Dessous jaune soufre à pores minuscules, sans lames.", "Chair tendre et juteuse jeune, qui devient dure et cassante avec l’âge.", "Pousse sur troncs et souches, surtout de chênes."]
+    pt: ["Prateleiras sobrepostas sem pé, laranja vivo por cima com a borda amarela.", "Por baixo, amarelo-enxofre com poros minúsculos, sem lâminas.", "Carne mole e suculenta em jovem, que fica dura e quebradiça com a idade.", "Cresce em troncos e cepos, sobretudo de carvalhos."]
+  where:
+    es: "Troncos vivos o muertos de árboles de hoja caduca, de finales de primavera a otoño."
+    en: "Living or dead trunks of broadleaf trees, late spring to autumn."
+    fr: "Troncs vivants ou morts de feuillus, de la fin du printemps à l’automne."
+    pt: "Troncos vivos ou mortos de árvores de folha caduca, do fim da primavera ao outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Laetiporus_sulphureus"
+  - "https://www.mushroomexpert.com/laetiporus_sulphureus.html"
+
+- id: pleurotus-ostreatus
+  sci: "Pleurotus ostreatus"
+  kind: fungus
+  danger: edible
+  regions: [eu, na]
+  names:
+    es: "Seta de ostra, gírgola, orellana"
+    en: "Oyster mushroom"
+    fr: "Pleurote en huître"
+    pt: "Cogumelo-ostra, pleuroto"
+  recognise:
+    es: ["Sombreros en forma de concha u ostra, blancos, grises o pardos, en grupos superpuestos.", "Láminas blancas que bajan hasta un pie corto y de lado, o sin pie.", "Crece directamente sobre madera muerta o troncos debilitados.", "Esporada blanca o lila pálido."]
+    en: ["Shell- or oyster-shaped caps, white, grey or brown, in overlapping groups.", "White gills running down to a short, off-centre stem, or no stem.", "Grows straight on dead wood or weakened trunks.", "White or pale lilac spore print."]
+    fr: ["Chapeaux en coquille ou en huître, blancs, gris ou bruns, en groupes superposés.", "Lames blanches qui descendent jusqu’à un pied court et latéral, ou sans pied.", "Pousse directement sur le bois mort ou les troncs affaiblis.", "Sporée blanche ou lilas pâle."]
+    pt: ["Chapéus em forma de concha ou ostra, brancos, cinzentos ou castanhos, em grupos sobrepostos.", "Lâminas brancas que descem até um pé curto e de lado, ou sem pé.", "Cresce diretamente sobre madeira morta ou troncos enfraquecidos.", "Esporada branca ou lilás-pálida."]
+  where:
+    es: "Troncos y tocones de árboles de hoja caduca, sobre todo en otoño e invierno suave."
+    en: "Trunks and stumps of broadleaf trees, mainly in autumn and mild winters."
+    fr: "Troncs et souches de feuillus, surtout en automne et en hiver doux."
+    pt: "Troncos e cepos de árvores de folha caduca, sobretudo no outono e inverno ameno."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Pleurotus_ostreatus"
+  - "https://www.mushroomexpert.com/pleurotus_ostreatus.html"
+
+- id: morchella-americana
+  sci: "Morchella americana"
+  kind: fungus
+  danger: edible
+  regions: [na]
+  names:
+    es: "Colmenilla amarilla, morilla"
+    en: "Yellow morel, white morel"
+    fr: "Morille jaune"
+    pt: "Morchela-amarela, cogumelo-esponja"
+  recognise:
+    es: ["Sombrero en forma de panal: hoyos profundos entre crestas, gris amarillento a ocre.", "El sombrero está unido al pie por abajo, sin falda suelta.", "Cortada a lo largo, es totalmente hueca, de una sola cámara desde la punta hasta la base del pie."]
+    en: ["Honeycomb cap: deep pits between ridges, yellowish grey to ochre.", "The cap is joined to the stem at the bottom, with no loose skirt.", "Cut lengthwise, it is completely hollow, one single chamber from the tip to the base of the stem."]
+    fr: ["Chapeau en nid d’abeille : alvéoles profondes entre des crêtes, gris jaunâtre à ocre.", "Le chapeau est soudé au pied en bas, sans jupe libre.", "Coupée en long, elle est entièrement creuse, une seule cavité du sommet à la base du pied."]
+    pt: ["Chapéu em favo de mel: covas fundas entre cristas, cinzento-amarelado a ocre.", "O chapéu está unido ao pé em baixo, sem saia solta.", "Cortada ao comprido, é totalmente oca, uma só câmara da ponta à base do pé."]
+  where:
+    es: "Bosques de hoja caduca (fresnos, olmos muertos, manzanos viejos) y orillas de ríos del este y centro de Norteamérica. Primavera."
+    en: "Broadleaf woods (ash, dead elms, old apple trees) and riverbanks in eastern and central North America. Spring."
+    fr: "Bois de feuillus (frênes, ormes morts, vieux pommiers) et berges de l’est et du centre de l’Amérique du Nord. Printemps."
+    pt: "Bosques de folha caduca (freixos, ulmeiros mortos, macieiras velhas) e margens de rios do leste e centro da América do Norte. Primavera."
+  lookalikes:
+  - id: gyromitra-esculenta
+    diff:
+      es: "La falsa colmenilla tiene el sombrero en forma de cerebro, con pliegues y no hoyos, pardo rojizo, y por dentro está dividida en cámaras o rellena de algo como algodón. La colmenilla es hueca de punta a base."
+      en: "The false morel has a brain-like cap, with folds rather than pits, reddish brown, and inside it is divided into chambers or filled with cottony stuff. The true morel is hollow from tip to base."
+      fr: "La gyromitre a un chapeau en forme de cerveau, à plis et non à alvéoles, brun rougeâtre, et l’intérieur est cloisonné ou rempli d’une sorte de coton. La morille est creuse du sommet à la base."
+      pt: "A falsa-morchela tem o chapéu em forma de cérebro, com pregas e não covas, castanho-avermelhado, e por dentro está dividida em câmaras ou cheia de algo como algodão. A morchela é oca da ponta à base."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Morchella_americana"
+  - "https://en.wikipedia.org/wiki/Gyromitra_esculenta"

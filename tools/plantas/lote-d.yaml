@@ -1,0 +1,639 @@
+# F68 · Lote D · plantas de Norteamérica. Texto propio de OffArk (CC BY-SA 4.0), corto y en 4 idiomas.
+# Formato: ver especies.yaml. «fuentes» son para la revisión; el programa no las enseña.
+
+especies:
+
+- id: cicuta-maculata
+  sci: "Cicuta maculata"
+  kind: plant
+  danger: deadly
+  regions: [na]
+  names:
+    es: "Cicuta acuática manchada, cicuta de agua"
+    en: "Spotted water hemlock, cowbane, beaver poison"
+    fr: "Cicutaire maculée"
+    pt: "Cicuta-aquática-manchada"
+  recognise:
+    es: ["Planta alta (1–2 m) con flores blancas en sombrillas, en sitios encharcados.", "Tallo liso, sin pelos, hueco y a menudo con rayas moradas.", "Hojas divididas en hojuelas estrechas y dentadas; los nervios acaban en las muescas entre los dientes, no en las puntas.", "En la base, un manojo de raíces gruesas y blancas; al cortar la base del tallo se ven cámaras separadas por tabiques."]
+    en: ["Tall plant (1–2 m) with white flowers in umbrellas, in waterlogged places.", "Smooth, hairless, hollow stem, often with purple streaks.", "Leaves split into narrow toothed leaflets; the veins end in the notches between the teeth, not at the tips.", "At the base, a bunch of thick white roots; cutting the stem base shows chambers divided by walls."]
+    fr: ["Grande plante (1 à 2 m) à fleurs blanches en ombelles, dans les lieux détrempés.", "Tige lisse, sans poils, creuse, souvent rayée de pourpre.", "Feuilles divisées en folioles étroites et dentées ; les nervures finissent dans les creux entre les dents, pas aux pointes.", "À la base, une touffe de racines épaisses et blanches ; en coupant le bas de la tige, on voit des chambres séparées par des cloisons."]
+    pt: ["Planta alta (1–2 m) com flores brancas em umbela, em sítios encharcados.", "Caule liso, sem pelos, oco e muitas vezes com riscas roxas.", "Folhas divididas em folíolos estreitos e dentados; as nervuras acabam nas reentrâncias entre os dentes, não nas pontas.", "Na base, um molho de raízes grossas e brancas; ao cortar a base do caule veem-se câmaras separadas por tabiques."]
+  effects:
+    es: "Es la planta más venenosa de Norteamérica. Toda ella es tóxica, sobre todo la raíz: un trozo pequeño puede matar. En 15–90 minutos: vómitos, temblores y convulsiones violentas que pueden matar o dejar daño en el cerebro. No hay antídoto."
+    en: "The most poisonous plant in North America. All of it is toxic, above all the root: a small piece can kill. Within 15–90 minutes: vomiting, trembling and violent seizures that can kill or leave brain damage. There is no antidote."
+    fr: "C’est la plante la plus toxique d’Amérique du Nord. Toute la plante est toxique, surtout la racine : un petit morceau peut tuer. En 15 à 90 minutes : vomissements, tremblements et convulsions violentes qui peuvent tuer ou laisser des séquelles au cerveau. Il n’y a pas d’antidote."
+    pt: "É a planta mais venenosa da América do Norte. Toda ela é tóxica, sobretudo a raiz: um pedaço pequeno pode matar. Em 15–90 minutos: vómitos, tremores e convulsões violentas que podem matar ou deixar danos no cérebro. Não há antídoto."
+  where:
+    es: "Prados húmedos, cunetas con agua, orillas de charcas y pantanos de casi toda Norteamérica. Florece de mayo a septiembre."
+    en: "Wet meadows, waterlogged ditches, pond edges and marshes across most of North America. Flowers from May to September."
+    fr: "Prairies humides, fossés inondés, bords d’étangs et marais de presque toute l’Amérique du Nord. Fleurit de mai à septembre."
+    pt: "Prados húmidos, valetas com água, margens de charcos e pântanos de quase toda a América do Norte. Floresce de maio a setembro."
+  lookalikes:
+  - id: daucus-carota
+    diff:
+      es: "La zanahoria silvestre tiene el tallo con pelos, hojas finas como encaje, huele a zanahoria y crece en sitios secos. La cicuta acuática tiene el tallo liso con rayas moradas, hojuelas dentadas más anchas y vive en sitios mojados. Sus raíces se han confundido con chirivías: no comas raíces silvestres de esta familia."
+      en: "Wild carrot has a hairy stem, lacy leaves, smells of carrot and grows in dry places. Water hemlock has a smooth stem with purple streaks, broader toothed leaflets and lives in wet places. Its roots have been mistaken for parsnips: do not eat wild roots from this family."
+      fr: "La carotte sauvage a une tige poilue, des feuilles fines comme de la dentelle, sent la carotte et pousse en lieu sec. La cicutaire a une tige lisse rayée de pourpre, des folioles dentées plus larges et vit en lieu humide. Ses racines ont été prises pour des panais : ne mangez pas de racines sauvages de cette famille."
+      pt: "A cenoura-brava tem o caule com pelos, folhas finas como renda, cheira a cenoura e cresce em sítios secos. A cicuta-aquática tem o caule liso com riscas roxas, folíolos dentados mais largos e vive em sítios molhados. As suas raízes já foram confundidas com pastinagas: não coma raízes silvestres desta família."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Cicuta_maculata"
+  - "https://plants.ces.ncsu.edu/plants/cicuta-maculata/"
+  - "https://www.cdc.gov/mmwr/preview/mmwrhtml/00026056.htm"
+  - "https://www.ars.usda.gov/Research/docs.htm?docid=9996"
+
+- id: toxicoscordion-venenosum
+  sci: "Toxicoscordion venenosum"
+  kind: plant
+  danger: deadly
+  regions: [na]
+  names:
+    es: "Camas de la muerte, cebolla venenosa"
+    en: "Meadow death camas, death camas, poison onion"
+    fr: "Zigadène vénéneux"
+    pt: "Camas-da-morte, cebola-venenosa"
+  recognise:
+    es: ["Hojas estrechas como hierba, dobladas en V, que salen de un bulbo con capas como una cebolla.", "Tallo de 20–70 cm con un racimo de florecillas en estrella de color blanco crema.", "El bulbo no huele a cebolla ni a ajo.", "Sin flores, el bulbo y las hojas son casi iguales a los de cebollas silvestres y camas comestibles."]
+    en: ["Narrow grass-like leaves, folded in a V, growing from a bulb with layers like an onion.", "Stem 20–70 cm tall with a cluster of small creamy-white star-shaped flowers.", "The bulb does not smell of onion or garlic.", "Without flowers, the bulb and leaves look almost the same as wild onions and edible camas."]
+    fr: ["Feuilles étroites comme de l’herbe, pliées en V, qui sortent d’un bulbe en couches comme un oignon.", "Tige de 20 à 70 cm avec une grappe de petites fleurs en étoile blanc crème.", "Le bulbe ne sent ni l’oignon ni l’ail.", "Sans fleurs, le bulbe et les feuilles ressemblent presque à ceux des oignons sauvages et des camassies comestibles."]
+    pt: ["Folhas estreitas como erva, dobradas em V, que saem de um bolbo com camadas como uma cebola.", "Caule de 20–70 cm com um cacho de florzinhas em estrela de cor branco-creme.", "O bolbo não cheira a cebola nem a alho.", "Sem flores, o bolbo e as folhas são quase iguais aos das cebolas silvestres e das camássias comestíveis."]
+  effects:
+    es: "Toda la planta es venenosa, sobre todo el bulbo y las semillas. Dos bulbos pueden matar a un adulto. Los síntomas empiezan entre 30 minutos y 8 horas: mucha saliva, boca dormida, vómitos, corazón lento o irregular, tensión baja, confusión y coma. Ni cocinar ni secar el bulbo quita el veneno."
+    en: "The whole plant is poisonous, especially the bulb and seeds. Two bulbs can kill an adult. Symptoms start between 30 minutes and 8 hours: heavy drooling, numb mouth, vomiting, slow or irregular heartbeat, low blood pressure, confusion and coma. Neither cooking nor drying the bulb removes the poison."
+    fr: "Toute la plante est toxique, surtout le bulbe et les graines. Deux bulbes peuvent tuer un adulte. Les symptômes arrivent entre 30 minutes et 8 heures : beaucoup de salive, bouche engourdie, vomissements, cœur lent ou irrégulier, tension basse, confusion et coma. Ni la cuisson ni le séchage n’enlèvent le poison."
+    pt: "Toda a planta é venenosa, sobretudo o bolbo e as sementes. Dois bolbos podem matar um adulto. Os sintomas surgem entre 30 minutos e 8 horas: muita saliva, boca dormente, vómitos, coração lento ou irregular, tensão baixa, confusão e coma. Nem cozinhar nem secar o bolbo tira o veneno."
+  where:
+    es: "Praderas, matorrales de artemisa, pinares abiertos y prados húmedos del oeste de Norteamérica, de Canadá a Baja California. Florece de abril a junio."
+    en: "Grasslands, sagebrush, open pine woods and wet meadows of western North America, from Canada to Baja California. Flowers from April to June."
+    fr: "Prairies, steppes à armoise, pinèdes claires et prés humides de l’ouest de l’Amérique du Nord, du Canada à la Basse-Californie. Fleurit d’avril à juin."
+    pt: "Pradarias, matos de artemísia, pinhais abertos e prados húmidos do oeste da América do Norte, do Canadá à Baixa Califórnia. Floresce de abril a junho."
+  lookalikes:
+  - id: camassia-quamash
+    diff:
+      es: "La camas comestible tiene flores azules; la camas de la muerte, blanco crema. Crecen juntas y sus bulbos y hojas son casi iguales: sin ver la flor, nadie puede distinguirlas. No comas ningún bulbo sin flor."
+      en: "Edible camas has blue flowers; death camas has creamy-white ones. They grow together and their bulbs and leaves are almost the same: without the flower nobody can tell them apart. Do not eat any bulb without its flower."
+      fr: "La camassie comestible a des fleurs bleues ; le zigadène, blanc crème. Elles poussent ensemble et leurs bulbes et feuilles sont presque identiques : sans la fleur, personne ne peut les distinguer. Ne mangez aucun bulbe sans sa fleur."
+      pt: "A camássia comestível tem flores azuis; a camas-da-morte, branco-creme. Crescem juntas e os bolbos e folhas são quase iguais: sem ver a flor, ninguém as distingue. Não coma nenhum bolbo sem flor."
+  - id: allium-canadense
+    diff:
+      es: "La cebolla silvestre huele mucho a cebolla al romper una hoja; la camas de la muerte no huele. Ojo: si ya has tocado cebollas, la mano huele y engaña. Ha habido familias enteras intoxicadas por esta confusión."
+      en: "Wild onion smells strongly of onion when you break a leaf; death camas has no smell. Beware: if you have already handled onions your hand smells and fools you. Whole families have been poisoned by this mistake."
+      fr: "L’oignon sauvage sent fort l’oignon quand on casse une feuille ; le zigadène ne sent rien. Attention : si vous avez déjà touché des oignons, la main sent et trompe. Des familles entières ont été intoxiquées par cette confusion."
+      pt: "A cebola silvestre cheira muito a cebola ao partir uma folha; a camas-da-morte não cheira. Atenção: se já mexeu em cebolas, a mão cheira e engana. Já houve famílias inteiras intoxicadas por esta confusão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Toxicoscordion_venenosum"
+  - "https://www.ars.usda.gov/pacific-west-area/logan-ut/poisonous-plant-research/docs/deathcamas-zigadenus-gramineus-z-venenosus-z-paniculatus-z-nuttallii/"
+  - "https://wpcdn.web.wsu.edu/wp-ecommerce/uploads/sites/2/product-3886-sku-PNW104.pdf"
+  - "https://en.wikipedia.org/wiki/Camassia_quamash"
+
+- id: veratrum-viride
+  sci: "Veratrum viride"
+  kind: plant
+  danger: "deadly"
+  regions: [na]
+  names:
+    es: "Veratro verde, falso eléboro"
+    en: "Green false hellebore, Indian poke, corn lily"
+    fr: "Vérâtre vert"
+    pt: "Veratro-verde, falso-heléboro"
+  recognise:
+    es: ["Hojas grandes y anchas, muy plegadas a lo largo como un abanico, que abrazan el tallo.", "Muchas hojas en espiral sobre un solo tallo grueso; en primavera brota como un cucurucho de hojas enrolladas.", "Planta de 0,7–2 m con un penacho de flores verde amarillento en verano.", "No huele a cebolla ni a ajo."]
+    en: ["Large broad leaves, deeply pleated lengthwise like a fan, clasping the stem.", "Many leaves spiralling up a single thick stem; in spring it sprouts as a cone of rolled leaves.", "Plant 0.7–2 m tall with a plume of yellow-green flowers in summer.", "Does not smell of onion or garlic."]
+    fr: ["Grandes feuilles larges, très plissées dans la longueur comme un éventail, qui embrassent la tige.", "Beaucoup de feuilles en spirale sur une seule tige épaisse ; au printemps elle sort comme un cornet de feuilles enroulées.", "Plante de 0,7 à 2 m avec un panache de fleurs vert jaunâtre en été.", "Ne sent ni l’oignon ni l’ail."]
+    pt: ["Folhas grandes e largas, muito pregueadas ao comprido como um leque, que abraçam o caule.", "Muitas folhas em espiral num só caule grosso; na primavera brota como um cone de folhas enroladas.", "Planta de 0,7–2 m com um penacho de flores verde-amareladas no verão.", "Não cheira a cebola nem a alho."]
+  effects:
+    es: "Toda la planta es tóxica, la raíz más que nada. Suele empezar pronto, a menudo en menos de una hora: náuseas y vómitos, y luego corazón muy lento, tensión baja, sudor frío, mareo y respiración lenta. Necesita hospital: no se trata en casa."
+    en: "The whole plant is toxic, the root most of all. It usually starts soon, often within an hour: nausea and vomiting, then a very slow heartbeat, low blood pressure, cold sweat, dizziness and slow breathing. Needs hospital care: it cannot be treated at home."
+    fr: "Toute la plante est toxique, surtout la racine. Cela commence vite, souvent en moins d’une heure : nausées et vomissements, puis cœur très lent, tension basse, sueurs froides, vertiges et respiration lente. Il faut l’hôpital : cela ne se soigne pas à la maison."
+    pt: "Toda a planta é tóxica, sobretudo a raiz. Costuma começar cedo, muitas vezes em menos de uma hora: náuseas e vómitos, e depois coração muito lento, tensão baixa, suor frio, tonturas e respiração lenta. Precisa de hospital: não se trata em casa."
+  where:
+    es: "Prados húmedos, orillas de arroyos y bosques mojados del este de Norteamérica y del oeste, de Alaska a California. Brota a principios de primavera."
+    en: "Wet meadows, stream banks and damp woods in eastern North America and in the west, from Alaska to California. Sprouts in early spring."
+    fr: "Prés humides, bords de ruisseaux et bois mouillés de l’est de l’Amérique du Nord et de l’ouest, de l’Alaska à la Californie. Sort au début du printemps."
+    pt: "Prados húmidos, margens de ribeiros e bosques molhados do leste da América do Norte e do oeste, do Alasca à Califórnia. Brota no início da primavera."
+  lookalikes:
+  - id: allium-tricoccum
+    diff:
+      es: "El ajo silvestre americano tiene 2–3 hojas lisas y planas, cada una sale del suelo con su rabillo rojizo, y huele mucho a cebolla. El veratro tiene muchas hojas plegadas en un solo tallo y no huele. Crecen en los mismos sitios: arranca y huele cada planta, no un puñado."
+      en: "Ramps have 2–3 smooth flat leaves, each coming out of the ground on its own reddish stalk, and smell strongly of onion. False hellebore has many pleated leaves on one stem and no smell. They grow in the same places: check and smell each plant, not a handful."
+      fr: "L’ail des bois a 2 ou 3 feuilles lisses et plates, chacune sortant du sol sur son pétiole rougeâtre, et sent fort l’oignon. Le vérâtre a beaucoup de feuilles plissées sur une seule tige et ne sent rien. Ils poussent aux mêmes endroits : vérifiez et sentez chaque plante, pas une poignée."
+      pt: "O alho-selvagem-americano tem 2–3 folhas lisas e planas, cada uma sai do chão com o seu pecíolo avermelhado, e cheira muito a cebola. O veratro tem muitas folhas pregueadas num só caule e não cheira. Crescem nos mesmos sítios: verifique e cheire cada planta, não um punhado."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Veratrum_viride"
+  - "https://plants.ces.ncsu.edu/plants/veratrum-viride/"
+  - "https://healthvermont.gov/media/news-room/news-release-health-officials-warn-vermonters-about-false-hellebore"
+  - "https://pubmed.ncbi.nlm.nih.gov/21171854/"
+
+- id: phytolacca-americana
+  sci: "Phytolacca americana"
+  kind: plant
+  danger: severe
+  regions: [na, eu]
+  names:
+    es: "Hierba carmín, fitolaca, uva de América"
+    en: "American pokeweed, pokeberry, inkberry"
+    fr: "Raisin d’Amérique, phytolaque d’Amérique"
+    pt: "Tintureira, erva-dos-cachos-da-índia"
+  recognise:
+    es: ["Hierba grande (1–3 m) que muere cada invierno, con tallos gruesos, lisos y rojo-morados.", "Hojas grandes, lisas, enteras, que huelen mal al estrujarlas.", "Racimos alargados y colgantes de bayas negro-moradas brillantes sobre rabillos rosas; el jugo mancha de rojo intenso.", "Raíz blanca, gruesa, como un nabo grande."]
+    en: ["Large herb (1–3 m) that dies back each winter, with thick smooth red-purple stems.", "Large smooth leaves with plain edges that smell bad when crushed.", "Long hanging clusters of shiny purple-black berries on pink stalks; the juice stains deep red.", "Thick white root, like a big turnip."]
+    fr: ["Grande herbe (1 à 3 m) qui meurt chaque hiver, aux tiges épaisses, lisses et rouge pourpre.", "Grandes feuilles lisses, entières, qui sentent mauvais quand on les froisse.", "Longues grappes pendantes de baies noir pourpre brillantes sur des pédicelles roses ; le jus tache en rouge vif.", "Racine blanche et épaisse, comme un gros navet."]
+    pt: ["Erva grande (1–3 m) que morre todos os invernos, com caules grossos, lisos e vermelho-arroxeados.", "Folhas grandes, lisas, inteiras, que cheiram mal quando esmagadas.", "Cachos compridos e pendentes de bagas negro-arroxeadas brilhantes em pedicelos cor-de-rosa; o sumo mancha de vermelho intenso.", "Raiz branca e grossa, como um nabo grande."]
+  effects:
+    es: "Toda la planta es tóxica: la raíz la que más, luego hojas y tallos; las bayas menos, pero también las verdes. En 2–6 h: ardor de boca, vómitos, diarrea a veces con sangre y calambres; en casos graves, convulsiones y problemas para respirar. Han muerto bebés por unas pocas bayas crudas y adultos que tomaron la raíz por otra. La savia puede pasar por heridas de la piel: usa guantes."
+    en: "The whole plant is toxic: the root most, then leaves and stems; berries less, but green ones too. Within 2–6 h: burning mouth, vomiting, diarrhoea sometimes with blood, and cramps; in serious cases, seizures and trouble breathing. Babies have died from a few raw berries, and adults who mistook the root for another. The sap can get in through cuts in the skin: wear gloves."
+    fr: "Toute la plante est toxique : la racine surtout, puis feuilles et tiges ; les baies moins, mais aussi les vertes. En 2 à 6 h : brûlure de la bouche, vomissements, diarrhée parfois sanglante et crampes ; dans les cas graves, convulsions et difficultés à respirer. Des bébés sont morts après quelques baies crues, et des adultes qui avaient pris la racine pour une autre. La sève peut passer par les blessures de la peau : portez des gants."
+    pt: "Toda a planta é tóxica: a raiz mais do que tudo, depois folhas e caules; as bagas menos, mas também as verdes. Em 2–6 h: boca a arder, vómitos, diarreia por vezes com sangue e cãibras; nos casos graves, convulsões e dificuldade em respirar. Já morreram bebés por umas poucas bagas cruas, e adultos que tomaram a raiz por outra. A seiva pode entrar por feridas na pele: use luvas."
+  where:
+    es: "Bordes de bosque, claros, setos, pastos y solares del este y centro de Norteamérica; asilvestrada en partes de Europa. Bayas de finales de verano a otoño."
+    en: "Woodland edges, clearings, hedgerows, pastures and waste ground in eastern and central North America; naturalised in parts of Europe. Berries from late summer to autumn."
+    fr: "Lisières, clairières, haies, pâtures et friches de l’est et du centre de l’Amérique du Nord ; naturalisée dans une partie de l’Europe. Baies de fin d’été en automne."
+    pt: "Orlas de bosque, clareiras, sebes, pastagens e terrenos baldios do leste e centro da América do Norte; naturalizada em partes da Europa. Bagas do fim do verão ao outono."
+  lookalikes:
+  - id: vitis-riparia
+    diff:
+      es: "La vid silvestre es una enredadera leñosa con zarcillos y hojas dentadas, y sus uvas cuelgan en racimos apretados. La hierba carmín no trepa: es una hierba alta de tallo rojo con las bayas en fila a lo largo de un rabillo, achatadas como calabazas pequeñas."
+      en: "Wild grape is a woody climbing vine with tendrils and toothed leaves, and its grapes hang in tight bunches. Pokeweed does not climb: it is a tall red-stemmed herb with its berries in a row along a stalk, flattened like tiny pumpkins."
+      fr: "La vigne sauvage est une liane ligneuse à vrilles et feuilles dentées, et ses raisins pendent en grappes serrées. Le raisin d’Amérique ne grimpe pas : c’est une grande herbe à tige rouge avec les baies en rang le long d’une tige, aplaties comme de petites citrouilles."
+      pt: "A videira silvestre é uma trepadeira lenhosa com gavinhas e folhas dentadas, e as uvas pendem em cachos apertados. A tintureira não trepa: é uma erva alta de caule vermelho com as bagas em fila ao longo de um pedúnculo, achatadas como abóboras pequenas."
+  - id: sambucus-canadensis
+    diff:
+      es: "El saúco es un arbusto leñoso de hojas opuestas divididas en hojuelas dentadas, con bayas diminutas en ramilletes planos como sombrillas. La hierba carmín tiene hojas enteras y las bayas, más gordas, en racimos alargados."
+      en: "Elder is a woody shrub with opposite leaves split into toothed leaflets, and tiny berries in flat umbrella-like clusters. Pokeweed has whole leaves and its fatter berries in long clusters."
+      fr: "Le sureau est un arbuste ligneux à feuilles opposées divisées en folioles dentées, avec de minuscules baies en bouquets plats comme des ombrelles. Le raisin d’Amérique a des feuilles entières et des baies plus grosses en longues grappes."
+      pt: "O sabugueiro é um arbusto lenhoso de folhas opostas divididas em folíolos dentados, com bagas minúsculas em ramalhetes planos como umbelas. A tintureira tem folhas inteiras e as bagas, mais gordas, em cachos compridos."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Phytolacca_americana"
+  - "https://plants.ces.ncsu.edu/plants/phytolacca-americana/"
+  - "https://medlineplus.gov/ency/article/002874.htm"
+  - "https://www.poison.org/articles/pokeberries-and-grapes-look-alike"
+
+- id: toxicodendron-radicans
+  sci: "Toxicodendron radicans"
+  kind: plant
+  danger: contact
+  regions: [na]
+  names:
+    es: "Hiedra venenosa"
+    en: "Poison ivy, eastern poison ivy"
+    fr: "Herbe à la puce, sumac grimpant"
+    pt: "Hera-venenosa"
+  recognise:
+    es: ["Hojas de tres hojuelas; la del centro tiene el rabillo más largo.", "Bordes lisos o con pocos dientes; las hojas se ponen rojas en otoño.", "Trepa por los troncos con un tallo peludo, lleno de raicillas como una cuerda; también crece como mata o tapiz en el suelo.", "Bayas pequeñas blanquecinas y sin espinas en los tallos."]
+    en: ["Leaves of three leaflets; the middle one has a longer stalk.", "Edges plain or with a few teeth; leaves turn red in autumn.", "Climbs tree trunks with a hairy stem covered in rootlets like a rope; also grows as a bush or carpet on the ground.", "Small whitish berries and no thorns on the stems."]
+    fr: ["Feuilles à trois folioles ; celle du centre a un pétiole plus long.", "Bords lisses ou avec quelques dents ; les feuilles rougissent en automne.", "Grimpe aux troncs avec une tige poilue couverte de radicelles comme une corde ; pousse aussi en buisson ou en tapis au sol.", "Petites baies blanchâtres et pas d’épines sur les tiges."]
+    pt: ["Folhas de três folíolos; o do meio tem o pecíolo mais comprido.", "Bordos lisos ou com poucos dentes; as folhas ficam vermelhas no outono.", "Trepa pelos troncos com um caule peludo, cheio de raizinhas como uma corda; também cresce como arbusto ou tapete no chão.", "Bagas pequenas esbranquiçadas e sem espinhos nos caules."]
+  effects:
+    es: "Su aceite (urushiol) está en toda la planta, también en los tallos sin hojas del invierno y en la planta seca. Una cantidad mínima basta. A las 12–72 h (la primera vez, hasta 2–3 semanas) sale un sarpullido rojo con ampollas que pica mucho y dura 1–3 semanas. El aceite se queda en ropa, herramientas y pelo de perros. Nunca la quemes: el humo daña los pulmones. Lava la piel con jabón y mucha agua cuanto antes."
+    en: "Its oil (urushiol) is in the whole plant, also in the leafless winter stems and in dead plants. A tiny amount is enough. After 12–72 h (the first time, up to 2–3 weeks) a red blistering rash appears that itches badly and lasts 1–3 weeks. The oil stays on clothes, tools and dog fur. Never burn it: the smoke harms the lungs. Wash the skin with soap and plenty of water as soon as possible."
+    fr: "Son huile (urushiol) est dans toute la plante, aussi dans les tiges sans feuilles en hiver et dans la plante sèche. Une quantité minime suffit. Après 12 à 72 h (la première fois, jusqu’à 2 ou 3 semaines) apparaît une éruption rouge avec cloques qui démange beaucoup et dure 1 à 3 semaines. L’huile reste sur les vêtements, les outils et le poil des chiens. Ne la brûlez jamais : la fumée abîme les poumons. Lavez la peau au savon et à grande eau au plus vite."
+    pt: "O seu óleo (urushiol) está em toda a planta, também nos caules sem folhas do inverno e na planta seca. Uma quantidade mínima basta. Às 12–72 h (da primeira vez, até 2–3 semanas) surge uma erupção vermelha com bolhas que faz muita comichão e dura 1–3 semanas. O óleo fica na roupa, nas ferramentas e no pelo dos cães. Nunca a queime: o fumo danifica os pulmões. Lave a pele com sabão e muita água o mais depressa possível."
+  where:
+    es: "Bosques, bordes de caminos, cercas y terrenos alterados del este y centro de Norteamérica, y montañas de México. Todo el año."
+    en: "Woods, path edges, fences and disturbed ground in eastern and central North America, and the mountains of Mexico. All year round."
+    fr: "Bois, bords de chemins, clôtures et terrains remaniés de l’est et du centre de l’Amérique du Nord, et montagnes du Mexique. Toute l’année."
+    pt: "Bosques, bermas de caminhos, vedações e terrenos alterados do leste e centro da América do Norte, e montanhas do México. Todo o ano."
+  lookalikes:
+  - id: vitis-riparia
+    diff:
+      es: "Las dos trepan por los árboles. La vid tiene hojas sueltas, grandes y dentadas (no de tres), zarcillos para agarrarse y corteza que se deshilacha en tiras. La hiedra venenosa tiene hojas de tres y el tallo cubierto de raicillas peludas."
+      en: "Both climb trees. Grape has single large toothed leaves (not in threes), tendrils to grip and bark that peels in strips. Poison ivy has leaves of three and a stem covered in hairy rootlets."
+      fr: "Les deux grimpent aux arbres. La vigne a des feuilles simples, grandes et dentées (pas par trois), des vrilles pour s’accrocher et une écorce qui s’effiloche en lanières. L’herbe à la puce a des feuilles par trois et une tige couverte de radicelles poilues."
+      pt: "As duas trepam pelas árvores. A videira tem folhas simples, grandes e dentadas (não de três), gavinhas para se agarrar e casca que se desfia em tiras. A hera-venenosa tem folhas de três e o caule coberto de raizinhas peludas."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Toxicodendron_radicans"
+  - "https://www.cdc.gov/niosh/outdoor-workers/about/poisonous-plants.html"
+  - "https://www.aad.org/public/everyday-care/itchy-skin/poison-ivy/rash-appear"
+  - "https://www.mayoclinic.org/health/poison-ivy/DS00774"
+
+- id: toxicodendron-diversilobum
+  sci: "Toxicodendron diversilobum"
+  kind: plant
+  danger: contact
+  regions: [na]
+  names:
+    es: "Roble venenoso, roble venenoso del Pacífico"
+    en: "Pacific poison oak, western poison oak"
+    fr: "Chêne vénéneux de l’Ouest, sumac de l’Ouest"
+    pt: "Carvalho-venenoso"
+  recognise:
+    es: ["Hojas de tres hojuelas con el borde ondulado o lobulado, como hojas de roble pequeñas, más brillantes.", "Arbusto denso al sol o enredadera que trepa por los árboles a la sombra.", "Las hojas se ponen rojas o rosas desde el verano; en invierno pierde las hojas y queda en ramas desnudas.", "Bayas blanco verdosas o color tostado."]
+    en: ["Leaves of three leaflets with wavy or lobed edges, like small oak leaves but shinier.", "Dense shrub in the sun, or a vine climbing trees in the shade.", "Leaves turn red or pink from summer on; in winter it drops its leaves and is just bare twigs.", "Greenish-white or tan berries."]
+    fr: ["Feuilles à trois folioles aux bords ondulés ou lobés, comme de petites feuilles de chêne, plus brillantes.", "Buisson dense au soleil, ou liane qui grimpe aux arbres à l’ombre.", "Les feuilles deviennent rouges ou roses dès l’été ; en hiver elle perd ses feuilles et ne reste que des rameaux nus.", "Baies blanc verdâtre ou beige."]
+    pt: ["Folhas de três folíolos com o bordo ondulado ou lobado, como pequenas folhas de carvalho, mais brilhantes.", "Arbusto denso ao sol, ou trepadeira que sobe às árvores à sombra.", "As folhas ficam vermelhas ou rosadas a partir do verão; no inverno perde as folhas e fica só em ramos nus.", "Bagas branco-esverdeadas ou cor de palha."]
+  effects:
+    es: "Tiene el mismo aceite que la hiedra venenosa (urushiol), también en las ramas desnudas del invierno. A las 12–72 h (la primera vez, hasta 2–3 semanas) sale un sarpullido rojo con ampollas que pica mucho y dura 1–3 semanas. El aceite pasa a ropa, herramientas y animales. El humo al quemarla es muy peligroso para los pulmones, también en incendios: no uses sus ramas para el fuego."
+    en: "It has the same oil as poison ivy (urushiol), also in the bare winter twigs. After 12–72 h (the first time, up to 2–3 weeks) a red blistering rash appears that itches badly and lasts 1–3 weeks. The oil passes to clothes, tools and animals. Smoke from burning it is very dangerous for the lungs, in wildfires too: do not use its twigs for a fire."
+    fr: "Elle a la même huile que l’herbe à la puce (urushiol), aussi dans les rameaux nus de l’hiver. Après 12 à 72 h (la première fois, jusqu’à 2 ou 3 semaines) apparaît une éruption rouge avec cloques qui démange beaucoup et dure 1 à 3 semaines. L’huile passe aux vêtements, aux outils et aux animaux. La fumée quand elle brûle est très dangereuse pour les poumons, aussi lors des incendies : n’utilisez pas ses branches pour le feu."
+    pt: "Tem o mesmo óleo que a hera-venenosa (urushiol), também nos ramos nus do inverno. Às 12–72 h (da primeira vez, até 2–3 semanas) surge uma erupção vermelha com bolhas que faz muita comichão e dura 1–3 semanas. O óleo passa para a roupa, ferramentas e animais. O fumo ao queimá-la é muito perigoso para os pulmões, também em incêndios: não use os seus ramos para fazer fogo."
+  where:
+    es: "Costa del Pacífico, de Columbia Británica a Baja California: chaparral, encinares, orillas de ríos y bosques bajo 1500 m. Todo el año."
+    en: "Pacific coast, from British Columbia to Baja California: chaparral, oak woodland, riverbanks and forests below 1500 m. All year round."
+    fr: "Côte pacifique, de la Colombie-Britannique à la Basse-Californie : chaparral, chênaies, berges et forêts sous 1500 m. Toute l’année."
+    pt: "Costa do Pacífico, da Colúmbia Britânica à Baixa Califórnia: chaparral, montados de carvalho, margens de rios e florestas abaixo de 1500 m. Todo o ano."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Toxicodendron_diversilobum"
+  - "https://www.cdc.gov/niosh/outdoor-workers/about/poisonous-plants.html"
+  - "https://www.aad.org/public/everyday-care/itchy-skin/poison-ivy/rash-appear"
+
+- id: toxicodendron-vernix
+  sci: "Toxicodendron vernix"
+  kind: plant
+  danger: contact
+  regions: [na]
+  names:
+    es: "Zumaque venenoso, zumaque de pantano"
+    en: "Poison sumac, swamp sumac"
+    fr: "Sumac à vernis, sumac vénéneux"
+    pt: "Sumagre-venenoso"
+  recognise:
+    es: ["Arbusto o arbolillo (hasta unos 6–9 m) que crece en sitios encharcados.", "Hojas largas con 7–13 hojuelas de borde liso, sin dientes, y el eje de la hoja rojo.", "Racimos sueltos y colgantes de bayas pequeñas blanco grisáceas.", "La regla de «hojas de tres» no sirve con esta planta."]
+    en: ["Shrub or small tree (up to about 6–9 m) growing in waterlogged places.", "Long leaves with 7–13 leaflets with plain, untoothed edges, and a red leaf stalk.", "Loose hanging clusters of small greyish-white berries.", "The «leaves of three» rule does not work for this plant."]
+    fr: ["Arbuste ou petit arbre (jusqu’à 6 à 9 m environ) qui pousse dans les lieux détrempés.", "Longues feuilles à 7–13 folioles aux bords lisses, sans dents, et l’axe de la feuille rouge.", "Grappes lâches et pendantes de petites baies blanc grisâtre.", "La règle des « feuilles par trois » ne marche pas pour cette plante."]
+    pt: ["Arbusto ou pequena árvore (até uns 6–9 m) que cresce em sítios encharcados.", "Folhas compridas com 7–13 folíolos de bordo liso, sem dentes, e o eixo da folha vermelho.", "Cachos soltos e pendentes de bagas pequenas branco-acinzentadas.", "A regra das «folhas de três» não serve para esta planta."]
+  effects:
+    es: "Tiene el mismo aceite que la hiedra venenosa (urushiol), pero causa reacciones aún más fuertes. A las 12–72 h (la primera vez, hasta 2–3 semanas) sale un sarpullido rojo con ampollas, doloroso y largo. El humo al quemarla puede dañar gravemente los pulmones. Lava la piel con jabón y mucha agua cuanto antes."
+    en: "It has the same oil as poison ivy (urushiol), but causes even stronger reactions. After 12–72 h (the first time, up to 2–3 weeks) a red, painful, long-lasting blistering rash appears. Smoke from burning it can badly harm the lungs. Wash the skin with soap and plenty of water as soon as possible."
+    fr: "Elle a la même huile que l’herbe à la puce (urushiol), mais cause des réactions encore plus fortes. Après 12 à 72 h (la première fois, jusqu’à 2 ou 3 semaines) apparaît une éruption rouge avec cloques, douloureuse et longue. La fumée quand elle brûle peut gravement abîmer les poumons. Lavez la peau au savon et à grande eau au plus vite."
+    pt: "Tem o mesmo óleo que a hera-venenosa (urushiol), mas causa reações ainda mais fortes. Às 12–72 h (da primeira vez, até 2–3 semanas) surge uma erupção vermelha com bolhas, dolorosa e demorada. O fumo ao queimá-la pode danificar gravemente os pulmões. Lave a pele com sabão e muita água o mais depressa possível."
+  where:
+    es: "Pantanos, turberas y orillas encharcadas del este de EE. UU. y el extremo sureste de Canadá. Todo el año."
+    en: "Swamps, peat bogs and waterlogged shores in the eastern United States and far south-eastern Canada. All year round."
+    fr: "Marais, tourbières et rives détrempées de l’est des États-Unis et de l’extrême sud-est du Canada. Toute l’année."
+    pt: "Pântanos, turfeiras e margens encharcadas do leste dos EUA e do extremo sudeste do Canadá. Todo o ano."
+  lookalikes:
+  - id: rhus-typhina
+    diff:
+      es: "El zumaque de Virginia tiene las ramas aterciopeladas, hojuelas dentadas, frutos rojos y peludos en conos tiesos hacia arriba, y crece en sitios secos. El zumaque venenoso tiene hojuelas de borde liso, bayas blanco grisáceas colgantes y vive en sitios encharcados."
+      en: "Staghorn sumac has velvety branches, toothed leaflets, fuzzy red fruit in stiff upright cones, and grows in dry places. Poison sumac has plain-edged leaflets, hanging greyish-white berries and lives in waterlogged places."
+      fr: "Le sumac vinaigrier a des rameaux veloutés, des folioles dentées, des fruits rouges et velus en cônes dressés, et pousse en lieu sec. Le sumac à vernis a des folioles à bord lisse, des baies blanc grisâtre pendantes et vit en lieu détrempé."
+      pt: "O sumagre-de-virgínia tem os ramos aveludados, folíolos dentados, frutos vermelhos e peludos em cones hirtos para cima, e cresce em sítios secos. O sumagre-venenoso tem folíolos de bordo liso, bagas branco-acinzentadas pendentes e vive em sítios encharcados."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Toxicodendron_vernix"
+  - "https://www.cdc.gov/niosh/outdoor-workers/about/poisonous-plants.html"
+  - "https://www.aad.org/public/everyday-care/itchy-skin/poison-ivy/rash-appear"
+  - "https://en.wikipedia.org/wiki/Rhus_typhina"
+
+- id: menispermum-canadense
+  sci: "Menispermum canadense"
+  kind: plant
+  danger: severe
+  regions: [na]
+  names:
+    es: "Menispermo, semilla de luna"
+    en: "Canadian moonseed, common moonseed"
+    fr: "Ménisperme du Canada"
+    pt: "Menisperma-do-canadá"
+  recognise:
+    es: ["Enredadera que se enrosca sin zarcillos (sin los «muelles» con que se agarra la vid).", "Hojas anchas con 3–7 lóbulos poco marcados y borde liso, sin dientes.", "Racimos de frutos negro azulados con polvillo blanco, como uvas.", "Cada fruto tiene una sola semilla plana en forma de media luna."]
+    en: ["Vine that twines without tendrils (without the «springs» a grapevine uses to grip).", "Broad leaves with 3–7 shallow lobes and plain, untoothed edges.", "Clusters of blue-black fruits with a white bloom, like grapes.", "Each fruit has a single flat seed shaped like a crescent moon."]
+    fr: ["Liane qui s’enroule sans vrilles (sans les « ressorts » avec lesquels la vigne s’accroche).", "Feuilles larges à 3–7 lobes peu marqués et bord lisse, sans dents.", "Grappes de fruits noir bleuté couverts d’une pruine blanche, comme des raisins.", "Chaque fruit a une seule graine plate en forme de croissant de lune."]
+    pt: ["Trepadeira que se enrola sem gavinhas (sem as «molas» com que a videira se agarra).", "Folhas largas com 3–7 lóbulos pouco marcados e bordo liso, sem dentes.", "Cachos de frutos negro-azulados com pó branco, como uvas.", "Cada fruto tem uma só semente achatada em forma de meia-lua."]
+  effects:
+    es: "Toda la planta es tóxica y el fruto es el peligro principal: puede causar convulsiones y matar. Sabe muy amargo, pero no te fíes del sabor."
+    en: "The whole plant is toxic and the fruit is the main danger: it can cause seizures and kill. It tastes very bitter, but do not rely on taste."
+    fr: "Toute la plante est toxique et le fruit est le danger principal : il peut provoquer des convulsions et tuer. Il est très amer, mais ne vous fiez pas au goût."
+    pt: "Toda a planta é tóxica e o fruto é o principal perigo: pode causar convulsões e matar. Sabe muito amargo, mas não confie no sabor."
+  where:
+    es: "Matorrales, bosques húmedos y orillas de arroyos del este de Norteamérica, de Canadá a Florida y Texas. Frutos en septiembre y octubre, igual que las uvas silvestres."
+    en: "Thickets, damp woods and stream banks in eastern North America, from Canada to Florida and Texas. Fruit in September and October, just like wild grapes."
+    fr: "Fourrés, bois humides et bords de ruisseaux de l’est de l’Amérique du Nord, du Canada à la Floride et au Texas. Fruits en septembre et octobre, comme les raisins sauvages."
+    pt: "Matagais, bosques húmidos e margens de ribeiros do leste da América do Norte, do Canadá à Florida e ao Texas. Frutos em setembro e outubro, tal como as uvas silvestres."
+  lookalikes:
+  - id: vitis-riparia
+    diff:
+      es: "La vid silvestre tiene zarcillos, hojas con el borde dentado y varias semillas redondeadas en cada uva. El menispermo no tiene zarcillos, sus hojas tienen el borde liso y cada fruto lleva una sola semilla en media luna. Crecen juntos y maduran a la vez."
+      en: "Wild grape has tendrils, leaves with toothed edges and several roundish seeds in each grape. Moonseed has no tendrils, its leaves have plain edges and each fruit holds a single crescent-shaped seed. They grow together and ripen at the same time."
+      fr: "La vigne sauvage a des vrilles, des feuilles à bord denté et plusieurs graines arrondies par grain. Le ménisperme n’a pas de vrilles, ses feuilles ont le bord lisse et chaque fruit contient une seule graine en croissant. Ils poussent ensemble et mûrissent en même temps."
+      pt: "A videira silvestre tem gavinhas, folhas de bordo dentado e várias sementes arredondadas em cada uva. O menisperma não tem gavinhas, as folhas têm o bordo liso e cada fruto tem uma só semente em meia-lua. Crescem juntos e amadurecem ao mesmo tempo."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Menispermum_canadense"
+  - "https://plants.ces.ncsu.edu/plants/menispermum-canadense/"
+  - "https://ipm.missouri.edu/MEG/2016/8/Beware_of_Toxic_Wild_Berries"
+
+- id: podophyllum-peltatum
+  sci: "Podophyllum peltatum"
+  kind: plant
+  danger: severe
+  regions: [na]
+  names:
+    es: "Podófilo, manzana de mayo, mandrágora americana"
+    en: "Mayapple, American mandrake"
+    fr: "Podophylle pelté, pomme de mai"
+    pt: "Podófilo, maçã-de-maio"
+  recognise:
+    es: ["Crece en colonias en el suelo del bosque, 30–40 cm de alto.", "Hojas como paraguas, muy recortadas en lóbulos, sobre un tallo central.", "Las plantas con dos hojas tienen una sola flor blanca colgando debajo, en la horquilla.", "Fruto verde que se vuelve amarillo, del tamaño de un limón pequeño."]
+    en: ["Grows in colonies on the forest floor, 30–40 cm tall.", "Umbrella-like leaves, deeply cut into lobes, on a central stalk.", "Plants with two leaves have a single white flower hanging below, in the fork.", "Green fruit that turns yellow, the size of a small lemon."]
+    fr: ["Pousse en colonies au sol des forêts, 30 à 40 cm de haut.", "Feuilles en parapluie, très découpées en lobes, sur une tige centrale.", "Les plantes à deux feuilles ont une seule fleur blanche qui pend dessous, dans la fourche.", "Fruit vert qui devient jaune, de la taille d’un petit citron."]
+    pt: ["Cresce em colónias no chão do bosque, 30–40 cm de altura.", "Folhas como guarda-chuvas, muito recortadas em lóbulos, sobre um caule central.", "As plantas com duas folhas têm uma só flor branca pendurada por baixo, na forquilha.", "Fruto verde que fica amarelo, do tamanho de um limão pequeno."]
+  effects:
+    es: "Toda la planta es muy tóxica: raíz, hojas, tallos, semillas y fruto verde. Causa mucha saliva, vómitos y diarrea fuertes, dolor de cabeza y fiebre; rara vez, coma. Hasta el fruto maduro sienta mal en cantidad. Tocar hojas o raíz irrita la piel y, sobre todo, los ojos."
+    en: "The whole plant is very toxic: root, leaves, stems, seeds and green fruit. It causes heavy drooling, severe vomiting and diarrhoea, headache and fever; rarely, coma. Even the ripe fruit makes people ill in quantity. Handling leaves or root irritates the skin and above all the eyes."
+    fr: "Toute la plante est très toxique : racine, feuilles, tiges, graines et fruit vert. Elle cause beaucoup de salive, des vomissements et une diarrhée violents, maux de tête et fièvre ; rarement, le coma. Même le fruit mûr rend malade en quantité. Toucher les feuilles ou la racine irrite la peau et surtout les yeux."
+    pt: "Toda a planta é muito tóxica: raiz, folhas, caules, sementes e fruto verde. Causa muita saliva, vómitos e diarreia fortes, dor de cabeça e febre; raramente, coma. Até o fruto maduro faz mal em quantidade. Mexer nas folhas ou na raiz irrita a pele e sobretudo os olhos."
+  where:
+    es: "Bosques caducifolios del este de EE. UU. y sureste de Canadá. Florece en abril y mayo; el fruto madura en verano."
+    en: "Broadleaf woods in the eastern United States and south-eastern Canada. Flowers in April and May; the fruit ripens in summer."
+    fr: "Forêts de feuillus de l’est des États-Unis et du sud-est du Canada. Fleurit en avril et mai ; le fruit mûrit en été."
+    pt: "Bosques caducifólios do leste dos EUA e sudeste do Canadá. Floresce em abril e maio; o fruto amadurece no verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Podophyllum_peltatum"
+  - "https://plants.ces.ncsu.edu/plants/podophyllum-peltatum/"
+  - "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/mayapple"
+
+- id: ageratina-altissima
+  sci: "Ageratina altissima"
+  kind: plant
+  danger: severe
+  regions: [na]
+  names:
+    es: "Eupatorio blanco, raíz de serpiente blanca"
+    en: "White snakeroot, richweed"
+    fr: "Eupatoire rugueuse"
+    pt: "Eupatório-branco"
+  recognise:
+    es: ["Planta de 0,5–1,5 m con hojas opuestas, en pares, de borde con dientes afilados.", "Hojas ovaladas y puntiagudas, con un rabillo largo.", "A finales de verano, ramilletes planos de cabezuelas blancas, pequeñas y como borlas.", "Crece a la sombra, en bosques."]
+    en: ["Plant 0.5–1.5 m tall with opposite leaves, in pairs, with sharply toothed edges.", "Oval pointed leaves on a long stalk.", "In late summer, flat clusters of small, tufted white flower heads.", "Grows in shade, in woods."]
+    fr: ["Plante de 0,5 à 1,5 m à feuilles opposées, par paires, au bord à dents aiguës.", "Feuilles ovales et pointues, avec un long pétiole.", "En fin d’été, bouquets plats de petits capitules blancs comme des pompons.", "Pousse à l’ombre, en forêt."]
+    pt: ["Planta de 0,5–1,5 m com folhas opostas, aos pares, de bordo com dentes afiados.", "Folhas ovais e pontiagudas, com um pecíolo comprido.", "No fim do verão, ramalhetes planos de capítulos brancos, pequenos e como borlas.", "Cresce à sombra, nos bosques."]
+  effects:
+    es: "Toda la planta es tóxica y puede matar si se come. Su veneno pasa a la leche y la carne de vacas y cabras que la pastan: es la «enfermedad de la leche», que mató a miles de colonos en el siglo XIX. Causa debilidad, náuseas, dolor de vientre y vómitos, y en casos graves delirio, daño al corazón y coma. Hoy el riesgo es la leche cruda de animales que pastan en el bosque."
+    en: "The whole plant is toxic and can kill if eaten. Its poison passes into the milk and meat of cows and goats that graze it: this is «milk sickness», which killed thousands of settlers in the 1800s. It causes weakness, nausea, stomach pain and vomiting, and in serious cases delirium, heart damage and coma. Today the risk is raw milk from animals that graze in woods."
+    fr: "Toute la plante est toxique et peut tuer si on la mange. Son poison passe dans le lait et la viande des vaches et chèvres qui la broutent : c’est la « maladie du lait », qui a tué des milliers de colons au XIXe siècle. Elle cause faiblesse, nausées, maux de ventre et vomissements, et dans les cas graves délire, atteinte du cœur et coma. Aujourd’hui le risque est le lait cru d’animaux qui pâturent en forêt."
+    pt: "Toda a planta é tóxica e pode matar se for comida. O seu veneno passa para o leite e a carne de vacas e cabras que a pastam: é a «doença do leite», que matou milhares de colonos no século XIX. Causa fraqueza, náuseas, dor de barriga e vómitos, e nos casos graves delírio, danos no coração e coma. Hoje o risco é o leite cru de animais que pastam no bosque."
+  where:
+    es: "Bosques, matorrales y bordes sombríos del centro y este de Norteamérica. Florece de julio a octubre."
+    en: "Woods, thickets and shady edges in central and eastern North America. Flowers from July to October."
+    fr: "Bois, fourrés et lisières ombragées du centre et de l’est de l’Amérique du Nord. Fleurit de juillet à octobre."
+    pt: "Bosques, matagais e orlas sombrias do centro e leste da América do Norte. Floresce de julho a outubro."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Ageratina_altissima"
+  - "https://plants.ces.ncsu.edu/plants/ageratina-altissima/"
+
+- id: kalmia-latifolia
+  sci: "Kalmia latifolia"
+  kind: plant
+  danger: severe
+  regions: [na]
+  names:
+    es: "Laurel de montaña, kalmia"
+    en: "Mountain laurel, calico bush, spoonwood"
+    fr: "Kalmia à larges feuilles, laurier des montagnes"
+    pt: "Loureiro-da-montanha, kalmia"
+  recognise:
+    es: ["Arbusto de hoja perenne (1–9 m), a menudo en matorrales densos.", "Hojas ovaladas, duras como cuero y brillantes, verde oscuro por arriba y más claras por debajo.", "Flores en ramilletes, rosas o blancas, como copitas de cinco lados con pequeños bolsillos donde se esconden los estambres.", "Troncos viejos retorcidos y agrietados."]
+    en: ["Evergreen shrub (1–9 m), often in dense thickets.", "Oval leaves, tough like leather and glossy, dark green above and paler beneath.", "Flowers in clusters, pink or white, like little five-sided cups with small pockets holding the stamens.", "Old trunks twisted and cracked."]
+    fr: ["Arbuste à feuillage persistant (1 à 9 m), souvent en fourrés denses.", "Feuilles ovales, dures comme du cuir et brillantes, vert foncé dessus et plus claires dessous.", "Fleurs en bouquets, roses ou blanches, comme de petites coupes à cinq côtés avec de petites poches où se cachent les étamines.", "Vieux troncs tordus et crevassés."]
+    pt: ["Arbusto de folha perene (1–9 m), muitas vezes em matagais densos.", "Folhas ovais, duras como couro e brilhantes, verde-escuras por cima e mais claras por baixo.", "Flores em ramalhetes, cor-de-rosa ou brancas, como tacinhas de cinco lados com pequenos bolsos onde se escondem os estames.", "Troncos velhos retorcidos e gretados."]
+  effects:
+    es: "Toda la planta es tóxica, y también la miel hecha con sus flores. En pocas horas (hasta unas 6 h): mucha saliva, vómitos, diarrea, debilidad, mareo y corazón lento; en casos graves, parálisis y coma."
+    en: "The whole plant is toxic, and so is honey made from its flowers. Within a few hours (up to about 6 h): heavy drooling, vomiting, diarrhoea, weakness, dizziness and a slow heartbeat; in serious cases, paralysis and coma."
+    fr: "Toute la plante est toxique, ainsi que le miel fait avec ses fleurs. En quelques heures (jusqu’à 6 h environ) : beaucoup de salive, vomissements, diarrhée, faiblesse, vertiges et cœur lent ; dans les cas graves, paralysie et coma."
+    pt: "Toda a planta é tóxica, e também o mel feito com as suas flores. Em poucas horas (até cerca de 6 h): muita saliva, vómitos, diarreia, fraqueza, tonturas e coração lento; nos casos graves, paralisia e coma."
+  where:
+    es: "Laderas rocosas y bosques de montaña con suelo ácido del este de EE. UU., de Maine a Florida. Florece en mayo y junio."
+    en: "Rocky slopes and mountain forests on acid soil in the eastern United States, from Maine to Florida. Flowers in May and June."
+    fr: "Pentes rocheuses et forêts de montagne sur sol acide de l’est des États-Unis, du Maine à la Floride. Fleurit en mai et juin."
+    pt: "Encostas rochosas e florestas de montanha com solo ácido do leste dos EUA, do Maine à Florida. Floresce em maio e junho."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Kalmia_latifolia"
+  - "https://plants.ces.ncsu.edu/plants/kalmia-latifolia/"
+
+- id: actaea-pachypoda
+  sci: "Actaea pachypoda"
+  kind: plant
+  danger: severe
+  regions: [na]
+  names:
+    es: "Actea blanca, ojos de muñeca"
+    en: "White baneberry, doll's eyes"
+    fr: "Actée à gros pédicelles, poupée"
+    pt: "Actaea-branca, olhos-de-boneca"
+  recognise:
+    es: ["Planta de 30–90 cm con hojas grandes divididas en hojuelas dentadas.", "En primavera, un ramillete alargado de florecillas blancas como plumeros.", "A finales de verano, bayas blancas con un punto negro, como ojos de muñeca.", "Cada baya va sobre un rabillo grueso y rojo intenso. A veces hay plantas con bayas rojas, igual de tóxicas."]
+    en: ["Plant 30–90 cm tall with large leaves split into toothed leaflets.", "In spring, an elongated cluster of small fluffy white flowers.", "In late summer, white berries with a black dot, like a doll's eyes.", "Each berry sits on a thick bright red stalk. Some plants have red berries, just as toxic."]
+    fr: ["Plante de 30 à 90 cm à grandes feuilles divisées en folioles dentées.", "Au printemps, une grappe allongée de petites fleurs blanches comme des plumeaux.", "En fin d’été, baies blanches avec un point noir, comme des yeux de poupée.", "Chaque baie est portée par un pédicelle épais et rouge vif. Certaines plantes ont des baies rouges, tout aussi toxiques."]
+    pt: ["Planta de 30–90 cm com folhas grandes divididas em folíolos dentados.", "Na primavera, um cacho alongado de florzinhas brancas como espanadores.", "No fim do verão, bagas brancas com um ponto negro, como olhos de boneca.", "Cada baga fica num pedicelo grosso e vermelho vivo. Por vezes há plantas com bagas vermelhas, igualmente tóxicas."]
+  effects:
+    es: "Toda la planta es tóxica, sobre todo las bayas y la raíz. Causa ardor de boca y garganta, mucha saliva, calambres fuertes de estómago, diarrea, dolor de cabeza, mareo y a veces alucinaciones. Sus tóxicos afectan al corazón: en casos graves puede pararse."
+    en: "The whole plant is toxic, especially the berries and root. It causes burning in the mouth and throat, heavy drooling, severe stomach cramps, diarrhoea, headache, dizziness and sometimes hallucinations. Its toxins act on the heart: in serious cases it can stop."
+    fr: "Toute la plante est toxique, surtout les baies et la racine. Elle cause brûlure de la bouche et de la gorge, beaucoup de salive, fortes crampes d’estomac, diarrhée, maux de tête, vertiges et parfois hallucinations. Ses toxines agissent sur le cœur : dans les cas graves, il peut s’arrêter."
+    pt: "Toda a planta é tóxica, sobretudo as bagas e a raiz. Causa ardor na boca e garganta, muita saliva, cãibras fortes de estômago, diarreia, dor de cabeça, tonturas e por vezes alucinações. As suas toxinas atuam no coração: nos casos graves pode parar."
+  where:
+    es: "Bosques ricos y sombríos del este de Norteamérica. Flores en primavera; las bayas aguantan desde agosto hasta las heladas."
+    en: "Rich shady woods in eastern North America. Flowers in spring; the berries last from August until frost."
+    fr: "Forêts riches et ombragées de l’est de l’Amérique du Nord. Fleurs au printemps ; les baies tiennent d’août jusqu’aux gelées."
+    pt: "Bosques ricos e sombrios do leste da América do Norte. Flores na primavera; as bagas duram de agosto até às geadas."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Actaea_pachypoda"
+  - "https://plants.ces.ncsu.edu/plants/actaea-pachypoda/"
+  - "https://extension.illinois.edu/blogs/ilriverhort/2017-10-27-dolls-eyesa-great-halloween-plant"
+
+- id: arisaema-triphyllum
+  sci: "Arisaema triphyllum"
+  kind: plant
+  danger: toxic
+  regions: [na]
+  names:
+    es: "Arisema, nabo indio"
+    en: "Jack-in-the-pulpit, Indian turnip"
+    fr: "Petit-prêcheur, arisème petit-prêcheur"
+    pt: "Arisema"
+  recognise:
+    es: ["Planta de 30–60 cm con 1–2 hojas, cada una de tres hojuelas.", "Flor rara: una capucha verde o con rayas moradas que envuelve un palito central.", "A finales de verano, una piña de bayas rojas brillantes.", "Bajo tierra, un bulbo redondo y aplastado."]
+    en: ["Plant 30–60 cm tall with 1–2 leaves, each of three leaflets.", "Odd flower: a green or purple-striped hood wrapped around a central club.", "In late summer, a tight cluster of shiny red berries.", "Underground, a round flattened bulb."]
+    fr: ["Plante de 30 à 60 cm à 1 ou 2 feuilles, chacune à trois folioles.", "Fleur étrange : un capuchon vert ou rayé de pourpre qui enveloppe une massue centrale.", "En fin d’été, un épi serré de baies rouges brillantes.", "Sous terre, un bulbe rond et aplati."]
+    pt: ["Planta de 30–60 cm com 1–2 folhas, cada uma de três folíolos.", "Flor estranha: um capuz verde ou com riscas roxas que envolve um bastão central.", "No fim do verão, uma espiga apertada de bagas vermelhas brilhantes.", "Debaixo da terra, um bolbo redondo e achatado."]
+  effects:
+    es: "Toda la planta tiene cristales como agujas. Al morderla, enseguida quema mucho la boca: labios, lengua y garganta se hinchan, babeo y vómitos. Rara vez la hinchazón cierra la garganta y no deja respirar. Suele pasar en pocos días."
+    en: "The whole plant contains needle-like crystals. When bitten, it quickly burns the mouth badly: lips, tongue and throat swell, with drooling and vomiting. Rarely, the swelling closes the throat and blocks breathing. It usually clears in a few days."
+    fr: "Toute la plante contient des cristaux en aiguilles. Quand on la mord, elle brûle vite et fort la bouche : lèvres, langue et gorge gonflent, avec bave et vomissements. Rarement, le gonflement ferme la gorge et empêche de respirer. Cela passe en général en quelques jours."
+    pt: "Toda a planta tem cristais como agulhas. Ao trincá-la, queima logo muito a boca: lábios, língua e garganta incham, com baba e vómitos. Raramente o inchaço fecha a garganta e impede de respirar. Costuma passar em poucos dias."
+  where:
+    es: "Bosques caducifolios húmedos y sombríos del este de Norteamérica. Florece de abril a junio; bayas a finales de verano."
+    en: "Damp shady broadleaf woods in eastern North America. Flowers from April to June; berries in late summer."
+    fr: "Forêts de feuillus humides et ombragées de l’est de l’Amérique du Nord. Fleurit d’avril à juin ; baies en fin d’été."
+    pt: "Bosques caducifólios húmidos e sombrios do leste da América do Norte. Floresce de abril a junho; bagas no fim do verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Arisaema_triphyllum"
+  - "https://plants.ces.ncsu.edu/plants/arisaema-triphyllum/"
+  - "https://medlineplus.gov/ency/article/002870.htm"
+
+- id: pastinaca-sativa
+  sci: "Pastinaca sativa"
+  kind: plant
+  danger: contact
+  regions: [eu, na]
+  names:
+    es: "Chirivía silvestre, pastinaca"
+    en: "Wild parsnip"
+    fr: "Panais sauvage"
+    pt: "Pastinaga-brava, cherovia"
+  recognise:
+    es: ["Planta de 0,5–1,5 m con flores amarillas en sombrillas planas.", "Tallo grueso, hueco y con surcos a lo largo.", "Hojas divididas en hojuelas dentadas, que huelen fuerte a chirivía al estrujarlas.", "El primer año solo es una roseta de hojas pegada al suelo."]
+    en: ["Plant 0.5–1.5 m tall with yellow flowers in flat umbrellas.", "Thick, hollow stem with grooves along it.", "Leaves split into toothed leaflets that smell strongly of parsnip when crushed.", "In its first year it is just a rosette of leaves flat on the ground."]
+    fr: ["Plante de 0,5 à 1,5 m à fleurs jaunes en ombelles plates.", "Tige épaisse, creuse et sillonnée dans la longueur.", "Feuilles divisées en folioles dentées, qui sentent fort le panais quand on les froisse.", "La première année, ce n’est qu’une rosette de feuilles au ras du sol."]
+    pt: ["Planta de 0,5–1,5 m com flores amarelas em umbelas planas.", "Caule grosso, oco e com sulcos ao comprido.", "Folhas divididas em folíolos dentados, que cheiram muito a pastinaga quando esmagadas.", "No primeiro ano é só uma roseta de folhas rente ao chão."]
+  effects:
+    es: "Su savia en la piel, con sol, quema: a las 24–48 h salen rojeces y ampollas como quemaduras. Las manchas oscuras pueden durar hasta 2 años. La savia en los ojos es muy peligrosa. Lava enseguida con agua y jabón y tapa la zona del sol al menos 48 h. Cuidado al desbrozar: usa manga larga y guantes."
+    en: "Its sap on the skin, with sunlight, burns: after 24–48 h redness and blisters like burns appear. The dark marks can last up to 2 years. Sap in the eyes is very dangerous. Wash at once with soap and water and keep the area out of the sun for at least 48 h. Take care when clearing it: wear long sleeves and gloves."
+    fr: "Sa sève sur la peau, au soleil, brûle : après 24 à 48 h apparaissent rougeurs et cloques comme des brûlures. Les taches foncées peuvent durer jusqu’à 2 ans. La sève dans les yeux est très dangereuse. Lavez tout de suite à l’eau et au savon et protégez la zone du soleil au moins 48 h. Prudence en débroussaillant : manches longues et gants."
+    pt: "A sua seiva na pele, com sol, queima: às 24–48 h surgem vermelhidão e bolhas como queimaduras. As manchas escuras podem durar até 2 anos. A seiva nos olhos é muito perigosa. Lave logo com água e sabão e tape a zona do sol pelo menos 48 h. Cuidado ao roçar: use manga comprida e luvas."
+  where:
+    es: "Cunetas, campos abandonados, prados y solares soleados. Nativa de Europa y Asia; invasora en gran parte de Norteamérica. Florece en verano."
+    en: "Roadsides, abandoned fields, meadows and sunny waste ground. Native to Europe and Asia; invasive across much of North America. Flowers in summer."
+    fr: "Bords de route, champs abandonnés, prés et friches ensoleillées. Originaire d’Europe et d’Asie ; envahissante dans une grande partie de l’Amérique du Nord. Fleurit en été."
+    pt: "Bermas, campos abandonados, prados e terrenos baldios soalheiros. Nativa da Europa e da Ásia; invasora em grande parte da América do Norte. Floresce no verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Pastinaca_sativa"
+  - "https://peskyplants.umn.edu/safety"
+  - "https://hort.extension.wisc.edu/articles/wild-parsnip/"
+  - "https://healthvermont.gov/health-environment/environmental-chemicals-pollutants/wild-poison-parsnip"
+
+- id: allium-tricoccum
+  sci: "Allium tricoccum"
+  kind: plant
+  danger: edible
+  regions: [na]
+  names:
+    es: "Ajo silvestre americano, puerro silvestre"
+    en: "Ramps, wild leek"
+    fr: "Ail des bois, ail sauvage"
+    pt: "Alho-selvagem-americano"
+  recognise:
+    es: ["2–3 hojas anchas, lisas y planas que salen directamente del suelo.", "Base de la hoja a menudo rojiza o morada, con un bulbo blanco.", "Huele mucho a ajo y cebolla al romper la hoja.", "Las flores blancas salen en verano, cuando las hojas ya se han secado."]
+    en: ["2–3 broad, smooth, flat leaves coming straight out of the ground.", "Leaf base often reddish or purple, with a white bulb.", "Smells strongly of garlic and onion when a leaf is broken.", "The white flowers come out in summer, after the leaves have died back."]
+    fr: ["2 ou 3 feuilles larges, lisses et plates qui sortent directement du sol.", "Base de la feuille souvent rougeâtre ou pourpre, avec un bulbe blanc.", "Sent fort l’ail et l’oignon quand on casse la feuille.", "Les fleurs blanches sortent en été, quand les feuilles ont déjà séché."]
+    pt: ["2–3 folhas largas, lisas e planas que saem diretamente do chão.", "Base da folha muitas vezes avermelhada ou roxa, com um bolbo branco.", "Cheira muito a alho e cebola ao partir a folha.", "As flores brancas saem no verão, quando as folhas já secaram."]
+  where:
+    es: "Bosques húmedos y ricos del este de Canadá y EE. UU., en primavera temprana, en los mismos sitios que el veratro verde."
+    en: "Rich damp woods of eastern Canada and the United States, in early spring, in the same places as green false hellebore."
+    fr: "Forêts riches et humides de l’est du Canada et des États-Unis, au début du printemps, aux mêmes endroits que le vérâtre vert."
+    pt: "Bosques ricos e húmidos do leste do Canadá e dos EUA, no início da primavera, nos mesmos sítios que o veratro-verde."
+  lookalikes:
+  - id: convallaria-majalis
+    diff:
+      es: "El lirio de los valles no huele a ajo, sus hojas salen de dos en dos enrolladas una dentro de otra y luego da campanitas blancas. Ha causado intoxicaciones en gente que buscaba ajo silvestre."
+      en: "Lily of the valley has no garlic smell, its leaves come up in pairs, one rolled inside the other, and later it has small white bells. It has poisoned people looking for ramps."
+      fr: "Le muguet ne sent pas l’ail, ses feuilles sortent par deux, l’une enroulée dans l’autre, puis il donne de petites clochettes blanches. Il a intoxiqué des gens qui cherchaient de l’ail des bois."
+      pt: "O lírio-do-vale não cheira a alho, as folhas saem aos pares, uma enrolada dentro da outra, e depois dá pequenas campainhas brancas. Já intoxicou pessoas que procuravam alho-selvagem."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Allium_tricoccum"
+  - "https://www.pubmed.gov/35691768/"
+  - "https://virginiamercury.com/2021/05/03/more-virginians-are-foraging-for-ramps-many-are-poisoning-themselves-by-picking-the-wrong-plant/"
+
+- id: allium-canadense
+  sci: "Allium canadense"
+  kind: plant
+  danger: edible
+  regions: [na]
+  names:
+    es: "Cebolla silvestre de Canadá, ajo de pradera"
+    en: "Wild onion, meadow garlic, Canada onion"
+    fr: "Ail du Canada"
+    pt: "Cebola-selvagem-do-canadá"
+  recognise:
+    es: ["Hojas estrechas como hierba que salen de la base.", "Huele mucho a cebolla al romper una hoja.", "Cabezuela de florecillas rosas o blancas, a menudo con bulbitos en lugar de flores.", "Bulbo cubierto por una red de fibras marrones."]
+    en: ["Narrow grass-like leaves growing from the base.", "Smells strongly of onion when a leaf is broken.", "Head of small pink or white flowers, often with tiny bulbs instead of flowers.", "Bulb wrapped in a net of brown fibres."]
+    fr: ["Feuilles étroites comme de l’herbe qui sortent de la base.", "Sent fort l’oignon quand on casse une feuille.", "Tête de petites fleurs roses ou blanches, souvent avec des bulbilles à la place des fleurs.", "Bulbe couvert d’un filet de fibres brunes."]
+    pt: ["Folhas estreitas como erva que saem da base.", "Cheira muito a cebola ao partir uma folha.", "Cabeça de florzinhas cor-de-rosa ou brancas, muitas vezes com pequenos bolbos em vez de flores.", "Bolbo coberto por uma rede de fibras castanhas."]
+  where:
+    es: "Prados, bordes de bosque y claros del este y centro de Norteamérica. Florece en mayo y junio."
+    en: "Meadows, woodland edges and clearings in eastern and central North America. Flowers in May and June."
+    fr: "Prés, lisières et clairières de l’est et du centre de l’Amérique du Nord. Fleurit en mai et juin."
+    pt: "Prados, orlas de bosque e clareiras do leste e centro da América do Norte. Floresce em maio e junho."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Allium_canadense"
+
+- id: camassia-quamash
+  sci: "Camassia quamash"
+  kind: plant
+  danger: edible
+  regions: [na]
+  names:
+    es: "Camas, camasia azul"
+    en: "Common camas, blue camas"
+    fr: "Camassie quamash"
+    pt: "Camássia"
+  recognise:
+    es: ["Flores en estrella de color azul pálido a azul intenso, en una espiga.", "Hojas estrechas como hierba, todas desde la base.", "Bulbo negro por fuera y blanco por dentro, con capas.", "Sin flor, el bulbo y las hojas son casi iguales a los de la camas de la muerte."]
+    en: ["Star-shaped pale to deep blue flowers on a spike.", "Narrow grass-like leaves, all from the base.", "Bulb black outside and white inside, with layers.", "Without the flower, the bulb and leaves look almost the same as death camas."]
+    fr: ["Fleurs en étoile bleu pâle à bleu profond, en épi.", "Feuilles étroites comme de l’herbe, toutes à la base.", "Bulbe noir dehors et blanc dedans, en couches.", "Sans la fleur, le bulbe et les feuilles ressemblent presque à ceux du zigadène."]
+    pt: ["Flores em estrela de azul-pálido a azul-intenso, numa espiga.", "Folhas estreitas como erva, todas desde a base.", "Bolbo negro por fora e branco por dentro, com camadas.", "Sem flor, o bolbo e as folhas são quase iguais aos da camas-da-morte."]
+  where:
+    es: "Prados húmedos y praderas del oeste de Norteamérica, de Columbia Británica a California. Florece en mayo y junio."
+    en: "Wet meadows and prairies of western North America, from British Columbia to California. Flowers in May and June."
+    fr: "Prés humides et prairies de l’ouest de l’Amérique du Nord, de la Colombie-Britannique à la Californie. Fleurit en mai et juin."
+    pt: "Prados húmidos e pradarias do oeste da América do Norte, da Colúmbia Britânica à Califórnia. Floresce em maio e junho."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Camassia_quamash"
+
+- id: vitis-riparia
+  sci: "Vitis riparia"
+  kind: plant
+  danger: edible
+  regions: [na]
+  names:
+    es: "Vid silvestre, uva de río"
+    en: "Riverbank grape, wild grape"
+    fr: "Vigne des rivages"
+    pt: "Videira-silvestre, videira-das-margens"
+  recognise:
+    es: ["Enredadera leñosa que se agarra con zarcillos (muelles que se enroscan).", "Hojas grandes con el borde muy dentado.", "Corteza vieja que se suelta en tiras.", "Racimos de uvas pequeñas negro azuladas con polvillo blanco, con varias semillas redondeadas."]
+    en: ["Woody vine that grips with tendrils (coiling springs).", "Large leaves with coarsely toothed edges.", "Old bark that peels off in strips.", "Bunches of small blue-black grapes with a white bloom, with several roundish seeds."]
+    fr: ["Liane ligneuse qui s’accroche par des vrilles (ressorts qui s’enroulent).", "Grandes feuilles au bord fortement denté.", "Vieille écorce qui se détache en lanières.", "Grappes de petits raisins noir bleuté couverts de pruine, avec plusieurs graines arrondies."]
+    pt: ["Trepadeira lenhosa que se agarra com gavinhas (molas que se enrolam).", "Folhas grandes com o bordo muito dentado.", "Casca velha que se solta em tiras.", "Cachos de uvas pequenas negro-azuladas com pó branco, com várias sementes arredondadas."]
+  where:
+    es: "Orillas de ríos, claros, cercas y bordes de caminos del centro y este de Norteamérica. Uvas en agosto y septiembre."
+    en: "Riverbanks, clearings, fences and roadsides in central and eastern North America. Grapes in August and September."
+    fr: "Berges, clairières, clôtures et bords de chemins du centre et de l’est de l’Amérique du Nord. Raisins en août et septembre."
+    pt: "Margens de rios, clareiras, vedações e bermas do centro e leste da América do Norte. Uvas em agosto e setembro."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Vitis_riparia"
+  - "https://plants.ces.ncsu.edu/plants/menispermum-canadense/"
+
+- id: sambucus-canadensis
+  sci: "Sambucus canadensis"
+  kind: plant
+  danger: edible
+  regions: [na]
+  names:
+    es: "Saúco americano, sauco"
+    en: "American elder, elderberry"
+    fr: "Sureau blanc, sureau du Canada"
+    pt: "Sabugueiro-americano"
+  recognise:
+    es: ["Arbusto de hasta 4–6 m con muchos tallos desde la base.", "Hojas opuestas, en pares, divididas en 5–11 hojuelas dentadas.", "En verano, grandes ramilletes planos de florecillas blancas.", "En otoño, bayas diminutas negro-moradas en racimos que cuelgan. Ojo: hojas, tallos, raíces, semillas y bayas verdes son tóxicos."]
+    en: ["Shrub up to 4–6 m with many stems from the base.", "Opposite leaves, in pairs, split into 5–11 toothed leaflets.", "In summer, large flat clusters of small white flowers.", "In autumn, tiny purple-black berries in drooping clusters. Beware: leaves, stems, roots, seeds and green berries are toxic."]
+    fr: ["Arbuste jusqu’à 4 à 6 m avec beaucoup de tiges depuis la base.", "Feuilles opposées, par paires, divisées en 5 à 11 folioles dentées.", "En été, grands bouquets plats de petites fleurs blanches.", "En automne, minuscules baies noir pourpre en grappes pendantes. Attention : feuilles, tiges, racines, graines et baies vertes sont toxiques."]
+    pt: ["Arbusto até 4–6 m com muitos caules desde a base.", "Folhas opostas, aos pares, divididas em 5–11 folíolos dentados.", "No verão, grandes ramalhetes planos de florzinhas brancas.", "No outono, bagas minúsculas negro-arroxeadas em cachos pendentes. Atenção: folhas, caules, raízes, sementes e bagas verdes são tóxicos."]
+  where:
+    es: "Orillas de ríos, zonas encharcadas y bosques abiertos de Norteamérica al este de las Rocosas. Flores en verano, bayas en otoño."
+    en: "Riverbanks, wet ground and open woods in North America east of the Rockies. Flowers in summer, berries in autumn."
+    fr: "Berges, terrains humides et bois clairs d’Amérique du Nord à l’est des Rocheuses. Fleurs en été, baies en automne."
+    pt: "Margens de rios, zonas encharcadas e bosques abertos da América do Norte a leste das Rochosas. Flores no verão, bagas no outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Sambucus_canadensis"
+
+- id: rhus-typhina
+  sci: "Rhus typhina"
+  kind: plant
+  danger: edible
+  regions: [na]
+  names:
+    es: "Zumaque de Virginia, zumaque cuerno de ciervo"
+    en: "Staghorn sumac"
+    fr: "Sumac vinaigrier"
+    pt: "Sumagre-de-virgínia"
+  recognise:
+    es: ["Arbusto o arbolillo (hasta 5 m) con ramas cubiertas de pelillo pardo, como terciopelo.", "Hojas largas con 9–31 hojuelas de borde dentado; rojo anaranjado en otoño.", "Frutos rojos y peludos en conos tiesos hacia arriba, que duran todo el invierno.", "Crece en suelos secos y pobres, en grandes grupos."]
+    en: ["Shrub or small tree (up to 5 m) with branches covered in brown fuzz, like velvet.", "Long leaves with 9–31 toothed leaflets; orange-red in autumn.", "Fuzzy red fruit in stiff upright cones that last all winter.", "Grows on dry poor soil, in large groups."]
+    fr: ["Arbuste ou petit arbre (jusqu’à 5 m) aux rameaux couverts d’un duvet brun, comme du velours.", "Longues feuilles à 9–31 folioles dentées ; rouge orangé en automne.", "Fruits rouges et velus en cônes dressés, qui restent tout l’hiver.", "Pousse sur sol sec et pauvre, en grands groupes."]
+    pt: ["Arbusto ou pequena árvore (até 5 m) com ramos cobertos de penugem castanha, como veludo.", "Folhas compridas com 9–31 folíolos de bordo dentado; vermelho-alaranjadas no outono.", "Frutos vermelhos e peludos em cones hirtos para cima, que duram todo o inverno.", "Cresce em solos secos e pobres, em grandes grupos."]
+  where:
+    es: "Bordes de bosque, cunetas y terrenos secos del sureste de Canadá y el noreste y centro de EE. UU. Frutos de finales de verano a invierno."
+    en: "Woodland edges, roadsides and dry ground in south-eastern Canada and the north-eastern and central United States. Fruit from late summer into winter."
+    fr: "Lisières, bords de route et terrains secs du sud-est du Canada et du nord-est et du centre des États-Unis. Fruits de fin d’été jusqu’en hiver."
+    pt: "Orlas de bosque, bermas e terrenos secos do sudeste do Canadá e do nordeste e centro dos EUA. Frutos do fim do verão até ao inverno."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Rhus_typhina"
+  - "https://en.wikipedia.org/wiki/Toxicodendron_vernix"
