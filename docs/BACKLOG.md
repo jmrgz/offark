@@ -125,7 +125,7 @@ Idea base: un **móvil viejo hace de centinela** (enchufado, en la puerta, venta
 | F78 | **RTTY / PSK31**: modos de texto de radioaficionado, muy robustos por radio de largo alcance (recibir libre; transmitir con licencia) | ✅ código, 0.1.4 (19 dic; en Radio de emergencia, solo recibir; tono automático, opción LSB; WAV de prueba psk31-prueba.wav y rtty-prueba.wav en ..\pruebas; falta con un receptor de onda corta) |
 | F10 | Meshtastic: sin hardware de momento (decisión del dueño); se puede avanzar contra `meshtasticd` por TCP sin radio | Más adelante |
 | F67 | **Identificar plantas con la cámara**: antes, prueba de concepto fuera de la app midiendo aciertos con fotos reales; nunca setas; siempre «no comer solo por la app» | Más adelante |
-| F68 | **Guías abiertas de plantas y setas con fotos** (comestibles, medicinales y, sobre todo, tóxicas y sus parecidas): buscar fuentes con licencia libre y montarlas como biblioteca (como la del campo) | A investigar |
+| F68 | **Plantas y setas peligrosas** (decidido el 19 dic: solo para no envenenarse, tóxicas y sus parecidas; packs por región; fotos libres y texto propio; **beta con aviso**, sin revisión de experto). ✅ Europa (84 especies, 17 MB) y Norteamérica (77, 15 MB) montadas: `tools/plantas/` (`build.py`, `especies.yaml` y `lote-*.yaml`, 113 especies en 4 idiomas, 2–5 fuentes por peligrosa). Probado en el móvil por búsqueda. **Falta**: alojarlas (GitHub Releases) y meterlas en el catálogo (decide el dueño: las hace públicas); Latinoamérica y Oceanía | 0.1.4/0.1.5 |
 | F69 | Previsión del tiempo por barómetro (no todos los móviles lo tienen: si falta, solo la guía de nubes). La tendencia de 3 h y el aviso de tormenta ya existen en Barómetro; faltaría solo el aviso en segundo plano | Sin fecha |
 
 

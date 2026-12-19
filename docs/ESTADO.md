@@ -25,6 +25,8 @@
     quita a los 10 s un grupo wifi directo sin clientes (la app lo recrea, ~1 s de hueco) y, con el permiso ya concedido,
     el botón mandaba el texto vacío. Se ve desde el PC (para `netsh wlan` Windows pide la ubicación: se miró a mano).
     Faltan las de dos móviles.
+  - **F68 plantas y setas peligrosas** (tarde del 19 dic): packs Europa y Norteamérica montados (ver BACKLOG). Generador `tools/plantas/build.py`;
+    `python -I tools/plantas/build.py eu|na` (fotos en ../plantas-cache, salida en ../plantas-build). No subidos ni en el catálogo.
   - **Ficha de Play preparada para la 0.1.4** (sin publicar): descripción en 4 idiomas con **29 herramientas** (no 27:
     contando como la 0.1.3, que tenía 28 entradas y decía 26, la 0.1.4 suma Mensajes por sonido, Documentos y Archivos por
     QR), centinela 2, cartel wifi, baliza, Morse con cámara, documentos, sonido, QR y onda corta; todas por debajo de 4000
