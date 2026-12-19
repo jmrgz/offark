@@ -374,8 +374,18 @@ fun ZimArticleScreen(bookId: String, path: String) {
         value = true to ZimLibrary.book(bookId)
     }
     val (loaded, book) = state
-    // No article asked for: the library's home (search, topics, A–Z), ZimHomeUi.kt.
-    if (path.isEmpty() && book != null && ZimPlatform.supported) return ZimLibraryHome(book)
+    // No article asked for: its front page in the reader's language if it has one per language (ZimLanguageHome),
+    // otherwise the library's home (search, topics, A–Z), ZimHomeUi.kt.
+    val lang = org.offark.app.data.AppSettings.effectiveLanguage
+    val langHome by produceState<String?>(null, book, lang) {
+        value = if (book == null || path.isNotEmpty()) "" else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { org.offark.app.zim.ZimLanguageHome.of(book, lang) } ?: ""
+    }
+    if (path.isEmpty() && book != null && ZimPlatform.supported) {
+        val home = langHome
+        if (home == null) { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }; return }
+        if (home.isNotEmpty()) return ZimArticleScreen(bookId, home)
+        return ZimLibraryHome(book)
+    }
     if (!ZimPlatform.supported || (loaded && book == null)) {
         Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
             Text(
