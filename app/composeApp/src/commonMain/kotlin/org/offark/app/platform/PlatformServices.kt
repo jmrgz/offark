@@ -12,6 +12,9 @@ expect fun utcOffsetMillis(millis: Long): Long
 /** Short local date + time, e.g. "17/11/2026 13:05", in the given language. */
 expect fun formatDateTime(millis: Long, lang: String): String
 
+/** Local date with the day of the week, e.g. "vie, 19 dic 2026", in the given language. */
+expect fun formatDate(millis: Long, lang: String): String
+
 /** Local time of day, e.g. "14:32" (or "2:32 PM" where that is the locale's style). */
 expect fun formatTime(millis: Long, lang: String): String
 

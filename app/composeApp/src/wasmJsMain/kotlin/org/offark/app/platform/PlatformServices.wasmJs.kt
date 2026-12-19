@@ -7,6 +7,8 @@ private fun jsTzOffsetMinutes(): Int = js("new Date().getTimezoneOffset()")
 private fun jsTzOffsetAt(ms: Double): Int = js("new Date(ms).getTimezoneOffset()")
 private fun jsFormatDateTime(ms: Double, lang: String): String =
     js("new Date(ms).toLocaleString(lang, { dateStyle: 'short', timeStyle: 'short' })")
+private fun jsFormatDate(ms: Double, lang: String): String =
+    js("new Date(ms).toLocaleDateString(lang, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })")
 private fun jsFormatTime(ms: Double, lang: String): String =
     js("new Date(ms).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })")
 private fun jsRegion(): String? = js(
@@ -26,6 +28,8 @@ actual fun todayEpochDay(): Long = (jsNow().toLong() - jsTzOffsetMinutes() * 60_
 actual fun utcOffsetMillis(millis: Long): Long = -jsTzOffsetAt(millis.toDouble()) * 60_000L
 
 actual fun formatDateTime(millis: Long, lang: String): String = jsFormatDateTime(millis.toDouble(), lang)
+
+actual fun formatDate(millis: Long, lang: String): String = jsFormatDate(millis.toDouble(), lang)
 
 actual fun formatTime(millis: Long, lang: String): String = jsFormatTime(millis.toDouble(), lang)
 

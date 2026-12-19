@@ -30,6 +30,10 @@ actual fun formatDateTime(millis: Long, lang: String): String =
         .withLocale(Locale.forLanguageTag(lang))
         .format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()))
 
+actual fun formatDate(millis: Long, lang: String): String =
+    DateTimeFormatter.ofPattern("EEE, d MMM yyyy", Locale.forLanguageTag(lang))
+        .format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()))
+
 actual fun formatTime(millis: Long, lang: String): String =
     DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
         .withLocale(Locale.forLanguageTag(lang))

@@ -163,5 +163,6 @@ object ToolsData {
         cleanSharedPngs(all = true) // temporary images left from "share" (Android cache/pizarra/)
         Pantry.list.reset(); Diary.list.reset() // idem (encrypted documents tools.pantry, tools.diary)
         Documents.vault.reset() // idem (docs-index, doc-<id>-<n>)
+        org.offark.app.sentinel.SentinelGuard.log.reset(); org.offark.app.sentinel.SentinelWatch.log.reset() // idem (sentinel-log-*)
     }
 }

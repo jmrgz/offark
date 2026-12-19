@@ -1,8 +1,17 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 758 pruebas automáticas, 0 fallos.
+Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 760 pruebas automáticas, 0 fallos.
 
 ## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4
+
+- **Centinela 2 (F46), parte A: historial** (19 dic, probado en el móvil): cada móvil (centinela y guardia) guarda su historial
+  **cifrado** (`SentinelLog` sobre SecurePlanStore; 500 entradas o 30 días; se borra con el PIN de pánico y «Borrar mis datos»).
+  Además de los avisos, apunta armado/desarmado y desde dónde (guardia, el propio centinela o su horario), conexión perdida y
+  recuperada estando armado, «dejó de oírse» y el aviso enviado por la red sin internet. Pantalla: por días, icono por tipo,
+  alarmas en rojo, filtro «Todo / Solo alarmas», «Ver más» y «Borrar historial» con confirmación. Nuevo `formatDate`.
+  Siguiente: **B (foto del movimiento al guardia)** y luego **C (vigilabebés)**; orden decidido por el dueño. B y C cambian la
+  declaración de Play («no se graba ni envía foto ni audio»): actualizar declaración y política de privacidad antes de publicar.
+  Después: página web de funciones en GitHub Pages, en 4 idiomas, generada desde el código (mostrar en local antes de publicar).
 
 - **0.1.3 publicada en Google Play** (18 dic). Miniaturas nuevas de promo general en los 4 vídeos de la ficha
   (`fastlane/_src/make_thumbnail.py` → `..\entrega-video\miniaturas\`). Borrados del canal los 4 vídeos viejos del 17 dic.

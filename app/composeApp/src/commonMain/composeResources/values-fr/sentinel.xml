@@ -117,4 +117,20 @@
     <string name="sen_w_sched_keep">Avec un horaire, la sentinelle reste allumée même si vous quittez l’appli (notification « Sentinelle »).</string>
     <string name="sen_kind_sched_on">armée par son horaire</string>
     <string name="sen_kind_sched_off">désarmée par son horaire</string>
+    <string name="sen_history">Historique</string>
+    <string name="sen_filter_all">Tout</string>
+    <string name="sen_filter_alarms">Alarmes seulement (%1$d)</string>
+    <string name="sen_kind_armed">armé</string>
+    <string name="sen_kind_disarmed">désarmé</string>
+    <string name="sen_by_guard">depuis le gardien</string>
+    <string name="sen_by_screen">sur la sentinelle</string>
+    <string name="sen_by_sched">par son horaire</string>
+    <string name="sen_kind_silent">ne s’entend plus</string>
+    <string name="sen_kind_link_lost">connexion perdue</string>
+    <string name="sen_kind_link_back">connexion rétablie</string>
+    <string name="sen_kind_mesh_sent">alerte envoyée par le réseau sans internet</string>
+    <string name="sen_more">Voir plus (%1$d)</string>
+    <string name="sen_clear">Effacer l’historique</string>
+    <string name="sen_clear_sure">Effacer tout l’historique ? Touchez encore pour confirmer</string>
+    <string name="sen_history_note">Gardé chiffré sur ce téléphone 30 jours (jusqu’à 500 entrées).</string>
 </resources>

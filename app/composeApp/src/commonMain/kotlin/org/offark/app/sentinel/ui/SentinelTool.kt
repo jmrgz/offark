@@ -52,6 +52,11 @@ import org.offark.app.messages.rememberQrReader
 import org.offark.app.messages.ui.QrBox
 import org.offark.app.platform.KeyValueStore
 import org.offark.app.platform.formatTime
+import org.offark.app.platform.formatDate
+import org.offark.app.sentinel.SentinelLog
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import org.offark.app.platform.nowMillis
 import org.offark.app.sentinel.Coverage
 import org.offark.app.sentinel.NoiseDetector
@@ -211,6 +216,12 @@ private fun kindText(kind: String) = when (kind) {
     "mesh" -> stringResource(Res.string.sen_kind_mesh)
     "sched_on" -> stringResource(Res.string.sen_kind_sched_on)
     "sched_off" -> stringResource(Res.string.sen_kind_sched_off)
+    "armed" -> stringResource(Res.string.sen_kind_armed)
+    "disarmed" -> stringResource(Res.string.sen_kind_disarmed)
+    "silent" -> stringResource(Res.string.sen_kind_silent)
+    "link_lost" -> stringResource(Res.string.sen_kind_link_lost)
+    "link_back" -> stringResource(Res.string.sen_kind_link_back)
+    "mesh_sent" -> stringResource(Res.string.sen_kind_mesh_sent)
     else -> kind
 }
 
@@ -241,17 +252,59 @@ private fun TimeStepper(label: String, minute: Int, onChange: (Int) -> Unit) {
     }
 }
 
+/** F46 A: the history kept on this phone, by day, newest first; [showWho] on the guard (which sentinel). */
 @Composable
-private fun EventList(events: List<Pair<String?, SentinelEvent>>) {
-    SectionTitle(stringResource(Res.string.sen_events))
-    if (events.isEmpty()) Text(stringResource(Res.string.sen_no_events), style = MaterialTheme.typography.bodyMedium)
+private fun History(log: SentinelLog, showWho: Boolean) {
+    LaunchedEffect(log) { runCatching { log.load() } }
+    val scope = rememberCoroutineScope()
     val lang = AppSettings.effectiveLanguage
-    events.take(20).forEach { (who, e) ->
+    var onlyAlarms by remember { mutableStateOf(false) }
+    var shown by remember { mutableIntStateOf(30) }
+    var sure by remember { mutableStateOf(false) }
+    val all = log.entries
+    val alarms = all.count { it.kind in SentinelLog.ALARMS }
+    val list = if (onlyAlarms) all.filter { it.kind in SentinelLog.ALARMS } else all
+    SectionTitle(stringResource(Res.string.sen_history))
+    if (all.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(!onlyAlarms, { onlyAlarms = false }, label = { Text(stringResource(Res.string.sen_filter_all)) }, modifier = Modifier.heightIn(min = 48.dp))
+        FilterChip(onlyAlarms, { onlyAlarms = true }, label = { Text(stringResource(Res.string.sen_filter_alarms, alarms)) }, modifier = Modifier.heightIn(min = 48.dp))
+    }
+    if (list.isEmpty()) Text(stringResource(Res.string.sen_no_events), style = MaterialTheme.typography.bodyMedium)
+    var day: String? = null
+    list.take(shown).forEach { e ->
+        val d = formatDate(e.at, lang)
+        if (d != day) {
+            day = d
+            Text(d, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+        }
+        val alarm = e.kind in SentinelLog.ALARMS
+        val detail = when (e.detail) {
+            "guard" -> stringResource(Res.string.sen_by_guard)
+            "screen" -> stringResource(Res.string.sen_by_screen)
+            "sched" -> stringResource(Res.string.sen_by_sched)
+            else -> e.detail.ifBlank { null }
+        }
         Text(
-            formatTime(e.at, lang) + " · " + listOfNotNull(who, kindText(e.kind), e.detail.ifBlank { null }).joinToString(" · "),
+            iconOf(e.kind) + "  " + formatTime(e.at, lang) + " · " +
+                listOfNotNull(e.who.takeIf { showWho && it.isNotBlank() }, kindText(e.kind), detail).joinToString(" · "),
             style = MaterialTheme.typography.bodyLarge,
+            fontWeight = if (alarm) FontWeight.Bold else FontWeight.Normal,
+            color = if (alarm) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
         )
     }
+    if (list.size > shown) TextButton(onClick = { shown += 50 }) { Text(stringResource(Res.string.sen_more, list.size - shown)) }
+    Text(stringResource(Res.string.sen_history_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (all.isNotEmpty()) TextButton(onClick = {
+        if (sure) { sure = false; scope.launch { runCatching { log.clear() } } } else sure = true
+    }) { Text(stringResource(if (sure) Res.string.sen_clear_sure else Res.string.sen_clear), color = if (sure) MaterialTheme.colorScheme.error else Color.Unspecified) }
+}
+
+private fun iconOf(kind: String) = when (kind) {
+    "noise" -> "🔊"; "knock" -> "💥"; "motion" -> "👁️"
+    "armed", "sched_on" -> "🔒"; "disarmed", "sched_off" -> "🔓"
+    "off_restart", "off_local" -> "⚠️"; "silent" -> "🔇"
+    "link_lost" -> "📵"; "link_back" -> "📶"; "mesh", "mesh_sent" -> "📨"
+    else -> "•"
 }
 
 /** 🟢 / 🟡 / 🔴 and what to do about it. */
@@ -373,7 +426,7 @@ private fun GuardScreen(onStop: () -> Unit) {
         Text(stringResource(if (MeshPrefs.enabled) Res.string.sen_mesh_on else Res.string.sen_mesh_off_guard), style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         HorizontalDivider()
-        EventList(SentinelGuard.events.map { (who, e) -> who to e })
+        History(SentinelGuard.log, showWho = true)
         NoteCard(stringResource(Res.string.sen_keep_open))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = onStop) { Text(stringResource(Res.string.sen_stop)) }
@@ -544,7 +597,7 @@ private fun WatchScreen(onStop: () -> Unit) {
         ScheduleSection()
         NoteCard(stringResource(Res.string.sen_w_tip))
         HorizontalDivider()
-        EventList(SentinelWatch.events.map { null to it })
+        History(SentinelWatch.log, showWho = false)
         NoteCard(stringResource(Res.string.sen_keep_open))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = onStop) { Text(stringResource(Res.string.sen_stop)) }

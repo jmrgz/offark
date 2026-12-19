@@ -117,4 +117,20 @@
     <string name="sen_w_sched_keep">With a schedule the sentinel keeps running when you leave the app (“Sentinel” notification).</string>
     <string name="sen_kind_sched_on">armed by its schedule</string>
     <string name="sen_kind_sched_off">disarmed by its schedule</string>
+    <string name="sen_history">History</string>
+    <string name="sen_filter_all">All</string>
+    <string name="sen_filter_alarms">Alarms only (%1$d)</string>
+    <string name="sen_kind_armed">armed</string>
+    <string name="sen_kind_disarmed">disarmed</string>
+    <string name="sen_by_guard">from the guard</string>
+    <string name="sen_by_screen">on the sentinel</string>
+    <string name="sen_by_sched">by its schedule</string>
+    <string name="sen_kind_silent">stopped being heard</string>
+    <string name="sen_kind_link_lost">connection lost</string>
+    <string name="sen_kind_link_back">connection back</string>
+    <string name="sen_kind_mesh_sent">alarm sent by the no-internet network</string>
+    <string name="sen_more">Show more (%1$d)</string>
+    <string name="sen_clear">Clear history</string>
+    <string name="sen_clear_sure">Clear all the history? Tap again to confirm</string>
+    <string name="sen_history_note">Kept encrypted on this phone for 30 days (up to 500 entries).</string>
 </resources>

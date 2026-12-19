@@ -117,4 +117,20 @@
     <string name="sen_w_sched_keep">Com horário, a sentinela continua ligada mesmo se você sair do app (notificação «Sentinela»).</string>
     <string name="sen_kind_sched_on">armado pelo horário</string>
     <string name="sen_kind_sched_off">desarmado pelo horário</string>
+    <string name="sen_history">Histórico</string>
+    <string name="sen_filter_all">Tudo</string>
+    <string name="sen_filter_alarms">Só alarmes (%1$d)</string>
+    <string name="sen_kind_armed">armado</string>
+    <string name="sen_kind_disarmed">desarmado</string>
+    <string name="sen_by_guard">pelo guarda</string>
+    <string name="sen_by_screen">no sentinela</string>
+    <string name="sen_by_sched">pelo seu horário</string>
+    <string name="sen_kind_silent">deixou de ser ouvido</string>
+    <string name="sen_kind_link_lost">conexão perdida</string>
+    <string name="sen_kind_link_back">conexão recuperada</string>
+    <string name="sen_kind_mesh_sent">aviso enviado pela rede sem internet</string>
+    <string name="sen_more">Ver mais (%1$d)</string>
+    <string name="sen_clear">Apagar histórico</string>
+    <string name="sen_clear_sure">Apagar todo o histórico? Toque de novo para confirmar</string>
+    <string name="sen_history_note">Guardado cifrado neste celular por 30 dias (até 500 entradas).</string>
 </resources>

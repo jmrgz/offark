@@ -90,7 +90,21 @@ object SentinelGuard {
     var addresses by mutableStateOf<List<String>>(emptyList()); private set
     var peer by mutableStateOf<Peer?>(null); private set
     var alarm by mutableStateOf<Alarm?>(null); private set
-    val events = mutableStateListOf<Pair<String, SentinelEvent>>()
+    /** F46 A: what happened, kept encrypted across restarts (newest first). */
+    val log = SentinelLog(SentinelLog.secure, "sentinel-log-guard")
+
+    private fun record(who: String, kind: String, detail: String = "", at: Long = nowMillis()) {
+        scope.launch { runCatching { log.load(); log.add(LogEntry(at, kind, detail, who)) } }
+    }
+
+    /** When this guard last ordered arming, and when the sentinel last said its schedule acts: who armed it. */
+    private var armOrderedAt = 0L
+    private var schedAt = 0L
+    private fun armedBy(now: Long) = when {
+        now - schedAt < 120_000 -> "sched"
+        now - armOrderedAt < 120_000 -> "guard"
+        else -> "screen"
+    }
 
     private var link: LineLink? = null
     private var channel: SignedChannel? = null
@@ -124,8 +138,7 @@ object SentinelGuard {
             val name = peer?.name ?: m.text.substringAfter('«', "").substringBefore('»').ifBlank { "?" }
             // "🚨 Centinela «Salón»: ruido +15 dB · 14:03" -> "ruido +15 dB" (the time is the event's own)
             val e = SentinelEvent("mesh", m.text.substringAfter(": ", m.text).substringBeforeLast(" · ").trim(), m.sentAt)
-            events.add(0, name to e)
-            if (events.size > 50) events.removeAt(events.lastIndex)
+            record(name, e.kind, e.detail, e.at)
             raise(Alarm(e, name))
         }
         if (fresh.isNotEmpty()) KeyValueStore.put(K_MESH_SEEN, seen.toString())
@@ -151,7 +164,10 @@ object SentinelGuard {
                 val c = Coverage.of(p, nowMillis())
                 if (c == Coverage.WEAK && lastCoverage == Coverage.GOOD && WatchState.isOn(p.state) && mode != Mode.SCREEN) SentinelPlatform.alarmVibrate(250)
                 lastCoverage = c
-                if (alarm == null && WatchState.isOn(p.state) && nowMillis() - p.lastHeard > SILENCE_MS && p.lastHeard != dismissedSilence) raise(Alarm(null, p.name))
+                if (alarm == null && WatchState.isOn(p.state) && nowMillis() - p.lastHeard > SILENCE_MS && p.lastHeard != dismissedSilence) {
+                    record(p.name, "silent")
+                    raise(Alarm(null, p.name))
+                }
             }
         }
     }
@@ -219,7 +235,7 @@ object SentinelGuard {
     /** The guard asked to disarm (so the sentinel showing up disarmed is no surprise); cleared on arming. */
     private var disarmOrdered = false
 
-    fun arm() { disarmOrdered = false; order("ARM") { WatchState.isOn(it) } }
+    fun arm() { disarmOrdered = false; armOrderedAt = nowMillis(); order("ARM") { WatchState.isOn(it) } }
     fun disarm() { disarmOrdered = true; order("DISARM") { !WatchState.isOn(it) }; silence() }
 
     /** Sends [type] and checks the sentinel's state follows within 4 s; up to 3 tries. */
@@ -255,6 +271,8 @@ object SentinelGuard {
         // What it was before this connection (it may have restarted meanwhile); the first state tells
         var before: String? = peer?.state
         var fresh = true
+        // It had dropped while on watch: say it is back
+        if (peer?.connected == false && WatchState.isOn(before)) record(peer?.name ?: "?", "link_back")
         peer = Peer(hello.body.ifBlank { "?" }.take(40), l.remote, true, nowMillis(), WatchState.DISARMED)
         myMesh()?.let { ch.sendOn(l, "MESH", it) }
         val pinger = scope.launch {
@@ -268,14 +286,20 @@ object SentinelGuard {
                 "BEAT", "STATE" -> {
                     peer = p.copy(connected = true, lastHeard = nowMillis(), state = f.body)
                     // Armed anew (here, from the sentinel's screen or by its schedule): a later disarm must be asked for again
-                    if (f.body == WatchState.ARMED && before != WatchState.ARMED) disarmOrdered = false
+                    if (f.body == WatchState.ARMED && before != WatchState.ARMED) {
+                        disarmOrdered = false
+                        // Not when the guard just opened and finds it already armed: that is not news
+                        if (before != null) record(p.name, "armed", armedBy(nowMillis()))
+                    }
                     if (WatchState.unexpectedOff(before, f.body, disarmOrdered)) {
                         SentinelPlatform.log("guard: ${p.name} disarmed unexpectedly (restart=$fresh)")
                         val e = SentinelEvent(if (fresh) "off_restart" else "off_local", "", nowMillis())
-                        events.add(0, p.name to e)
-                        if (events.size > 50) events.removeAt(events.lastIndex)
+                        record(p.name, e.kind)
                         raise(Alarm(e, p.name))
-                    } else if (!WatchState.isOn(f.body) && alarm?.event == null) silence()
+                    } else {
+                        if (before == WatchState.ARMED && !WatchState.isOn(f.body)) record(p.name, "disarmed", if (nowMillis() - schedAt < 120_000) "sched" else "guard")
+                        if (!WatchState.isOn(f.body) && alarm?.event == null) silence()
+                    }
                     before = f.body
                     fresh = false
                 }
@@ -283,8 +307,7 @@ object SentinelGuard {
                     peer = p.copy(connected = true, lastHeard = nowMillis())
                     val parts = f.body.split('|')
                     val e = SentinelEvent(parts.getOrElse(0) { "?" }, parts.getOrElse(1) { "" }, nowMillis())
-                    events.add(0, p.name to e)
-                    if (events.size > 50) events.removeAt(events.lastIndex)
+                    record(p.name, e.kind, e.detail, e.at)
                     raise(Alarm(e, p.name))
                 }
                 "MESH" -> if (f.body.matches(MeshAddress.ADDRESS)) KeyValueStore.put(K_SENTINEL_MESH, f.body)
@@ -292,10 +315,8 @@ object SentinelGuard {
                 "SCHED" -> {
                     peer = p.copy(connected = true, lastHeard = nowMillis())
                     if (f.body == "off") disarmOrdered = true
-                    if (f.body == "on" || f.body == "off") {
-                        events.add(0, p.name to SentinelEvent(if (f.body == "on") "sched_on" else "sched_off", "", nowMillis()))
-                        if (events.size > 50) events.removeAt(events.lastIndex)
-                    }
+                    // The arming or disarming that follows is recorded as done by its schedule
+                    if (f.body == "on" || f.body == "off") schedAt = nowMillis()
                 }
                 "PONG" -> f.body.toLongOrNull()?.let { sent ->
                     val now = nowMillis()
@@ -306,7 +327,7 @@ object SentinelGuard {
         pinger.cancel()
         if (link === l) {
             link = null; channel = null
-            peer?.let { peer = it.copy(connected = false) }
+            peer?.let { if (WatchState.isOn(it.state)) record(it.name, "link_lost"); peer = it.copy(connected = false) }
         }
     }
 
@@ -406,7 +427,15 @@ object SentinelWatch {
     var picture by mutableStateOf<ByteArray?>(null); private set
     /** Zone cells watched by the camera; empty = all of the picture. */
     var zone by mutableStateOf(MotionDetector.parseZone(KeyValueStore.get(K_ZONE))); private set
-    val events = mutableStateListOf<SentinelEvent>()
+    /** F46 A: what happened, kept encrypted across restarts (newest first). */
+    val log = SentinelLog(SentinelLog.secure, "sentinel-log-watch")
+
+    private fun record(kind: String, detail: String = "", at: Long = nowMillis()) {
+        scope.launch { runCatching { log.load(); log.add(LogEntry(at, kind, detail)) } }
+    }
+
+    /** Who started the arming under way: "screen", "guard" or "sched". */
+    private var armBy = "screen"
     /** The guard's messaging address is known (exchanged over Wi-Fi): alarms can go by the mesh. */
     var meshReady by mutableStateOf(KeyValueStore.get(K_GUARD_MESH) != null); private set
     /** When the last alarm went by the mesh; 0 = never. */
@@ -423,6 +452,7 @@ object SentinelWatch {
     private var conn: LineLink? = null
     private var channel: SignedChannel? = null
     private val unsent = ArrayDeque<SentinelEvent>()
+    private var lostWhileArmed = false
 
     fun pairWith(p: Pairing?) {
         pairing = p
@@ -455,13 +485,13 @@ object SentinelWatch {
                 ArmSchedule.Edge.ARM -> if (!WatchState.isOn(state)) {
                     SentinelPlatform.log("watch schedule: arm")
                     sendNow("SCHED", "on")
-                    arm()
+                    arm("sched")
                 }
                 ArmSchedule.Edge.DISARM -> if (WatchState.isOn(state)) {
                     SentinelPlatform.log("watch schedule: disarm")
                     // Told first, so that the guard does not take it for an intruder pressing "Disarm"
                     if (sendNow("SCHED", "off")) delay(1_500)
-                    disarm()
+                    disarm("sched")
                 }
                 null -> {}
             }
@@ -557,16 +587,19 @@ object SentinelWatch {
         link = Link.NONE
     }
 
-    fun arm() {
+    fun arm(by: String = "screen") {
+        armBy = by
         armJob?.cancel()
         armJob = scope.launch {
             for (left in exitDelay downTo 1) { changeState(WatchState.arming(left)); delay(1_000) }
             changeState(WatchState.ARMED)
+            record("armed", armBy)
         }
     }
 
-    fun disarm() {
+    fun disarm(by: String = "screen") {
         armJob?.cancel(); armJob = null
+        if (state == WatchState.ARMED) record("disarmed", by)
         changeState(WatchState.DISARMED)
     }
 
@@ -580,8 +613,7 @@ object SentinelWatch {
         SentinelPlatform.log("watch trip $kind $detail state=$state")
         if (state != WatchState.ARMED) return
         val e = SentinelEvent(kind, detail, nowMillis())
-        events.add(0, e)
-        if (events.size > 50) events.removeAt(events.lastIndex)
+        record(kind, detail, e.at)
         if (!sendNow("EVENT", "$kind|$detail")) unsent.addLast(e)
         // The guard out of reach: also by the mesh, if the guard's address is known
         if (link != Link.CONNECTED || nowMillis() - guardHeard > MESH_AFTER_MS) scope.launch { runCatching { meshAlarm(e) } }
@@ -596,6 +628,7 @@ object SentinelWatch {
         val text = getString(Res.string.sen_mesh_text, name.ifBlank { "Centinela" }, "$kind ${e.detail}".trim(), formatTime(e.at, AppSettings.effectiveLanguage))
         Messages.compose(Contact(g.substringBefore(':'), g.substringAfter(':'), "", 0), MsgKind.SENTINEL, text)
         meshSentAt = nowMillis()
+        record("mesh_sent", "$kind ${e.detail}".trim())
         SentinelPlatform.log("watch alarm sent by the mesh")
     }
 
@@ -619,6 +652,7 @@ object SentinelWatch {
             if (!ok) { c.close(); link = Link.FAILED; delay(3_000); continue }
             conn = c; channel = ch
             guardAddress = c.remote
+            if (lostWhileArmed) { record("link_back"); lostWhileArmed = false }
             link = Link.CONNECTED
             guardHeard = nowMillis()
             ch.sendOn(c, "STATE", state)
@@ -632,14 +666,15 @@ object SentinelWatch {
                 if (f.type != "PING") SentinelPlatform.log("watch got ${f.type}")
                 guardHeard = nowMillis()
                 when (f.type) {
-                    "ARM" -> arm()
-                    "DISARM" -> disarm()
+                    "ARM" -> arm("guard")
+                    "DISARM" -> disarm("guard")
                     "PING" -> ch.sendOn(c, "PONG", f.body)
                     "MESH" -> if (f.body.matches(MeshAddress.FULL)) { KeyValueStore.put(K_GUARD_MESH, f.body); meshReady = true }
                 }
             }
             beat.cancel()
             if (conn === c) { conn = null; channel = null }
+            if (running && state == WatchState.ARMED && !lostWhileArmed) { record("link_lost"); lostWhileArmed = true }
             if (running) { link = Link.FAILED; delay(2_000) }
         }
     }
