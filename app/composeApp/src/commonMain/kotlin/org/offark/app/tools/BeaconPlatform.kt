@@ -1,5 +1,6 @@
 package org.offark.app.tools
 
+import androidx.compose.runtime.Composable
 import kotlinx.coroutines.flow.Flow
 
 /** One sighting of a beacon: [id] is the radio address (it changes now and then), [rssi] in dBm. */
@@ -16,3 +17,7 @@ expect object BeaconRadio {
     /** Beacons heard while collected; ends if Bluetooth stops or scanning fails. */
     fun scan(): Flow<BeaconSeen>
 }
+
+/** Asks only for Bluetooth (nearby devices on 12+, location before); [onResult] gets whether it was granted. */
+@Composable
+expect fun rememberBeaconPermission(onResult: (Boolean) -> Unit): () -> Unit

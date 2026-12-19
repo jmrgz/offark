@@ -11,6 +11,11 @@ import android.bluetooth.le.ScanFilter
 import android.bluetooth.le.ScanResult
 import android.bluetooth.le.ScanSettings
 import android.os.ParcelUuid
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -95,5 +100,19 @@ actual object BeaconRadio {
         val ok = runCatching { scanner.startScan(listOf(ScanFilter.Builder().setServiceUuid(ParcelUuid(SERVICE)).build()), settings, cb) }.isSuccess
         if (!ok) close()
         awaitClose { runCatching { scanner.stopScan(cb) } }
+    }
+}
+
+@Composable
+actual fun rememberBeaconPermission(onResult: (Boolean) -> Unit): () -> Unit {
+    val cb = rememberUpdatedState(onResult)
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        cb.value(BleTransport.hasPermissions(AndroidPlatform.appContext))
+    }
+    return remember(launcher) {
+        {
+            if (BleTransport.hasPermissions(AndroidPlatform.appContext)) cb.value(true)
+            else runCatching { launcher.launch(BleTransport.runtimePermissions()) }.onFailure { cb.value(false) }
+        }
     }
 }

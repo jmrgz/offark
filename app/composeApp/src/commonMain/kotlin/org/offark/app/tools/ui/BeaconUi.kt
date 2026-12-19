@@ -31,9 +31,9 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.offark.app.generated.resources.*
 import org.offark.app.mesh.MeshPlatform
-import org.offark.app.mesh.rememberMeshPermissionRequest
 import org.offark.app.tools.BeaconRadio
 import org.offark.app.tools.BeaconResult
+import org.offark.app.tools.rememberBeaconPermission
 import org.offark.app.tools.Device
 import org.offark.app.tools.Sound
 import org.offark.app.tools.algo.Beacon
@@ -64,7 +64,7 @@ fun BeaconCard() {
         result = if (!MeshPlatform.bluetoothOn()) BeaconResult.BLUETOOTH_OFF else null
         searching = result == null
     }
-    val ask = rememberMeshPermissionRequest { ok -> if (ok) pending?.invoke() else result = BeaconResult.NO_PERMISSION; pending = null }
+    val ask = rememberBeaconPermission { ok -> if (ok) pending?.invoke() else result = BeaconResult.NO_PERMISSION; pending = null }
     fun withPermission(action: () -> Unit) {
         if (MeshPlatform.permissionsGranted()) action() else { pending = action; ask() }
     }
