@@ -143,7 +143,7 @@ class KitRunner(
                 set(t.key) { it.copy(status = KitFileStatus.UNRESOLVED, message = e.message ?: e.javaClass.simpleName, checking = false) }
                 notify(); continue
             } finally {
-                android.util.Log.i("OffArkKit", "resolve ${t.key} ${System.currentTimeMillis() - started} ms")
+                runCatching { android.util.Log.i("OffArkKit", "resolve ${t.key} ${System.currentTimeMillis() - started} ms") }
             }
             resolved[t.key] = r
             val present = isPresent(r, existing)
