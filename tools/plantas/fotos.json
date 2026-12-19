@@ -1,4 +1,108 @@
 {
+ "_a_mano": {
+  "castanea-sativa": [
+   "File:Cupula Edelkastanie, Castanea sativa 8.JPG",
+   "File:Castanea sativa (fruit)-20110927-RM-102702.jpg",
+   "i553639201"
+  ],
+  "conium-maculatum": [
+   "i380322226",
+   "i39636129",
+   "i39636158"
+  ],
+  "taxus-baccata": [
+   "File:Yew Berries.jpg",
+   "File:Yew Berries (Taxus baccata) - geograph.org.uk - 7335800.jpg",
+   "i335726033"
+  ]
+ },
+ "aconitum-napellus": [
+  {
+   "attribution": "Bernd Haynold",
+   "id": "c33573e0c62e3",
+   "license": "CC BY-SA 2.5",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Aconitum_napellus_230705.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Aconitum_napellus_230705.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Thomas Ebner, some rights reserved (CC BY), uploaded by Thomas Ebner",
+   "id": "i416861673",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/416861673",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/416861673/large.jpeg"
+  },
+  {
+   "attribution": "(c) Jacek Pietruszewski, some rights reserved (CC BY), uploaded by Jacek Pietruszewski",
+   "id": "i48686192",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/48686192",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/48686192/large.jpeg"
+  }
+ ],
+ "actaea-pachypoda": [
+  {
+   "attribution": "D. Gordon E. Robertson",
+   "id": "c7743397384c1",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:White_Baneberry_(Actaea_pachypoda).jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/White_Baneberry_%28Actaea_pachypoda%29.jpg/960px-White_Baneberry_%28Actaea_pachypoda%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Michael Newlon, some rights reserved (CC BY)",
+   "id": "i447997288",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/447997288",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/447997288/large.jpg"
+  },
+  {
+   "attribution": "(c) sblumen, some rights reserved (CC BY)",
+   "id": "i219142190",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/219142190",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/219142190/large.jpg"
+  }
+ ],
+ "aesculus-hippocastanum": [
+  {
+   "attribution": "no rights reserved",
+   "id": "i447944482",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/447944482",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/447944482/large.jpeg"
+  },
+  {
+   "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+   "id": "i38519668",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/38519668",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/38519668/large.jpg"
+  },
+  {
+   "attribution": "(c) Brian White, some rights reserved (CC BY)",
+   "id": "i73427333",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/73427333",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/73427333/large.jpg"
+  }
+ ],
  "agaricus-campestris": [
   {
    "attribution": "Wikimedia Commons",
@@ -26,6 +130,122 @@
    "page": "https://www.inaturalist.org/photos/1196316",
    "source": "iNaturalist",
    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1196316/large.jpg"
+  }
+ ],
+ "agaricus-xanthodermus": [
+  {
+   "attribution": "Velella",
+   "id": "c1869ab3e153c",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Agaricus_xanthodermus_section.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Agaricus_xanthodermus_section.jpg/960px-Agaricus_xanthodermus_section.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Anisha Kumra, some rights reserved (CC BY)",
+   "id": "i144785717",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/144785717",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/144785717/large.jpg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i764018281",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/764018281",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/764018281/large.jpg"
+  }
+ ],
+ "ageratina-altissima": [
+  {
+   "attribution": "Sten Porse",
+   "id": "c6749962bb238",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Eupatorium-rugosum-flowers.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Eupatorium-rugosum-flowers.JPG/960px-Eupatorium-rugosum-flowers.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+   "id": "i174704611",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/174704611",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/174704611/large.jpg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i53345888",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/53345888",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/53345888/large.jpeg"
+  }
+ ],
+ "allium-canadense": [
+  {
+   "attribution": "Sam Wilson",
+   "id": "c7bda0134cb79",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wild_Onion_Blossoms_(Allium).jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Wild_Onion_Blossoms_%28Allium%29.jpg/960px-Wild_Onion_Blossoms_%28Allium%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Annika Lindqvist, some rights reserved (CC BY), uploaded by Annika Lindqvist",
+   "id": "i37516298",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/37516298",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/37516298/large.jpeg"
+  },
+  {
+   "attribution": "(c) Mike B, some rights reserved (CC BY-SA), uploaded by Mike B",
+   "id": "i42172861",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/42172861",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/42172861/large.jpg"
+  }
+ ],
+ "allium-tricoccum": [
+  {
+   "attribution": "Fungus Guy",
+   "id": "ce72c7a476dce",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wild_leeks_(Whitefish_I)_1.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Wild_leeks_%28Whitefish_I%29_1.JPG/960px-Wild_leeks_%28Whitefish_I%29_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+   "id": "i249782454",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/249782454",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/249782454/large.jpg"
+  },
+  {
+   "attribution": "(c) Annie Weissman, some rights reserved (CC BY), uploaded by Annie Weissman",
+   "id": "i141770637",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/141770637",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/141770637/large.jpg"
   }
  ],
  "allium-ursinum": [
@@ -57,6 +277,151 @@
    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/10675/large.jpg"
   }
  ],
+ "amanita-bisporigera": [
+  {
+   "attribution": "Dan Molter (shroomydan)",
+   "id": "cafebfdd2a1e4",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Amanita_bisporigera_17932.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Amanita_bisporigera_17932.jpg/960px-Amanita_bisporigera_17932.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY)",
+   "id": "i330361432",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/330361432",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/330361432/large.jpg"
+  },
+  {
+   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY)",
+   "id": "i311127198",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/311127198",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/311127198/large.jpeg"
+  }
+ ],
+ "amanita-caesarea": [
+  {
+   "attribution": "Yaqui",
+   "id": "c9feed81e7c68",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Oronges.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Oronges.jpg/960px-Oronges.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Davide Puddu, some rights reserved (CC BY), uploaded by Davide Puddu",
+   "id": "i7018635",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/7018635",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7018635/large.jpg"
+  },
+  {
+   "attribution": "(c) Biodiversity Heritage Library, some rights reserved (CC BY)",
+   "id": "i2066840",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/2066840",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2066840/large.jpg"
+  }
+ ],
+ "amanita-muscaria": [
+  {
+   "attribution": "Onderwijsgek",
+   "id": "c464a1ce20329",
+   "license": "CC BY-SA 3.0 nl",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_3_vliegenzwammen_op_rij.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Amanita_muscaria_3_vliegenzwammen_op_rij.jpg/960px-Amanita_muscaria_3_vliegenzwammen_op_rij.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Borja Fierro-Leva, some rights reserved (CC BY), uploaded by Borja Fierro-Leva",
+   "id": "i448681419",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/448681419",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448681419/large.jpg"
+  },
+  {
+   "attribution": "(c) Drew T Henderson, some rights reserved (CC BY-SA), uploaded by Drew T Henderson",
+   "id": "i59724451",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/59724451",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/59724451/large.jpeg"
+  }
+ ],
+ "amanita-ocreata": [
+  {
+   "attribution": "This image was created by user Ryane Snow (snowman) at Mushroom Observer, a source for mycological images.You can contac",
+   "id": "c885fcb46c7ad",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Amanita_ocreata_79782.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Amanita_ocreata_79782.jpg/960px-Amanita_ocreata_79782.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Thomas Laxton, some rights reserved (CC BY-SA), uploaded by Thomas Laxton",
+   "id": "i12926003",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/12926003",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12926003/large.jpeg"
+  },
+  {
+   "attribution": "(c) LJ Moore-McClelland, some rights reserved (CC BY), uploaded by LJ Moore-McClelland",
+   "id": "i64891836",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/64891836",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/64891836/large.jpg"
+  }
+ ],
+ "amanita-pantherina": [
+  {
+   "attribution": "inyucho from Holland",
+   "id": "cbbedcbbaa24b",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Amanita_pantherina_(1468298504).jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Amanita_pantherina_%281468298504%29.jpg/960px-Amanita_pantherina_%281468298504%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Davide Puddu, some rights reserved (CC BY), uploaded by Davide Puddu",
+   "id": "i29239726",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/29239726",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29239726/large.jpeg"
+  },
+  {
+   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY), uploaded by Alan Rockefeller",
+   "id": "i18760669",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/18760669",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/18760669/large.jpeg"
+  }
+ ],
  "amanita-phalloides": [
   {
    "attribution": "Archenzo",
@@ -84,6 +449,760 @@
    "page": "https://www.inaturalist.org/photos/392666373",
    "source": "iNaturalist",
    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/392666373/large.jpeg"
+  }
+ ],
+ "amanita-rubescens": [
+  {
+   "attribution": "No machine-readable author provided. Archenzo assumed (based on copyright claims).",
+   "id": "c128ddd14ebbf",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Amanita_rubescens.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Amanita_rubescens.JPG/960px-Amanita_rubescens.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Oleksii Vasyliuk, some rights reserved (CC BY)",
+   "id": "i297395003",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/297395003",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/297395003/large.jpg"
+  },
+  {
+   "attribution": "(c) Myles McSweeney, some rights reserved (CC BY)",
+   "id": "i549735048",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/549735048",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/549735048/large.jpg"
+  }
+ ],
+ "amanita-smithiana": [
+  {
+   "attribution": "Nathan Wilson",
+   "id": "c488a70c1a056",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Amanita_smithiana_1403.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Amanita_smithiana_1403.jpg/960px-Amanita_smithiana_1403.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) heather gardner-madras, some rights reserved (CC BY-SA)",
+   "id": "i76210",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/76210",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/76210/large.jpg"
+  },
+  {
+   "attribution": "(c) Mandy Hackney, some rights reserved (CC BY)",
+   "id": "i163221689",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/163221689",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/163221689/large.jpeg"
+  }
+ ],
+ "amanita-verna": [
+  {
+   "attribution": "Sinisa Radic",
+   "id": "c0841d49aba2b",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Amanita_verna_3.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Amanita_verna_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Davide Puddu, some rights reserved (CC BY), uploaded by Davide Puddu",
+   "id": "i29238677",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/29238677",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29238677/large.jpeg"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by Danny Cicchetti",
+   "id": "i76219879",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/76219879",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/76219879/large.jpg"
+  }
+ ],
+ "amanita-virosa": [
+  {
+   "attribution": "en:User:Ben DeRoy",
+   "id": "c2e2aae41a209",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Destroying_Angel_02.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Destroying_Angel_02.jpg/960px-Destroying_Angel_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i338371641",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/338371641",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/338371641/large.jpg"
+  },
+  {
+   "attribution": "(c) Anita Engler, some rights reserved (CC BY)",
+   "id": "i736118412",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/736118412",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/736118412/large.jpg"
+  }
+ ],
+ "apium-graveolens": [
+  {
+   "attribution": "MPF",
+   "id": "caa38410f3c4a",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2023-06-22_Apium_graveolens_(Wild_Celery),_Elswick,_Northumberland_4.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/2023-06-22_Apium_graveolens_%28Wild_Celery%29%2C_Elswick%2C_Northumberland_4.jpg/960px-2023-06-22_Apium_graveolens_%28Wild_Celery%29%2C_Elswick%2C_Northumberland_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by John Cowles",
+   "id": "i452349106",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/452349106",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/452349106/large.jpeg"
+  },
+  {
+   "attribution": "(c) Colin Meurk, some rights reserved (CC BY-SA), uploaded by Colin Meurk",
+   "id": "i5132987",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/5132987",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/5132987/large.jpeg"
+  }
+ ],
+ "arisaema-triphyllum": [
+  {
+   "attribution": "Hardyplants at English Wikipedia",
+   "id": "c8c68e69fb776",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Arisaema_triphyllum2.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Arisaema_triphyllum2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Tom Norton, some rights reserved (CC BY)",
+   "id": "i129027155",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/129027155",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/129027155/large.jpeg"
+  },
+  {
+   "attribution": "(c) Loïc Mathieu, some rights reserved (CC BY)",
+   "id": "i503655684",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/503655684",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/503655684/large.jpeg"
+  }
+ ],
+ "armillaria-mellea": [
+  {
+   "attribution": "Stu's Images",
+   "id": "cfc4942254d37",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Armillaria_mellea,_Honey_Fungus,_UK_1.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Armillaria_mellea%2C_Honey_Fungus%2C_UK_1.jpg/960px-Armillaria_mellea%2C_Honey_Fungus%2C_UK_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Nathan Wilson, some rights reserved (CC BY-SA)",
+   "id": "i10028",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/10028",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/10028/large.jpg"
+  },
+  {
+   "attribution": "(c) Davide Puddu, some rights reserved (CC BY), uploaded by Davide Puddu",
+   "id": "i335390229",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/335390229",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/335390229/large.jpeg"
+  }
+ ],
+ "arum-maculatum": [
+  {
+   "attribution": "Wikimedia Commons",
+   "id": "c9c762bcd46fc",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Arum_maculatum_0_700.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Arum_maculatum_0_700.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Grzegorz Grzejszczak, some rights reserved (CC BY-SA), uploaded by Grzegorz Grzejszczak",
+   "id": "i70987997",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/70987997",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/70987997/large.jpeg"
+  },
+  {
+   "attribution": "(c) bernhard_hiller, some rights reserved (CC BY)",
+   "id": "i358357228",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/358357228",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/358357228/large.jpeg"
+  }
+ ],
+ "asparagus-acutifolius": [
+  {
+   "attribution": "Wikimedia Commons",
+   "id": "c8de38ec1345f",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Asparagus_acutifolius_frutos.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Asparagus_acutifolius_frutos.jpg/960px-Asparagus_acutifolius_frutos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Žan Rode, some rights reserved (CC BY)",
+   "id": "i405044000",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/405044000",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/405044000/large.jpeg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i370246467",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/370246467",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/370246467/large.jpeg"
+  }
+ ],
+ "atropa-belladonna": [
+  {
+   "attribution": "(c) Henry Miller, some rights reserved (CC BY)",
+   "id": "i220232317",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/220232317",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/220232317/large.jpg"
+  },
+  {
+   "attribution": "(c) Daniel Cahen, some rights reserved (CC BY)",
+   "id": "i151051186",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/151051186",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/151051186/large.jpeg"
+  },
+  {
+   "attribution": "(c) Paul Cook, some rights reserved (CC BY)",
+   "id": "i95750877",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/95750877",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/95750877/large.jpg"
+  }
+ ],
+ "boletus-edulis": [
+  {
+   "attribution": "Holger Krisp",
+   "id": "c2ddd39c5b569",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:(Gemeine_Steinpilz)_Boletus_edulis.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%28Gemeine_Steinpilz%29_Boletus_edulis.jpg/960px-%28Gemeine_Steinpilz%29_Boletus_edulis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Davide Puddu, some rights reserved (CC BY), uploaded by Davide Puddu",
+   "id": "i29239600",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/29239600",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29239600/large.jpeg"
+  },
+  {
+   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY), uploaded by Alan Rockefeller",
+   "id": "i5731114",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/5731114",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/5731114/large.jpeg"
+  }
+ ],
+ "borago-officinalis": [
+  {
+   "attribution": "Jengod",
+   "id": "c3bbe6105568a",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Blue_borage_flowers_2526205868_6b35bbac29_b.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Blue_borage_flowers_2526205868_6b35bbac29_b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Eleftherios Katsillis, some rights reserved (CC BY), uploaded by Eleftherios Katsillis",
+   "id": "i119390622",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/119390622",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/119390622/large.jpeg"
+  },
+  {
+   "attribution": "(c) Eleftherios Katsillis, some rights reserved (CC BY), uploaded by Eleftherios Katsillis",
+   "id": "i119390385",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/119390385",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/119390385/large.jpeg"
+  }
+ ],
+ "bryonia-dioica": [
+  {
+   "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+   "id": "i553532414",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/553532414",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/553532414/large.jpg"
+  },
+  {
+   "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+   "id": "i554030551",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/554030551",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/554030551/large.jpg"
+  },
+  {
+   "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+   "id": "i612863277",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/612863277",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/612863277/large.jpg"
+  }
+ ],
+ "calocybe-gambosa": [
+  {
+   "attribution": "User:Strobilomyces",
+   "id": "cc892d2223ad8",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Calocybe_gambosa_080420wa.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Calocybe_gambosa_080420wa.jpg/960px-Calocybe_gambosa_080420wa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Davide Puddu, some rights reserved (CC BY), uploaded by Davide Puddu",
+   "id": "i12823857",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/12823857",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12823857/large.jpeg"
+  },
+  {
+   "attribution": "(c) Susan Marley, some rights reserved (CC BY)",
+   "id": "i265753960",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/265753960",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/265753960/large.jpeg"
+  }
+ ],
+ "calvatia-gigantea": [
+  {
+   "attribution": "The original uploader was Sulfur at English Wikipedia.",
+   "id": "ca4a212b28972",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Giant_Puffball.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Giant_Puffball.jpg/960px-Giant_Puffball.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by Yehor Yatsiuk",
+   "id": "i77020346",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/77020346",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/77020346/large.jpeg"
+  },
+  {
+   "attribution": "(c) Jacqui Geux, some rights reserved (CC BY)",
+   "id": "i3089906",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/3089906",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/3089906/large.JPG"
+  }
+ ],
+ "camassia-quamash": [
+  {
+   "attribution": "no rights reserved, uploaded by Walter Fertig",
+   "id": "i460622533",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/460622533",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/460622533/large.jpg"
+  },
+  {
+   "attribution": "(c) Ed Alverson, some rights reserved (CC BY)",
+   "id": "i75465102",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/75465102",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75465102/large.jpg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i375267533",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/375267533",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/375267533/large.jpg"
+  }
+ ],
+ "cantharellus-cibarius": [
+  {
+   "attribution": "Wikimedia Commons",
+   "id": "c0713ce1d7bff",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Chanterelle_Cantharellus_cibarius.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Chanterelle_Cantharellus_cibarius.jpg/960px-Chanterelle_Cantharellus_cibarius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Björn S..., some rights reserved (CC BY-SA)",
+   "id": "i78254813",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/78254813",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/78254813/large.jpg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i430849322",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/430849322",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/430849322/large.jpeg"
+  }
+ ],
+ "cantharellus-formosus": [
+  {
+   "attribution": "This image was created by user caphillkid at Mushroom Observer, a source for mycological images.You can contact this use",
+   "id": "c234266d18d0d",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cantharellus_formosus_174975_Belfair.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Cantharellus_formosus_174975_Belfair.jpg/960px-Cantharellus_formosus_174975_Belfair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY), uploaded by Alan Rockefeller",
+   "id": "i168845865",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/168845865",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168845865/large.jpeg"
+  },
+  {
+   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY), uploaded by Alan Rockefeller",
+   "id": "i5924085",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/5924085",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/5924085/large.jpeg"
+  }
+ ],
+ "cantharellus-lateritius": [
+  {
+   "attribution": "Dan Molter",
+   "id": "c01f2761599df",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cantharellus_lateritius_54894.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Cantharellus_lateritius_54894.jpg/960px-Cantharellus_lateritius_54894.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) mycowalt, some rights reserved (CC BY-SA), uploaded by mycowalt",
+   "id": "i13078653",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/13078653",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/13078653/large.jpeg"
+  },
+  {
+   "attribution": "(c) Fluff Berger, some rights reserved (CC BY-SA), uploaded by Fluff Berger",
+   "id": "i434013",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/434013",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/434013/large.JPG"
+  }
+ ],
+ "castanea-sativa": [
+  {
+   "attribution": "böhringer friedrich",
+   "id": "c69a978e629a4",
+   "license": "CC BY-SA 2.5",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Cupula_Edelkastanie,_Castanea_sativa_8.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Cupula_Edelkastanie%2C_Castanea_sativa_8.JPG/960px-Cupula_Edelkastanie%2C_Castanea_sativa_8.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "Reinhold Möller Ermell",
+   "id": "c9bfdc32f7571",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Castanea_sativa_(fruit)-20110927-RM-102702.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Castanea_sativa_%28fruit%29-20110927-RM-102702.jpg/960px-Castanea_sativa_%28fruit%29-20110927-RM-102702.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Svend Hansen, some rights reserved (CC BY)",
+   "id": "i553639201",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/553639201",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/553639201/large.jpg"
+  }
+ ],
+ "chlorophyllum-molybdites": [
+  {
+   "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+   "id": "i55300800",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/55300800",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/55300800/large.jpeg"
+  },
+  {
+   "attribution": "(c) Amber M. King, some rights reserved (CC BY), uploaded by Amber M. King",
+   "id": "i391393065",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/391393065",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/391393065/large.jpeg"
+  },
+  {
+   "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+   "id": "i55300704",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/55300704",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/55300704/large.jpeg"
+  }
+ ],
+ "chlorophyllum-rhacodes": [
+  {
+   "attribution": "Dominicus Johannes Bergsma",
+   "id": "cfd8b38998c19",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Knolparasolzwammen._09-11-2023._(d.j.b).jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Knolparasolzwammen._09-11-2023._%28d.j.b%29.jpg/960px-Knolparasolzwammen._09-11-2023._%28d.j.b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Peter O'Connor aka anemoneprojectors, some rights reserved (CC BY-SA)",
+   "id": "i2904858",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/2904858",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2904858/large.jpg"
+  },
+  {
+   "attribution": "(c) Jörg Hempel, some rights reserved (CC BY-SA)",
+   "id": "i2904857",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/2904857",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2904857/large.jpg"
+  }
+ ],
+ "cicuta-maculata": [
+  {
+   "attribution": "Williammehlhorn at English Wikipedia",
+   "id": "c2538f542077c",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Cicuta_maculata.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Cicuta_maculata.jpg/960px-Cicuta_maculata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by Megan Blackmore",
+   "id": "i211661118",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/211661118",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/211661118/large.jpeg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i427861564",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/427861564",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427861564/large.jpeg"
+  }
+ ],
+ "cicuta-virosa": [
+  {
+   "attribution": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+   "id": "c42a3e9f28a25",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Cicuta_virosa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-038_cropped.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Cicuta_virosa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-038_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Элеонора Анатольевна, some rights reserved (CC BY), uploaded by Элеонора Анатольевна",
+   "id": "i294047887",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/294047887",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/294047887/large.jpeg"
+  },
+  {
+   "attribution": "(c) Stanislav Murashkin, some rights reserved (CC BY)",
+   "id": "i561542459",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/561542459",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/561542459/large.jpg"
+  }
+ ],
+ "clitocybe-rivulosa": [
+  {
+   "attribution": "Strobilomyces",
+   "id": "c83c9d13a7942",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Clitocybe_rivulosa_20081116w.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Clitocybe_rivulosa_20081116w.JPG/960px-Clitocybe_rivulosa_20081116w.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) pinonbistro, some rights reserved (CC BY-SA)",
+   "id": "i24557441",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/24557441",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/24557441/large.jpeg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i91092512",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/91092512",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/91092512/large.jpg"
+  }
+ ],
+ "clitopilus-prunulus": [
+  {
+   "attribution": "James Lindsey",
+   "id": "cd96c9007728b",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Clitopilus_prunulus_-_Lindsey.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Clitopilus_prunulus_-_Lindsey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Jose Castro, some rights reserved (CC BY)",
+   "id": "i578897187",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/578897187",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/578897187/large.jpg"
+  },
+  {
+   "attribution": "(c) pinonbistro, some rights reserved (CC BY-SA)",
+   "id": "i24544107",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/24544107",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/24544107/large.jpeg"
   }
  ],
  "colchicum-autumnale": [
@@ -117,15 +1236,6 @@
  ],
  "conium-maculatum": [
   {
-   "attribution": "MPF",
-   "id": "c4ab03d0cf5aa",
-   "license": "CC BY-SA 3.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Conium_maculatum_Cresswell_01.jpg",
-   "source": "Wikimedia Commons",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Conium_maculatum_Cresswell_01.jpg/960px-Conium_maculatum_Cresswell_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-  },
-  {
    "attribution": "(c) L.J. Lamera, some rights reserved (CC BY), uploaded by L.J. Lamera",
    "id": "i380322226",
    "license": "CC BY 4.0",
@@ -135,25 +1245,219 @@
    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/380322226/large.jpg"
   },
   {
-   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY)",
-   "id": "i110667602",
+   "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+   "id": "i39636129",
    "license": "CC BY 4.0",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "page": "https://www.inaturalist.org/photos/110667602",
+   "page": "https://www.inaturalist.org/photos/39636129",
    "source": "iNaturalist",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/110667602/large.jpg"
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/39636129/large.jpg"
+  },
+  {
+   "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+   "id": "i39636158",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/39636158",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/39636158/large.jpg"
+  }
+ ],
+ "convallaria-majalis": [
+  {
+   "attribution": "Ivar Leidus",
+   "id": "c9d1b3ca79e8d",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Convallaria_majalis_inflorescence_-_Keila.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Convallaria_majalis_inflorescence_-_Keila.jpg/960px-Convallaria_majalis_inflorescence_-_Keila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by Vladimir",
+   "id": "i42995958",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/42995958",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/42995958/large.jpeg"
+  },
+  {
+   "attribution": "(c) Ryan Sorrells, some rights reserved (CC BY)",
+   "id": "i500751842",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/500751842",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/500751842/large.jpg"
+  }
+ ],
+ "coprinopsis-atramentaria": [
+  {
+   "attribution": "James Lindsey",
+   "id": "cd72673939329",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Coprinopsis_atramentaria_3_-_Lindsey.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Coprinopsis_atramentaria_3_-_Lindsey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Vincent B., some rights reserved (CC BY), uploaded by Vincent B.",
+   "id": "i751297716",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/751297716",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/751297716/large.jpg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i701289492",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/701289492",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/701289492/large.jpg"
+  }
+ ],
+ "coprinus-comatus": [
+  {
+   "attribution": "A. Uciechowska",
+   "id": "ce281193ef646",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Coprinus_comatus.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Coprinus_comatus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Tom Norton, some rights reserved (CC BY), uploaded by Tom Norton",
+   "id": "i93399523",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/93399523",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/93399523/large.jpeg"
+  },
+  {
+   "attribution": "(c) Thomas Mesaglio, some rights reserved (CC BY)",
+   "id": "i379222802",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/379222802",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/379222802/large.jpg"
+  }
+ ],
+ "coriaria-myrtifolia": [
+  {
+   "attribution": "No machine-readable author provided. Victor M. Vicente Selvas assumed (based on copyright claims).",
+   "id": "c2f3a73d4c17c",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Roldor0032.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Roldor0032.JPG/960px-Roldor0032.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Tim Johnson, some rights reserved (CC BY), uploaded by Tim Johnson",
+   "id": "i130278070",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/130278070",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/130278070/large.jpg"
+  },
+  {
+   "attribution": "(c) Daniel Macías Gómez, some rights reserved (CC BY), uploaded by Daniel Macías Gómez",
+   "id": "i140233639",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/140233639",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/140233639/large.jpeg"
+  }
+ ],
+ "cortinarius-orellanus": [
+  {
+   "attribution": "Andreas Kunze",
+   "id": "cef1ad559b762",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2013-10-16_Cortinarius_orellanus_1a.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/2013-10-16_Cortinarius_orellanus_1a.jpg/960px-2013-10-16_Cortinarius_orellanus_1a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Jose Castro, some rights reserved (CC BY)",
+   "id": "i139699317",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/139699317",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/139699317/large.jpeg"
+  }
+ ],
+ "cortinarius-rubellus": [
+  {
+   "attribution": "Eric Steinert",
+   "id": "c492110956540",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cortinarius_rubellus_01.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Cortinarius_rubellus_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Albert Cardona, some rights reserved (CC BY)",
+   "id": "i93384549",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/93384549",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/93384549/large.jpg"
+  },
+  {
+   "attribution": "(c) Justin Paulin, some rights reserved (CC BY)",
+   "id": "i297778015",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/297778015",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/297778015/large.jpeg"
+  }
+ ],
+ "datura-stramonium": [
+  {
+   "attribution": "No machine-readable author provided. Taka assumed (based on copyright claims).",
+   "id": "c328dd727b8ea",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Datura_stramonium_2_(2005_07_07).jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Datura_stramonium_2_%282005_07_07%29.jpg/960px-Datura_stramonium_2_%282005_07_07%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) \nGero Brandenburg, some rights reserved (CC BY-SA)",
+   "id": "i137958289",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/137958289",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/137958289/large.jpg"
+  },
+  {
+   "attribution": "(c) Alex Abair, some rights reserved (CC BY)",
+   "id": "i722884051",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/722884051",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/722884051/large.jpg"
   }
  ],
  "daucus-carota": [
-  {
-   "attribution": "User:Tigerente",
-   "id": "cb1cebaab7bb0",
-   "license": "CC BY-SA 3.0",
-   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Daucus_carota.jpg",
-   "source": "Wikimedia Commons",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Daucus_carota.jpg/960px-Daucus_carota.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-  },
   {
    "attribution": "(c) Eleftherios Katsillis, some rights reserved (CC BY), uploaded by Eleftherios Katsillis",
    "id": "i115648219",
@@ -171,6 +1475,1291 @@
    "page": "https://www.inaturalist.org/photos/175825604",
    "source": "iNaturalist",
    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175825604/large.jpg"
+  },
+  {
+   "attribution": "(c) Saryu Mae 前 朝琉, some rights reserved (CC BY), uploaded by Saryu Mae 前 朝琉",
+   "id": "i435058164",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/435058164",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/435058164/large.jpeg"
+  }
+ ],
+ "digitalis-purpurea": [
+  {
+   "attribution": "Bernd Haynold",
+   "id": "c76e2f4fccf38",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Digitalis_purpurea_220605.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Digitalis_purpurea_220605.jpg/960px-Digitalis_purpurea_220605.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) nbasargin, some rights reserved (CC BY)",
+   "id": "i464372621",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/464372621",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/464372621/large.jpg"
+  },
+  {
+   "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+   "id": "i451204175",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/451204175",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/451204175/large.jpeg"
+  }
+ ],
+ "ecballium-elaterium": [
+  {
+   "attribution": "Kurt Stueber",
+   "id": "c932ae69284f5",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Ecballium_elaterium1.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Ecballium_elaterium1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Daniel Cahen, some rights reserved (CC BY), uploaded by Daniel Cahen",
+   "id": "i28593452",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/28593452",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/28593452/large.jpeg"
+  },
+  {
+   "attribution": "(c) Joey Bom, some rights reserved (CC BY)",
+   "id": "i344977999",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/344977999",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/344977999/large.jpg"
+  }
+ ],
+ "entoloma-sinuatum": [
+  {
+   "attribution": "Eugene Popov",
+   "id": "cec0c28aca60b",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Entoloma_sinuatum_54291818.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Entoloma_sinuatum_54291818.jpg/960px-Entoloma_sinuatum_54291818.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Lazar Popović, some rights reserved (CC BY)",
+   "id": "i236603260",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/236603260",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/236603260/large.jpeg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i441238849",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/441238849",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/441238849/large.jpeg"
+  }
+ ],
+ "foeniculum-vulgare": [
+  {
+   "attribution": "Elekes Andor",
+   "id": "cf5d7edb89ae1",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Foeniculum_vulgare_in_2025.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Foeniculum_vulgare_in_2025.jpg/960px-Foeniculum_vulgare_in_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+   "id": "i728691608",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/728691608",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/728691608/large.jpg"
+  },
+  {
+   "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+   "id": "i694643730",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/694643730",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/694643730/large.jpg"
+  }
+ ],
+ "galerina-marginata": [
+  {
+   "attribution": "Lebrac",
+   "id": "ce309a29b0838",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gifth%C3%A4ublinge.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Gifth%C3%A4ublinge.jpg/960px-Gifth%C3%A4ublinge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY), uploaded by Alan Rockefeller",
+   "id": "i456769231",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/456769231",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/456769231/large.jpg"
+  },
+  {
+   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY), uploaded by Alan Rockefeller",
+   "id": "i456762435",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/456762435",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/456762435/large.jpg"
+  }
+ ],
+ "gentiana-lutea": [
+  {
+   "attribution": "Bernd Haynold",
+   "id": "cf88cd63571f0",
+   "license": "CC BY-SA 2.5",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Gentiana_lutea_230705.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gentiana_lutea_230705.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Udo Schmidt, some rights reserved (CC BY-SA)",
+   "id": "i482131",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/482131",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/482131/large.jpg"
+  },
+  {
+   "attribution": "(c) Thomas Koffel, some rights reserved (CC BY), uploaded by Thomas Koffel",
+   "id": "i9268104",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/9268104",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/9268104/large.jpeg"
+  }
+ ],
+ "gyromitra-esculenta": [
+  {
+   "attribution": "ChristianSW",
+   "id": "c1ac5c0c0427c",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Fr%C3%BChjahrs-Giftlorchel,_LSG_Seppenser_Bach,_2019-04.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Fr%C3%BChjahrs-Giftlorchel%2C_LSG_Seppenser_Bach%2C_2019-04.jpg/960px-Fr%C3%BChjahrs-Giftlorchel%2C_LSG_Seppenser_Bach%2C_2019-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Jeffrey Lee (he/him/his), some rights reserved (CC BY)",
+   "id": "i18867417",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/18867417",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/18867417/large.jpg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i34215523",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/34215523",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/34215523/large.jpg"
+  }
+ ],
+ "hebeloma-crustuliniforme": [
+  {
+   "attribution": "User:Strobilomyces",
+   "id": "c212bef0a9e46",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Hebeloma_crustuliniforme_20061022wa.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Hebeloma_crustuliniforme_20061022wa.jpg/960px-Hebeloma_crustuliniforme_20061022wa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by relet",
+   "id": "i162404249",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/162404249",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162404249/large.jpeg"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by relet",
+   "id": "i162404270",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/162404270",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162404270/large.jpeg"
+  }
+ ],
+ "heracleum-mantegazzianum": [
+  {
+   "attribution": "anastasiiamerkulova",
+   "id": "c761414b75612",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:0_Heracleum_mantegazzianum,_native,_Zelenchuksky_District,_Karachay-Cherkessia,_Caucasus_Mts,_Russia_1.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/0_Heracleum_mantegazzianum%2C_native%2C_Zelenchuksky_District%2C_Karachay-Cherkessia%2C_Caucasus_Mts%2C_Russia_1.jpg/960px-0_Heracleum_mantegazzianum%2C_native%2C_Zelenchuksky_District%2C_Karachay-Cherkessia%2C_Caucasus_Mts%2C_Russia_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) F. Bemmerlein-Lux, some rights reserved (CC BY), uploaded by F. Bemmerlein-Lux",
+   "id": "i319710749",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/319710749",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/319710749/large.jpg"
+  },
+  {
+   "attribution": "(c) Valerii Darmostuk, some rights reserved (CC BY), uploaded by Valerii Darmostuk",
+   "id": "i86523769",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/86523769",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/86523769/large.jpg"
+  }
+ ],
+ "hyoscyamus-niger": [
+  {
+   "attribution": "Chilepine (talk · contribs)",
+   "id": "c2379ac879d0f",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Henbane1.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Henbane1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Christina s.l., some rights reserved (CC BY)",
+   "id": "i42095319",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/42095319",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/42095319/large.jpg"
+  },
+  {
+   "attribution": "(c) 謝麗霦, some rights reserved (CC BY)",
+   "id": "i382892141",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/382892141",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/382892141/large.jpg"
+  }
+ ],
+ "hypholoma-capnoides": [
+  {
+   "attribution": "Eric Steinert",
+   "id": "cd7530ffd14a7",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Hypholoma_capnoides.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Hypholoma_capnoides.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY), uploaded by Alan Rockefeller",
+   "id": "i5666658",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/5666658",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/5666658/large.jpeg"
+  },
+  {
+   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY), uploaded by Alan Rockefeller",
+   "id": "i5741794",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/5741794",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/5741794/large.jpeg"
+  }
+ ],
+ "hypholoma-fasciculare": [
+  {
+   "attribution": "Jörg Hempel",
+   "id": "c44cfd31152c8",
+   "license": "CC BY-SA 2.0 de",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Hypholoma_fasciculare_LC0091.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Hypholoma_fasciculare_LC0091.jpg/960px-Hypholoma_fasciculare_LC0091.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY), uploaded by Alan Rockefeller",
+   "id": "i109907882",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/109907882",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/109907882/large.jpeg"
+  },
+  {
+   "attribution": "(c) Rand Workman, some rights reserved (CC BY-SA), uploaded by Rand Workman",
+   "id": "i147869406",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/147869406",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/147869406/large.jpeg"
+  }
+ ],
+ "inocybe-erubescens": [
+  {
+   "attribution": "Andreas Kunze",
+   "id": "cb591f6c9aadb",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2010-04-27_Inocybe_erubescens.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/2010-04-27_Inocybe_erubescens.jpg/960px-2010-04-27_Inocybe_erubescens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Elena A. Kizilova (Елена А. Кизилова), certains droits réservés (CC BY), publiées par Elena A. Kizilova (Елена А. Кизилова)",
+   "id": "i44009550",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/44009550",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44009550/large.jpeg"
+  },
+  {
+   "attribution": "(c) aga_l_, some rights reserved (CC BY)",
+   "id": "i206834630",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/206834630",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/206834630/large.jpeg"
+  }
+ ],
+ "kalmia-latifolia": [
+  {
+   "attribution": "Qwert1234",
+   "id": "c5a7ef50b2d64",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kalmia_latifolia_Japan.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Kalmia_latifolia_Japan.JPG/960px-Kalmia_latifolia_Japan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Alex Abair, some rights reserved (CC BY), uploaded by Alex Abair",
+   "id": "i395501030",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/395501030",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/395501030/large.jpg"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by Alan Weakley",
+   "id": "i257931664",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/257931664",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/257931664/large.jpg"
+  }
+ ],
+ "kuehneromyces-mutabilis": [
+  {
+   "attribution": "Wikimedia Commons",
+   "id": "c34349bff1ffa",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Stockschwaemmchen.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Stockschwaemmchen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Dr. Hans-Günter Wagner, some rights reserved (CC BY-SA)",
+   "id": "i332957297",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/332957297",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/332957297/large.jpg"
+  },
+  {
+   "attribution": "(c) Dr. Hans-Günter Wagner, some rights reserved (CC BY-SA)",
+   "id": "i332957294",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/332957294",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/332957294/large.jpg"
+  }
+ ],
+ "laburnum-anagyroides": [
+  {
+   "attribution": "Enrico Blasutto",
+   "id": "c2e9ff379f016",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Laburnum_anagyroides_ENBLA03.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Laburnum_anagyroides_ENBLA03.jpg/960px-Laburnum_anagyroides_ENBLA03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Daniel Cahen, some rights reserved (CC BY), uploaded by Daniel Cahen",
+   "id": "i129203110",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/129203110",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/129203110/large.jpeg"
+  },
+  {
+   "attribution": "(c) Patrick Hacker, some rights reserved (CC BY)",
+   "id": "i275050444",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/275050444",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/275050444/large.jpeg"
+  }
+ ],
+ "lactarius-deliciosus": [
+  {
+   "attribution": "Wikimedia Commons",
+   "id": "c6b6f4901311e",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Lactarius_deliciosus.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Lactarius_deliciosus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Oliver Clarke, some rights reserved (CC BY), uploaded by Oliver Clarke",
+   "id": "i38110125",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/38110125",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/38110125/large.jpg"
+  },
+  {
+   "attribution": "(c) Oliver Clarke, some rights reserved (CC BY), uploaded by Oliver Clarke",
+   "id": "i38110289",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/38110289",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/38110289/large.jpg"
+  }
+ ],
+ "laetiporus-sulphureus": [
+  {
+   "attribution": "Rror",
+   "id": "ccc63e3dd3311",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Laetiporus_sulphureus_big.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Laetiporus_sulphureus_big.jpg/960px-Laetiporus_sulphureus_big.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i98944765",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/98944765",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/98944765/large.jpg"
+  },
+  {
+   "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+   "id": "i435866428",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/435866428",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/435866428/large.jpeg"
+  }
+ ],
+ "lepiota-brunneoincarnata": [
+  {
+   "attribution": "User:Strobilomyces",
+   "id": "c21ccd8e41db6",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Lepiota_brunneoincarnata_060823w.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Lepiota_brunneoincarnata_060823w.jpg/960px-Lepiota_brunneoincarnata_060823w.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i436936263",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/436936263",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/436936263/large.jpeg"
+  },
+  {
+   "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY)",
+   "id": "i99013013",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/99013013",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/99013013/large.jpeg"
+  }
+ ],
+ "lycoperdon-perlatum": [
+  {
+   "attribution": "Daniel Ullrich, Threedots",
+   "id": "cf0a840124a0f",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Single_lycoperdon_perlatum.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Single_lycoperdon_perlatum.jpg/960px-Single_lycoperdon_perlatum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Jacob Weston, some rights reserved (CC BY), uploaded by Jacob Weston",
+   "id": "i457560069",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/457560069",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/457560069/large.jpg"
+  },
+  {
+   "attribution": "(c) Justin, some rights reserved (CC BY)",
+   "id": "i106844",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/106844",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/106844/large.jpg"
+  }
+ ],
+ "macrolepiota-procera": [
+  {
+   "attribution": "Chrumps",
+   "id": "c1f7a30065dc9",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Macrolepiota-procera.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Macrolepiota-procera.jpg/960px-Macrolepiota-procera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Lucian Clanet, some rights reserved (CC BY), uploaded by Lucian Clanet",
+   "id": "i440636205",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/440636205",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/440636205/large.jpeg"
+  },
+  {
+   "attribution": "(c) Andreas Rockstein, some rights reserved (CC BY-SA)",
+   "id": "i24258524",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/24258524",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/24258524/large.jpg"
+  }
+ ],
+ "mandragora-autumnalis": [
+  {
+   "attribution": "(c) Lorenzo Emanuele Labate, some rights reserved (CC BY)",
+   "id": "i449061241",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/449061241",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/449061241/large.jpeg"
+  },
+  {
+   "attribution": "(c) Elias, some rights reserved (CC BY)",
+   "id": "i487401214",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/487401214",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/487401214/large.jpeg"
+  },
+  {
+   "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+   "id": "i476524295",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/476524295",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/476524295/large.jpeg"
+  }
+ ],
+ "marasmius-oreades": [
+  {
+   "attribution": "Strobilomyces",
+   "id": "c8eac90ce9428",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Marasmius_oreades_garden_050829B.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Marasmius_oreades_garden_050829B.JPG/960px-Marasmius_oreades_garden_050829B.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Davide Puddu, some rights reserved (CC BY), uploaded by Davide Puddu",
+   "id": "i12823596",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/12823596",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12823596/large.jpeg"
+  },
+  {
+   "attribution": "(c) Thomas Nataprawira, some rights reserved (CC BY), uploaded by Thomas Nataprawira",
+   "id": "i75932371",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/75932371",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75932371/large.jpeg"
+  }
+ ],
+ "menispermum-canadense": [
+  {
+   "attribution": "Jaume Saint-Hilaire, Jean Henri,1772-1845.",
+   "id": "cc323beb5f28b",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Menispermum_canadense,_Saint-Hilaire-1.png",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Menispermum_canadense%2C_Saint-Hilaire-1.png/960px-Menispermum_canadense%2C_Saint-Hilaire-1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+   "id": "i120633416",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/120633416",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/120633416/large.jpg"
+  },
+  {
+   "attribution": "(c) John G. Phillips, some rights reserved (CC BY), uploaded by John G. Phillips",
+   "id": "i23089105",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/23089105",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/23089105/large.jpg"
+  }
+ ],
+ "morchella-americana": [
+  {
+   "attribution": "Alan Rockefeller",
+   "id": "c422724b905f3",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Morchella_americana_closer.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Morchella_americana_closer.JPG/960px-Morchella_americana_closer.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Summit Metro Parks, some rights reserved (CC BY), uploaded by Summit Metro Parks",
+   "id": "i39397454",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/39397454",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/39397454/large.jpeg"
+  },
+  {
+   "attribution": "(c) Alina Martin, some rights reserved (CC BY)",
+   "id": "i177418779",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/177418779",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/177418779/large.jpeg"
+  }
+ ],
+ "morchella-esculenta": [
+  {
+   "attribution": "Bernd Haynold",
+   "id": "c17ff5ce575f3",
+   "license": "CC BY-SA 2.5",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Morchella_esculenta_300405.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Morchella_esculenta_300405.jpg/960px-Morchella_esculenta_300405.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Сергей Неклюдов, some rights reserved (CC BY)",
+   "id": "i169965177",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/169965177",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/169965177/large.jpg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i446014878",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/446014878",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/446014878/large.jpeg"
+  }
+ ],
+ "nerium-oleander": [
+  {
+   "attribution": "Wikimedia Commons",
+   "id": "c5beb49837ef0",
+   "license": "CC BY 2.5",
+   "license_url": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Nerium_oleander_Ouarzazate_wild1.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Nerium_oleander_Ouarzazate_wild1.jpg/960px-Nerium_oleander_Ouarzazate_wild1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Santiago Martín-Bravo, some rights reserved (CC BY), uploaded by Santiago Martín-Bravo",
+   "id": "i113095212",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/113095212",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/113095212/large.jpeg"
+  },
+  {
+   "attribution": "(c) Tony Rebelo, some rights reserved (CC BY-SA)",
+   "id": "i709893425",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/709893425",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/709893425/large.jpg"
+  }
+ ],
+ "oenanthe-crocata": [
+  {
+   "attribution": "No machine-readable author provided. Aroche assumed (based on copyright claims).",
+   "id": "c9fa10d2f7e2a",
+   "license": "CC BY-SA 2.5",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Oenanthe_crocata1.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Oenanthe_crocata1.jpg/960px-Oenanthe_crocata1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by Stephen James McWilliam",
+   "id": "i113090772",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/113090772",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/113090772/large.jpg"
+  },
+  {
+   "attribution": "(c) Victor Heng, some rights reserved (CC BY), uploaded by Victor Heng",
+   "id": "i284403260",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/284403260",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/284403260/large.jpg"
+  }
+ ],
+ "omphalotus-illudens": [
+  {
+   "attribution": "This image was created by user walt sturgeon (Mycowalt) at Mushroom Observer, a source for mycological images.You can co",
+   "id": "c49073fee8433",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Omphalotus_illudens_78007.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Omphalotus_illudens_78007.jpg/960px-Omphalotus_illudens_78007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Jason Hollinger, some rights reserved (CC BY)",
+   "id": "i64193",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/64193",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/64193/large.jpg"
+  },
+  {
+   "attribution": "(c) Alex Abair, some rights reserved (CC BY)",
+   "id": "i566096254",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/566096254",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/566096254/large.jpg"
+  }
+ ],
+ "omphalotus-olearius": [
+  {
+   "attribution": "Antonio Abbatiello",
+   "id": "c53e6c9e4fd4d",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Omphalotus_olearius.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Omphalotus_olearius.JPG/960px-Omphalotus_olearius.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Davide Puddu, some rights reserved (CC BY)",
+   "id": "i19072595",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/19072595",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/19072595/large.jpeg"
+  },
+  {
+   "attribution": "(c) Santiago Martín-Bravo, some rights reserved (CC BY)",
+   "id": "i450819713",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/450819713",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/450819713/large.jpeg"
+  }
+ ],
+ "omphalotus-olivascens": [
+  {
+   "attribution": "This image was created by user Ron Pastorino (Ronpast) at Mushroom Observer, a source for mycological images.You can con",
+   "id": "c40cb39ac99dd",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Omphalotus_olivascens_125218.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Omphalotus_olivascens_125218.jpg/960px-Omphalotus_olivascens_125218.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Nathan Wilson, some rights reserved (CC BY-SA)",
+   "id": "i64192",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/64192",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/64192/large.jpg"
+  },
+  {
+   "attribution": "(c) Martin Jambon, some rights reserved (CC BY)",
+   "id": "i246463",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/246463",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/246463/large.jpg"
+  }
+ ],
+ "pastinaca-sativa": [
+  {
+   "attribution": "Olivier Pichard",
+   "id": "ce95421587479",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pastinaca_sativa_vallee-de-grace-amiens_80_21072007_4.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Pastinaca_sativa_vallee-de-grace-amiens_80_21072007_4.jpg/960px-Pastinaca_sativa_vallee-de-grace-amiens_80_21072007_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+   "id": "i179723872",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/179723872",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/179723872/large.jpg"
+  },
+  {
+   "attribution": "(c) aarongunnar, some rights reserved (CC BY), uploaded by aarongunnar",
+   "id": "i8422791",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/8422791",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/8422791/large.jpg"
+  }
+ ],
+ "paxillus-involutus": [
+  {
+   "attribution": "Karelj",
+   "id": "c2216cdaa65d6",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:%C4%8Cechratka_podvinut%C3%A1_1.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/%C4%8Cechratka_podvinut%C3%A1_1.jpg/960px-%C4%8Cechratka_podvinut%C3%A1_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Lorenz Wenner, some rights reserved (CC BY), uploaded by Lorenz Wenner",
+   "id": "i235508277",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/235508277",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/235508277/large.jpeg"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by Piermario Maculan",
+   "id": "i151885353",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/151885353",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/151885353/large.jpg"
+  }
+ ],
+ "pholiotina-rugosa": [
+  {
+   "attribution": "Michael (inski)",
+   "id": "cdf97449049d9",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pholiotina_rugosa_62373.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Pholiotina_rugosa_62373.jpg/960px-Pholiotina_rugosa_62373.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Mandy Hackney, some rights reserved (CC BY)",
+   "id": "i620976799",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/620976799",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/620976799/large.jpg"
+  },
+  {
+   "attribution": "(c) Joey Santore, some rights reserved (CC BY)",
+   "id": "i175458666",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/175458666",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175458666/large.jpeg"
+  }
+ ],
+ "phytolacca-americana": [
+  {
+   "attribution": "Huw Williams (Huwmanbeing)",
+   "id": "c9fbb40aa9608",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Pokeberries.png",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Pokeberries.png/960px-Pokeberries.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) John Tann, some rights reserved (CC BY)",
+   "id": "i559497946",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/559497946",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/559497946/large.jpg"
+  },
+  {
+   "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+   "id": "i204384940",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/204384940",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/204384940/large.jpg"
+  }
+ ],
+ "pleurotus-ostreatus": [
+  {
+   "attribution": "voir ci-dessous / see below",
+   "id": "c22e0c45485bb",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleurotus_ostreatus_JPG7.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Pleurotus_ostreatus_JPG7.jpg/960px-Pleurotus_ostreatus_JPG7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Katja Schulz, some rights reserved (CC BY)",
+   "id": "i34047624",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/34047624",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/34047624/large.jpg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i7573196",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/7573196",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7573196/large.jpeg"
+  }
+ ],
+ "podophyllum-peltatum": [
+  {
+   "attribution": "Velocicaptor",
+   "id": "c8ae713e1b559",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:PoisonousMayApple099.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/PoisonousMayApple099.jpg/960px-PoisonousMayApple099.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by mefisher",
+   "id": "i35674124",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/35674124",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/35674124/large.jpg"
+  },
+  {
+   "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+   "id": "i175152775",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/175152775",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175152775/large.jpg"
+  }
+ ],
+ "prunus-spinosa": [
+  {
+   "attribution": "Martin Olsson (mnemo on en/sv wikipedia and commons, martin@minimum.se)",
+   "id": "c38174872f99b",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Closeup_of_blackthorn_aka_sloe_aka_prunus_spinosa_sweden_20050924.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Closeup_of_blackthorn_aka_sloe_aka_prunus_spinosa_sweden_20050924.jpg/960px-Closeup_of_blackthorn_aka_sloe_aka_prunus_spinosa_sweden_20050924.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Pavel Kacl, some rights reserved (CC BY), uploaded by Pavel Kacl",
+   "id": "i66373902",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/66373902",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/66373902/large.jpg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i265537175",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/265537175",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/265537175/large.jpeg"
+  }
+ ],
+ "rhus-typhina": [
+  {
+   "attribution": "The original uploader was Muggwort17 at English Wikipedia.",
+   "id": "ce8ef3dcf56fb",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Rhty_002_lhp.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Rhty_002_lhp.jpg/960px-Rhty_002_lhp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+   "id": "i591091776",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/591091776",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/591091776/large.jpg"
+  },
+  {
+   "attribution": "(c) Andreas Rockstein, some rights reserved (CC BY-SA)",
+   "id": "i102194978",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/102194978",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/102194978/large.jpg"
+  }
+ ],
+ "ricinus-communis": [
+  {
+   "attribution": "Dvellakat",
+   "id": "cf15e1a4217b9",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Casterplant_03.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Casterplant_03.jpg/960px-Casterplant_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by natalie",
+   "id": "i242212981",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/242212981",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/242212981/large.jpeg"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by 葉子",
+   "id": "i59416110",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/59416110",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/59416110/large.jpeg"
+  }
+ ],
+ "rubroboletus-satanas": [
+  {
+   "attribution": "Photo by Archenzo. Northern Apennine Mountains (Appennino piacentino).",
+   "id": "c5d3d2ba03b6b",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Boletus_satanas.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Boletus_satanas.JPG/960px-Boletus_satanas.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Davide Puddu, some rights reserved (CC BY), uploaded by Davide Puddu",
+   "id": "i6993872",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/6993872",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/6993872/large.jpg"
+  },
+  {
+   "attribution": "(c) Fyodor Pudovikov, some rights reserved (CC BY)",
+   "id": "i414982226",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/414982226",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/414982226/large.jpeg"
+  }
+ ],
+ "rubus-fruticosus": [
+  {
+   "attribution": "Ivar Leidus",
+   "id": "c8ddfc1f1b895",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Blackberry_(Rubus_fruticosus).jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Blackberry_%28Rubus_fruticosus%29.jpg/960px-Blackberry_%28Rubus_fruticosus%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Tony Rebelo, some rights reserved (CC BY-SA), uploaded by Tony Rebelo",
+   "id": "i31101558",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/31101558",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31101558/large.jpg"
+  },
+  {
+   "attribution": "(c) Kenraiz, some rights reserved (CC BY-SA)",
+   "id": "i169157149",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/169157149",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/169157149/large.jpg"
+  }
+ ],
+ "rumex-acetosa": [
+  {
+   "attribution": "(c) Patrick Hacker, some rights reserved (CC BY), uploaded by Patrick Hacker",
+   "id": "i130014502",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/130014502",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/130014502/large.jpeg"
+  },
+  {
+   "attribution": "(c) Patrick Hacker, some rights reserved (CC BY), uploaded by Patrick Hacker",
+   "id": "i130014479",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/130014479",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/130014479/large.jpeg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i378911618",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/378911618",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/378911618/large.jpeg"
+  }
+ ],
+ "russula-emetica": [
+  {
+   "attribution": "This image was created by user Bob (Bobzimmer) at Mushroom Observer, a source for mycological images.You can contact thi",
+   "id": "c01f74f69a28e",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Russula_emetica_117475.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Russula_emetica_117475.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Michal Honskus, some rights reserved (CC BY), uploaded by Michal Honskus",
+   "id": "i344844280",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/344844280",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/344844280/large.jpeg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i584696493",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/584696493",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/584696493/large.jpg"
   }
  ],
  "russula-virescens": [
@@ -200,6 +2789,499 @@
    "page": "https://www.inaturalist.org/photos/161939168",
    "source": "iNaturalist",
    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/161939168/large.jpg"
+  }
+ ],
+ "sambucus-canadensis": [
+  {
+   "attribution": "(c) Rison Thumboor, some rights reserved (CC BY-SA)",
+   "id": "i104695913",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/104695913",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/104695913/large.jpg"
+  },
+  {
+   "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+   "id": "i629577123",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/629577123",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/629577123/large.jpg"
+  },
+  {
+   "attribution": "(c) Rison Thumboor, some rights reserved (CC BY)",
+   "id": "i75200534",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/75200534",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75200534/large.jpg"
+  }
+ ],
+ "sambucus-ebulus": [
+  {
+   "attribution": "No machine-readable author provided. Bogdan assumed (based on copyright claims).",
+   "id": "cf47cec8778f8",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Sambucus_ebulus_bgiu.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Sambucus_ebulus_bgiu.jpg/960px-Sambucus_ebulus_bgiu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Igor Balashov, some rights reserved (CC BY)",
+   "id": "i222627977",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/222627977",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/222627977/large.jpg"
+  },
+  {
+   "attribution": "(c) Felix Seebauer, some rights reserved (CC BY)",
+   "id": "i289646369",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/289646369",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/289646369/large.jpg"
+  }
+ ],
+ "sambucus-nigra": [
+  {
+   "attribution": "(c) Rison Thumboor, some rights reserved (CC BY-SA)",
+   "id": "i104695913",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/104695913",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/104695913/large.jpg"
+  },
+  {
+   "attribution": "(c) Fluff Berger, some rights reserved (CC BY-SA), uploaded by Fluff Berger",
+   "id": "i962388",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/962388",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/962388/large.JPG"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i158849858",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/158849858",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/158849858/large.jpeg"
+  }
+ ],
+ "scleroderma-citrinum": [
+  {
+   "attribution": "Eric Steinert",
+   "id": "c887bc5562d19",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Scleroderma_citrinum.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Scleroderma_citrinum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Malte Krömer, some rights reserved (CC BY), uploaded by Malte Krömer",
+   "id": "i442605448",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/442605448",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/442605448/large.jpeg"
+  },
+  {
+   "attribution": "(c) Beth Ace, some rights reserved (CC BY)",
+   "id": "i14194841",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/14194841",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/14194841/large.jpeg"
+  }
+ ],
+ "solanum-dulcamara": [
+  {
+   "attribution": "David  Eickhoff from Pearl City, Hawaii, USA",
+   "id": "c948fc5b0534a",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Solanum_dulcamara_(5386574212).jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Solanum_dulcamara_%285386574212%29.jpg/960px-Solanum_dulcamara_%285386574212%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Andrew Thomas, some rights reserved (CC BY-SA), uploaded by Andrew Thomas",
+   "id": "i555243405",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/555243405",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/555243405/large.jpg"
+  },
+  {
+   "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+   "id": "i177145747",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/177145747",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/177145747/large.jpg"
+  }
+ ],
+ "taxus-baccata": [
+  {
+   "attribution": "Simon Garbutt. SiGarb 20:02, 4 December 2006 (UTC)",
+   "id": "cd065fc25fff5",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Yew_Berries.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Yew_Berries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "Anne Burgess",
+   "id": "c3d74df2deb08",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Yew_Berries_(Taxus_baccata)_-_geograph.org.uk_-_7335800.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Yew_Berries_%28Taxus_baccata%29_-_geograph.org.uk_-_7335800.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Elias, some rights reserved (CC BY)",
+   "id": "i335726033",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/335726033",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/335726033/large.jpeg"
+  }
+ ],
+ "toxicodendron-diversilobum": [
+  {
+   "attribution": "Elf (talk · contribs)",
+   "id": "ceb252a9e5254",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:PoisonOak_wb_biggerLeaves.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/PoisonOak_wb_biggerLeaves.jpg/960px-PoisonOak_wb_biggerLeaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Franco Folini, some rights reserved (CC BY)",
+   "id": "i9648",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/9648",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/9648/large.jpg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i435042337",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/435042337",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/435042337/large.jpeg"
+  }
+ ],
+ "toxicodendron-radicans": [
+  {
+   "attribution": "Wikimedia Commons",
+   "id": "c1aae15510d87",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Toxicodendron_radicans.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Toxicodendron_radicans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Sam Fraser-Smith, some rights reserved (CC BY)",
+   "id": "i2237896",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/2237896",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2237896/large.jpg"
+  },
+  {
+   "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+   "id": "i264078887",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/264078887",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/264078887/large.jpg"
+  }
+ ],
+ "toxicodendron-vernix": [
+  {
+   "attribution": "Wikimedia Commons",
+   "id": "ce935e5005915",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Toxicodendron_vernix.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Toxicodendron_vernix.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+   "id": "i81166588",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/81166588",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/81166588/large.jpg"
+  },
+  {
+   "attribution": "(c) bobkennedy, some rights reserved (CC BY-SA), uploaded by bobkennedy",
+   "id": "i54065084",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/54065084",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/54065084/large.jpg"
+  }
+ ],
+ "toxicoscordion-venenosum": [
+  {
+   "attribution": "Walter Siegmund (talk)",
+   "id": "c648da5fcae53",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Zigadenus_venenosus_0116.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Zigadenus_venenosus_0116.JPG/960px-Zigadenus_venenosus_0116.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) David Anderson, some rights reserved (CC BY), uploaded by David Anderson",
+   "id": "i39521164",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/39521164",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/39521164/large.jpeg"
+  },
+  {
+   "attribution": "(c) Brand R, some rights reserved (CC BY)",
+   "id": "i197846298",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/197846298",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/197846298/large.jpg"
+  }
+ ],
+ "tricholoma-equestre": [
+  {
+   "attribution": "Wikimedia Commons",
+   "id": "c7568f80e2d1d",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Tricholoma_equestre.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Tricholoma_equestre.jpg/960px-Tricholoma_equestre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "no rights reserved, uploaded by Garrett Taylor",
+   "id": "i10420482",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/10420482",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/10420482/large.jpeg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i320790488",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/320790488",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/320790488/large.jpeg"
+  }
+ ],
+ "tricholoma-murrillianum": [
+  {
+   "attribution": "This image was created by user Ron Pastorino (Ronpast) at Mushroom Observer, a source for mycological images.You can con",
+   "id": "c1c08ade0cfcc",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tricholoma_murrillianum_406608.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Tricholoma_murrillianum_406608.jpg/960px-Tricholoma_murrillianum_406608.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) Anisha Kumra, some rights reserved (CC BY)",
+   "id": "i351278384",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/351278384",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/351278384/large.jpg"
+  },
+  {
+   "attribution": "no rights reserved",
+   "id": "i600947020",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/photos/600947020",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/600947020/large.jpg"
+  }
+ ],
+ "turbinellus-floccosus": [
+  {
+   "attribution": "(c) Ken-ichi Ueda, some rights reserved (CC BY)",
+   "id": "i6822",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/6822",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/6822/large.jpg"
+  },
+  {
+   "attribution": "(c) Janet Hsiao, some rights reserved (CC BY-SA)",
+   "id": "i2592135",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/2592135",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2592135/large.jpg"
+  },
+  {
+   "attribution": "(c) Tom Norton, some rights reserved (CC BY)",
+   "id": "i23428736",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/23428736",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/23428736/large.jpeg"
+  }
+ ],
+ "vaccinium-myrtillus": [
+  {
+   "attribution": "Amédée Masclef",
+   "id": "ce0263ba4690c",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:203_Vaccinum_myrtillus_L.jpg",
+   "source": "Wikimedia Commons",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/203_Vaccinum_myrtillus_L.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "attribution": "(c) \nBenjamin Zwittnig, some rights reserved (CC BY)",
+   "id": "i475679375",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/475679375",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/475679375/large.jpg"
+  },
+  {
+   "attribution": "(c) David Sandler, some rights reserved (CC BY), uploaded by David Sandler",
+   "id": "i119126782",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/119126782",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/119126782/large.jpg"
+  }
+ ],
+ "veratrum-album": [
+  {
+   "attribution": "(c) User:Tigerente, some rights reserved (CC BY-SA)",
+   "id": "i42505744",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/42505744",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/42505744/large.jpg"
+  },
+  {
+   "attribution": "(c) Σ64, some rights reserved (CC BY)",
+   "id": "i170091",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/170091",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/170091/large.jpg"
+  },
+  {
+   "attribution": "(c) Joan Simon, some rights reserved (CC BY-SA)",
+   "id": "i42505746",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/photos/42505746",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/42505746/large.jpg"
+  }
+ ],
+ "veratrum-viride": [
+  {
+   "attribution": "User:SB_Johnny",
+   "id": "c2a3035ed29bd",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Veratrum_veride2.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Veratrum_veride2.JPG/960px-Veratrum_veride2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) 101595408250610106310, some rights reserved (CC BY), uploaded by 101595408250610106310",
+   "id": "i491949",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/491949",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/491949/large.JPG"
+  },
+  {
+   "attribution": "(c) Alison Northup, some rights reserved (CC BY), uploaded by Alison Northup",
+   "id": "i45583846",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/45583846",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/45583846/large.jpeg"
+  }
+ ],
+ "vitis-riparia": [
+  {
+   "attribution": "Wikimedia Commons",
+   "id": "cdccb9d63d525",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Vitis_riparia_HabitusLeavesFruits_BotGardBln0906.JPG",
+   "source": "Wikimedia Commons",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Vitis_riparia_HabitusLeavesFruits_BotGardBln0906.JPG/960px-Vitis_riparia_HabitusLeavesFruits_BotGardBln0906.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "attribution": "(c) miquelon, some rights reserved (CC BY), uploaded by miquelon",
+   "id": "i96631986",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/96631986",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/96631986/large.jpg"
+  },
+  {
+   "attribution": "(c) Oleksandr Shynder, some rights reserved (CC BY)",
+   "id": "i187859689",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/photos/187859689",
+   "source": "iNaturalist",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/187859689/large.jpeg"
   }
  ]
 }

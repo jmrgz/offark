@@ -184,16 +184,18 @@ def wikidata_image(sci):
     return None
 
 
-def find_photos(sci, wanted):
-    """Photo 1 from Wikidata/Commons; then iNaturalist's curated taxon photos; then its most voted observations."""
+def find_photos(sci, wanted, inat=None, commons=True):
+    """Photo 1 from Wikidata/Commons; then iNaturalist's curated taxon photos; then its most voted observations.
+    [inat]: the name iNaturalist uses when it is not [sci] (Wikidata is searched by [sci])."""
     out = []
     try:
-        f = wikidata_image(sci)
+        f = wikidata_image(sci) if commons else None
         c = commons_photo(f) if f else None
         if c:
             out.append(c)
     except Exception as ex:  # a source down must not stop the build: the next ones fill in
         print("  commons:", ex)
+    sci = inat or sci
     time.sleep(1.1)  # iNaturalist asks for at most ~1 request a second
     taxa = get_json("https://api.inaturalist.org/v1/taxa?" + urllib.parse.urlencode({"q": sci, "per_page": 10}))["results"]
     taxon = next((t for t in taxa if t["name"].lower() == sci.lower()), None)
@@ -219,16 +221,38 @@ def find_photos(sci, wanted):
     return out[:wanted]
 
 
-def photo_info(pid):
-    """A hand-picked photo: «i123» (iNaturalist) or «File:Name.jpg» (Commons)."""
+def photo_info(pid, sci, known):
+    """A hand-picked photo: «File:Name.jpg» (Commons) or «i123» (iNaturalist, searched among the species' own
+    free-licence observations: its API has no call for a single photo). [known]: records already in fotos.json."""
     pid = str(pid)
     if pid.startswith("File:"):
         r = commons_photo(pid[5:])
+    elif pid in known:
+        r = known[pid]
     else:
+        r = None
         time.sleep(1.1)
-        r = inat_photo(get_json(f"https://api.inaturalist.org/v1/photos/{pid.lstrip('i')}")["results"][0])
+        taxa = get_json("https://api.inaturalist.org/v1/taxa?" + urllib.parse.urlencode({"q": sci, "per_page": 10}))["results"]
+        taxon = next((t for t in taxa if t["name"].lower() == sci.lower()), None)
+        if taxon:  # the taxon's curated photos first
+            time.sleep(1.1)
+            for tp in get_json(f"https://api.inaturalist.org/v1/taxa/{taxon['id']}")["results"][0].get("taxon_photos", []):
+                if f"i{tp['photo']['id']}" == pid:
+                    r = inat_photo(tp["photo"])
+        for page_no in (1, 2, 3):
+            if r:
+                break
+            q = urllib.parse.urlencode({"taxon_name": sci, "photo_license": "cc0,cc-by,cc-by-sa", "order_by": "votes",
+                                        "per_page": 200, "page": page_no})
+            time.sleep(1.1)
+            for o in get_json(f"https://api.inaturalist.org/v1/observations?{q}")["results"]:
+                for ph in o.get("photos", []):
+                    if f"i{ph['id']}" == pid:
+                        r = inat_photo(ph)
+            if r:
+                break
     if not r:
-        raise SystemExit(f"foto {pid}: licencia no admitida")
+        raise SystemExit(f"foto {pid} ({sci}): no encontrada o con licencia no admitida")
     return r
 
 
@@ -251,10 +275,15 @@ def pick_photos(species):
         if s["id"] in picks and not s.get("fotos"):
             continue
         if s.get("fotos"):
-            chosen = [photo_info(pid) for pid in s["fotos"]]
+            known = {p["id"]: p for k, ps in picks.items() if k != "_a_mano" for p in ps}
+            chosen_by_hand = picks.setdefault("_a_mano", {})
+            if s["id"] in picks and chosen_by_hand.get(s["id"]) == [str(x) for x in s["fotos"]]:
+                continue  # already resolved for this same list
+            chosen = [photo_info(pid, s.get("inat", s["sci"]), known) for pid in s["fotos"]]
+            chosen_by_hand[s["id"]] = [str(x) for x in s["fotos"]]
         else:
             print("buscando fotos:", s["sci"], flush=True)
-            chosen = find_photos(s.get("inat", s["sci"]), PHOTOS_PER_SPECIES)
+            chosen = find_photos(s["sci"], PHOTOS_PER_SPECIES, s.get("inat"), commons=not s.get("sin_commons"))
         picks[s["id"]] = chosen
         changed = True
     if changed:

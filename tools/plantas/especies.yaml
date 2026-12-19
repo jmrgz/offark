@@ -100,6 +100,8 @@ especies:
 
 - id: conium-maculatum
   sci: Conium maculatum
+  sin_commons: true  # su imagen principal es un árbol o un paisaje: mejor primeros planos
+  fotos: ["i380322226", "i39636129", "i39636158"]  # elegidas a mano: muestran lo que la distingue
   kind: plant
   danger: deadly
   regions: [eu, na, la, oc]
@@ -133,6 +135,7 @@ especies:
 
 - id: daucus-carota
   sci: Daucus carota
+  sin_commons: true  # su imagen principal es un árbol o un paisaje: mejor primeros planos
   kind: plant
   danger: edible
   regions: [eu, na, la, oc]

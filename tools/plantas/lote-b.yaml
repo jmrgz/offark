@@ -198,6 +198,7 @@ especies:
 
 - id: veratrum-album
   sci: "Veratrum album"
+  sin_commons: true  # su imagen principal es un árbol o un paisaje: mejor primeros planos
   kind: plant
   danger: deadly
   regions: [eu]
@@ -241,6 +242,7 @@ especies:
 
 - id: atropa-belladonna
   sci: "Atropa belladonna"
+  inat: "Atropa bella-donna"
   kind: plant
   danger: deadly
   regions: [eu]
@@ -389,6 +391,8 @@ especies:
 
 - id: bryonia-dioica
   sci: "Bryonia dioica"
+  inat: "Bryonia cretica dioica"
+  sin_commons: true  # su imagen principal es un árbol o un paisaje: mejor primeros planos
   kind: plant
   danger: "deadly"
   regions: [eu]
@@ -506,6 +510,7 @@ especies:
 
 - id: aesculus-hippocastanum
   sci: "Aesculus hippocastanum"
+  sin_commons: true  # su imagen principal es un árbol o un paisaje: mejor primeros planos
   kind: plant
   danger: toxic
   regions: [eu, na]
@@ -573,6 +578,8 @@ especies:
 
 - id: taxus-baccata
   sci: "Taxus baccata"
+  sin_commons: true  # su imagen principal es un árbol o un paisaje: mejor primeros planos
+  fotos: ["File:Yew Berries.jpg", "File:Yew Berries (Taxus baccata) - geograph.org.uk - 7335800.jpg", "i335726033"]  # elegidas a mano: muestran lo que la distingue
   kind: plant
   danger: deadly
   regions: [eu]
@@ -946,6 +953,7 @@ especies:
 
 - id: sambucus-nigra
   sci: "Sambucus nigra"
+  sin_commons: true  # su imagen principal es un árbol o un paisaje: mejor primeros planos
   kind: plant
   danger: edible
   regions: [eu]
@@ -970,6 +978,8 @@ especies:
 
 - id: castanea-sativa
   sci: "Castanea sativa"
+  sin_commons: true  # su imagen principal es un árbol o un paisaje: mejor primeros planos
+  fotos: ["File:Cupula Edelkastanie, Castanea sativa 8.JPG", "File:Castanea sativa (fruit)-20110927-RM-102702.jpg", "i553639201"]  # elegidas a mano: muestran lo que la distingue
   kind: plant
   danger: edible
   regions: [eu]
@@ -1018,6 +1028,7 @@ especies:
 
 - id: rumex-acetosa
   sci: "Rumex acetosa"
+  sin_commons: true  # su imagen principal es un árbol o un paisaje: mejor primeros planos
   kind: plant
   danger: edible
   regions: [eu, na]

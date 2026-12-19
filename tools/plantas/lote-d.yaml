@@ -593,6 +593,7 @@ especies:
 
 - id: sambucus-canadensis
   sci: "Sambucus canadensis"
+  sin_commons: true  # su imagen principal es un árbol o un paisaje: mejor primeros planos
   kind: plant
   danger: edible
   regions: [na]
