@@ -124,7 +124,7 @@ especies:
   sci: "Digitalis purpurea"
   kind: plant
   danger: deadly
-  regions: [eu, na]
+  regions: [eu, na, oc]
   names:
     es: "Dedalera, digital, chupamieles"
     en: "Foxglove"
@@ -931,7 +931,7 @@ especies:
   sci: "Rubus fruticosus"
   kind: plant
   danger: edible
-  regions: [eu]
+  regions: [eu, oc]
   names:
     es: "Zarzamora, zarza, mora"
     en: "Bramble, blackberry"

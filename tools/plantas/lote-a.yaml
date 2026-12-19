@@ -9,7 +9,7 @@ especies:
   sci: "Amanita virosa"
   kind: fungus
   danger: deadly
-  regions: [eu]
+  regions: [eu, la]
   names:
     es: "Amanita virosa, ángel destructor, cicuta blanca"
     en: "Destroying angel, European destroying angel"
@@ -52,7 +52,7 @@ especies:
   sci: "Amanita verna"
   kind: fungus
   danger: deadly
-  regions: [eu]
+  regions: [eu, la]
   names:
     es: "Oronja blanca, cicuta blanca, amanita primaveral"
     en: "Fool's mushroom, spring destroying angel"
@@ -95,7 +95,7 @@ especies:
   sci: "Lepiota brunneoincarnata"
   kind: fungus
   danger: deadly
-  regions: [eu]
+  regions: [eu, la]
   names:
     es: "Lepiota brunneoincarnata, lepiota venenosa"
     en: "Deadly dapperling"
@@ -133,7 +133,7 @@ especies:
   sci: "Galerina marginata"
   kind: fungus
   danger: deadly
-  regions: [eu, na]
+  regions: [eu, na, la]
   names:
     es: "Galerina marginada, galerina mortal"
     en: "Funeral bell, deadly galerina, autumn skullcap"
@@ -493,7 +493,7 @@ especies:
   sci: "Amanita muscaria"
   kind: fungus
   danger: severe
-  regions: [eu, na]
+  regions: [eu, na, oc, la]
   names:
     es: "Matamoscas, falsa oronja, amanita muscaria"
     en: "Fly agaric"
@@ -531,7 +531,7 @@ especies:
   sci: "Paxillus involutus"
   kind: fungus
   danger: deadly
-  regions: [eu, na]
+  regions: [eu, na, oc, la]
   names:
     es: "Paxilo enrollado"
     en: "Brown roll-rim, poison pax"
@@ -644,7 +644,7 @@ especies:
   sci: "Agaricus xanthodermus"
   kind: fungus
   danger: toxic
-  regions: [eu, na]
+  regions: [eu, na, oc, la]
   names:
     es: "Champiñón amarilleante, champiñón de tinta"
     en: "Yellow stainer"
@@ -682,7 +682,7 @@ especies:
   sci: "Coprinopsis atramentaria"
   kind: fungus
   danger: toxic
-  regions: [eu, na]
+  regions: [eu, na, la]
   names:
     es: "Coprino entintado, coprino negro"
     en: "Common inkcap, tippler's bane"
@@ -720,7 +720,7 @@ especies:
   sci: "Hypholoma fasciculare"
   kind: fungus
   danger: toxic
-  regions: [eu, na]
+  regions: [eu, na, la]
   names:
     es: "Hifoloma de láminas verdes, hifoloma fasciculado"
     en: "Sulphur tuft"
@@ -803,7 +803,7 @@ especies:
   sci: "Macrolepiota procera"
   kind: fungus
   danger: edible
-  regions: [eu, na]
+  regions: [eu, na, la]
   names:
     es: "Parasol, galamperna, apagador"
     en: "Parasol mushroom"
@@ -1139,7 +1139,7 @@ especies:
   sci: "Lactarius deliciosus"
   kind: fungus
   danger: edible
-  regions: [eu]
+  regions: [eu, oc]
   names:
     es: "Níscalo, rovelló, mízcalo"
     en: "Saffron milk cap"

@@ -1,0 +1,121 @@
+# F68 · Lote E · Setas de Latinoamérica. Texto propio de OffArk (CC BY-SA 4.0). Formato: ver especies.yaml.
+
+especies:
+
+- id: amanita-arocheae
+  sci: "Amanita arocheae"
+  kind: fungus
+  danger: deadly
+  regions: [la]
+  names:
+    es: "Oronja mortal latinoamericana, amanita de Aroche"
+    en: "Latin American death cap"
+    fr: "Amanite phalloïde d’Amérique latine"
+    pt: "Cicuta-verde-latino-americana"
+  recognise:
+    es: ["Sombrero gris o pardo, más oscuro en el centro, con finas fibras radiales; algo pegajoso con humedad, de 3 a 11 cm.", "Láminas blancas y apretadas.", "Pie alto, blanco o gris claro, con un anillo blanco en la parte alta.", "Volva: una bolsa blanca o grisácea en la base engrosada, a menudo enterrada. Hay que sacar la seta entera para verla."]
+    en: ["Grey or brown cap, darker in the centre, with fine radial fibres; slightly sticky when damp, 3 to 11 cm.", "Crowded white gills.", "Tall stem, white or pale grey, with a white ring high up.", "Volva: a white or greyish sac at the swollen base, often buried. Dig the whole mushroom out to see it."]
+    fr: ["Chapeau gris ou brun, plus foncé au centre, avec de fines fibres rayonnantes ; un peu collant par temps humide, de 3 à 11 cm.", "Lames blanches et serrées.", "Pied haut, blanc ou gris clair, avec un anneau blanc en haut.", "Volve : un sac blanc ou grisâtre à la base renflée, souvent enterré. Il faut sortir le champignon entier pour la voir."]
+    pt: ["Chapéu cinzento ou castanho, mais escuro no centro, com fibras finas radiais; um pouco pegajoso com humidade, de 3 a 11 cm.", "Lâminas brancas e apertadas.", "Pé alto, branco ou cinzento-claro, com um anel branco na parte de cima.", "Volva: um saco branco ou acinzentado na base engrossada, muitas vezes enterrado. É preciso tirar o cogumelo inteiro para a ver."]
+  effects:
+    es: "Es pariente cercana de la oronja verde y tiene el mismo tipo de toxinas: puede matar. Los síntomas tardan 6–24 h (vómitos y diarrea fuertes), luego parece mejorar y en los días siguientes falla el hígado. Cocinarla, secarla o congelarla no sirve."
+    en: "It is a close relative of the death cap with the same kind of toxins: it can kill. Symptoms start after 6–24 h (severe vomiting and diarrhoea), then it seems to get better and over the following days the liver fails. Cooking, drying or freezing does not help."
+    fr: "C’est une proche parente de l’amanite phalloïde, avec le même type de toxines : elle peut tuer. Les symptômes arrivent après 6 à 24 h (vomissements et diarrhée violents), puis une fausse amélioration, et les jours suivants le foie lâche. Cuire, sécher ou congeler ne sert à rien."
+    pt: "É parente próxima da cicuta-verde e tem o mesmo tipo de toxinas: pode matar. Os sintomas surgem após 6–24 h (vómitos e diarreia fortes), depois parece melhorar e nos dias seguintes o fígado falha. Cozinhar, secar ou congelar não serve de nada."
+  where:
+    es: "Bosques de encinos (robles) de montaña en México, Costa Rica y Colombia, en la temporada de lluvias. Durante años se la tomó por la oronja verde europea."
+    en: "Mountain oak forests in Mexico, Costa Rica and Colombia, in the rainy season. For years it was mistaken for the European death cap."
+    fr: "Forêts de chênes de montagne au Mexique, au Costa Rica et en Colombie, à la saison des pluies. On l’a longtemps prise pour l’amanite phalloïde européenne."
+    pt: "Bosques de carvalhos de montanha no México, na Costa Rica e na Colômbia, na época das chuvas. Durante anos foi confundida com a cicuta-verde europeia."
+  lookalikes:
+  - id: amanita-jacksonii
+    diff:
+      es: "De jóvenes, las dos son un huevo blanco que sale del suelo. Córtalo de arriba abajo: dentro de la yema se ve un sombrero naranja y láminas amarillas; en la oronja mortal, todo es blanco o gris. Ante cualquier duda, no comas huevos de amanita."
+      en: "When young, both are a white egg coming out of the ground. Cut it from top to bottom: inside the Caesar you see an orange cap and yellow gills; in the death cap everything is white or grey. If in any doubt, do not eat amanita eggs."
+      fr: "Jeunes, les deux sont un œuf blanc qui sort du sol. Coupez-le de haut en bas : dans l’amanite des Césars on voit un chapeau orange et des lames jaunes ; dans l’amanite mortelle, tout est blanc ou gris. Au moindre doute, ne mangez pas d’œufs d’amanite."
+      pt: "Em jovens, as duas são um ovo branco a sair do chão. Corte-o de cima a baixo: dentro da amanita-dos-césares vê-se um chapéu laranja e lâminas amarelas; na cicuta-verde, tudo é branco ou cinzento. Na dúvida, não coma ovos de amanita."
+  - id: agaricus-campestris
+    diff:
+      es: "El champiñón tiene láminas rosas que pasan a marrón chocolate y nunca volva. La oronja mortal tiene siempre las láminas blancas y una bolsa en la base."
+      en: "The field mushroom has pink gills that turn chocolate brown and never a volva. The death cap's gills stay white and it has a sac at the base."
+      fr: "Le rosé des prés a des lames roses puis brun chocolat et jamais de volve. L’amanite mortelle garde des lames blanches et a un sac à la base."
+      pt: "O cogumelo-do-campo tem lâminas rosadas que passam a castanho-chocolate e nunca volva. A cicuta-verde-latino-americana tem sempre lâminas brancas e um saco na base."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Amanita_arocheae"
+  - "https://www.nybg.org/bsci/res/hall/arocheae.html"
+  - "https://www.elsevier.es/es-revista-annals-hepatology-16-articulo-hepatotoxicity-from-ingestion-wild-mushrooms-S1665268119315297"
+  - "https://www.paho.org/es/documentos/alerta-epidemiologica-recoleccion-consumo-hongos-silvestres-region-americas-17-noviembre"
+
+- id: amanita-toxica
+  sci: "Amanita toxica"
+  kind: fungus
+  danger: deadly
+  regions: [la]
+  names:
+    es: "Amanita tóxica, amanita mortal de Lazo"
+    en: "Lazo's deadly amanita"
+    fr: "Amanite toxique du Chili"
+    pt: "Amanita-tóxica"
+  recognise:
+    es: ["Sombrero amarillo pálido o crema, con trozos blancos como de algodón que la lluvia puede borrar.", "Láminas blancas o crema claro.", "Pie blanco que se ensancha hacia la base, con un anillo frágil que a menudo se rompe o se cae.", "Volva: un reborde blanco en la base del pie. Se parece mucho a la amanita junquillo (Amanita gemmata), también tóxica: solo se separan al microscopio, así que trátalas como una sola."]
+    en: ["Pale yellow or cream cap, with white cottony patches that rain can wash off.", "White or pale cream gills.", "White stem that widens towards the base, with a fragile ring that often tears or falls off.", "Volva: a white rim at the base of the stem. It looks very much like the jonquil amanita (Amanita gemmata), also toxic: they can only be told apart under a microscope, so treat them as one."]
+    fr: ["Chapeau jaune pâle ou crème, avec des morceaux blancs cotonneux que la pluie peut effacer.", "Lames blanches ou crème clair.", "Pied blanc qui s’élargit vers la base, avec un anneau fragile qui se déchire ou tombe souvent.", "Volve : un rebord blanc à la base du pied. Elle ressemble beaucoup à l’amanite jonquille (Amanita gemmata), toxique elle aussi : on ne les sépare qu’au microscope, donc traitez-les comme une seule."]
+    pt: ["Chapéu amarelo-pálido ou creme, com pedaços brancos como algodão que a chuva pode apagar.", "Lâminas brancas ou creme-claro.", "Pé branco que alarga para a base, com um anel frágil que muitas vezes se rasga ou cai.", "Volva: uma orla branca na base do pé. É muito parecida com a amanita-junquilho (Amanita gemmata), também tóxica: só se distinguem ao microscópio, por isso trate-as como uma só."]
+  effects:
+    es: "En Chile es la seta que más muertes ha causado. Provoca vómitos, diarrea y alteraciones nerviosas (confusión, agitación) y después puede dañar gravemente el hígado y matar; el cuadro se parece al de la oronja verde. Los síntomas pueden tardar varias horas en aparecer. Cocinarla no la vuelve inocua."
+    en: "In Chile it is the mushroom that has caused the most deaths. It causes vomiting, diarrhoea and nervous symptoms (confusion, agitation), and then it can seriously damage the liver and kill; the illness resembles death cap poisoning. Symptoms can take several hours to appear. Cooking does not make it safe."
+    fr: "Au Chili, c’est le champignon qui a causé le plus de décès. Il provoque vomissements, diarrhée et troubles nerveux (confusion, agitation), puis il peut gravement abîmer le foie et tuer ; le tableau ressemble à celui de l’amanite phalloïde. Les symptômes peuvent mettre plusieurs heures à apparaître. La cuisson ne la rend pas inoffensive."
+    pt: "No Chile é o cogumelo que mais mortes causou. Provoca vómitos, diarreia e alterações nervosas (confusão, agitação) e depois pode danificar gravemente o fígado e matar; o quadro parece o da cicuta-verde. Os sintomas podem demorar várias horas a aparecer. Cozinhar não a torna inofensiva."
+  where:
+    es: "Centro y sur de Chile (de Valparaíso a Los Lagos), en el suelo dentro o cerca de plantaciones de pino radiata y eucalipto. Otoño (abril a junio) y primavera (septiembre a noviembre)."
+    en: "Central and southern Chile (Valparaíso to Los Lagos), on the ground in or near Monterey pine and eucalyptus plantations. Autumn (April to June) and spring (September to November)."
+    fr: "Centre et sud du Chili (de Valparaíso à Los Lagos), au sol dans ou près des plantations de pin de Monterey et d’eucalyptus. Automne (avril à juin) et printemps (septembre à novembre)."
+    pt: "Centro e sul do Chile (de Valparaíso a Los Lagos), no chão dentro ou perto de plantações de pinheiro-insigne e eucalipto. Outono (abril a junho) e primavera (setembro a novembro)."
+  lookalikes:
+  - id: agaricus-campestris
+    diff:
+      es: "El champiñón tiene láminas rosas que pasan a marrón chocolate, el sombrero blanco y nunca volva. En Chile se han intoxicado trabajadores forestales creyendo que recogían champiñones bajo los pinos: allí, cualquier seta de láminas blancas es sospechosa."
+      en: "The field mushroom has pink gills that turn chocolate brown, a white cap and never a volva. In Chile, forestry workers have been poisoned thinking they were picking field mushrooms under pines: there, any mushroom with white gills is suspect."
+      fr: "Le rosé des prés a des lames roses puis brun chocolat, un chapeau blanc et jamais de volve. Au Chili, des ouvriers forestiers se sont empoisonnés en croyant cueillir des rosés sous les pins : là-bas, tout champignon à lames blanches est suspect."
+      pt: "O cogumelo-do-campo tem lâminas rosadas que passam a castanho-chocolate, chapéu branco e nunca volva. No Chile, trabalhadores florestais intoxicaram-se a pensar que apanhavam cogumelos-do-campo debaixo dos pinheiros: aí, qualquer cogumelo de lâminas brancas é suspeito."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Amanita_toxica"
+  - "https://revistaschilenas.uchile.cl/handle/2250/194948"
+  - "https://margenes.uv.cl/index.php/Bolmicol/article/download/997/946/2569"
+  - "https://margenes.uv.cl/index.php/Bolmicol/article/download/1185/1237/3424"
+  - "https://search.bvsalud.org/gim/resource/es/lil-136924"
+  - "https://www.t13.cl/noticia/nacional/joven-muere-por-consumo-hongos-silvestres-las-dos-especies-setas-venenosas-hay-21-6-2023"
+
+- id: amanita-jacksonii
+  sci: "Amanita jacksonii"
+  fotos: ["cab8befd5bb32", "i4714058", "i145504133"]  # elegidas a mano: muestran lo que la distingue
+  kind: fungus
+  danger: edible
+  regions: [la, na]
+  names:
+    es: "Yema, yemita, hongo amarillo, tecomate, amanita de los césares americana"
+    en: "American Caesar's mushroom, eastern Caesar's amanita"
+    fr: "Amanite de Jackson, oronge d’Amérique"
+    pt: "Amanita-dos-césares-americana"
+  recognise:
+    es: ["Sombrero rojo o naranja vivo que pasa a amarillo en el borde, liso y sin verrugas, con el borde estriado como un peine.", "Láminas amarillas y pie amarillo, con un anillo amarillo o anaranjado.", "Volva: una bolsa blanca grande y gruesa en la base; de joven es un huevo blanco.", "En México y Centroamérica hay varias especies hermanas casi iguales; todas se llaman yema."]
+    en: ["Bright red or orange cap fading to yellow at the edge, smooth and without warts, with the edge grooved like a comb.", "Yellow gills and yellow stem, with a yellow or orange ring.", "Volva: a large thick white sac at the base; when young it is a white egg.", "In Mexico and Central America there are several almost identical sister species; all are called yema."]
+    fr: ["Chapeau rouge ou orange vif, jaune au bord, lisse et sans verrues, avec le bord strié comme un peigne.", "Lames jaunes et pied jaune, avec un anneau jaune ou orangé.", "Volve : un grand sac blanc épais à la base ; jeune, c’est un œuf blanc.", "Au Mexique et en Amérique centrale, il existe plusieurs espèces sœurs presque identiques ; toutes s’appellent yema."]
+    pt: ["Chapéu vermelho ou laranja vivo que passa a amarelo na borda, liso e sem verrugas, com a borda estriada como um pente.", "Lâminas amarelas e pé amarelo, com um anel amarelo ou alaranjado.", "Volva: um saco branco grande e grosso na base; em jovem é um ovo branco.", "No México e na América Central há várias espécies irmãs quase iguais; todas se chamam yema."]
+  where:
+    es: "Bosques de encinos, pinos y bosque de niebla, del este de Norteamérica a México y Centroamérica. Verano y temporada de lluvias."
+    en: "Oak, pine and cloud forests, from eastern North America to Mexico and Central America. Summer and the rainy season."
+    fr: "Forêts de chênes, de pins et forêts de nuages, de l’est de l’Amérique du Nord au Mexique et à l’Amérique centrale. Été et saison des pluies."
+    pt: "Bosques de carvalhos, pinheiros e floresta de nevoeiro, do leste da América do Norte ao México e à América Central. Verão e época das chuvas."
+  lookalikes:
+  - id: amanita-muscaria
+    diff:
+      es: "La matamoscas tiene láminas y pie blancos, verrugas blancas o amarillentas en el sombrero y, en la base, anillos de escamas en lugar de una bolsa. La lluvia le quita las verrugas y destiñe el rojo a naranja: no te fíes solo del color, mira las láminas."
+      en: "The fly agaric has white gills and stem, white or yellowish warts on the cap and, at the base, rings of scales instead of a sac. Rain washes off the warts and fades the red to orange: do not trust the colour alone, look at the gills."
+      fr: "L’amanite tue-mouches a des lames et un pied blancs, des verrues blanches ou jaunâtres sur le chapeau et, à la base, des bourrelets d’écailles au lieu d’un sac. La pluie enlève les verrues et délave le rouge en orange : ne vous fiez pas à la couleur seule, regardez les lames."
+      pt: "O mata-moscas tem lâminas e pé brancos, verrugas brancas ou amareladas no chapéu e, na base, anéis de escamas em vez de um saco. A chuva tira as verrugas e desbota o vermelho para laranja: não confie só na cor, olhe para as lâminas."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Amanita_jacksonii"
+  - "https://en.wikipedia.org/wiki/Amanita_basii"
+  - "https://en.wikipedia.org/wiki/Amanita_yema"
+  - "https://comunidad.madrid/sites/default/files/doc/sanidad/sali/d_amanita_muscaria.pdf"

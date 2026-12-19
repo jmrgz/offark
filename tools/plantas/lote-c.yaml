@@ -6,7 +6,7 @@ especies:
   sci: "Amanita bisporigera"
   kind: fungus
   danger: deadly
-  regions: [na]
+  regions: [na, la]
   names:
     es: "Ángel destructor, amanita blanca mortal"
     en: "Destroying angel, eastern destroying angel"
@@ -352,7 +352,7 @@ especies:
   sci: "Hebeloma crustuliniforme"
   kind: fungus
   danger: toxic
-  regions: [eu, na]
+  regions: [eu, na, oc, la]
   names:
     es: "Hebeloma de olor a rábano"
     en: "Poison pie, fairy cakes"
@@ -575,7 +575,7 @@ especies:
   sci: "Pleurotus ostreatus"
   kind: fungus
   danger: edible
-  regions: [eu, na]
+  regions: [eu, na, oc]
   names:
     es: "Seta de ostra, gírgola, orellana"
     en: "Oyster mushroom"

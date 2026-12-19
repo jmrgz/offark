@@ -131,6 +131,29 @@ AID = {
                       "fr": "États-Unis : Poison Help, 1-800-222-1222 (24 h). Canada : 1-844-764-7669 ou le centre antipoison de votre province "
                             "(Québec : 1-800-463-5060).",
                       "pt": "EUA: Poison Help, 1-800-222-1222 (24 h). Canadá: 1-844-764-7669 ou o centro da sua província."}},
+    "la": {"call": {"es": "Llama a emergencias: 911 en casi toda Latinoamérica (Chile 131, Brasil 192, Colombia 123, Perú 106) o al centro de toxicología.",
+                    "en": "Call emergency services: 911 in most of Latin America (Chile 131, Brazil 192, Colombia 123, Peru 106) or a poison centre.",
+                    "fr": "Appelez les secours : 911 dans presque toute l’Amérique latine (Chili 131, Brésil 192, Colombie 123, Pérou 106) ou un centre antipoison.",
+                    "pt": "Ligue para a emergência: 911 em quase toda a América Latina (Chile 131, Brasil 192, Colômbia 123, Peru 106) ou para o centro de intoxicações."},
+           "phones": {"es": "Argentina: 0800-333-0160 (Hospital Posadas, 24 h). Chile: CITUC, +56 2 2635 3800. Uruguay: CIAT, 1722. Colombia: "
+                            "018000-916012. Ecuador: CIATOX, 1800-836366. Brasil: Disque-Intoxicação, 0800 722 6001. México: 911 y el centro "
+                            "toxicológico de tu estado.",
+                      "en": "Argentina: 0800-333-0160 (Hospital Posadas, 24 h). Chile: CITUC, +56 2 2635 3800. Uruguay: CIAT, 1722. Colombia: "
+                            "018000-916012. Ecuador: CIATOX, 1800-836366. Brazil: Disque-Intoxicação, 0800 722 6001. Mexico: 911 and your state's "
+                            "poison centre.",
+                      "fr": "Argentine : 0800-333-0160 (Hôpital Posadas, 24 h). Chili : CITUC, +56 2 2635 3800. Uruguay : CIAT, 1722. Colombie : "
+                            "018000-916012. Équateur : CIATOX, 1800-836366. Brésil : Disque-Intoxicação, 0800 722 6001. Mexique : 911 et le centre "
+                            "antipoison de l’État.",
+                      "pt": "Brasil: Disque-Intoxicação, 0800 722 6001 (24 h). Argentina: 0800-333-0160. Chile: CITUC, +56 2 2635 3800. Uruguai: "
+                            "CIAT, 1722. Colômbia: 018000-916012. Equador: CIATOX, 1800-836366. México: 911 e o centro de intoxicações do estado."}},
+    "oc": {"call": {"es": "Llama a emergencias: 000 en Australia, 111 en Nueva Zelanda (el 112 desde el móvil también vale).",
+                    "en": "Call emergency services: 000 in Australia, 111 in New Zealand (112 from a mobile also works).",
+                    "fr": "Appelez les secours : 000 en Australie, 111 en Nouvelle-Zélande (le 112 depuis un portable marche aussi).",
+                    "pt": "Ligue para a emergência: 000 na Austrália, 111 na Nova Zelândia (o 112 do telemóvel também serve)."},
+           "phones": {"es": "Centro de información toxicológica: Australia 13 11 26 (24 h, todo el país). Nueva Zelanda 0800 764 766 (0800 POISON, 24 h, gratis).",
+                      "en": "Poisons information: Australia 13 11 26 (24 h, whole country). New Zealand 0800 764 766 (0800 POISON, 24 h, free).",
+                      "fr": "Centre antipoison : Australie 13 11 26 (24 h, tout le pays). Nouvelle-Zélande 0800 764 766 (0800 POISON, 24 h, gratuit).",
+                      "pt": "Centro de informação antivenenos: Austrália 13 11 26 (24 h, todo o país). Nova Zelândia 0800 764 766 (0800 POISON, 24 h, grátis)."}},
 }
 DANGER_ORDER = ["deadly", "severe", "toxic", "contact", "edible"]
 DANGER_COLOR = {"deadly": "#b71c1c", "severe": "#d84315", "toxic": "#ef6c00", "contact": "#6a1b9a", "edible": "#2e7d32"}

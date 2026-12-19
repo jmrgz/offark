@@ -1,0 +1,581 @@
+# F68 · Lote F · plantas de Latinoamérica (y las tropicales que también lo son en Australia y Nueva Zelanda).
+# Texto propio de OffArk (CC BY-SA 4.0). Formato: ver especies.yaml.
+
+especies:
+
+- id: brugmansia-suaveolens
+  sci: "Brugmansia suaveolens"
+  kind: plant
+  danger: severe
+  regions: [la, oc]
+  names:
+    es: "Floripondio, trompeta de ángel, borrachero, campana, florifundio"
+    en: "Angel’s trumpet, snowy angel’s trumpet"
+    fr: "Trompette des anges, brugmansia"
+    pt: "Trombeta-de-anjo, trombeteira, saia-branca"
+  recognise:
+    es: ["Arbusto o arbolito de 2–5 m con hojas grandes, blandas y ovaladas.", "Flores enormes en trompeta (20–30 cm), colgando hacia abajo, blancas, amarillas o rosadas.", "De noche las flores huelen fuerte y dulce.", "Fruto alargado y liso, sin pinchos."]
+    en: ["Shrub or small tree 2–5 m tall with large, soft, oval leaves.", "Huge trumpet flowers (20–30 cm) hanging downwards, white, yellow or pink.", "At night the flowers have a strong sweet smell.", "Long, smooth fruit with no spines."]
+    fr: ["Arbuste ou petit arbre de 2 à 5 m aux grandes feuilles molles et ovales.", "Fleurs énormes en trompette (20 à 30 cm), pendantes, blanches, jaunes ou roses.", "La nuit, les fleurs sentent fort et sucré.", "Fruit allongé et lisse, sans épines."]
+    pt: ["Arbusto ou arvoreta de 2–5 m com folhas grandes, moles e ovais.", "Flores enormes em trombeta (20–30 cm), pendentes, brancas, amarelas ou rosadas.", "À noite as flores cheiram forte e doce.", "Fruto comprido e liso, sem picos."]
+  effects:
+    es: "Toda la planta es tóxica, sobre todo semillas y hojas; hay intoxicaciones graves por tomar infusiones de flores o hojas. En 30 minutos a pocas horas: pupilas muy dilatadas, boca seca, pulso rápido, fiebre, delirio y alucinaciones que pueden durar uno o dos días. Puede matar. Hervirla no la vuelve inocua."
+    en: "The whole plant is toxic, especially the seeds and leaves; serious poisonings come from drinking tea made of the flowers or leaves. Within 30 minutes to a few hours: very wide pupils, dry mouth, fast pulse, fever, delirium and hallucinations that can last a day or two. It can kill. Boiling does not make it safe."
+    fr: "Toute la plante est toxique, surtout les graines et les feuilles ; des intoxications graves viennent de tisanes de fleurs ou de feuilles. En 30 minutes à quelques heures : pupilles très dilatées, bouche sèche, pouls rapide, fièvre, délire et hallucinations qui peuvent durer un ou deux jours. Elle peut tuer. La faire bouillir ne la rend pas inoffensive."
+    pt: "Toda a planta é tóxica, sobretudo sementes e folhas; há intoxicações graves por beber chás de flores ou folhas. Em 30 minutos a poucas horas: pupilas muito dilatadas, boca seca, pulso rápido, febre, delírio e alucinações que podem durar um ou dois dias. Pode matar. Ferver não a torna inofensiva."
+  where:
+    es: "Nativa de Sudamérica; muy plantada en jardines y asilvestrada junto a arroyos y bordes de bosque húmedo en zonas templadas y tropicales, también en el este de Australia y en Nueva Zelanda. Florece casi todo el año."
+    en: "Native to South America; widely planted in gardens and gone wild by streams and moist forest edges in warm and tropical areas, also in eastern Australia and New Zealand. Flowers most of the year."
+    fr: "Originaire d’Amérique du Sud ; très plantée dans les jardins et échappée le long des ruisseaux et des lisières humides des régions chaudes, aussi dans l’est de l’Australie et en Nouvelle-Zélande. Fleurit presque toute l’année."
+    pt: "Nativa da América do Sul; muito plantada em jardins e asselvajada junto a ribeiros e orlas de mata húmida em zonas quentes, também no leste da Austrália e na Nova Zelândia. Floresce quase todo o ano."
+  lookalikes:
+  - id: datura-stramonium
+    diff:
+      es: "El estramonio es una hierba baja con flores en trompeta que miran hacia arriba y un fruto con pinchos. El floripondio es un arbusto alto con flores mucho más grandes que cuelgan y fruto liso. Las dos son muy venenosas."
+      en: "Jimsonweed is a low herb with trumpet flowers that point upwards and a spiny fruit. Angel’s trumpet is a tall shrub with much bigger hanging flowers and a smooth fruit. Both are very poisonous."
+      fr: "Le datura est une herbe basse aux fleurs en trompette tournées vers le haut et au fruit épineux. La trompette des anges est un grand arbuste aux fleurs bien plus grandes et pendantes, au fruit lisse. Les deux sont très toxiques."
+      pt: "A figueira-do-inferno é uma erva baixa com flores em trombeta viradas para cima e fruto com picos. A trombeta-de-anjo é um arbusto alto com flores muito maiores e pendentes e fruto liso. As duas são muito venenosas."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Brugmansia_suaveolens"
+  - "https://pubmed.ncbi.nlm.nih.gov/14631706/"
+  - "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6819485/"
+  - "https://nzpcn.org.nz/flora/species/brugmansia-suaveolens"
+  - "https://apps.des.qld.gov.au/species-search/details/?id=36556"
+
+- id: cascabela-thevetia
+  sci: "Cascabela thevetia"
+  kind: plant
+  danger: deadly
+  regions: [la, oc]
+  names:
+    es: "Adelfa amarilla, codo de fraile, ayoyote, cabalonga, laurel amarillo"
+    en: "Yellow oleander, lucky nut, be-still tree"
+    fr: "Laurier jaune, thévétia"
+    pt: "Loendro-amarelo, chapéu-de-napoleão, jorro-jorro"
+  recognise:
+    es: ["Arbusto o arbolito con hojas largas, estrechas y brillantes, como cintas.", "Flores en embudo amarillas, naranjas o color melocotón.", "Fruto carnoso verde con forma de triángulo o de gorro, que se vuelve negro, con un hueso duro dentro.", "Suelta un látex blanco al romper una hoja."]
+    en: ["Shrub or small tree with long, narrow, shiny leaves, like ribbons.", "Funnel-shaped flowers, yellow, orange or peach.", "Fleshy green fruit shaped like a triangle or a cap, turning black, with a hard stone inside.", "Milky sap comes out when a leaf is broken."]
+    fr: ["Arbuste ou petit arbre aux feuilles longues, étroites et brillantes, comme des rubans.", "Fleurs en entonnoir jaunes, orange ou couleur pêche.", "Fruit charnu vert en forme de triangle ou de bonnet, qui noircit, avec un noyau dur.", "Un latex blanc coule quand on casse une feuille."]
+    pt: ["Arbusto ou arvoreta com folhas compridas, estreitas e brilhantes, como fitas.", "Flores em funil amarelas, cor de laranja ou cor de pêssego.", "Fruto carnudo verde em forma de triângulo ou de chapéu, que fica preto, com um caroço duro.", "Solta um látex branco ao partir uma folha."]
+  effects:
+    es: "Toda la planta es venenosa, sobre todo las semillas, que atacan al corazón. En pocas horas: vómitos, mareo y pulso lento o irregular; los fallos del corazón pueden llegar en las primeras 24 h y matar. Pocas semillas bastan, también en adultos; en Sri Lanka causa muchas muertes."
+    en: "The whole plant is poisonous, especially the seeds, which attack the heart. Within a few hours: vomiting, dizziness and a slow or irregular pulse; heart failure can come within the first 24 h and kill. A few seeds are enough, in adults too; it causes many deaths in Sri Lanka."
+    fr: "Toute la plante est toxique, surtout les graines, qui attaquent le cœur. En quelques heures : vomissements, vertiges et pouls lent ou irrégulier ; le cœur peut lâcher dans les 24 premières heures et tuer. Quelques graines suffisent, même chez l’adulte ; elle cause de nombreux décès au Sri Lanka."
+    pt: "Toda a planta é venenosa, sobretudo as sementes, que atacam o coração. Em poucas horas: vómitos, tonturas e pulso lento ou irregular; o coração pode falhar nas primeiras 24 h e matar. Poucas sementes bastam, também em adultos; no Sri Lanka causa muitas mortes."
+  where:
+    es: "Nativa de México y Centroamérica; muy plantada en jardines, parques y calles de toda la zona tropical, y asilvestrada en el norte de Australia. Florece casi todo el año."
+    en: "Native to Mexico and Central America; widely planted in gardens, parks and streets across the tropics, and gone wild in northern Australia. Flowers most of the year."
+    fr: "Originaire du Mexique et d’Amérique centrale ; très plantée dans les jardins, parcs et rues de toute la zone tropicale, et échappée dans le nord de l’Australie. Fleurit presque toute l’année."
+    pt: "Nativa do México e da América Central; muito plantada em jardins, parques e ruas de toda a zona tropical, e asselvajada no norte da Austrália. Floresce quase todo o ano."
+  lookalikes:
+  - id: nerium-oleander
+    diff:
+      es: "La adelfa común tiene las hojas en grupos de tres, más anchas y duras, flores rosas, blancas o rojas en estrella de cinco pétalos y frutos en vaina larga. La adelfa amarilla tiene hojas como cintas, flores en embudo amarillas y un fruto carnoso. Las dos son mortales."
+      en: "Common oleander has leaves in threes, broader and tougher, pink, white or red star flowers with five petals and long pod fruits. Yellow oleander has ribbon-like leaves, yellow funnel flowers and a fleshy fruit. Both are deadly."
+      fr: "Le laurier-rose a des feuilles par trois, plus larges et dures, des fleurs roses, blanches ou rouges en étoile à cinq pétales et des fruits en longue gousse. Le laurier jaune a des feuilles en ruban, des fleurs jaunes en entonnoir et un fruit charnu. Les deux sont mortels."
+      pt: "O loendro comum tem folhas em grupos de três, mais largas e duras, flores cor-de-rosa, brancas ou vermelhas em estrela de cinco pétalas e frutos em vagem comprida. O loendro-amarelo tem folhas como fitas, flores amarelas em funil e um fruto carnudo. Os dois são mortais."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Cascabela_thevetia"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC1729329"
+  - "https://link.springer.com/content/pdf/10.1007%2F978-94-007-6728-7_22-1.pdf"
+
+- id: abrus-precatorius
+  sci: "Abrus precatorius"
+  kind: plant
+  danger: deadly
+  regions: [la, oc]
+  names:
+    es: "Jequirití, ojo de cangrejo, peonía, chochito, rosario"
+    en: "Rosary pea, jequirity bean, crab’s eye"
+    fr: "Liane réglisse, pois rouge, jéquirity"
+    pt: "Jequiriti, olho-de-cabra, tento-miúdo"
+  recognise:
+    es: ["Enredadera fina que trepa por arbustos y vallas.", "Hojas compuestas de muchas hojitas pequeñas en dos filas, como las del tamarindo.", "Vainas cortas que al abrirse muestran semillas brillantes rojo escarlata con una mancha negra en un extremo.", "Esas semillas se usan en collares, pulseras y rosarios."]
+    en: ["Thin climbing vine that grows over bushes and fences.", "Leaves made of many small leaflets in two rows, like tamarind leaves.", "Short pods that open to show shiny scarlet seeds with a black spot at one end.", "These seeds are used in necklaces, bracelets and rosaries."]
+    fr: ["Liane fine qui grimpe sur les buissons et les clôtures.", "Feuilles composées de nombreuses petites folioles sur deux rangs, comme celles du tamarinier.", "Gousses courtes qui s’ouvrent sur des graines brillantes rouge écarlate avec une tache noire à un bout.", "Ces graines servent à faire des colliers, des bracelets et des chapelets."]
+    pt: ["Trepadeira fina que sobe por arbustos e vedações.", "Folhas compostas por muitos folíolos pequenos em duas filas, como as do tamarindeiro.", "Vagens curtas que, ao abrir, mostram sementes brilhantes vermelho-escarlate com uma mancha preta numa ponta.", "Estas sementes usam-se em colares, pulseiras e terços."]
+  effects:
+    es: "Las semillas tienen uno de los venenos vegetales más fuertes. Tragada entera, la cubierta dura suele protegerla; masticada, rota o perforada puede matar incluso a un adulto. Los síntomas tardan de unas horas a 1–3 días: vómitos y diarrea fuertes, a veces con sangre, deshidratación y fallo de órganos. Ante cualquier semilla tragada, ir al hospital."
+    en: "The seeds hold one of the strongest plant poisons. Swallowed whole, the hard coat usually protects it; chewed, broken or pierced it can kill even an adult. Symptoms take a few hours to 1–3 days: severe vomiting and diarrhoea, sometimes with blood, dehydration and organ failure. If any seed has been swallowed, go to hospital."
+    fr: "Les graines contiennent l’un des poisons végétaux les plus puissants. Avalée entière, l’enveloppe dure la protège souvent ; mâchée, cassée ou percée, elle peut tuer même un adulte. Les symptômes mettent de quelques heures à 1 à 3 jours : vomissements et diarrhée violents, parfois sanglants, déshydratation et défaillance des organes. Si une graine a été avalée, aller à l’hôpital."
+    pt: "As sementes têm um dos venenos vegetais mais fortes. Engolida inteira, a casca dura costuma protegê-la; mastigada, partida ou furada pode matar até um adulto. Os sintomas demoram de algumas horas a 1–3 dias: vómitos e diarreia fortes, às vezes com sangue, desidratação e falha de órgãos. Se foi engolida alguma semente, ir ao hospital."
+  where:
+    es: "Zonas tropicales: matorrales, bordes de bosque, cercas y terrenos abandonados del Caribe, Centroamérica, Brasil y el norte de Australia. Ojo también con collares de semillas rojas y negras vendidos como recuerdo."
+    en: "Tropical areas: scrub, forest edges, fences and waste ground in the Caribbean, Central America, Brazil and northern Australia. Also beware of red-and-black seed necklaces sold as souvenirs."
+    fr: "Zones tropicales : broussailles, lisières, clôtures et terrains vagues des Caraïbes, d’Amérique centrale, du Brésil et du nord de l’Australie. Attention aussi aux colliers de graines rouges et noires vendus en souvenir."
+    pt: "Zonas tropicais: matos, orlas de mata, vedações e terrenos abandonados das Caraíbas, América Central, Brasil e norte da Austrália. Cuidado também com colares de sementes vermelhas e pretas vendidos como recordação."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Abrus_precatorius"
+  - "https://pubmed.ncbi.nlm.nih.gov/25754813/"
+  - "https://pubmed.ncbi.nlm.nih.gov/20563676/"
+
+- id: melia-azedarach
+  sci: "Melia azedarach"
+  kind: plant
+  danger: severe
+  regions: [la, oc]
+  names:
+    es: "Paraíso, cinamomo, árbol del paraíso, piocha, agriaz"
+    en: "Chinaberry, white cedar, Persian lilac"
+    fr: "Lilas des Indes, margousier"
+    pt: "Mélia, amargoseira, cinamomo, santa-bárbara"
+  recognise:
+    es: ["Árbol de 7–15 m con hojas grandes divididas en muchas hojitas dentadas.", "En primavera, ramilletes de flores lilas pequeñas y perfumadas.", "Bolitas redondas de 1–1,5 cm, verdes y luego amarillas y arrugadas, en racimos colgantes.", "Las bolitas siguen en el árbol en invierno, cuando ya no tiene hojas."]
+    en: ["Tree 7–15 m tall with large leaves split into many toothed leaflets.", "In spring, bunches of small, scented lilac flowers.", "Round berries 1–1.5 cm across, green then yellow and wrinkled, in hanging clusters.", "The berries stay on the tree in winter, after the leaves have fallen."]
+    fr: ["Arbre de 7 à 15 m aux grandes feuilles divisées en nombreuses folioles dentées.", "Au printemps, grappes de petites fleurs lilas parfumées.", "Boules rondes de 1 à 1,5 cm, vertes puis jaunes et ridées, en grappes pendantes.", "Les boules restent sur l’arbre en hiver, quand il n’a plus de feuilles."]
+    pt: ["Árvore de 7–15 m com folhas grandes divididas em muitos folíolos dentados.", "Na primavera, cachos de flores lilases pequenas e perfumadas.", "Bolinhas redondas de 1–1,5 cm, verdes e depois amarelas e enrugadas, em cachos pendentes.", "As bolinhas ficam na árvore no inverno, quando já não tem folhas."]
+  effects:
+    es: "Los frutos son la parte más tóxica; también hojas y corteza. Desde la primera hora hasta varias horas después: vómitos, diarrea y dolor de tripa; en casos graves, somnolencia, debilidad, convulsiones y problemas para respirar. Pocos frutos pueden ser graves en un niño."
+    en: "The fruits are the most toxic part; also the leaves and bark. From within the first hour to several hours later: vomiting, diarrhoea and stomach pain; in serious cases drowsiness, weakness, seizures and trouble breathing. A few fruits can be serious for a child."
+    fr: "Les fruits sont la partie la plus toxique ; aussi les feuilles et l’écorce. Dès la première heure ou plusieurs heures après : vomissements, diarrhée et maux de ventre ; dans les cas graves, somnolence, faiblesse, convulsions et difficultés à respirer. Quelques fruits peuvent être graves pour un enfant."
+    pt: "Os frutos são a parte mais tóxica; também folhas e casca. Desde a primeira hora até várias horas depois: vómitos, diarreia e dores de barriga; nos casos graves, sonolência, fraqueza, convulsões e dificuldade em respirar. Poucos frutos podem ser graves numa criança."
+  where:
+    es: "Nativo de Asia y Australia. Muy plantado en calles, plazas y patios de Argentina, Uruguay, Paraguay, México y el sur de Brasil, y asilvestrado en bordes de ríos y campos. Frutos de otoño a finales de invierno."
+    en: "Native to Asia and Australia. Widely planted along streets, in squares and yards in Argentina, Uruguay, Paraguay, Mexico and southern Brazil, and gone wild along rivers and fields. Fruits from autumn to late winter."
+    fr: "Originaire d’Asie et d’Australie. Très planté dans les rues, places et cours d’Argentine, d’Uruguay, du Paraguay, du Mexique et du sud du Brésil, et échappé au bord des rivières et des champs. Fruits de l’automne à la fin de l’hiver."
+    pt: "Nativa da Ásia e da Austrália. Muito plantada em ruas, praças e quintais da Argentina, Uruguai, Paraguai, México e sul do Brasil, e asselvajada em margens de rios e campos. Frutos do outono ao fim do inverno."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Melia_azedarach"
+  - "https://poisonsinfo.health.qld.gov.au/plants-and-mushrooms/white-cedar-melia-azedarach"
+  - "https://poison.org/articles/are-chinaberry-trees-poisonous-223"
+
+- id: lantana-camara
+  sci: "Lantana camara"
+  kind: plant
+  danger: toxic
+  regions: [la, oc]
+  names:
+    es: "Lantana, cinco negritos, cariaquito, venturosa, bandera española, confite"
+    en: "Lantana, big-sage, wild sage"
+    fr: "Lantanier, lantana"
+    pt: "Lantana, cambará, camará"
+  recognise:
+    es: ["Arbusto de 1–2 m con tallos cuadrados y ásperos, a veces con pequeños pinchos.", "Hojas rugosas y dentadas que huelen fuerte al estrujarlas.", "Flores pequeñas en ramilletes planos que cambian de color: amarillo, naranja, rosa y rojo en el mismo ramillete.", "Bolitas en racimo, verdes y luego negras y brillantes."]
+    en: ["Shrub 1–2 m tall with square, rough stems, sometimes with small prickles.", "Wrinkled, toothed leaves that smell strongly when crushed.", "Small flowers in flat heads that change colour: yellow, orange, pink and red in the same head.", "Berries in clusters, green then shiny black."]
+    fr: ["Arbuste de 1 à 2 m aux tiges carrées et rêches, parfois avec de petits aiguillons.", "Feuilles rugueuses et dentées qui sentent fort quand on les froisse.", "Petites fleurs en têtes plates qui changent de couleur : jaune, orange, rose et rouge dans la même tête.", "Baies en grappe, vertes puis noires et brillantes."]
+    pt: ["Arbusto de 1–2 m com caules quadrados e ásperos, às vezes com pequenos picos.", "Folhas rugosas e dentadas que cheiram forte ao esmagar.", "Flores pequenas em cabeças planas que mudam de cor: amarelo, laranja, rosa e vermelho na mesma cabeça.", "Bagas em cacho, verdes e depois pretas e brilhantes."]
+  effects:
+    es: "Toda la planta es tóxica, sobre todo los frutos verdes, que comen a veces los niños. En unas horas: vómitos, diarrea, dolor de tripa y debilidad; rara vez daño en el hígado. Mata ganado. Las hojas pueden irritar la piel."
+    en: "The whole plant is toxic, above all the green berries, which children sometimes eat. Within hours: vomiting, diarrhoea, stomach pain and weakness; rarely liver damage. It kills livestock. The leaves can irritate the skin."
+    fr: "Toute la plante est toxique, surtout les baies vertes, que les enfants mangent parfois. En quelques heures : vomissements, diarrhée, maux de ventre et faiblesse ; rarement, atteinte du foie. Elle tue le bétail. Les feuilles peuvent irriter la peau."
+    pt: "Toda a planta é tóxica, sobretudo as bagas verdes, que as crianças às vezes comem. Em poucas horas: vómitos, diarreia, dores de barriga e fraqueza; raramente danos no fígado. Mata gado. As folhas podem irritar a pele."
+  where:
+    es: "Nativa de la América tropical; muy común en jardines, cercas, potreros y bordes de caminos. En Australia es una de las peores plantas invasoras. Florece casi todo el año."
+    en: "Native to tropical America; very common in gardens, hedges, pastures and roadsides. In Australia it is one of the worst invasive plants. Flowers most of the year."
+    fr: "Originaire d’Amérique tropicale ; très commune dans les jardins, haies, pâturages et bords de chemins. En Australie, c’est l’une des pires plantes envahissantes. Fleurit presque toute l’année."
+    pt: "Nativa da América tropical; muito comum em jardins, sebes, pastagens e bermas. Na Austrália é uma das piores plantas invasoras. Floresce quase todo o ano."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Lantana_camara"
+  - "https://poisonsinfo.health.qld.gov.au/plants-and-mushrooms/lantana-lantana-camara"
+  - "https://acepnow.com/article/dont-eat-those-berries"
+
+- id: jatropha-curcas
+  sci: "Jatropha curcas"
+  kind: plant
+  danger: severe
+  regions: [la, oc]
+  names:
+    es: "Piñón, piñoncillo, tempate, piñón de purga, coquito"
+    en: "Physic nut, Barbados nut, purging nut"
+    fr: "Pourghère, pignon d’Inde"
+    pt: "Purgueira, pinhão-manso"
+  recognise:
+    es: ["Arbusto o arbolito de 2–5 m, a menudo plantado en fila como cerca viva.", "Hojas anchas en forma de corazón, con 3–5 lóbulos poco marcados y rabillo largo.", "Frutos de unos 3 cm, verdes, luego amarillos y al final negros, con tres semillas negras como frijoles.", "Al romper una rama sale un jugo lechoso o transparente."]
+    en: ["Shrub or small tree 2–5 m tall, often planted in a row as a living fence.", "Broad heart-shaped leaves with 3–5 shallow lobes and a long stalk.", "Fruits about 3 cm, green, then yellow and finally black, with three black seeds like beans.", "A milky or clear juice comes out when a branch is broken."]
+    fr: ["Arbuste ou petit arbre de 2 à 5 m, souvent planté en ligne comme haie vive.", "Feuilles larges en cœur, à 3 à 5 lobes peu marqués et long pétiole.", "Fruits d’environ 3 cm, verts, puis jaunes et enfin noirs, avec trois graines noires comme des haricots.", "Une sève laiteuse ou transparente coule quand on casse une branche."]
+    pt: ["Arbusto ou arvoreta de 2–5 m, muitas vezes plantado em fila como sebe viva.", "Folhas largas em forma de coração, com 3–5 lóbulos pouco marcados e pecíolo comprido.", "Frutos de uns 3 cm, verdes, depois amarelos e por fim pretos, com três sementes pretas como feijões.", "Ao partir um ramo sai um suco leitoso ou transparente."]
+  effects:
+    es: "Las semillas saben bien, como a nuez, y por eso las comen los niños: una sola puede dar síntomas. En 1–4 horas: ardor de boca, vómitos y diarrea fuertes que deshidratan; con muchas semillas, choque. En México hay piñones que se comen tostados, pero no se distinguen a simple vista de los tóxicos. El jugo irrita la piel y los ojos."
+    en: "The seeds taste pleasant, like nuts, which is why children eat them: a single one can cause symptoms. Within 1–4 hours: burning mouth, severe vomiting and diarrhoea that dehydrate; with many seeds, shock. In Mexico some physic nuts are eaten roasted, but they cannot be told apart from the toxic ones by sight. The sap irritates skin and eyes."
+    fr: "Les graines ont un bon goût de noix, c’est pourquoi les enfants les mangent : une seule peut donner des symptômes. En 1 à 4 heures : brûlure de la bouche, vomissements et diarrhée violents qui déshydratent ; avec beaucoup de graines, état de choc. Au Mexique, certaines sont mangées grillées, mais on ne les distingue pas à l’œil des toxiques. La sève irrite la peau et les yeux."
+    pt: "As sementes sabem bem, a noz, e por isso as crianças comem-nas: uma só pode dar sintomas. Em 1–4 horas: ardor na boca, vómitos e diarreia fortes que desidratam; com muitas sementes, choque. No México há sementes que se comem torradas, mas não se distinguem à vista das tóxicas. O suco irrita a pele e os olhos."
+  where:
+    es: "Nativa de México y Centroamérica; plantada como cerca viva y para aceite en toda la zona tropical. En el norte de Australia es una mala hierba declarada. Fruta sobre todo en la época de lluvias."
+    en: "Native to Mexico and Central America; planted as a living fence and for oil across the tropics. In northern Australia it is a declared weed. Fruits mainly in the rainy season."
+    fr: "Originaire du Mexique et d’Amérique centrale ; plantée comme haie vive et pour l’huile dans toute la zone tropicale. Dans le nord de l’Australie, c’est une mauvaise herbe déclarée. Fructifie surtout à la saison des pluies."
+    pt: "Nativa do México e da América Central; plantada como sebe viva e para óleo em toda a zona tropical. No norte da Austrália é uma infestante declarada. Frutifica sobretudo na época das chuvas."
+  lookalikes:
+  - id: ricinus-communis
+    diff:
+      es: "El ricino tiene hojas mucho más recortadas, como una mano abierta de 5–11 dedos, frutos con pinchos blandos y semillas jaspeadas. El piñón tiene hojas en corazón poco lobuladas, frutos lisos y semillas negras. Los dos son venenosos."
+      en: "Castor oil plant has much more deeply cut leaves, like an open hand with 5–11 fingers, fruits with soft spines and mottled seeds. Physic nut has heart-shaped, barely lobed leaves, smooth fruits and black seeds. Both are poisonous."
+      fr: "Le ricin a des feuilles bien plus découpées, comme une main ouverte à 5 à 11 doigts, des fruits à épines molles et des graines marbrées. Le pourghère a des feuilles en cœur peu lobées, des fruits lisses et des graines noires. Les deux sont toxiques."
+      pt: "O rícino tem folhas muito mais recortadas, como uma mão aberta de 5–11 dedos, frutos com picos moles e sementes malhadas. A purgueira tem folhas em coração pouco lobadas, frutos lisos e sementes pretas. Os dois são venenosos."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Jatropha_curcas"
+  - "https://inchem.org/documents/pims/plant/jcurc.htm"
+  - "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11937786/"
+  - "https://nt.gov.au/environment/weeds/list-of-declared-weeds-in-the-nt/physic-nut"
+
+- id: hura-crepitans
+  sci: "Hura crepitans"
+  kind: plant
+  danger: toxic
+  regions: [la]
+  names:
+    es: "Jabillo, habillo, ceiba amarilla, salvadera, catahua"
+    en: "Sandbox tree, dynamite tree, monkey’s dinner bell"
+    fr: "Sablier, arbre du diable"
+    pt: "Hura, assacu, açacu"
+  recognise:
+    es: ["Árbol grande, hasta 40 m, con el tronco cubierto de pinchos cortos, duros y cónicos.", "Hojas grandes en forma de corazón con rabillo largo.", "Fruto como una calabacita aplastada de gajos, que al madurar estalla con un chasquido y lanza las semillas lejos.", "Suelta un látex blanco al cortarlo."]
+    en: ["Large tree, up to 40 m, with the trunk covered in short, hard, cone-shaped spines.", "Large heart-shaped leaves on long stalks.", "Fruit like a small flattened pumpkin made of segments, which bursts with a bang when ripe and throws the seeds far.", "Milky sap comes out when it is cut."]
+    fr: ["Grand arbre, jusqu’à 40 m, au tronc couvert d’épines courtes, dures et coniques.", "Grandes feuilles en cœur à long pétiole.", "Fruit comme une petite citrouille aplatie à côtes, qui éclate avec un claquement à maturité et projette les graines au loin.", "Un latex blanc coule quand on l’entaille."]
+    pt: ["Árvore grande, até 40 m, com o tronco coberto de picos curtos, duros e cónicos.", "Folhas grandes em forma de coração com pecíolo comprido.", "Fruto como uma aboborinha achatada aos gomos, que ao amadurecer rebenta com um estalo e lança as sementes para longe.", "Solta um látex branco quando se corta."]
+  effects:
+    es: "Las semillas y el látex son venenosos. Comer semillas da en pocas horas vómitos, diarrea y retortijones fuertes. El látex quema la piel y en los ojos puede dañar la vista. El fruto que estalla puede herir a quien está cerca."
+    en: "The seeds and the sap are poisonous. Eating the seeds causes severe vomiting, diarrhoea and cramps within a few hours. The sap burns the skin and in the eyes can damage sight. The bursting fruit can hurt people nearby."
+    fr: "Les graines et le latex sont toxiques. Manger des graines provoque en quelques heures vomissements, diarrhée et fortes crampes. Le latex brûle la peau et peut abîmer la vue dans les yeux. Le fruit qui éclate peut blesser les personnes proches."
+    pt: "As sementes e o látex são venenosos. Comer sementes dá em poucas horas vómitos, diarreia e cólicas fortes. O látex queima a pele e nos olhos pode danificar a vista. O fruto que rebenta pode ferir quem está perto."
+  where:
+    es: "Bosques tropicales húmedos y orillas de ríos, de México y el Caribe hasta la Amazonía; también plantado como árbol de sombra en pueblos y fincas."
+    en: "Humid tropical forests and riverbanks, from Mexico and the Caribbean to the Amazon; also planted as a shade tree in villages and farms."
+    fr: "Forêts tropicales humides et berges, du Mexique et des Caraïbes jusqu’en Amazonie ; aussi planté comme arbre d’ombrage dans les villages et les fermes."
+    pt: "Florestas tropicais húmidas e margens de rios, do México e das Caraíbas até à Amazónia; também plantada como árvore de sombra em aldeias e quintas."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Hura_crepitans"
+  - "https://www.kapiolani.hawaii.edu/hura-crepitans/"
+  - "https://www.discoverwildlife.com/trees/dynamite-tree"
+
+- id: hippomane-mancinella
+  sci: "Hippomane mancinella"
+  kind: plant
+  danger: severe
+  regions: [la]
+  names:
+    es: "Manzanillo, manzanillo de la muerte, manzanillo de playa, manzanilla venenosa"
+    en: "Manchineel, beach apple, death apple"
+    fr: "Mancenillier"
+    pt: "Mancenilheira, mancenilha"
+  recognise:
+    es: ["Árbol de hasta 15 m que crece en la misma playa, en la arena o junto a manglares.", "Hojas brillantes y ovaladas, con el borde finamente dentado y un rabillo largo amarillento.", "Frutos como manzanitas verdes o amarillentas de 2–5 cm, que huelen dulce; dentro, un hueso duro.", "Cualquier rotura suelta un látex blanco. A menudo el tronco está marcado con pintura roja o un cartel."]
+    en: ["Tree up to 15 m tall that grows right on the beach, in the sand or by mangroves.", "Shiny oval leaves with a finely toothed edge and a long yellowish stalk.", "Fruits like small green or yellowish apples 2–5 cm across, which smell sweet; inside, a hard stone.", "Any break oozes white sap. The trunk is often marked with red paint or a sign."]
+    fr: ["Arbre jusqu’à 15 m qui pousse sur la plage même, dans le sable ou près des mangroves.", "Feuilles brillantes et ovales, au bord finement denté et au long pétiole jaunâtre.", "Fruits comme de petites pommes vertes ou jaunâtres de 2 à 5 cm, à l’odeur sucrée ; dedans, un noyau dur.", "Toute cassure laisse couler un latex blanc. Le tronc est souvent marqué de peinture rouge ou d’un panneau."]
+    pt: ["Árvore até 15 m que cresce na própria praia, na areia ou junto a mangais.", "Folhas brilhantes e ovais, com a margem finamente dentada e um pecíolo comprido amarelado.", "Frutos como maçãzinhas verdes ou amareladas de 2–5 cm, que cheiram doce; dentro, um caroço duro.", "Qualquer quebra solta um látex branco. Muitas vezes o tronco está marcado com tinta vermelha ou um aviso."]
+  effects:
+    es: "Todo el árbol es venenoso. Un bocado del fruto quema la boca y la garganta en minutos, que se hinchan y pueden dificultar la respiración; luego vómitos y diarrea. El látex levanta ampollas en la piel y en los ojos causa quemaduras y ceguera pasajera; no te refugies debajo cuando llueve. El humo de su leña quema ojos y garganta."
+    en: "The whole tree is poisonous. One bite of the fruit burns the mouth and throat within minutes; they swell and can make breathing hard; then vomiting and diarrhoea. The sap blisters the skin and in the eyes causes burns and temporary blindness; do not shelter under it in the rain. Smoke from its wood burns the eyes and throat."
+    fr: "Tout l’arbre est toxique. Une bouchée du fruit brûle la bouche et la gorge en quelques minutes ; elles gonflent et peuvent gêner la respiration ; puis vomissements et diarrhée. Le latex fait des cloques sur la peau et brûle les yeux, avec une cécité passagère ; ne t’abrite pas dessous quand il pleut. La fumée de son bois brûle les yeux et la gorge."
+    pt: "Toda a árvore é venenosa. Uma dentada no fruto queima a boca e a garganta em minutos, que incham e podem dificultar a respiração; depois vómitos e diarreia. O látex faz bolhas na pele e nos olhos causa queimaduras e cegueira passageira; não te abrigues debaixo dela quando chove. O fumo da sua lenha queima olhos e garganta."
+  where:
+    es: "Playas y manglares del Caribe, el sur de Florida, el golfo de México y las costas de Centroamérica, Colombia y Venezuela. Da fruto casi todo el año."
+    en: "Beaches and mangroves of the Caribbean, southern Florida, the Gulf of Mexico and the coasts of Central America, Colombia and Venezuela. Fruits most of the year."
+    fr: "Plages et mangroves des Caraïbes, du sud de la Floride, du golfe du Mexique et des côtes d’Amérique centrale, de Colombie et du Venezuela. Fructifie presque toute l’année."
+    pt: "Praias e mangais das Caraíbas, sul da Florida, golfo do México e costas da América Central, Colômbia e Venezuela. Dá fruto quase todo o ano."
+  lookalikes:
+  - id: psidium-guajava
+    diff:
+      es: "La guayaba tiene hojas enfrentadas, ásperas y con nervios paralelos muy marcados, corteza que se pela en láminas, y el fruto lleva una coronita en la punta y muchas semillas pequeñas dentro. El manzanillo tiene hojas brillantes de una en una, látex blanco, fruto sin corona con un hueso duro y crece en la arena de la playa. Un fruto parecido a una manzana en una playa tropical: no lo pruebes."
+      en: "Guava has paired, rough leaves with very marked parallel veins, bark that peels in flakes, and the fruit has a little crown at the tip and many small seeds inside. Manchineel has shiny single leaves, white sap, a fruit with no crown and a hard stone, and grows in beach sand. An apple-like fruit on a tropical beach: do not taste it."
+      fr: "Le goyavier a des feuilles opposées, rêches, aux nervures parallèles très marquées, une écorce qui pèle en lamelles, et le fruit porte une petite couronne au bout et de nombreuses petites graines. Le mancenillier a des feuilles brillantes isolées, un latex blanc, un fruit sans couronne avec un noyau dur et pousse dans le sable de la plage. Un fruit en forme de pomme sur une plage tropicale : n’y goûte pas."
+      pt: "A goiabeira tem folhas opostas, ásperas e com nervuras paralelas muito marcadas, casca que se solta em lâminas, e o fruto tem uma coroinha na ponta e muitas sementes pequenas. A mancenilheira tem folhas brilhantes isoladas, látex branco, fruto sem coroa com um caroço duro e cresce na areia da praia. Um fruto parecido com uma maçã numa praia tropical: não o proves."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Hippomane_mancinella"
+  - "https://ask.ifas.ufl.edu/publication/fr370"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC1127797"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC504506"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC6803775"
+
+- id: manihot-esculenta
+  sci: "Manihot esculenta"
+  kind: plant
+  danger: toxic
+  regions: [la]
+  names:
+    es: "Yuca, mandioca, casava, guacamote"
+    en: "Cassava, manioc, yuca"
+    fr: "Manioc"
+    pt: "Mandioca, aipim, macaxeira"
+  recognise:
+    es: ["Arbusto de 1–3 m con tallos nudosos llenos de cicatrices de hojas caídas.", "Hojas como una mano abierta, partidas hasta la base en 5–9 lóbulos estrechos, con rabillo a menudo rojizo.", "Raíces gruesas y alargadas, de piel marrón y carne blanca.", "Yuca dulce y yuca amarga son la misma especie y se ven iguales."]
+    en: ["Shrub 1–3 m tall with knobbly stems full of scars from fallen leaves.", "Leaves like an open hand, split to the base into 5–9 narrow lobes, often on a reddish stalk.", "Thick, long roots with brown skin and white flesh.", "Sweet and bitter cassava are the same species and look the same."]
+    fr: ["Arbuste de 1 à 3 m aux tiges noueuses couvertes de cicatrices de feuilles tombées.", "Feuilles comme une main ouverte, divisées jusqu’à la base en 5 à 9 lobes étroits, au pétiole souvent rougeâtre.", "Racines épaisses et allongées, à peau brune et chair blanche.", "Manioc doux et manioc amer sont la même espèce et se ressemblent."]
+    pt: ["Arbusto de 1–3 m com caules nodosos cheios de cicatrizes de folhas caídas.", "Folhas como uma mão aberta, divididas até à base em 5–9 lóbulos estreitos, com pecíolo muitas vezes avermelhado.", "Raízes grossas e compridas, de pele castanha e polpa branca.", "Mandioca mansa e mandioca brava são a mesma espécie e são iguais à vista."]
+  effects:
+    es: "La raíz cruda, su piel y las hojas sueltan cianuro. La yuca amarga lleva mucho más y solo es segura tras procesos tradicionales largos; la dulce lleva menos, pero tampoco se come cruda. Mal preparada, en minutos u horas: vómitos, mareo, dolor de cabeza y falta de aire, que en grandes cantidades puede matar. Comida mal procesada durante semanas causa una parálisis de las piernas (konzo). Por el aspecto no se sabe si una yuca es dulce o amarga, y el sabor no es fiable."
+    en: "The raw root, its skin and the leaves release cyanide. Bitter cassava has much more and is only safe after long traditional processing; sweet cassava has less, but must not be eaten raw either. If badly prepared, within minutes or hours: vomiting, dizziness, headache and shortness of breath, which in large amounts can kill. Eating badly processed cassava for weeks causes paralysis of the legs (konzo). You cannot tell sweet from bitter by its look, and taste is not reliable."
+    fr: "La racine crue, sa peau et les feuilles libèrent du cyanure. Le manioc amer en contient bien plus et n’est sûr qu’après de longues préparations traditionnelles ; le doux en contient moins, mais ne se mange pas cru non plus. Mal préparé, en quelques minutes ou heures : vomissements, vertiges, mal de tête et essoufflement, qui à forte dose peuvent tuer. Mangé mal préparé pendant des semaines, il cause une paralysie des jambes (konzo). On ne distingue pas le doux de l’amer à l’œil, et le goût n’est pas fiable."
+    pt: "A raiz crua, a sua pele e as folhas libertam cianeto. A mandioca brava tem muito mais e só é segura depois de longos processos tradicionais; a mansa tem menos, mas também não se come crua. Mal preparada, em minutos ou horas: vómitos, tonturas, dor de cabeça e falta de ar, que em grandes quantidades podem matar. Comida mal processada durante semanas causa uma paralisia das pernas (konzo). Pelo aspeto não se sabe se é mansa ou brava, e o sabor não é fiável."
+  where:
+    es: "Nativa de Sudamérica; se cultiva en huertos y campos de toda la zona tropical, y quedan plantas sueltas en campos abandonados y bordes de caminos."
+    en: "Native to South America; grown in gardens and fields across the tropics, and stray plants remain in abandoned fields and by roadsides."
+    fr: "Originaire d’Amérique du Sud ; cultivé dans les jardins et les champs de toute la zone tropicale, et des pieds isolés restent dans les champs abandonnés et au bord des chemins."
+    pt: "Nativa da América do Sul; cultiva-se em hortas e campos de toda a zona tropical, e ficam plantas soltas em campos abandonados e bermas."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Cassava"
+  - "https://www.fao.org/3/t0207e/T0207E08.htm"
+  - "https://biology.anu.edu.au/research/divisions/konzo-prevention-unit/konzo-and-cassava"
+  - "https://pubmed.ncbi.nlm.nih.gov/16619750/"
+
+- id: cestrum-parqui
+  sci: "Cestrum parqui"
+  kind: plant
+  danger: toxic
+  regions: [la, oc]
+  names:
+    es: "Palqui, duraznillo negro, hediondilla, sauco hediondo"
+    en: "Green cestrum, Chilean jessamine, willow-leaved jessamine"
+    fr: "Cestrum vert, jasmin du Chili"
+    pt: "Palqui, jasmim-do-chile"
+  recognise:
+    es: ["Arbusto de 1–3 m con hojas estrechas y alargadas, como de sauce.", "Las hojas huelen mal al estrujarlas.", "Flores en tubo, amarillo verdosas, en ramilletes, que huelen de noche.", "Bayas pequeñas, negras y brillantes."]
+    en: ["Shrub 1–3 m tall with long, narrow leaves, like willow leaves.", "The leaves smell bad when crushed.", "Tube-shaped, greenish-yellow flowers in clusters, scented at night.", "Small, shiny black berries."]
+    fr: ["Arbuste de 1 à 3 m aux feuilles étroites et allongées, comme celles du saule.", "Les feuilles sentent mauvais quand on les froisse.", "Fleurs en tube, jaune verdâtre, en bouquets, parfumées la nuit.", "Petites baies noires et brillantes."]
+    pt: ["Arbusto de 1–3 m com folhas estreitas e compridas, como de salgueiro.", "As folhas cheiram mal quando esmagadas.", "Flores em tubo, amarelo-esverdeadas, em cachos, perfumadas à noite.", "Bagas pequenas, pretas e brilhantes."]
+  effects:
+    es: "Toda la planta es tóxica, sobre todo los frutos y las hojas. En unas horas: salivación, ardor de estómago, vómitos, fiebre y pulso rápido; en niños puede dar convulsiones. Daña el hígado y mata ganado con frecuencia."
+    en: "The whole plant is toxic, especially the berries and leaves. Within hours: drooling, stomach burning, vomiting, fever and a fast pulse; in children it can cause seizures. It damages the liver and often kills livestock."
+    fr: "Toute la plante est toxique, surtout les baies et les feuilles. En quelques heures : salivation, brûlures d’estomac, vomissements, fièvre et pouls rapide ; chez l’enfant, convulsions possibles. Elle abîme le foie et tue souvent le bétail."
+    pt: "Toda a planta é tóxica, sobretudo os frutos e as folhas. Em poucas horas: salivação, ardor de estômago, vómitos, febre e pulso rápido; em crianças pode dar convulsões. Danifica o fígado e mata gado com frequência."
+  where:
+    es: "Nativa de Chile, Argentina, Uruguay, Bolivia y el sur de Brasil: bordes de caminos, acequias, quebradas y campos abandonados. Invasora en el este de Australia. Florece en primavera y verano."
+    en: "Native to Chile, Argentina, Uruguay, Bolivia and southern Brazil: roadsides, ditches, ravines and abandoned fields. Invasive in eastern Australia. Flowers in spring and summer."
+    fr: "Originaire du Chili, d’Argentine, d’Uruguay, de Bolivie et du sud du Brésil : bords de route, fossés, ravins et champs abandonnés. Envahissante dans l’est de l’Australie. Fleurit au printemps et en été."
+    pt: "Nativa do Chile, Argentina, Uruguai, Bolívia e sul do Brasil: bermas, valas, ravinas e campos abandonados. Invasora no leste da Austrália. Floresce na primavera e no verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Cestrum_parqui"
+  - "https://poisonsinfo.health.qld.gov.au/plants-and-mushrooms/green-cestrum-cestrum-parqui"
+  - "https://www.childrens.health.qld.gov.au/poisonous-plant-green-cestrum-cestrum-parqui/"
+  - "https://mail.revistamedicadechile.cl/index.php/rmedica/article/download/7339/4957/90456"
+
+- id: dieffenbachia-seguine
+  sci: "Dieffenbachia seguine"
+  kind: plant
+  danger: toxic
+  regions: [la]
+  names:
+    es: "Difenbaquia, caña muda, caña del mudo, lotería"
+    en: "Dumb cane, dieffenbachia"
+    fr: "Dieffenbachia, canne des muets"
+    pt: "Difenbáquia, comigo-ninguém-pode"
+  recognise:
+    es: ["Planta de 1–2 m con un tallo grueso y verde, como una caña con anillos.", "Hojas grandes, ovaladas y brillantes, a menudo con manchas blancas o crema.", "Muy común como planta de interior y de jardín."]
+    en: ["Plant 1–2 m tall with a thick green stem, like a ringed cane.", "Large, oval, shiny leaves, often with white or cream blotches.", "Very common as a house and garden plant."]
+    fr: ["Plante de 1 à 2 m à tige épaisse et verte, comme une canne annelée.", "Grandes feuilles ovales et brillantes, souvent tachées de blanc ou de crème.", "Très courante comme plante d’intérieur et de jardin."]
+    pt: ["Planta de 1–2 m com um caule grosso e verde, como uma cana com anéis.", "Folhas grandes, ovais e brilhantes, muitas vezes com manchas brancas ou creme.", "Muito comum como planta de interior e de jardim."]
+  effects:
+    es: "El jugo de hojas y tallo lleva agujas microscópicas. Al morderla, al instante: dolor y ardor fuertes, labios y lengua hinchados, babeo y dificultad para tragar y hablar. Rara vez la hinchazón cierra la garganta. En los ojos causa mucho dolor."
+    en: "The juice of the leaves and stem contains microscopic needles. When bitten, immediately: strong pain and burning, swollen lips and tongue, drooling and trouble swallowing and speaking. Rarely the swelling closes the throat. In the eyes it is very painful."
+    fr: "Le suc des feuilles et de la tige contient des aiguilles microscopiques. Dès qu’on la mord : douleur et brûlure fortes, lèvres et langue gonflées, bave et difficulté à avaler et à parler. Rarement, le gonflement ferme la gorge. Dans les yeux, très douloureux."
+    pt: "O suco das folhas e do caule tem agulhas microscópicas. Ao trincá-la, de imediato: dor e ardor fortes, lábios e língua inchados, baba e dificuldade em engolir e falar. Raramente o inchaço fecha a garganta. Nos olhos causa muita dor."
+  where:
+    es: "Nativa de los bosques húmedos de Centroamérica, el Caribe y el norte de Sudamérica; plantada en casas, patios y jardines de todo el mundo."
+    en: "Native to the humid forests of Central America, the Caribbean and northern South America; grown in homes, yards and gardens worldwide."
+    fr: "Originaire des forêts humides d’Amérique centrale, des Caraïbes et du nord de l’Amérique du Sud ; cultivée dans les maisons, cours et jardins du monde entier."
+    pt: "Nativa das florestas húmidas da América Central, Caraíbas e norte da América do Sul; plantada em casas, pátios e jardins de todo o mundo."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Dieffenbachia"
+  - "https://medlineplus.gov/ency/article/002866.htm"
+  - "https://www.poison.org/articles/dieffenbachia-and-philodendron-202"
+
+- id: blighia-sapida
+  sci: "Blighia sapida"
+  kind: plant
+  danger: deadly
+  regions: [la]
+  names:
+    es: "Akí, seso vegetal, árbol del seso, merey del diablo"
+    en: "Ackee, akee"
+    fr: "Akée, arbre à fricassée"
+    pt: "Aqui, akee"
+  recognise:
+    es: ["Árbol de hasta 10 m con hojas compuestas de varias hojitas.", "Fruto con forma de pera, rojo y amarillo, de 7–10 cm.", "Al madurar se abre en tres y deja ver tres semillas negras y brillantes sobre una carne color crema."]
+    en: ["Tree up to 10 m tall with leaves made of several leaflets.", "Pear-shaped fruit, red and yellow, 7–10 cm long.", "When ripe it splits into three and shows three shiny black seeds sitting on cream-coloured flesh."]
+    fr: ["Arbre jusqu’à 10 m aux feuilles composées de plusieurs folioles.", "Fruit en forme de poire, rouge et jaune, de 7 à 10 cm.", "Mûr, il s’ouvre en trois et montre trois graines noires et brillantes posées sur une chair crème."]
+    pt: ["Árvore até 10 m com folhas compostas por vários folíolos.", "Fruto em forma de pera, vermelho e amarelo, de 7–10 cm.", "Ao amadurecer abre-se em três e mostra três sementes pretas e brilhantes sobre uma polpa cor de creme."]
+  effects:
+    es: "El fruto verde o cerrado, las semillas y la telilla rosada son venenosos siempre; cocinarlo no sirve. En 2–6 horas: vómitos fuertes; luego el azúcar de la sangre cae en picado y llegan somnolencia, convulsiones y coma. Ha matado a muchos niños. Solo la carne de frutos abiertos solos en el árbol se considera segura: si no estás seguro, no lo comas."
+    en: "Unripe or closed fruit, the seeds and the pink membrane are always poisonous; cooking does not help. Within 2–6 hours: severe vomiting; then blood sugar crashes, followed by drowsiness, seizures and coma. It has killed many children. Only the flesh of fruits that opened by themselves on the tree is considered safe: if you are not sure, do not eat it."
+    fr: "Le fruit vert ou fermé, les graines et la membrane rose sont toujours toxiques ; la cuisson n’y change rien. En 2 à 6 heures : vomissements violents ; puis le sucre du sang chute et viennent somnolence, convulsions et coma. Il a tué beaucoup d’enfants. Seule la chair des fruits ouverts d’eux-mêmes sur l’arbre est considérée comme sûre : dans le doute, n’en mange pas."
+    pt: "O fruto verde ou fechado, as sementes e a película rosada são sempre venenosos; cozinhar não serve. Em 2–6 horas: vómitos fortes; depois o açúcar no sangue cai a pique e surgem sonolência, convulsões e coma. Já matou muitas crianças. Só a polpa de frutos que abriram sozinhos na árvore se considera segura: se não tens a certeza, não comas."
+  where:
+    es: "Originario de África occidental; plantado en patios y fincas de Jamaica, Haití, Cuba y el resto del Caribe, Centroamérica, Colombia, Venezuela y Brasil."
+    en: "Originally from West Africa; planted in yards and farms in Jamaica, Haiti, Cuba and the rest of the Caribbean, Central America, Colombia, Venezuela and Brazil."
+    fr: "Originaire d’Afrique de l’Ouest ; planté dans les cours et les fermes de Jamaïque, d’Haïti, de Cuba et du reste des Caraïbes, d’Amérique centrale, de Colombie, du Venezuela et du Brésil."
+    pt: "Originária da África ocidental; plantada em quintais e quintas da Jamaica, Haiti, Cuba e resto das Caraíbas, América Central, Colômbia, Venezuela e Brasil."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Ackee"
+  - "https://www.fda.gov/food/natural-toxins-food/hypoglycin-and-ackee-fruit"
+  - "https://www.cdc.gov/mmwr/preview/mmwrhtml/00015987.htm"
+  - "https://en.wikipedia.org/wiki/Jamaican_vomiting_sickness"
+
+- id: lithrea-caustica
+  sci: "Lithraea caustica"
+  fotos: ["c6da7713e10c9", "i595017455", "i606194374"]  # elegidas a mano: muestran lo que la distingue
+  kind: plant
+  danger: contact
+  regions: [la]
+  names:
+    es: "Litre"
+    en: "Litre"
+    fr: "Litre"
+    pt: "Litre"
+  recognise:
+    es: ["Arbusto o árbol de 2–10 m, siempre verde, típico de los cerros de Chile central.", "Hojas sencillas, ovaladas, duras, finas y brillantes, verde amarillentas, con los nervios y el rabillo a menudo rojizos.", "Flores muy pequeñas, blanco amarillentas, en ramilletes; frutos pequeños, redondos y blanquecinos."]
+    en: ["Evergreen shrub or tree 2–10 m tall, typical of the hills of central Chile.", "Simple, oval leaves, stiff, thin and shiny, yellowish green, with veins and stalk often reddish.", "Very small, yellowish-white flowers in clusters; small, round, whitish fruits."]
+    fr: ["Arbuste ou arbre de 2 à 10 m, toujours vert, typique des collines du Chili central.", "Feuilles simples, ovales, rigides, fines et brillantes, vert jaunâtre, aux nervures et pétiole souvent rougeâtres.", "Fleurs très petites, blanc jaunâtre, en bouquets ; petits fruits ronds et blanchâtres."]
+    pt: ["Arbusto ou árvore de 2–10 m, sempre verde, típico dos montes do Chile central.", "Folhas simples, ovais, rijas, finas e brilhantes, verde-amareladas, com nervuras e pecíolo muitas vezes avermelhados.", "Flores muito pequenas, branco-amareladas, em cachos; frutos pequenos, redondos e esbranquiçados."]
+  effects:
+    es: "Su resina, de la misma familia que la hiedra venenosa, provoca en muchas personas una alergia de la piel: picor fuerte, enrojecimiento, hinchazón y ampollas, que aparecen de horas a 2 días después del contacto y duran días. La ropa, las herramientas o los perros que lo han rozado también la transmiten, y el humo de su leña también la causa. Lava pronto con agua y jabón."
+    en: "Its resin, from the same family as poison ivy, gives many people a skin allergy: strong itching, redness, swelling and blisters, which appear from hours to 2 days after contact and last for days. Clothes, tools or dogs that have brushed it also pass it on, and smoke from its wood causes it too. Wash soon with soap and water."
+    fr: "Sa résine, de la même famille que le sumac vénéneux, donne à beaucoup de gens une allergie de la peau : fortes démangeaisons, rougeur, gonflement et cloques, qui apparaissent de quelques heures à 2 jours après le contact et durent des jours. Les vêtements, outils ou chiens qui l’ont frôlé la transmettent aussi, et la fumée de son bois aussi. Lave vite à l’eau et au savon."
+    pt: "A sua resina, da mesma família da hera-venenosa, dá a muitas pessoas uma alergia de pele: comichão forte, vermelhidão, inchaço e bolhas, que aparecem de horas a 2 dias depois do contacto e duram dias. A roupa, as ferramentas ou os cães que lhe tocaram também a transmitem, e o fumo da sua lenha também a causa. Lava depressa com água e sabão."
+  where:
+    es: "Endémico de Chile: matorral y bosque esclerófilo de cerros y quebradas, de Coquimbo al Biobío, desde la costa hasta unos 1500 m. Las reacciones son más frecuentes en verano."
+    en: "Endemic to Chile: scrub and dry evergreen woodland on hills and ravines, from Coquimbo to Biobío, from the coast up to about 1500 m. Reactions are most frequent in summer."
+    fr: "Endémique du Chili : maquis et bois sempervirents secs des collines et ravins, de Coquimbo au Biobío, de la côte à environ 1500 m. Les réactions sont plus fréquentes en été."
+    pt: "Endémico do Chile: mato e bosque esclerófilo de montes e ravinas, de Coquimbo ao Biobío, desde a costa até cerca de 1500 m. As reações são mais frequentes no verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Lithraea_caustica"
+  - "https://revistaschilenas.uchile.cl/handle/2250/180049"
+  - "https://www.meteored.cl/noticias/plantas/el-arbol-mas-temido-de-los-cerros-chilenos-el-mito-de-saludarlo-y-como-evitar-su-potente-reaccion-alergica.html"
+  - "https://www.redalyc.org/pdf/856/85622434011.pdf"
+
+- id: metopium-toxiferum
+  sci: "Metopium toxiferum"
+  kind: plant
+  danger: contact
+  regions: [la]
+  names:
+    es: "Palo de veneno, guao de costa"
+    en: "Poisonwood, Florida poison tree"
+    fr: "Bois-poison"
+    pt: "Pau-veneno"
+  recognise:
+    es: ["Arbusto o árbol de hasta 10 m con corteza marrón rojiza que se desprende y deja manchas anaranjadas.", "Hojas compuestas de 3–7 hojitas brillantes y ovaladas, a menudo con manchas negras de resina seca.", "Manchas negras y aceitosas de resina también en el tronco.", "Racimos de frutos pequeños, amarillo anaranjados."]
+    en: ["Shrub or tree up to 10 m tall with reddish-brown bark that flakes off and leaves orange patches.", "Leaves made of 3–7 shiny oval leaflets, often with black spots of dried resin.", "Black, oily resin spots on the trunk too.", "Clusters of small yellow-orange fruits."]
+    fr: ["Arbuste ou arbre jusqu’à 10 m à l’écorce brun rougeâtre qui s’écaille en laissant des plaques orangées.", "Feuilles composées de 3 à 7 folioles ovales et brillantes, souvent tachées de résine sèche noire.", "Taches noires et huileuses de résine aussi sur le tronc.", "Grappes de petits fruits jaune orangé."]
+    pt: ["Arbusto ou árvore até 10 m com casca castanho-avermelhada que se solta e deixa manchas alaranjadas.", "Folhas compostas por 3–7 folíolos brilhantes e ovais, muitas vezes com manchas pretas de resina seca.", "Manchas pretas e oleosas de resina também no tronco.", "Cachos de frutos pequenos, amarelo-alaranjados."]
+  effects:
+    es: "Su savia, de la misma familia que la hiedra venenosa, causa una alergia fuerte de la piel: picor, enrojecimiento y ampollas que salen entre 8 y 48 horas después y pueden durar semanas. Basta tocar ropa, herramientas o animales que la han rozado. El humo de su leña es muy irritante. Lava enseguida con agua tibia y jabón."
+    en: "Its sap, from the same family as poison ivy, causes a strong skin allergy: itching, redness and blisters that appear 8 to 48 hours later and can last for weeks. Touching clothes, tools or animals that have brushed it is enough. Smoke from its wood is very irritating. Wash at once with warm soapy water."
+    fr: "Sa sève, de la même famille que le sumac vénéneux, cause une forte allergie de la peau : démangeaisons, rougeur et cloques qui apparaissent 8 à 48 heures après et peuvent durer des semaines. Toucher des vêtements, outils ou animaux qui l’ont frôlé suffit. La fumée de son bois est très irritante. Lave tout de suite à l’eau tiède savonneuse."
+    pt: "A sua seiva, da mesma família da hera-venenosa, causa uma alergia forte de pele: comichão, vermelhidão e bolhas que surgem entre 8 e 48 horas depois e podem durar semanas. Basta tocar em roupa, ferramentas ou animais que lhe tocaram. O fumo da sua lenha é muito irritante. Lava logo com água morna e sabão."
+  where:
+    es: "Matorrales costeros, bosques secos y pinares sobre roca caliza del sur de Florida, las Bahamas, Cuba, la Española y Jamaica. En Yucatán y Centroamérica vive un pariente muy cercano, el chechén, que hace lo mismo."
+    en: "Coastal scrub, dry forests and pinelands on limestone in southern Florida, the Bahamas, Cuba, Hispaniola and Jamaica. In Yucatán and Central America a very close relative, the black poisonwood (chechén), does the same."
+    fr: "Fourrés côtiers, forêts sèches et pinèdes sur calcaire du sud de la Floride, des Bahamas, de Cuba, d’Hispaniola et de la Jamaïque. Au Yucatán et en Amérique centrale vit un proche parent, le chechén, qui fait la même chose."
+    pt: "Matos costeiros, florestas secas e pinhais sobre calcário do sul da Florida, Baamas, Cuba, Hispaniola e Jamaica. No Iucatão e na América Central vive um parente muito próximo, o chechén, que faz o mesmo."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Metopium_toxiferum"
+  - "https://ask.ifas.ufl.edu/publication/EP220"
+  - "https://florida.plantatlas.usf.edu/plant/species/581"
+  - "https://cdn.mdedge.com/files/s3fs-public/Document/September-2017/085040178.pdf"
+
+- id: nicotiana-glauca
+  sci: "Nicotiana glauca"
+  kind: plant
+  danger: deadly
+  regions: [la, oc]
+  names:
+    es: "Gandul, tabaco moruno, palán palán, tabaquillo, tabaco cimarrón"
+    en: "Tree tobacco, mustard tree"
+    fr: "Tabac glauque, tabac arborescent"
+    pt: "Charuteira, tabaco-arbóreo, fumo-bravo"
+  recognise:
+    es: ["Arbusto o arbolito de 2–6 m, de ramas finas y algo colgantes.", "Hojas ovaladas, lisas y gruesas, de color verde azulado como cubiertas de cera, con rabillo largo.", "Flores en tubo largo y estrecho, amarillas, de 3–4 cm, en ramilletes en la punta de las ramas."]
+    en: ["Shrub or small tree 2–6 m tall, with thin, slightly drooping branches.", "Oval, smooth, thick leaves, bluish green as if waxed, on long stalks.", "Long, narrow tube-shaped yellow flowers, 3–4 cm, in clusters at the branch tips."]
+    fr: ["Arbuste ou petit arbre de 2 à 6 m, aux branches fines un peu retombantes.", "Feuilles ovales, lisses et épaisses, vert bleuté comme cirées, à long pétiole.", "Fleurs jaunes en tube long et étroit, de 3 à 4 cm, en bouquets au bout des branches."]
+    pt: ["Arbusto ou arvoreta de 2–6 m, de ramos finos e algo pendentes.", "Folhas ovais, lisas e grossas, verde-azuladas como enceradas, com pecíolo comprido.", "Flores amarelas em tubo comprido e estreito, de 3–4 cm, em cachos na ponta dos ramos."]
+  effects:
+    es: "Toda la planta es muy venenosa, con un alcaloide parecido a la nicotina. Ha matado a personas que cocinaron sus hojas creyendo que eran una verdura silvestre. En minutos a una hora: vómitos, mareo, debilidad, parálisis y paro de la respiración. Cocinarla no sirve."
+    en: "The whole plant is very poisonous, with an alkaloid similar to nicotine. It has killed people who cooked its leaves thinking they were a wild green vegetable. Within minutes to an hour: vomiting, dizziness, weakness, paralysis and breathing stopping. Cooking does not help."
+    fr: "Toute la plante est très toxique, avec un alcaloïde proche de la nicotine. Elle a tué des personnes qui avaient cuisiné ses feuilles en les prenant pour une verdure sauvage. En quelques minutes à une heure : vomissements, vertiges, faiblesse, paralysie et arrêt de la respiration. La cuisson n’y change rien."
+    pt: "Toda a planta é muito venenosa, com um alcaloide parecido com a nicotina. Já matou pessoas que cozinharam as folhas julgando ser uma verdura silvestre. Em minutos a uma hora: vómitos, tonturas, fraqueza, paralisia e paragem da respiração. Cozinhar não serve."
+  where:
+    es: "Nativa de Argentina y Bolivia; muy común en México, Chile, Perú y en toda zona seca: cunetas, cauces secos, solares y escombreras. Invasora en Australia. Florece casi todo el año."
+    en: "Native to Argentina and Bolivia; very common in Mexico, Chile, Peru and any dry area: roadsides, dry riverbeds, vacant lots and rubble. Invasive in Australia. Flowers most of the year."
+    fr: "Originaire d’Argentine et de Bolivie ; très commune au Mexique, au Chili, au Pérou et dans toute zone sèche : bords de route, lits de rivières à sec, terrains vagues et décombres. Envahissante en Australie. Fleurit presque toute l’année."
+    pt: "Nativa da Argentina e da Bolívia; muito comum no México, Chile, Peru e em qualquer zona seca: bermas, leitos secos, terrenos baldios e entulhos. Invasora na Austrália. Floresce quase todo o ano."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Nicotiana_glauca"
+  - "https://poisonousplants.ansci.cornell.edu/toxicagents/pyridine.html"
+  - "https://link.springer.com/content/pdf/10.1007/s13181-010-0102-x.pdf"
+  - "https://florabase.dbca.wa.gov.au/browse/profile/6974"
+
+- id: karwinskia-humboldtiana
+  sci: "Karwinskia humboldtiana"
+  kind: plant
+  danger: deadly
+  regions: [la]
+  names:
+    es: "Tullidora, capulín, coyotillo, cacachila"
+    en: "Coyotillo, tullidora"
+    fr: "Tullidora, coyotillo"
+    pt: "Tullidora, coyotillo"
+  recognise:
+    es: ["Arbusto o arbolito de 1–6 m de zonas secas.", "Hojas ovaladas, enfrentadas, con nervios paralelos bien marcados y puntitos o rayitas oscuras.", "Flores pequeñas, verdosas.", "Frutos redondos de cerca de 1 cm, que maduran de verde a morado oscuro o negro, dulces, con una o dos semillas."]
+    en: ["Shrub or small tree 1–6 m tall in dry areas.", "Oval leaves in pairs, with clearly marked parallel veins and small dark dots or lines.", "Small greenish flowers.", "Round fruits about 1 cm across, ripening from green to dark purple or black, sweet, with one or two seeds."]
+    fr: ["Arbuste ou petit arbre de 1 à 6 m des zones sèches.", "Feuilles ovales opposées, aux nervures parallèles bien marquées et à petits points ou traits sombres.", "Petites fleurs verdâtres.", "Fruits ronds d’environ 1 cm, qui passent du vert au violet foncé ou au noir, sucrés, avec une ou deux graines."]
+    pt: ["Arbusto ou arvoreta de 1–6 m de zonas secas.", "Folhas ovais e opostas, com nervuras paralelas bem marcadas e pontinhos ou risquinhos escuros.", "Flores pequenas, esverdeadas.", "Frutos redondos de cerca de 1 cm, que passam de verde a roxo-escuro ou preto, doces, com uma ou duas sementes."]
+  effects:
+    es: "El veneno está sobre todo en la semilla; la pulpa dulce engaña y los niños comen los frutos. La parálisis tarda de días a varias semanas en llegar: empieza con debilidad en las piernas, sube por el cuerpo y puede alcanzar los músculos de la respiración y matar. Quien sobrevive tarda meses en recuperarse."
+    en: "The poison is mainly in the seed; the sweet pulp is misleading and children eat the fruits. The paralysis takes days to several weeks to appear: it begins with weakness in the legs, climbs up the body and can reach the breathing muscles and kill. Survivors take months to recover."
+    fr: "Le poison est surtout dans la graine ; la pulpe sucrée trompe et les enfants mangent les fruits. La paralysie met de quelques jours à plusieurs semaines à apparaître : elle commence par une faiblesse des jambes, monte le long du corps et peut atteindre les muscles de la respiration et tuer. Les survivants mettent des mois à se rétablir."
+    pt: "O veneno está sobretudo na semente; a polpa doce engana e as crianças comem os frutos. A paralisia demora de dias a várias semanas a chegar: começa com fraqueza nas pernas, sobe pelo corpo e pode atingir os músculos da respiração e matar. Quem sobrevive demora meses a recuperar."
+  where:
+    es: "Matorrales secos y laderas del norte y centro de México, también en el sur de Texas. Da fruto a finales del verano y en otoño."
+    en: "Dry scrub and slopes of northern and central Mexico, also in southern Texas. Fruits in late summer and autumn."
+    fr: "Broussailles sèches et pentes du nord et du centre du Mexique, aussi dans le sud du Texas. Fructifie en fin d’été et en automne."
+    pt: "Matos secos e encostas do norte e centro do México, também no sul do Texas. Dá fruto no fim do verão e no outono."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Karwinskia_humboldtiana"
+  - "https://scielosp.org/pdf/csp/2000.v16n1/255-260/es"
+  - "https://anmm.org.mx/bgmm/1864_2007/1995-131-1-1-100-106.pdf"
+
+- id: petroselinum-crispum
+  sci: "Petroselinum crispum"
+  kind: plant
+  danger: edible
+  regions: [la, oc]
+  names:
+    es: "Perejil"
+    en: "Parsley"
+    fr: "Persil"
+    pt: "Salsa"
+  recognise:
+    es: ["Planta baja (30–60 cm) que huele claramente a perejil al estrujarla.", "Hojas lisas divididas en hojitas en forma de triángulo, o rizadas.", "Tallo verde sin manchas moradas.", "En su segundo año, flores pequeñas amarillo verdosas en sombrilla."]
+    en: ["Low plant (30–60 cm) that clearly smells of parsley when crushed.", "Flat leaves split into triangular leaflets, or curly ones.", "Green stem with no purple blotches.", "In its second year, small greenish-yellow flowers in umbrellas."]
+    fr: ["Plante basse (30 à 60 cm) qui sent nettement le persil quand on la froisse.", "Feuilles plates divisées en folioles triangulaires, ou frisées.", "Tige verte sans taches pourpres.", "La deuxième année, petites fleurs jaune verdâtre en ombelles."]
+    pt: ["Planta baixa (30–60 cm) que cheira claramente a salsa quando esmagada.", "Folhas lisas divididas em folíolos triangulares, ou frisadas.", "Caule verde sem manchas roxas.", "No segundo ano, flores pequenas amarelo-esverdeadas em umbela."]
+  where:
+    es: "Huertos y jardines; a veces escapa a bordes de caminos y solares, justo donde también crece la cicuta."
+    en: "Vegetable plots and gardens; sometimes escapes to roadsides and vacant lots, just where poison hemlock also grows."
+    fr: "Potagers et jardins ; s’échappe parfois au bord des chemins et sur les terrains vagues, là où pousse aussi la grande ciguë."
+    pt: "Hortas e jardins; às vezes escapa para bermas e terrenos baldios, precisamente onde também cresce a cicuta."
+  lookalikes:
+  - id: conium-maculatum
+    diff:
+      es: "De joven la cicuta tiene hojas casi iguales al perejil. La cicuta huele mal (a ratón), su tallo lleva manchas moradas y crece hasta 2 m con flores blancas; el perejil huele a perejil y sus flores son amarillo verdosas. No recojas perejil fuera de un huerto: en Chile y Argentina la cicuta abunda y se confunde con él y con el cilantro."
+      en: "Young poison hemlock has leaves almost identical to parsley. Hemlock smells bad (mousy), its stem has purple blotches and it grows up to 2 m with white flowers; parsley smells of parsley and its flowers are greenish yellow. Do not pick parsley outside a vegetable plot: in Chile and Argentina hemlock is common and is mistaken for parsley and coriander."
+      fr: "Jeune, la grande ciguë a des feuilles presque identiques au persil. La ciguë sent mauvais (la souris), sa tige est tachée de pourpre et elle atteint 2 m avec des fleurs blanches ; le persil sent le persil et ses fleurs sont jaune verdâtre. Ne cueille pas de persil hors d’un potager : au Chili et en Argentine, la ciguë abonde et on la confond avec le persil et la coriandre."
+      pt: "Jovem, a cicuta tem folhas quase iguais às da salsa. A cicuta cheira mal (a rato), o caule tem manchas roxas e chega a 2 m com flores brancas; a salsa cheira a salsa e as flores são amarelo-esverdeadas. Não apanhes salsa fora de uma horta: no Chile e na Argentina a cicuta abunda e confunde-se com a salsa e com o coentro."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Parsley"
+  - "https://inchem.org/documents/pims/plant/conium.htm"
+  - "https://www.theclinic.cl/2026/11/05/se-suele-confundir-con-perejil-los-riesgos-de-la-cicuta-en-chile-y-la-neurotoxina-que-paraliza-el-cuerpo-en-una-hora/"
+
+- id: psidium-guajava
+  sci: "Psidium guajava"
+  kind: plant
+  danger: edible
+  regions: [la]
+  names:
+    es: "Guayaba, guayabo"
+    en: "Guava"
+    fr: "Goyavier, goyave"
+    pt: "Goiabeira, goiaba"
+  recognise:
+    es: ["Árbol pequeño de 3–10 m con la corteza lisa que se pela en láminas finas color cobre y verde.", "Hojas enfrentadas, ovaladas y ásperas, con nervios paralelos muy marcados.", "Fruto redondo o en forma de pera, amarillo al madurar, con una coronita seca en la punta, olor dulce fuerte y muchas semillas pequeñas y duras dentro.", "Sin látex blanco al romper una hoja."]
+    en: ["Small tree 3–10 m tall with smooth bark that peels in thin copper and green flakes.", "Paired, oval, rough leaves with very marked parallel veins.", "Round or pear-shaped fruit, yellow when ripe, with a small dry crown at the tip, a strong sweet smell and many small hard seeds inside.", "No white sap when a leaf is broken."]
+    fr: ["Petit arbre de 3 à 10 m à l’écorce lisse qui pèle en fines lamelles cuivrées et vertes.", "Feuilles opposées, ovales et rêches, aux nervures parallèles très marquées.", "Fruit rond ou en poire, jaune à maturité, avec une petite couronne sèche au bout, une forte odeur sucrée et beaucoup de petites graines dures.", "Pas de latex blanc quand on casse une feuille."]
+    pt: ["Árvore pequena de 3–10 m com casca lisa que se solta em lâminas finas cor de cobre e verde.", "Folhas opostas, ovais e ásperas, com nervuras paralelas muito marcadas.", "Fruto redondo ou em forma de pera, amarelo quando maduro, com uma coroinha seca na ponta, cheiro doce forte e muitas sementes pequenas e duras.", "Sem látex branco ao partir uma folha."]
+  where:
+    es: "Huertos, potreros, laderas y bordes de caminos de toda la América tropical, a veces cerca de la costa."
+    en: "Gardens, pastures, slopes and roadsides throughout tropical America, sometimes near the coast."
+    fr: "Vergers, pâturages, pentes et bords de chemins dans toute l’Amérique tropicale, parfois près de la côte."
+    pt: "Pomares, pastagens, encostas e bermas de toda a América tropical, às vezes perto da costa."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Psidium_guajava"
+  - "https://www.earthdate.org/episodes/death-apples-in-paradise"
+  - "https://ask.ifas.ufl.edu/publication/fr370"

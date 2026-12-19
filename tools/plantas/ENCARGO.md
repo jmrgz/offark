@@ -72,3 +72,12 @@ menispermum-canadense (na), podophyllum-peltatum (na), ageratina-altissima (na),
 actaea-pachypoda (na), arisaema-triphyllum (na), pastinaca-sativa (eu, na; `contact`: la savia quema con el sol).
 Comestibles: allium-tricoccum (na), allium-canadense (na), camassia-quamash (na), vitis-riparia (na),
 sambucus-canadensis (na), rhus-typhina (na).
+
+**Lotes E, F, G (19 dic)** — E: setas de Latinoamérica (amanita-arocheae, amanita-toxica, amanita-jacksonii). F: plantas de
+Latinoamérica y tropicales compartidas con Oceanía (brugmansia-suaveolens, cascabela-thevetia, abrus-precatorius, melia-azedarach,
+lantana-camara, jatropha-curcas, hura-crepitans, hippomane-mancinella, manihot-esculenta, cestrum-parqui, dieffenbachia-seguine,
+blighia-sapida, lithrea-caustica, metopium-toxiferum, nicotiana-glauca, karwinskia-humboldtiana, petroselinum-crispum,
+psidium-guajava). G: Australia y Nueva Zelanda (omphalotus-nidiformis, chlorophyllum-brunneum, coriaria-arborea,
+corynocarpus-laevigatus, urtica-ferox, dendrocnide-moroides, macrozamia-communis, solanum-nigrum, zantedeschia-aethiopica,
+phytolacca-octandra, toxicodendron-succedaneum, gloriosa-superba, euphorbia-peplus). Las regiones de especies ya escritas se
+amplían con `python -I tools/plantas/extend.py id:la,oc …`.

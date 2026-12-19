@@ -1,0 +1,433 @@
+# F68 · Lote G · setas y plantas de Australia y Nueva Zelanda. Texto propio de OffArk (CC BY-SA 4.0). Formato: ver especies.yaml.
+
+especies:
+
+- id: omphalotus-nidiformis
+  sci: "Omphalotus nidiformis"
+  kind: fungus
+  danger: toxic
+  regions: [oc]
+  names:
+    es: "Hongo fantasma, seta fantasma"
+    en: "Ghost fungus"
+    fr: "Champignon fantôme, omphalote nidiforme"
+    pt: "Cogumelo-fantasma"
+  recognise:
+    es: ["Sombrero en abanico o en embudo, de hasta 30 cm, crema con tonos naranjas, marrones, morados o casi negros en el centro.", "Láminas blanquecinas que bajan por un pie corto, a veces lateral.", "Crece en racimos superpuestos sobre troncos, tocones y raíces de eucaliptos, acacias, banksias o pinos.", "En plena oscuridad, tras unos minutos para acostumbrar la vista, las láminas brillan con una luz verdosa."]
+    en: ["Fan-shaped or funnel-shaped cap up to 30 cm, cream with orange, brown, purple or almost black tones in the centre.", "Whitish gills running down a short stem, sometimes off-centre.", "Grows in overlapping clusters on trunks, stumps and roots of eucalypts, wattles, banksias or pines.", "In full darkness, after a few minutes for your eyes to adjust, the gills glow with a greenish light."]
+    fr: ["Chapeau en éventail ou en entonnoir jusqu’à 30 cm, crème avec des tons orangés, bruns, violets ou presque noirs au centre.", "Lames blanchâtres qui descendent sur un pied court, parfois latéral.", "Pousse en touffes superposées sur troncs, souches et racines d’eucalyptus, d’acacias, de banksias ou de pins.", "Dans le noir complet, après quelques minutes d’adaptation des yeux, les lames brillent d’une lueur verdâtre."]
+    pt: ["Chapéu em leque ou em funil até 30 cm, creme com tons alaranjados, castanhos, roxos ou quase pretos no centro.", "Lâminas esbranquiçadas que descem por um pé curto, às vezes lateral.", "Cresce em cachos sobrepostos sobre troncos, cepos e raízes de eucaliptos, acácias, banksias ou pinheiros.", "Na escuridão total, depois de uns minutos para os olhos se habituarem, as lâminas brilham com uma luz esverdeada."]
+  effects:
+    es: "Entre media hora y 2 horas después de comerla: vómitos fuertes que duran varias horas, con dolor y calambres de vientre. No suele matar y la recuperación es completa, pero cocinarla no la vuelve comestible."
+    en: "Between half an hour and 2 hours after eating it: strong vomiting lasting several hours, with stomach pain and cramps. It does not usually kill and recovery is complete, but cooking does not make it edible."
+    fr: "Entre une demi-heure et 2 heures après l’avoir mangé : vomissements violents pendant plusieurs heures, avec douleurs et crampes au ventre. Il ne tue généralement pas et la guérison est complète, mais la cuisson ne le rend pas comestible."
+    pt: "Entre meia hora e 2 horas depois de o comer: vómitos fortes durante várias horas, com dores e cólicas de barriga. Não costuma matar e a recuperação é completa, mas cozinhá-lo não o torna comestível."
+  where:
+    es: "Sur y este de Australia y Tasmania, en bosques de eucalipto, pinares, matorral, parques y jardines. Sobre todo en otoño e invierno, tras las lluvias."
+    en: "Southern and eastern Australia and Tasmania, in eucalypt forest, pine plantations, scrub, parks and gardens. Mainly in autumn and winter, after rain."
+    fr: "Sud et est de l’Australie et Tasmanie, dans les forêts d’eucalyptus, les pinèdes, les broussailles, les parcs et les jardins. Surtout en automne et en hiver, après la pluie."
+    pt: "Sul e leste da Austrália e Tasmânia, em bosques de eucalipto, pinhais, matos, parques e jardins. Sobretudo no outono e no inverno, depois da chuva."
+  lookalikes:
+  - id: pleurotus-ostreatus
+    diff:
+      es: "La seta de ostra no brilla en la oscuridad y no tiene esos tonos naranjas, morados o negros. Las dos crecen en racimos sobre madera y de día se parecen mucho: en Australia no comas ninguna seta de ostra silvestre sin haberla mirado a oscuras y sin un experto."
+      en: "The oyster mushroom does not glow in the dark and lacks the orange, purple or black tones. Both grow in clusters on wood and look very alike by day: in Australia do not eat any wild oyster mushroom without checking it in the dark and asking an expert."
+      fr: "Le pleurote en huître ne brille pas dans le noir et n’a pas ces tons orangés, violets ou noirs. Les deux poussent en touffes sur le bois et se ressemblent beaucoup de jour : en Australie, ne mange aucun pleurote sauvage sans l’avoir regardé dans le noir et sans l’avis d’un expert."
+      pt: "O cogumelo-ostra não brilha no escuro e não tem esses tons alaranjados, roxos ou pretos. Os dois crescem em cachos sobre madeira e de dia parecem-se muito: na Austrália não comas nenhum cogumelo-ostra silvestre sem o ver às escuras e sem um especialista."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Omphalotus_nidiformis"
+  - "https://www.rbg.vic.gov.au/science/herbarium-and-resources/fungi"
+  - "https://data.environment.sa.gov.au/Content/Publications/SHFacts%20Poisonous%20Fungi.pdf"
+  - "https://fungimap.org.au/about-fungi/edible-poisonous-fungi/"
+
+- id: chlorophyllum-brunneum
+  sci: "Chlorophyllum brunneum"
+  kind: fungus
+  danger: toxic
+  regions: [oc]
+  names:
+    es: "Parasol pardo de jardín, lepiota desgreñada parda"
+    en: "Shaggy parasol, brown parasol"
+    fr: "Lépiote déguenillée des jardins"
+    pt: "Parasol-pardo-dos-jardins"
+  recognise:
+    es: ["Seta grande: sombrero de 7–15 cm, primero como un dado redondeado y luego plano.", "Piel marrón que se rompe en escamas gruesas y levantadas sobre un fondo blanco, con el centro liso y marrón.", "Láminas blancas y sueltas del pie; anillo grueso en el pie y una base muy abultada, como una bola.", "La carne se vuelve naranja rojiza y luego parda al cortarla. Esporada blanca (no verde)."]
+    en: ["Large mushroom: cap 7–15 cm, first like a rounded block, later flat.", "Brown skin that breaks into coarse, raised scales over a white background, with a smooth brown centre.", "White gills free from the stem; thick ring on the stem and a very swollen, bulb-like base.", "The flesh turns reddish orange, then brown, when cut. White spore print (not green)."]
+    fr: ["Grand champignon : chapeau de 7 à 15 cm, d’abord comme un cube arrondi, puis plat.", "Peau brune qui se déchire en grosses écailles relevées sur fond blanc, avec le centre lisse et brun.", "Lames blanches libres du pied ; anneau épais sur le pied et base très renflée, comme une boule.", "La chair devient orange rougeâtre puis brune à la coupe. Sporée blanche (pas verte)."]
+    pt: ["Cogumelo grande: chapéu de 7–15 cm, primeiro como um dado arredondado e depois plano.", "Pele castanha que se rasga em escamas grossas e levantadas sobre fundo branco, com o centro liso e castanho.", "Lâminas brancas e soltas do pé; anel grosso no pé e base muito inchada, como uma bola.", "A carne fica laranja-avermelhada e depois parda ao cortar. Esporada branca (não verde)."]
+  effects:
+    es: "En muchas personas, en menos de 6 horas: vómitos, diarrea y dolor de vientre que suelen pasar en un día. Afecta a unos y a otros no, y puede sentar mal a quien ya la había comido antes. No se recomienda comerla."
+    en: "In many people, within 6 hours: vomiting, diarrhoea and stomach pain that usually pass within a day. It affects some people and not others, and can make ill someone who has eaten it before. Eating it is not recommended."
+    fr: "Chez beaucoup de gens, en moins de 6 heures : vomissements, diarrhée et maux de ventre qui passent en général en un jour. Elle rend malades certaines personnes et pas d’autres, et peut indisposer quelqu’un qui en avait déjà mangé. Elle est déconseillée."
+    pt: "Em muitas pessoas, em menos de 6 horas: vómitos, diarreia e dores de barriga que costumam passar num dia. Afeta umas pessoas e outras não, e pode fazer mal a quem já a tinha comido antes. Não se recomenda comê-la."
+  where:
+    es: "Jardines, céspedes, montones de compost y mantillo de corteza, a menudo en grupos o en corros. Australia y Nueva Zelanda, de finales de verano a otoño tras las lluvias."
+    en: "Gardens, lawns, compost heaps and bark mulch, often in groups or rings. Australia and New Zealand, late summer to autumn after rain."
+    fr: "Jardins, pelouses, tas de compost et paillis d’écorce, souvent en groupes ou en ronds. Australie et Nouvelle-Zélande, de la fin de l’été à l’automne après la pluie."
+    pt: "Jardins, relvados, montes de composto e casca de pinheiro, muitas vezes em grupos ou em círculos. Austrália e Nova Zelândia, do fim do verão ao outono depois da chuva."
+  lookalikes:
+  - id: chlorophyllum-molybdites
+    diff:
+      es: "Las dos son tóxicas y crecen en los mismos céspedes. La de láminas verdes tiene las láminas que se vuelven verde grisáceo con la edad y deja una esporada verde; el parasol pardo las tiene blancas. Ninguna de las dos se come."
+      en: "Both are toxic and grow on the same lawns. The green-spored parasol has gills that turn greyish green with age and leaves a green spore print; the shaggy parasol’s gills stay white. Neither should be eaten."
+      fr: "Les deux sont toxiques et poussent sur les mêmes pelouses. La lépiote à lames vertes a des lames qui verdissent avec l’âge et une sporée verte ; celles de la lépiote des jardins restent blanches. Aucune des deux ne se mange."
+      pt: "As duas são tóxicas e crescem nos mesmos relvados. A de lâminas verdes tem lâminas que ficam verde-acinzentadas com a idade e deixa esporada verde; o parasol-pardo tem-nas brancas. Nenhuma das duas se come."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Chlorophyllum_brunneum"
+  - "https://fungimap.org.au/about-fungi/edible-poisonous-fungi/"
+  - "https://www.rbg.vic.gov.au/science/herbarium-and-resources/fungi"
+  - "https://bmj.com/content/384/bmj-2023-075457"
+
+- id: coriaria-arborea
+  sci: "Coriaria arborea"
+  kind: plant
+  danger: deadly
+  regions: [oc]
+  names:
+    es: "Tutu"
+    en: "Tutu, tree tutu"
+    fr: "Tutu, coriaire arborescente"
+    pt: "Tutu"
+  recognise:
+    es: ["Arbusto o arbolito de 3–4 m (hasta 7 m) de ramas abiertas y sin espinas.", "Hojas brillantes, ovaladas y puntiagudas, opuestas y colocadas en dos filas a lo largo de la rama, como una pluma.", "Flores verdosas diminutas en racimos colgantes largos, de 20–30 cm.", "Frutos pequeños (unos 4 mm), jugosos y negro morado, colgando en ristras largas."]
+    en: ["Shrub or small tree 3–4 m tall (up to 7 m) with spreading branches and no thorns.", "Glossy, oval, pointed leaves, opposite and set in two rows along the branch, like a feather.", "Tiny greenish flowers in long hanging strings, 20–30 cm.", "Small juicy fruits (about 4 mm), purple-black, hanging in long strings."]
+    fr: ["Arbuste ou petit arbre de 3 à 4 m (jusqu’à 7 m) aux branches étalées et sans épines.", "Feuilles brillantes, ovales et pointues, opposées et disposées sur deux rangs le long de la branche, comme une plume.", "Minuscules fleurs verdâtres en longues grappes pendantes de 20 à 30 cm.", "Petits fruits juteux (environ 4 mm), noir violacé, pendant en longs chapelets."]
+    pt: ["Arbusto ou arvoreta de 3–4 m (até 7 m) de ramos abertos e sem espinhos.", "Folhas brilhantes, ovais e pontiagudas, opostas e dispostas em duas filas ao longo do ramo, como uma pena.", "Flores esverdeadas minúsculas em cachos pendentes compridos, de 20–30 cm.", "Frutos pequenos (cerca de 4 mm), suculentos e preto-arroxeados, pendurados em fieiras compridas."]
+  effects:
+    es: "Toda la planta lleva tutina, sobre todo semillas, hojas y brotes; comer los frutos con sus semillas ha matado a niños. En pocas horas: vómitos, mareo, confusión y convulsiones que pueden llevar al coma y a la muerte. También envenena la miel silvestre de colmenas cercanas. Cocinar no sirve."
+    en: "The whole plant contains tutin, above all the seeds, leaves and shoots; eating the fruits with their seeds has killed children. Within a few hours: vomiting, dizziness, confusion and seizures that can lead to coma and death. It also poisons wild honey from nearby hives. Cooking does not help."
+    fr: "Toute la plante contient de la tutine, surtout les graines, les feuilles et les jeunes pousses ; manger les fruits avec leurs graines a tué des enfants. En quelques heures : vomissements, vertiges, confusion et convulsions pouvant mener au coma et à la mort. Elle empoisonne aussi le miel sauvage des ruches voisines. La cuisson ne sert à rien."
+    pt: "Toda a planta tem tutina, sobretudo as sementes, as folhas e os rebentos; comer os frutos com as sementes já matou crianças. Em poucas horas: vómitos, tonturas, confusão e convulsões que podem levar ao coma e à morte. Também envenena o mel silvestre de colmeias próximas. Cozinhar não serve."
+  where:
+    es: "Toda Nueva Zelanda hasta unos 1000 m, en terreno húmedo y removido: orillas de ríos, taludes, claros y bordes de bosque. Da fruto de noviembre a abril."
+    en: "All over New Zealand up to about 1000 m, on damp, disturbed ground: riverbanks, banks and cuttings, clearings and forest edges. Fruits from November to April."
+    fr: "Toute la Nouvelle-Zélande jusqu’à environ 1000 m, sur sol humide et remué : bords de rivières, talus, clairières et lisières. Fructifie de novembre à avril."
+    pt: "Toda a Nova Zelândia até cerca de 1000 m, em terreno húmido e revolvido: margens de rios, taludes, clareiras e orlas de bosque. Dá fruto de novembro a abril."
+  lookalikes:
+  - id: rubus-fruticosus
+    diff:
+      es: "La zarzamora tiene tallos con espinas, hojas compuestas de 3–5 hojitas y cada mora es una bolita hecha de muchas gotitas, sola en la punta de un rabillo. El tutu no tiene espinas y sus frutos, diminutos, cuelgan en ristras largas."
+      en: "The blackberry has thorny stems, leaves made of 3–5 leaflets, and each berry is a knob of many little beads, alone at the tip of a stalk. Tutu has no thorns and its tiny fruits hang in long strings."
+      fr: "La ronce a des tiges épineuses, des feuilles de 3 à 5 folioles, et chaque mûre est une boule de petits grains, seule au bout d’un pédoncule. Le tutu n’a pas d’épines et ses fruits minuscules pendent en longs chapelets."
+      pt: "A silva tem caules com espinhos, folhas de 3–5 folíolos e cada amora é uma bolinha feita de muitos grãozinhos, sozinha na ponta de um pé. O tutu não tem espinhos e os seus frutos, minúsculos, pendem em fieiras compridas."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Coriaria_arborea"
+  - "https://en.wikipedia.org/wiki/Tutu_(plant)"
+  - "https://www.pubmed.gov/23474518/"
+  - "https://www.clintox.org/question-of-the-day/question-of-the-day-wednesday-january-6-2021"
+  - "https://teara.govt.nz/en/poisonous-plants-and-fungi"
+
+- id: corynocarpus-laevigatus
+  sci: "Corynocarpus laevigatus"
+  kind: plant
+  danger: severe
+  regions: [oc]
+  names:
+    es: "Karaka, laurel de Nueva Zelanda"
+    en: "Karaka, New Zealand laurel"
+    fr: "Karaka, laurier de Nouvelle-Zélande"
+    pt: "Karaka, loureiro-da-nova-zelândia"
+  recognise:
+    es: ["Árbol de hasta 15–20 m, de copa densa y verde oscuro.", "Hojas grandes (10–15 cm), gruesas, brillantes y ovaladas, como de laurel grande.", "Frutos ovalados de 3–4 cm que maduran de verde a naranja intenso, con una sola semilla grande dentro.", "Los frutos caen en masa al suelo a finales de verano y en otoño."]
+    en: ["Tree up to 15–20 m tall, with a dense, dark green crown.", "Large (10–15 cm), thick, glossy, oval leaves, like a big bay leaf.", "Oval fruits 3–4 cm long that ripen from green to bright orange, with one large seed inside.", "The fruits drop in large numbers to the ground in late summer and autumn."]
+    fr: ["Arbre jusqu’à 15–20 m, à couronne dense vert foncé.", "Grandes feuilles (10 à 15 cm), épaisses, brillantes et ovales, comme un grand laurier.", "Fruits ovales de 3 à 4 cm qui passent du vert à l’orange vif, avec une seule grosse graine à l’intérieur.", "Les fruits tombent en masse au sol à la fin de l’été et en automne."]
+    pt: ["Árvore até 15–20 m, de copa densa e verde-escura.", "Folhas grandes (10–15 cm), grossas, brilhantes e ovais, como de loureiro grande.", "Frutos ovais de 3–4 cm que amadurecem de verde a laranja intenso, com uma só semente grande dentro.", "Os frutos caem em massa no chão no fim do verão e no outono."]
+  effects:
+    es: "La semilla cruda es la parte más venenosa. En pocas horas: náuseas, vómitos, diarrea y dolor de vientre, a veces mareo y somnolencia; en casos graves, temblores, convulsiones y coma. Además, 2–4 semanas después pueden aparecer rigidez y movimientos raros que a veces no se curan del todo. Los perros también se envenenan."
+    en: "The raw seed is the most poisonous part. Within a few hours: nausea, vomiting, diarrhoea and stomach pain, sometimes dizziness and drowsiness; in severe cases, trembling, seizures and coma. Also, 2–4 weeks later stiffness and abnormal movements can appear, which sometimes never fully heal. Dogs are poisoned too."
+    fr: "La graine crue est la partie la plus toxique. En quelques heures : nausées, vomissements, diarrhée et maux de ventre, parfois vertiges et somnolence ; dans les cas graves, tremblements, convulsions et coma. De plus, 2 à 4 semaines après peuvent apparaître raideurs et mouvements anormaux qui parfois ne guérissent pas complètement. Les chiens s’empoisonnent aussi."
+    pt: "A semente crua é a parte mais venenosa. Em poucas horas: náuseas, vómitos, diarreia e dores de barriga, às vezes tonturas e sonolência; em casos graves, tremores, convulsões e coma. Além disso, 2–4 semanas depois podem surgir rigidez e movimentos estranhos que às vezes não se curam por completo. Os cães também se envenenam."
+  where:
+    es: "Bosques costeros y de tierras bajas de Nueva Zelanda, sobre todo en la Isla Norte; muy plantado en parques, jardines y cortavientos. Frutos de enero a abril."
+    en: "Coastal and lowland forest in New Zealand, especially the North Island; widely planted in parks, gardens and shelter belts. Fruits from January to April."
+    fr: "Forêts côtières et de plaine de Nouvelle-Zélande, surtout dans l’île du Nord ; très planté dans les parcs, les jardins et les haies brise-vent. Fruits de janvier à avril."
+    pt: "Bosques costeiros e de terras baixas da Nova Zelândia, sobretudo na Ilha do Norte; muito plantado em parques, jardins e sebes de abrigo. Frutos de janeiro a abril."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Corynocarpus_laevigatus"
+  - "https://pubmed.ncbi.nlm.nih.gov/23321887/"
+  - "https://teara.govt.nz/en/poisonous-plants-and-fungi"
+
+- id: urtica-ferox
+  sci: "Urtica ferox"
+  kind: plant
+  danger: severe
+  regions: [oc]
+  names:
+    es: "Ongaonga, ortiga arbórea de Nueva Zelanda"
+    en: "Ongaonga, tree nettle"
+    fr: "Ongaonga, ortie arborescente de Nouvelle-Zélande"
+    pt: "Ongaonga, urtiga-arbórea-da-nova-zelândia"
+  recognise:
+    es: ["Arbusto leñoso de hasta 2–3 m: la única ortiga alta y con tronco de Nueva Zelanda.", "Hojas verde claro, triangulares o en punta de lanza, de 8–12 cm, con dientes grandes y colocadas en parejas.", "Pelos urticantes blancos, rígidos y largos (hasta 6–10 mm), muy visibles en el nervio central, los bordes de la hoja y los tallos."]
+    en: ["Woody shrub up to 2–3 m tall: the only tall nettle with a trunk in New Zealand.", "Pale green leaves, triangular or lance-shaped, 8–12 cm long, with large teeth and set in pairs.", "Stiff, long white stinging hairs (up to 6–10 mm), very visible on the midrib, leaf edges and stems."]
+    fr: ["Arbuste ligneux jusqu’à 2–3 m : la seule ortie haute et à tronc de Nouvelle-Zélande.", "Feuilles vert clair, triangulaires ou en fer de lance, de 8 à 12 cm, à grandes dents et disposées par paires.", "Poils urticants blancs, raides et longs (jusqu’à 6–10 mm), bien visibles sur la nervure centrale, les bords des feuilles et les tiges."]
+    pt: ["Arbusto lenhoso até 2–3 m: a única urtiga alta e com tronco da Nova Zelândia.", "Folhas verde-claras, triangulares ou em ponta de lança, de 8–12 cm, com dentes grandes e dispostas aos pares.", "Pelos urticantes brancos, rígidos e compridos (até 6–10 mm), bem visíveis na nervura central, nas margens da folha e nos caules."]
+  effects:
+    es: "Al rozarla, dolor intenso al instante, picor, ronchas y hormigueo o adormecimiento que puede durar días. Si pica en una zona grande, en menos de una hora pueden llegar dolor de vientre, babeo, visión borrosa, debilidad, parálisis y dificultad para respirar: ha matado al menos a dos personas. Cubre la piel y no atravieses matas de esta planta."
+    en: "Brushing against it causes instant intense pain, itching, welts and tingling or numbness that can last days. If it stings a large area, within an hour stomach pain, drooling, blurred vision, weakness, paralysis and difficulty breathing can follow: it has killed at least two people. Cover your skin and never push through patches of it."
+    fr: "Au moindre contact, douleur intense immédiate, démangeaisons, plaques et fourmillements ou engourdissement qui peuvent durer des jours. Si la piqûre couvre une grande surface, en moins d’une heure peuvent venir maux de ventre, salivation, vision trouble, faiblesse, paralysie et difficulté à respirer : elle a tué au moins deux personnes. Couvre ta peau et ne traverse jamais ses fourrés."
+    pt: "Ao roçá-la, dor intensa imediata, comichão, vergões e formigueiro ou dormência que pode durar dias. Se picar uma zona grande, em menos de uma hora podem surgir dores de barriga, salivação, visão turva, fraqueza, paralisia e dificuldade em respirar: já matou pelo menos duas pessoas. Cobre a pele e nunca atravesses moitas desta planta."
+  where:
+    es: "Nueva Zelanda, del nivel del mar a unos 1000 m: bordes de bosque, matorral, orillas de arroyos y claros. Común en el sur de la Isla Norte y en la Isla Sur; todo el año."
+    en: "New Zealand, from sea level to about 1000 m: forest edges, scrub, stream banks and clearings. Common in the southern North Island and the South Island; all year round."
+    fr: "Nouvelle-Zélande, du niveau de la mer à environ 1000 m : lisières, broussailles, bords de ruisseaux et clairières. Commune dans le sud de l’île du Nord et dans l’île du Sud ; toute l’année."
+    pt: "Nova Zelândia, do nível do mar a cerca de 1000 m: orlas de bosque, matos, margens de ribeiros e clareiras. Comum no sul da Ilha do Norte e na Ilha do Sul; todo o ano."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Urtica_ferox"
+  - "https://pubmed.ncbi.nlm.nih.gov/23321887/"
+
+- id: dendrocnide-moroides
+  sci: "Dendrocnide moroides"
+  kind: plant
+  danger: contact
+  regions: [oc]
+  names:
+    es: "Gympie-gympie, árbol ortiga"
+    en: "Gympie-gympie, stinging brush"
+    fr: "Gympie-gympie, ortie arborescente d’Australie"
+    pt: "Gympie-gympie, urtiga-arbórea-australiana"
+  recognise:
+    es: ["Arbusto desgarbado, casi siempre de menos de 3 m.", "Hojas grandes en forma de corazón (12–22 cm), con dientes en el borde; el rabillo se une por debajo de la hoja, no en el borde.", "Toda la planta, hojas, tallos y frutos, está cubierta de pelillos finos que parecen pelusa suave.", "Frutos como moras pequeñas, rosas o morado claro."]
+    en: ["Straggly shrub, nearly always under 3 m tall.", "Large heart-shaped leaves (12–22 cm) with toothed edges; the leaf stalk joins the underside of the leaf, not its edge.", "The whole plant, leaves, stems and fruits, is covered in fine hairs that look like soft fuzz.", "Fruits like small mulberries, pink or light purple."]
+    fr: ["Arbuste dégingandé, presque toujours de moins de 3 m.", "Grandes feuilles en cœur (12 à 22 cm), dentées ; le pétiole s’attache sous la feuille, pas sur le bord.", "Toute la plante, feuilles, tiges et fruits, est couverte de fins poils qui ressemblent à un duvet doux.", "Fruits comme de petites mûres, roses ou violet clair."]
+    pt: ["Arbusto desengonçado, quase sempre com menos de 3 m.", "Folhas grandes em forma de coração (12–22 cm), com dentes na margem; o pecíolo liga-se por baixo da folha, não na margem.", "Toda a planta, folhas, caules e frutos, está coberta de pelinhos finos que parecem uma penugem macia.", "Frutos como amoras pequenas, rosados ou roxo-claros."]
+  effects:
+    es: "El roce más leve deja pelillos clavados con veneno: dolor ardiente al instante, que empeora a los 20–30 minutos, con la piel roja e hinchada. El dolor vuelve con el agua, el frío o al tocar la zona durante días, semanas o meses. Las hojas secas y caídas también pican. Quita los pelos con tiras de cera depilatoria, sin frotar, y ve al médico."
+    en: "The lightest touch leaves venom-filled hairs stuck in the skin: instant burning pain that gets worse after 20–30 minutes, with red, swollen skin. The pain comes back with water, cold or touch for days, weeks or months. Dry, fallen leaves sting too. Remove the hairs with hair-removal wax strips, without rubbing, and see a doctor."
+    fr: "Le moindre contact laisse des poils venimeux plantés dans la peau : douleur brûlante immédiate, qui s’aggrave après 20 à 30 minutes, avec une peau rouge et gonflée. La douleur revient avec l’eau, le froid ou le toucher pendant des jours, des semaines ou des mois. Les feuilles sèches tombées piquent aussi. Retire les poils avec des bandes de cire épilatoire, sans frotter, et va voir un médecin."
+    pt: "O toque mais leve deixa pelinhos com veneno espetados na pele: dor ardente imediata, que piora aos 20–30 minutos, com a pele vermelha e inchada. A dor volta com a água, o frio ou o toque durante dias, semanas ou meses. As folhas secas caídas também picam. Tira os pelos com tiras de cera depilatória, sem esfregar, e vai ao médico."
+  where:
+    es: "Selvas del este de Australia, de Cabo York al norte de Nueva Gales del Sur, sobre todo en el norte de Queensland. Crece en claros, bordes de pistas y caminos, árboles caídos y orillas de arroyos; todo el año."
+    en: "Rainforests of eastern Australia, from Cape York to northern New South Wales, mostly in north Queensland. Grows in clearings, along tracks and roads, at fallen trees and along creeks; all year round."
+    fr: "Forêts tropicales humides de l’est de l’Australie, du cap York au nord de la Nouvelle-Galles du Sud, surtout dans le nord du Queensland. Pousse dans les clairières, au bord des pistes et des routes, près des arbres tombés et le long des ruisseaux ; toute l’année."
+    pt: "Florestas tropicais do leste da Austrália, do Cabo York ao norte da Nova Gales do Sul, sobretudo no norte de Queensland. Cresce em clareiras, bermas de trilhos e estradas, árvores caídas e margens de ribeiros; todo o ano."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Dendrocnide_moroides"
+  - "https://www.healthdirect.gov.au/stinging-plants"
+  - "https://poisonsinfo.health.qld.gov.au/plants-and-mushrooms/stinging-tree-dendrocnide"
+
+- id: macrozamia-communis
+  sci: "Macrozamia communis"
+  kind: plant
+  danger: severe
+  regions: [oc]
+  names:
+    es: "Burrawang, macrozamia"
+    en: "Burrawang, zamia palm"
+    fr: "Burrawang, macrozamia"
+    pt: "Burrawang, macrozâmia"
+  recognise:
+    es: ["Parece una palmera baja: un penacho de hojas largas y duras, como plumas, que sale de un tronco corto o enterrado.", "Cada hoja tiene muchas hojitas estrechas, rígidas y brillantes a los dos lados.", "Las plantas hembra forman en el centro piñas grandes y verdes que se deshacen en semillas.", "Semillas del tamaño de un huevo pequeño, con una capa carnosa roja, naranja o amarilla cuando maduran."]
+    en: ["Looks like a short palm: a crown of long, stiff, feather-like leaves rising from a short or buried trunk.", "Each leaf has many narrow, rigid, glossy leaflets on both sides.", "Female plants grow large green cones in the centre that fall apart into seeds.", "Seeds the size of a small egg, with a fleshy red, orange or yellow coat when ripe."]
+    fr: ["Ressemble à un petit palmier : une couronne de longues feuilles raides, comme des plumes, sortant d’un tronc court ou enterré.", "Chaque feuille porte de nombreuses folioles étroites, rigides et brillantes des deux côtés.", "Les plantes femelles forment au centre de gros cônes verts qui se défont en graines.", "Graines de la taille d’un petit œuf, à enveloppe charnue rouge, orange ou jaune à maturité."]
+    pt: ["Parece uma palmeira baixa: um tufo de folhas compridas e rijas, como penas, que sai de um tronco curto ou enterrado.", "Cada folha tem muitos folíolos estreitos, rígidos e brilhantes dos dois lados.", "As plantas fêmea formam no centro pinhas grandes e verdes que se desfazem em sementes.", "Sementes do tamanho de um ovo pequeno, com uma camada carnuda vermelha, laranja ou amarela quando maduras."]
+  effects:
+    es: "Las semillas crudas son muy venenosas; el resto de la planta también lo es. En pocas horas: dolor de cabeza, calambres de vientre, vómitos fuertes y diarrea; rara vez daño en el hígado, coma o muerte. Envenenó a muchos exploradores europeos. Asarlas o hervirlas sin el largo remojo tradicional no las vuelve seguras."
+    en: "The raw seeds are very poisonous; the rest of the plant is too. Within a few hours: headache, stomach cramps, heavy vomiting and diarrhoea; rarely liver damage, coma or death. It poisoned many European explorers. Roasting or boiling them without the long traditional soaking does not make them safe."
+    fr: "Les graines crues sont très toxiques ; le reste de la plante aussi. En quelques heures : mal de tête, crampes d’estomac, vomissements violents et diarrhée ; rarement atteinte du foie, coma ou mort. Elle a empoisonné de nombreux explorateurs européens. Les griller ou les bouillir sans le long trempage traditionnel ne les rend pas sûres."
+    pt: "As sementes cruas são muito venenosas; o resto da planta também. Em poucas horas: dor de cabeça, cólicas, vómitos fortes e diarreia; raramente lesão do fígado, coma ou morte. Envenenou muitos exploradores europeus. Assá-las ou cozê-las sem a longa demolha tradicional não as torna seguras."
+  where:
+    es: "Bosques abiertos de la costa de Nueva Gales del Sur, sobre todo en el sur. Otras macrozamias igual de venenosas crecen en Queensland y Australia Occidental. Las semillas maduran sobre todo tras los incendios."
+    en: "Open forest on the coast of New South Wales, mostly in the south. Other equally poisonous zamias grow in Queensland and Western Australia. Seeds ripen mainly after bushfires."
+    fr: "Forêts claires de la côte de Nouvelle-Galles du Sud, surtout dans le sud. D’autres macrozamias tout aussi toxiques poussent au Queensland et en Australie-Occidentale. Les graines mûrissent surtout après les incendies."
+    pt: "Bosques abertos da costa da Nova Gales do Sul, sobretudo no sul. Outras macrozâmias igualmente venenosas crescem em Queensland e na Austrália Ocidental. As sementes amadurecem sobretudo depois dos incêndios."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Macrozamia_communis"
+  - "https://www.poisonsinfo.health.qld.gov.au/plants-and-mushrooms/zamia-macrozamia"
+  - "https://en.wikipedia.org/wiki/Macrozamia_riedlei"
+  - "https://www.anbg.gov.au/apu/plants/macrcomm.html"
+
+- id: solanum-nigrum
+  sci: "Solanum nigrum"
+  kind: plant
+  danger: toxic
+  regions: [oc]
+  names:
+    es: "Hierba mora, tomatillo del diablo"
+    en: "Black nightshade, blackberry nightshade"
+    fr: "Morelle noire"
+    pt: "Erva-moira"
+  recognise:
+    es: ["Hierba de menos de 1 m, ramosa, con hojas ovaladas blandas de borde liso u ondulado.", "Flores pequeñas en estrella, blancas, con un cono amarillo en el centro, como una flor de patata en miniatura.", "Bayas redondas de menos de 1 cm, en racimitos: verdes al principio y negro mate al madurar."]
+    en: ["Branching herb under 1 m tall, with soft oval leaves with smooth or wavy edges.", "Small white star-shaped flowers with a yellow cone in the centre, like a miniature potato flower.", "Round berries under 1 cm, in small clusters: green at first and dull black when ripe."]
+    fr: ["Herbe ramifiée de moins de 1 m, à feuilles ovales et molles au bord lisse ou ondulé.", "Petites fleurs blanches en étoile avec un cône jaune au centre, comme une fleur de pomme de terre en miniature.", "Baies rondes de moins de 1 cm, en petites grappes : vertes au début et noir mat à maturité."]
+    pt: ["Erva ramosa com menos de 1 m, de folhas ovais e moles com a margem lisa ou ondulada.", "Flores pequenas em estrela, brancas, com um cone amarelo no centro, como uma flor de batateira em miniatura.", "Bagas redondas com menos de 1 cm, em cachinhos: verdes ao início e preto-baço quando maduras."]
+  effects:
+    es: "Toda la planta tiene solanina, sobre todo las bayas verdes. Unas pocas bayas suelen dar poco o nada, pero una cantidad grande (por ejemplo, tomadas por guisantes) da, a partir de 6 h y hasta 20 h después: vómitos, diarrea, fiebre y dolor de cabeza; rara vez confusión, somnolencia y debilidad. Cocinarla no la destruye."
+    en: "The whole plant contains solanine, above all the green berries. A few berries usually cause little or nothing, but a large amount (for example, mistaken for peas) causes, from 6 h up to 20 h later: vomiting, diarrhoea, fever and headache; rarely confusion, drowsiness and weakness. Cooking does not destroy it."
+    fr: "Toute la plante contient de la solanine, surtout les baies vertes. Quelques baies ne font en général que peu ou rien, mais une grande quantité (par exemple prises pour des petits pois) provoque, 6 à 20 h après : vomissements, diarrhée, fièvre et mal de tête ; rarement confusion, somnolence et faiblesse. La cuisson ne la détruit pas."
+    pt: "Toda a planta tem solanina, sobretudo as bagas verdes. Umas poucas bagas costumam fazer pouco ou nada, mas uma quantidade grande (por exemplo, tomadas por ervilhas) provoca, a partir de 6 h e até 20 h depois: vómitos, diarreia, febre e dor de cabeça; raramente confusão, sonolência e fraqueza. Cozinhar não a destrói."
+  where:
+    es: "Mala hierba muy común en huertos, jardines, campos de cultivo, cunetas y solares de Australia y Nueva Zelanda. Florece y da bayas casi todo el año."
+    en: "Very common weed of vegetable gardens, gardens, crops, roadsides and vacant lots in Australia and New Zealand. Flowers and fruits most of the year."
+    fr: "Mauvaise herbe très commune des potagers, jardins, cultures, bords de route et terrains vagues en Australie et en Nouvelle-Zélande. Fleurit et porte des baies presque toute l’année."
+    pt: "Erva daninha muito comum em hortas, jardins, campos de cultivo, bermas e terrenos baldios da Austrália e da Nova Zelândia. Floresce e dá bagas quase todo o ano."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Solanum_nigrum"
+  - "https://pubmed.ncbi.nlm.nih.gov/23321887/"
+  - "https://www.poisonsinfo.health.qld.gov.au/plants-and-mushrooms/blackberry-nightshade-solanum-nigrum-solanum-americanum"
+  - "https://anbg.gov.au/poison-plants/S-poison.html"
+
+- id: zantedeschia-aethiopica
+  sci: "Zantedeschia aethiopica"
+  kind: plant
+  danger: toxic
+  regions: [oc, la]
+  names:
+    es: "Cala, alcatraz, lirio de agua"
+    en: "Arum lily, calla lily"
+    fr: "Arum d’Éthiopie, calla"
+    pt: "Jarro, copo-de-leite"
+  recognise:
+    es: ["Planta de 0,6–1 m que forma matas densas.", "Hojas grandes, en forma de punta de flecha, verde oscuro y brillantes, sobre rabillos largos.", "Flor en forma de embudo: una hoja blanca enrollada alrededor de una espiga amarilla.", "Después, la espiga se vuelve verde y luego da bayas naranjas o amarillas."]
+    en: ["Plant 0.6–1 m tall forming dense clumps.", "Large arrowhead-shaped leaves, dark green and glossy, on long stalks.", "Funnel-shaped flower: a white leaf-like sheath wrapped around a yellow spike.", "Later the spike turns green and then bears orange or yellow berries."]
+    fr: ["Plante de 0,6 à 1 m formant des touffes denses.", "Grandes feuilles en fer de flèche, vert foncé et brillantes, sur de longs pétioles.", "Fleur en entonnoir : une feuille blanche enroulée autour d’un épi jaune.", "Ensuite l’épi verdit puis porte des baies orange ou jaunes."]
+    pt: ["Planta de 0,6–1 m que forma touceiras densas.", "Folhas grandes, em forma de ponta de seta, verde-escuras e brilhantes, sobre pecíolos compridos.", "Flor em forma de funil: uma folha branca enrolada à volta de uma espiga amarela.", "Depois a espiga fica verde e dá bagas laranja ou amarelas."]
+  effects:
+    es: "Toda la planta tiene cristales que se clavan como agujas. Al morderla, en pocos minutos: ardor fuerte en la boca, babeo e hinchazón de labios, lengua y garganta; a veces vómitos y diarrea. Rara vez la hinchazón dificulta tragar o respirar. La savia en los ojos causa dolor fuerte: lava con agua 15 minutos."
+    en: "The whole plant contains crystals that stick in like needles. On biting it, within minutes: strong burning in the mouth, drooling and swelling of the lips, tongue and throat; sometimes vomiting and diarrhoea. Rarely the swelling makes swallowing or breathing difficult. Sap in the eyes causes strong pain: rinse with water for 15 minutes."
+    fr: "Toute la plante contient des cristaux qui se plantent comme des aiguilles. Quand on la mord, en quelques minutes : forte brûlure de la bouche, salivation et gonflement des lèvres, de la langue et de la gorge ; parfois vomissements et diarrhée. Rarement, le gonflement gêne pour avaler ou respirer. La sève dans les yeux fait très mal : rince à l’eau 15 minutes."
+    pt: "Toda a planta tem cristais que se espetam como agulhas. Ao trincá-la, em poucos minutos: ardor forte na boca, salivação e inchaço dos lábios, língua e garganta; às vezes vómitos e diarreia. Raramente o inchaço dificulta engolir ou respirar. A seiva nos olhos causa dor forte: lava com água 15 minutos."
+  where:
+    es: "Originaria del sur de África. Muy plantada en jardines y asilvestrada en zanjas, arroyos, prados húmedos y bordes de caminos de Australia, Nueva Zelanda y Latinoamérica (por ejemplo, México). Florece en invierno y primavera."
+    en: "Native to southern Africa. Widely planted in gardens and gone wild in ditches, creeks, damp pastures and roadsides in Australia, New Zealand and Latin America (for example, Mexico). Flowers in winter and spring."
+    fr: "Originaire d’Afrique australe. Très plantée dans les jardins et naturalisée dans les fossés, ruisseaux, prés humides et bords de chemins en Australie, en Nouvelle-Zélande et en Amérique latine (par exemple au Mexique). Fleurit en hiver et au printemps."
+    pt: "Originária do sul de África. Muito plantada em jardins e asselvajada em valas, ribeiros, prados húmidos e bermas da Austrália, Nova Zelândia e América Latina (por exemplo, México). Floresce no inverno e na primavera."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Zantedeschia_aethiopica"
+  - "https://pubmed.ncbi.nlm.nih.gov/23321887/"
+  - "https://www.iucngisd.org/gisd/species.php?sc=1267"
+  - "https://www.enciclovida.mx/exoticas/15ffdb15-81be-426c-a551-73a19b58d606.pdf"
+
+- id: phytolacca-octandra
+  sci: "Phytolacca octandra"
+  kind: plant
+  danger: toxic
+  regions: [oc, la]
+  names:
+    es: "Fitolaca, hierba carmín"
+    en: "Inkweed, red-ink plant"
+    fr: "Phytolaque à huit étamines"
+    pt: "Fitolaca, tintureira"
+  recognise:
+    es: ["Planta de 1–2 m, de tallos blandos y carnosos, a menudo rojizos, leñosos solo en la base.", "Hojas grandes, ovaladas o en punta de lanza, de 6–15 cm, lisas y sin dientes.", "Flores blancas o rosadas en espigas erguidas, que se vuelven moradas.", "Bayas negro morado, aplastadas y con 8 gajos, en espigas; al aplastarlas sueltan un jugo rojo que mancha como tinta."]
+    en: ["Plant 1–2 m tall with soft, fleshy, often reddish stems, woody only at the base.", "Large oval or lance-shaped leaves, 6–15 cm, smooth and untoothed.", "White or pinkish flowers in upright spikes, turning purple.", "Purple-black berries, flattened and with 8 segments, on spikes; when crushed they release a red juice that stains like ink."]
+    fr: ["Plante de 1 à 2 m, à tiges molles et charnues, souvent rougeâtres, ligneuses seulement à la base.", "Grandes feuilles ovales ou en fer de lance, de 6 à 15 cm, lisses et sans dents.", "Fleurs blanches ou rosées en épis dressés, qui deviennent violettes.", "Baies noir violacé, aplaties et à 8 côtes, en épis ; écrasées, elles libèrent un jus rouge qui tache comme de l’encre."]
+    pt: ["Planta de 1–2 m, de caules moles e carnudos, muitas vezes avermelhados, lenhosos só na base.", "Folhas grandes, ovais ou em ponta de lança, de 6–15 cm, lisas e sem dentes.", "Flores brancas ou rosadas em espigas eretas, que ficam roxas.", "Bagas preto-arroxeadas, achatadas e com 8 gomos, em espigas; esmagadas, soltam um suco vermelho que mancha como tinta."]
+  effects:
+    es: "Toda la planta es venenosa, sobre todo la raíz y las bayas verdes; los niños son los más sensibles. En pocas horas: ardor en la boca, dolor de cabeza, calambres de vientre, vómitos y diarrea que pueden durar hasta 2 días; en casos graves, problemas para respirar. La savia irrita la piel. Cocinar las hojas no es una garantía."
+    en: "The whole plant is poisonous, especially the root and the green berries; children are the most sensitive. Within a few hours: burning mouth, headache, stomach cramps, vomiting and diarrhoea that can last up to 2 days; in severe cases, breathing problems. The sap irritates the skin. Cooking the leaves is no guarantee."
+    fr: "Toute la plante est toxique, surtout la racine et les baies vertes ; les enfants sont les plus sensibles. En quelques heures : brûlure de la bouche, mal de tête, crampes d’estomac, vomissements et diarrhée qui peuvent durer jusqu’à 2 jours ; dans les cas graves, troubles respiratoires. La sève irrite la peau. Cuire les feuilles n’est pas une garantie."
+    pt: "Toda a planta é venenosa, sobretudo a raiz e as bagas verdes; as crianças são as mais sensíveis. Em poucas horas: ardor na boca, dor de cabeça, cólicas, vómitos e diarreia que podem durar até 2 dias; em casos graves, dificuldade em respirar. A seiva irrita a pele. Cozinhar as folhas não é garantia."
+  where:
+    es: "Originaria de la América tropical. Mala hierba de solares, bordes de bosque, claros quemados, cunetas y jardines en Australia y Nueva Zelanda. Los pájaros esparcen las semillas. Bayas en verano y otoño."
+    en: "Native to tropical America. A weed of waste ground, forest edges, burnt clearings, roadsides and gardens in Australia and New Zealand. Birds spread the seeds. Berries in summer and autumn."
+    fr: "Originaire d’Amérique tropicale. Mauvaise herbe des terrains vagues, lisières, clairières brûlées, bords de route et jardins en Australie et en Nouvelle-Zélande. Les oiseaux dispersent les graines. Baies en été et en automne."
+    pt: "Originária da América tropical. Erva daninha de terrenos baldios, orlas de bosque, clareiras queimadas, bermas e jardins na Austrália e na Nova Zelândia. As aves espalham as sementes. Bagas no verão e no outono."
+  lookalikes:
+  - id: rubus-fruticosus
+    diff:
+      es: "La zarzamora tiene tallos con espinas y cada mora es una bolita de muchas gotitas en la punta de un rabillo. La fitolaca no tiene espinas, sus tallos son blandos y sus bayas, aplastadas y con gajos, van muchas juntas en una espiga."
+      en: "The blackberry has thorny stems and each berry is a knob of many little beads at the tip of a stalk. Inkweed has no thorns, its stems are soft and its flattened, segmented berries sit many together on a spike."
+      fr: "La ronce a des tiges épineuses et chaque mûre est une boule de petits grains au bout d’un pédoncule. La phytolaque n’a pas d’épines, ses tiges sont molles et ses baies aplaties à côtes sont groupées en épi."
+      pt: "A silva tem caules com espinhos e cada amora é uma bolinha de muitos grãozinhos na ponta de um pé. A fitolaca não tem espinhos, os caules são moles e as bagas, achatadas e com gomos, estão muitas juntas numa espiga."
+  fuentes:
+  - "https://www.poisonsinfo.health.qld.gov.au/plants-and-mushrooms/inkweed-phytolacca-octandra"
+  - "https://eflora.sydney.edu.au/taxon/phytolacca"
+  - "https://nzpcn.org.nz/flora/species/phytolacca-octandra"
+  - "https://en.wikipedia.org/wiki/Phytolacca_octandra"
+
+- id: toxicodendron-succedaneum
+  sci: "Toxicodendron succedaneum"
+  kind: plant
+  danger: contact
+  regions: [oc]
+  names:
+    es: "Zumaque japonés, árbol de la cera"
+    en: "Rhus tree, wax tree"
+    fr: "Sumac du Japon, arbre à cire"
+    pt: "Sumagre-do-japão, árvore-da-cera"
+  recognise:
+    es: ["Árbol pequeño o arbusto grande de hasta 8 m.", "Hojas largas compuestas de 9–15 hojitas en punta, brillantes, colocadas en parejas a lo largo de un eje.", "En otoño las hojas se ponen de un rojo, naranja o escarlata muy vistoso.", "Racimos colgantes de frutos pequeños, redondos y de color pardo amarillento."]
+    en: ["Small tree or large shrub up to 8 m tall.", "Long compound leaves of 9–15 pointed, glossy leaflets set in pairs along a central stalk.", "In autumn the leaves turn a striking red, orange or scarlet.", "Hanging clusters of small, round, tawny-yellow fruits."]
+    fr: ["Petit arbre ou grand arbuste jusqu’à 8 m.", "Longues feuilles composées de 9 à 15 folioles pointues et brillantes, par paires le long d’un axe.", "En automne, les feuilles deviennent rouge, orange ou écarlate vif.", "Grappes pendantes de petits fruits ronds, jaune fauve."]
+    pt: ["Árvore pequena ou arbusto grande até 8 m.", "Folhas compridas compostas por 9–15 folíolos pontiagudos e brilhantes, aos pares ao longo de um eixo.", "No outono as folhas ficam vermelhas, laranja ou escarlates muito vistosas.", "Cachos pendentes de frutos pequenos, redondos e amarelo-acastanhados."]
+  effects:
+    es: "Toda la planta tiene una resina (urushiol) que da una alergia fuerte en la piel: entre unas horas y 2–3 días después del contacto, enrojecimiento, picor muy intenso, hinchazón y ampollas que pueden durar semanas. El humo de quemarla es peligroso para piel, ojos y pulmones. Cada contacto puede dar una reacción peor. Lava la piel y la ropa con agua y jabón cuanto antes."
+    en: "The whole plant contains a resin (urushiol) that causes a strong skin allergy: from a few hours to 2–3 days after contact, redness, very intense itching, swelling and blisters that can last weeks. Smoke from burning it is dangerous to skin, eyes and lungs. Each contact can bring a worse reaction. Wash skin and clothes with soap and water as soon as possible."
+    fr: "Toute la plante contient une résine (urushiol) qui provoque une forte allergie de la peau : de quelques heures à 2–3 jours après le contact, rougeur, démangeaisons très intenses, gonflement et cloques qui peuvent durer des semaines. La fumée quand on le brûle est dangereuse pour la peau, les yeux et les poumons. Chaque contact peut donner une réaction pire. Lave la peau et les vêtements à l’eau et au savon au plus vite."
+    pt: "Toda a planta tem uma resina (urushiol) que dá uma alergia forte na pele: entre umas horas e 2–3 dias depois do contacto, vermelhidão, comichão muito intensa, inchaço e bolhas que podem durar semanas. O fumo de a queimar é perigoso para a pele, os olhos e os pulmões. Cada contacto pode dar uma reação pior. Lava a pele e a roupa com água e sabão quanto antes."
+  where:
+    es: "Originario de Asia. Plantado como ornamental por su color de otoño y asilvestrado en jardines, bordes de bosque y matorral de Australia (sobre todo Sídney, Melbourne y Adelaida) y Nueva Zelanda, donde se considera plaga."
+    en: "Native to Asia. Planted as an ornamental for its autumn colour and gone wild in gardens, forest edges and bushland in Australia (especially Sydney, Melbourne and Adelaide) and New Zealand, where it is treated as a pest."
+    fr: "Originaire d’Asie. Planté comme ornement pour ses couleurs d’automne et naturalisé dans les jardins, lisières et broussailles en Australie (surtout Sydney, Melbourne et Adélaïde) et en Nouvelle-Zélande, où il est considéré comme nuisible."
+    pt: "Originário da Ásia. Plantado como ornamental pela cor de outono e asselvajado em jardins, orlas de bosque e matos da Austrália (sobretudo Sydney, Melbourne e Adelaide) e da Nova Zelândia, onde é considerado praga."
+  fuentes:
+  - "https://www.dermnetnz.org/topics/rhus-tree"
+  - "https://weeds.dpi.nsw.gov.au/Weed/Rhustree"
+  - "https://www.nzpcn.org.nz/flora/species/toxicodendron-succedaneum/"
+  - "https://poisonsinfo.health.qld.gov.au/plants-and-mushrooms/rhus-toxicodendron-succedaneum"
+  - "https://www.hbrc.govt.nz/environment/pest-control/pest-hub/pests/pest/138?group=24"
+
+- id: gloriosa-superba
+  sci: "Gloriosa superba"
+  kind: plant
+  danger: deadly
+  regions: [oc]
+  names:
+    es: "Gloriosa, lirio llama"
+    en: "Glory lily, flame lily"
+    fr: "Gloriosa, lis de Malabar"
+    pt: "Gloriosa, lírio-chama"
+  recognise:
+    es: ["Trepadora fina que se agarra con zarcillos en la punta de las hojas.", "Hojas estrechas y brillantes, en punta alargada que se enrosca.", "Flores muy llamativas con 6 pétalos ondulados y doblados hacia atrás, rojos con la base amarilla.", "Bajo tierra, un tubérculo alargado en forma de V o de dedo, como un boniato pequeño."]
+    en: ["Slender climber that holds on with tendrils at the leaf tips.", "Narrow, glossy leaves ending in a long point that curls.", "Very showy flowers with 6 wavy petals swept backwards, red with a yellow base.", "Underground, an elongated V-shaped or finger-like tuber, like a small sweet potato."]
+    fr: ["Fine plante grimpante qui s’accroche par des vrilles au bout des feuilles.", "Feuilles étroites et brillantes, terminées par une longue pointe qui s’enroule.", "Fleurs très voyantes à 6 pétales ondulés et rabattus vers l’arrière, rouges à base jaune.", "Sous terre, un tubercule allongé en V ou en doigt, comme une petite patate douce."]
+    pt: ["Trepadeira fina que se agarra com gavinhas na ponta das folhas.", "Folhas estreitas e brilhantes, em ponta comprida que se enrola.", "Flores muito vistosas com 6 pétalas onduladas e viradas para trás, vermelhas com a base amarela.", "Debaixo da terra, um tubérculo alongado em forma de V ou de dedo, como uma batata-doce pequena."]
+  effects:
+    es: "Contiene colchicina en toda la planta, sobre todo en el tubérculo. A las 2–6 h: hormigueo y ardor en boca y garganta, vómitos y diarrea muy fuertes; en los días siguientes pueden fallar la sangre, el corazón, los riñones y otros órganos, y más tarde se cae el pelo. Un solo tubérculo puede matar. Ni secarla ni cocinarla sirve."
+    en: "Contains colchicine throughout, above all in the tuber. After 2–6 h: tingling and burning in the mouth and throat, very severe vomiting and diarrhoea; over the following days the blood, heart, kidneys and other organs can fail, and later the hair falls out. A single tuber can kill. Neither drying nor cooking helps."
+    fr: "Contient de la colchicine dans toute la plante, surtout dans le tubercule. Après 2 à 6 h : fourmillements et brûlure de la bouche et de la gorge, vomissements et diarrhée très violents ; les jours suivants, le sang, le cœur, les reins et d’autres organes peuvent lâcher, et plus tard les cheveux tombent. Un seul tubercule peut tuer. Ni le séchage ni la cuisson n’y font rien."
+    pt: "Tem colquicina em toda a planta, sobretudo no tubérculo. Às 2–6 h: formigueiro e ardor na boca e na garganta, vómitos e diarreia muito fortes; nos dias seguintes podem falhar o sangue, o coração, os rins e outros órgãos, e mais tarde cai o cabelo. Um só tubérculo pode matar. Nem secá-la nem cozinhá-la serve."
+  where:
+    es: "Originaria de África y Asia tropical. Planta de jardín asilvestrada en dunas, matorral y bosque costero del este de Australia, sobre todo en el norte de Nueva Gales del Sur y el sureste de Queensland. Florece en verano."
+    en: "Native to tropical Africa and Asia. A garden plant gone wild on dunes, scrub and coastal forest in eastern Australia, mainly northern New South Wales and south-east Queensland. Flowers in summer."
+    fr: "Originaire d’Afrique et d’Asie tropicales. Plante de jardin naturalisée sur les dunes, les broussailles et les forêts côtières de l’est de l’Australie, surtout dans le nord de la Nouvelle-Galles du Sud et le sud-est du Queensland. Fleurit en été."
+    pt: "Originária de África e da Ásia tropical. Planta de jardim asselvajada em dunas, matos e bosques costeiros do leste da Austrália, sobretudo no norte da Nova Gales do Sul e no sudeste de Queensland. Floresce no verão."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Gloriosa_superba"
+  - "https://weeds.dpi.nsw.gov.au/Weeds/Glorylily"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC4915169"
+  - "https://inchem.org/documents/pims/plant/pim245.htm"
+
+- id: euphorbia-peplus
+  sci: "Euphorbia peplus"
+  kind: plant
+  danger: contact
+  regions: [oc]
+  names:
+    es: "Lechetrezna, ésula redonda"
+    en: "Petty spurge, radium weed"
+    fr: "Euphorbe des jardins, euphorbe péplus"
+    pt: "Ésula-redonda, erva-leiteira"
+  recognise:
+    es: ["Hierba pequeña (10–30 cm), verde claro y sin pelos, con varios tallos desde la base.", "Hojas pequeñas y redondeadas, de borde liso, con un rabillo corto.", "Flores diminutas verdosas, sin pétalos vistosos, en la punta de los tallos.", "Al romper un tallo o una hoja sale un látex blanco como leche."]
+    en: ["Small herb (10–30 cm), pale green and hairless, with several stems from the base.", "Small rounded leaves with smooth edges and a short stalk.", "Tiny greenish flowers with no showy petals, at the stem tips.", "When a stem or leaf is broken, a milk-white sap comes out."]
+    fr: ["Petite herbe (10 à 30 cm), vert clair et glabre, à plusieurs tiges partant de la base.", "Petites feuilles arrondies, à bord lisse et court pétiole.", "Minuscules fleurs verdâtres sans pétales voyants, au bout des tiges.", "Quand on casse une tige ou une feuille, il en sort un latex blanc comme du lait."]
+    pt: ["Erva pequena (10–30 cm), verde-clara e sem pelos, com vários caules desde a base.", "Folhas pequenas e arredondadas, de margem lisa, com um pecíolo curto.", "Flores minúsculas esverdeadas, sem pétalas vistosas, na ponta dos caules.", "Ao partir um caule ou uma folha sai um látex branco como leite."]
+  effects:
+    es: "La savia lechosa quema. En el ojo (por ejemplo, al frotarse tras arrancarla): dolor fuerte al instante, lagrimeo, párpados hinchados y visión borrosa que puede empeorar durante horas; suele curar en 1–2 semanas, pero hay que lavar con agua 15 minutos e ir al médico. En la piel da rojez y ampollas a las 2–8 h. Comida, quema la boca y da vómitos."
+    en: "The milky sap burns. In the eye (for example, rubbing it after weeding): instant strong pain, watering, swollen eyelids and blurred vision that can get worse over hours; it usually heals in 1–2 weeks, but rinse with water for 15 minutes and see a doctor. On skin it causes redness and blisters after 2–8 h. Eaten, it burns the mouth and causes vomiting."
+    fr: "La sève laiteuse brûle. Dans l’œil (par exemple en se frottant après l’avoir arrachée) : forte douleur immédiate, larmoiement, paupières gonflées et vision trouble qui peut s’aggraver pendant des heures ; guérit en général en 1 à 2 semaines, mais rince à l’eau 15 minutes et va voir un médecin. Sur la peau, rougeur et cloques après 2 à 8 h. Avalée, elle brûle la bouche et fait vomir."
+    pt: "A seiva leitosa queima. No olho (por exemplo, ao esfregá-lo depois de a arrancar): dor forte imediata, lacrimejo, pálpebras inchadas e visão turva que pode piorar durante horas; costuma curar em 1–2 semanas, mas lava com água 15 minutos e vai ao médico. Na pele dá vermelhidão e bolhas às 2–8 h. Comida, queima a boca e provoca vómitos."
+  where:
+    es: "Mala hierba muy común en huertos, macetas, jardines y bordes de caminos del sur y el este de Australia y de Nueva Zelanda, casi todo el año."
+    en: "Very common weed of vegetable gardens, pots, gardens and path edges in southern and eastern Australia and New Zealand, most of the year."
+    fr: "Mauvaise herbe très commune des potagers, pots, jardins et bords de chemins du sud et de l’est de l’Australie et de Nouvelle-Zélande, presque toute l’année."
+    pt: "Erva daninha muito comum em hortas, vasos, jardins e bordas de caminhos do sul e leste da Austrália e da Nova Zelândia, quase todo o ano."
+  fuentes:
+  - "https://en.wikipedia.org/wiki/Euphorbia_peplus"
+  - "https://www.poisonsinfo.health.qld.gov.au/plants-and-mushrooms/petty-spurge-euphorbia-peplus"
+  - "https://pmc.ncbi.nlm.nih.gov/articles/PMC5811721/"
+  - "https://keyserver.lucidcentral.org/weeds/data/media/Html/euphorbia_peplus.htm"
+  - "https://pubmed.ncbi.nlm.nih.gov/23321887/"
