@@ -21,7 +21,7 @@
     <string name="sound_tip">Works best 0.5–2 m apart, with the volume high and little noise. If it does not arrive, send it again: a damaged message is dropped, never shown wrong.</string>
     <string name="sound_privacy">Anyone near can hear it and decode it: do not send secrets. What the microphone hears is only searched for messages; nothing is recorded.</string>
     <string name="sound_photo_title">Photos by sound (SSTV)</string>
-    <string name="sound_photo_text">A colour photo, 320×240, in about 37 s. 📻 It is useful for sending and receiving pictures by radio: hold the phone to a walkie or a radio set and it reaches kilometres away with no network. It is the radio amateurs’ standard (mode Robot36), so you can also receive their pictures, and other SSTV apps receive yours. To receive, use “Listen for messages”: photos arrive there as well.</string>
+    <string name="sound_photo_text">A colour photo, 320×240, in about 37 s. 📻 It is useful for sending and receiving pictures by radio: hold the phone to a walkie or a radio set and it reaches kilometres away with no network. It is the radio amateurs’ standard (it sends Robot36 and also receives Martin, Scottie and PD, the most used ones, like the Space Station’s), so you can also receive their pictures, and other SSTV apps receive yours. To receive, use “Listen for messages”: photos arrive there as well.</string>
     <string name="sound_photo_send">Play the photo (≈ %1$d s)</string>
     <string name="sound_photo_receiving">Receiving a photo… %1$d of %2$d lines</string>
     <string name="sound_photo_save">Save in Documents</string>

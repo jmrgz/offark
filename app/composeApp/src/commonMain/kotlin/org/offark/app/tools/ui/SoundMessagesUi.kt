@@ -151,12 +151,12 @@ fun SoundMessagesTool() {
             val done = sstv.completed
             withContext(Dispatchers.Default) { sstv.add(piece) }
             if (sstv.completed > done) {
-                photos.add(0, nowMillis() to sstv.pixels.copyOf()); rxLines = 0; rxPreview = null
+                photos.add(0, nowMillis() to sstv.pixels.copyOf(Sstv.W * sstv.height)); rxLines = 0; rxPreview = null
             } else if (sstv.state == SstvReceiver.State.SEARCH) {
                 if (rxPreview != null) { rxPreview = null; rxLines = 0 } // a start that came to nothing
             } else if (sstv.lines != rxLines) {
                 rxLines = sstv.lines
-                val px = sstv.pixels.copyOf()
+                val px = sstv.pixels.copyOf(Sstv.W * sstv.height)
                 rxPreview = withContext(Dispatchers.Default) { bitmapOf(px) }
             }
             }
@@ -274,8 +274,8 @@ fun SoundMessagesTool() {
         }
         if (received.isEmpty() && photos.isEmpty() && listening && rxPreview == null) WaitingRow()
         rxPreview?.let { img ->
-            Text(stringResource(Res.string.sound_photo_receiving, rxLines, Sstv.H), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
-            Image(img, null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3))
+            Text(stringResource(Res.string.sound_photo_receiving, rxLines, sstv.height) + " · " + sstv.modeName, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
+            Image(img, null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().aspectRatio(Sstv.W.toFloat() / sstv.height))
         }
         if (keysHeard.isNotEmpty()) Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer), modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
@@ -320,17 +320,17 @@ private fun ReceivedPhoto(at: Long, px: IntArray) {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp)) {
             Text(formatDateTime(at, lang), style = MaterialTheme.typography.bodySmall)
-            if (img != null) Image(img, null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3))
+            if (img != null) Image(img, null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().aspectRatio(Sstv.W.toFloat() / (px.size / Sstv.W)))
             if (saved) Text(stringResource(Res.string.sound_photo_saved), color = MaterialTheme.colorScheme.primary)
             else TextButton(onClick = {
                 saved = true
-                scope.launch { Documents.vault.add(title, DocCategory.OTHER, listOf(Sstv.toBmp(px))) }
+                scope.launch { Documents.vault.add(title, DocCategory.OTHER, listOf(Sstv.toBmp(px, Sstv.W, px.size / Sstv.W))) }
             }) { Text(stringResource(Res.string.sound_photo_save)) }
         }
     }
 }
 
-private fun bitmapOf(px: IntArray): ImageBitmap? = runCatching { Sstv.toBmp(px).decodeToImageBitmap() }.getOrNull()
+private fun bitmapOf(px: IntArray): ImageBitmap? = runCatching { Sstv.toBmp(px, Sstv.W, px.size / Sstv.W).decodeToImageBitmap() }.getOrNull()
 
 /** The photo chosen to send, as plain pixels (0xAARRGGBB), up to [org.offark.app.tools.DOC_MAX_SIDE] a side. */
 private class SourcePhoto(val w: Int, val h: Int, private val px: IntArray) {

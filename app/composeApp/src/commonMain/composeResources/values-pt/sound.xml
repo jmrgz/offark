@@ -21,7 +21,7 @@
     <string name="sound_tip">Funciona melhor a 0,5–2 m, com volume alto e pouco ruído. Se não chegar, envie de novo: uma mensagem danificada é descartada, nunca aparece errada.</string>
     <string name="sound_privacy">Qualquer pessoa perto pode ouvir e decodificar: não envie segredos. O que o microfone ouve só é examinado em busca de mensagens; nada é gravado.</string>
     <string name="sound_photo_title">Fotos por som (SSTV)</string>
-    <string name="sound_photo_text">Uma foto colorida de 320×240 em cerca de 37 s. 📻 Serve para enviar e receber imagens por rádio: com o celular encostado num walkie-talkie ou numa estação, chega a quilômetros sem nenhuma rede. É o padrão dos radioamadores (modo Robot36): você pode receber as imagens deles e outros apps de SSTV recebem as suas. Para receber, use «Ouvir mensagens»: as fotos chegam ali também.</string>
+    <string name="sound_photo_text">Uma foto colorida de 320×240 em cerca de 37 s. 📻 Serve para enviar e receber imagens por rádio: com o celular encostado num walkie-talkie ou numa estação, chega a quilômetros sem nenhuma rede. É o padrão dos radioamadores (envia em Robot36 e recebe também Martin, Scottie e PD, os mais usados, como os da Estação Espacial): você pode receber as imagens deles e outros apps de SSTV recebem as suas. Para receber, use «Ouvir mensagens»: as fotos chegam ali também.</string>
     <string name="sound_photo_send">Tocar a foto (≈ %1$d s)</string>
     <string name="sound_photo_receiving">Recebendo uma foto… %1$d de %2$d linhas</string>
     <string name="sound_photo_save">Salvar em Documentos</string>

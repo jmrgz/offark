@@ -24,7 +24,35 @@ object Sstv {
     const val RATE = 16_000
     const val W = 320
     const val H = 240
+    /** Tallest picture received (Martin, Scottie, PD90: 256 lines). */
+    const val MAX_H = 256
     const val ROBOT36 = 8
+
+    /**
+     * F77: the radio amateurs' most used modes, received only (OffArk sends Robot36). Each is described by its line
+     * ("period"): where its colour scans lie measured from the start of the line's sync pulse. In Scottie the pulse
+     * sits between blue and red, so green and blue come before it. 640-wide PD pictures come out at 320 columns
+     * (each column the mean of two) and one row per period.
+     */
+    val MODES: Map<Int, SstvMode> = listOf(
+        martin(44, "Martin M1", 146.432), martin(40, "Martin M2", 73.216),
+        scottie(60, "Scottie S1", 138.24), scottie(56, "Scottie S2", 88.064), scottie(76, "Scottie DX", 345.6),
+        pd(99, "PD90", 170.24, 128), pd(95, "PD120", 121.6, 248), pd(98, "PD160", 195.584, 200),
+        pd(96, "PD180", 183.04, 248), pd(97, "PD240", 244.48, 248),
+    ).associateBy { it.vis }
+
+    private fun martin(vis: Int, name: String, scan: Double): SstvMode {
+        val g = 4.862 + 0.572; val b = g + scan + 0.572; val r = b + scan + 0.572
+        return SstvMode(vis, name, 4.862 + 4 * 0.572 + 3 * scan, 256, 4.862, 0.0, doubleArrayOf(g, b, r), scan, SstvMode.Kind.GBR)
+    }
+
+    private fun scottie(vis: Int, name: String, scan: Double): SstvMode =
+        SstvMode(vis, name, 3 * scan + 3 * 1.5 + 9.0, 256, 9.0, 9.0 + 2 * (1.5 + scan), doubleArrayOf(-(2 * scan + 1.5), -scan, 10.5), scan, SstvMode.Kind.GBR)
+
+    private fun pd(vis: Int, name: String, scan: Double, periods: Int): SstvMode {
+        val y0 = 22.08
+        return SstvMode(vis, name, y0 + 4 * scan, periods, 20.0, 0.0, doubleArrayOf(y0, y0 + scan, y0 + 2 * scan, y0 + 3 * scan), scan, SstvMode.Kind.PD)
+    }
 
     internal const val SYNC_MS = 9.0
     internal const val PORCH_MS = 3.0
@@ -72,6 +100,46 @@ object Sstv {
                 // Average of the 2 x 2 pixels this chroma sample stands for (two columns, the line and its pair)
                 val v = (ch[r][2 * c] + ch[r][2 * c + 1] + ch[pair][2 * c] + ch[pair][2 * c + 1]) / 4
                 out.tone(freqOf(v), C_MS / (W / 2))
+            }
+        }
+        out.silence(200.0)
+        return out.samples()
+    }
+
+    /** A test picture in [m] as sound (W x [SstvMode.rows]), to check the receiver; OffArk itself sends Robot36. */
+    internal fun encodeMode(m: SstvMode, argb: IntArray, amplitude: Double = 0.7): ShortArray {
+        require(argb.size == W * m.rows)
+        fun ch(p: Int, s: Int) = ((p shr s) and 255).toDouble()
+        fun yOf(p: Int) = 16 + 0.256788 * ch(p, 16) + 0.504129 * ch(p, 8) + 0.097906 * ch(p, 0)
+        fun cbOf(p: Int) = 128 - 0.148223 * ch(p, 16) - 0.290993 * ch(p, 8) + 0.439216 * ch(p, 0)
+        fun crOf(p: Int) = 128 + 0.439216 * ch(p, 16) - 0.367788 * ch(p, 8) - 0.071427 * ch(p, 0)
+        val out = ToneWriter(amplitude)
+        out.silence(200.0)
+        out.tone(1900.0, 300.0); out.tone(1200.0, 10.0); out.tone(1900.0, 300.0); out.tone(1200.0, 30.0)
+        var ones = 0
+        for (b in 0 until 7) { val bit = (m.vis shr b) and 1; ones += bit; out.tone(if (bit == 1) 1100.0 else 1300.0, 30.0) }
+        out.tone(if (ones % 2 == 1) 1100.0 else 1300.0, 30.0)
+        out.tone(1200.0, 30.0)
+        fun scan(r: Int, value: (Int) -> Double) { for (c in 0 until W) out.tone(freqOf(value(argb[r * W + c])), m.scanMs / W) }
+        when {
+            m.name.startsWith("Martin") -> for (r in 0 until m.rows) {
+                out.tone(1200.0, 4.862); out.tone(1500.0, 0.572)
+                scan(r) { ch(it, 8) }; out.tone(1500.0, 0.572); scan(r) { ch(it, 0) }; out.tone(1500.0, 0.572); scan(r) { ch(it, 16) }; out.tone(1500.0, 0.572)
+            }
+            m.name.startsWith("Scottie") -> {
+                out.tone(1200.0, 9.0)
+                for (r in 0 until m.rows) {
+                    out.tone(1500.0, 1.5); scan(r) { ch(it, 8) }; out.tone(1500.0, 1.5); scan(r) { ch(it, 0) }
+                    out.tone(1200.0, 9.0); out.tone(1500.0, 1.5); scan(r) { ch(it, 16) }
+                }
+            }
+            else -> for (k in 0 until m.periods) {
+                val r0 = if (m.rows == m.periods) k else 2 * k; val r1 = if (m.rows == m.periods) k else 2 * k + 1
+                out.tone(1200.0, 20.0); out.tone(1500.0, 2.08)
+                for (c in 0 until W) out.tone(freqOf(yOf(argb[r0 * W + c])), m.scanMs / W)
+                for (c in 0 until W) out.tone(freqOf((crOf(argb[r0 * W + c]) + crOf(argb[r1 * W + c])) / 2), m.scanMs / W)
+                for (c in 0 until W) out.tone(freqOf((cbOf(argb[r0 * W + c]) + cbOf(argb[r1 * W + c])) / 2), m.scanMs / W)
+                for (c in 0 until W) out.tone(freqOf(yOf(argb[r1 * W + c])), m.scanMs / W)
             }
         }
         out.silence(200.0)
@@ -196,8 +264,27 @@ object Sstv {
     }
 }
 
+/** F77: one receive-only SSTV mode (see [Sstv.MODES]). Times in ms; [channels] start from the line's sync pulse. */
+class SstvMode(
+    val vis: Int,
+    val name: String,
+    val periodMs: Double,
+    val periods: Int,
+    val syncMs: Double,
+    /** From the end of the VIS header to the first sync pulse used as a line's reference. */
+    val firstSyncMs: Double,
+    val channels: DoubleArray,
+    val scanMs: Double,
+    val kind: Kind,
+) {
+    /** GBR: green, blue, red (Martin, Scottie). PD: Y of the first row, R-Y, B-Y, Y of the second row. */
+    enum class Kind { GBR, PD }
+    /** Rows of the picture received: PD90 gives two per period; the 640-wide PD modes one (their two rows averaged). */
+    val rows: Int get() = if (kind == Kind.PD && periods <= 128) periods * 2 else periods
+}
+
 /**
- * Listens for Robot36 pictures in a stream of samples ([add], any piece size, mono at [Sstv.RATE]). The picture
+ * Listens for Robot36 pictures (and, F77, Martin, Scottie and PD ones: [height] and [modeName] say which) in a stream of samples ([add], any piece size, mono at [Sstv.RATE]). The picture
  * fills [pixels] line by line ([lines] of [Sstv.H]); [done] when complete, then it looks for the next header.
  */
 class SstvReceiver {
@@ -205,8 +292,17 @@ class SstvReceiver {
 
     var state = State.SEARCH; private set
     /** The picture being received (or the last one), 0xAARRGGBB, grey until its lines arrive. */
-    val pixels = IntArray(Sstv.W * Sstv.H) { 0xFF202020.toInt() }
+    val pixels = IntArray(Sstv.W * Sstv.MAX_H) { 0xFF202020.toInt() }
     var lines = 0; private set
+    /** Rows of the picture being received (240 in Robot36). */
+    var height = Sstv.H; private set
+    var modeName = "Robot36"; private set
+    private var mode: SstvMode? = null
+    private var syncMs = Sstv.SYNC_MS
+    private var keepBackMs = 200.0
+    private var periodsRead = 0
+    /** Pulses heard in this picture (the header's stop bit can pass for the first one). */
+    private var heardCount = 0
     /** Pictures completed since this receiver was made. */
     var completed = 0; private set
 
@@ -322,7 +418,7 @@ class SstvReceiver {
      * echoes of a room only drag out the end of the pulse.
      */
     private fun bestPulse(around: Double, half: Double): Double {
-        val w = ms(Sstv.SYNC_MS); val e = ms(2.0)
+        val w = ms(syncMs); val e = ms(2.0)
         var p = around; var best = -Double.MAX_VALUE
         var t = around - half
         while (t <= around + half) {
@@ -335,7 +431,7 @@ class SstvReceiver {
 
     /** How much a 1200 Hz pulse at [t] stands out from the rest of its line (stretches of the same length). */
     private fun pulse(t: Double): Double {
-        val w = ms(Sstv.SYNC_MS)
+        val w = ms(syncMs)
         var rest = 0.0
         for (k in 0 until 8) { val a = t + ms(15.0 + 16.0 * k); rest += energy(T1200, a, a + w) }
         return energy(T1200, t, t + w) / (rest / 8 + 1e-15)
@@ -373,7 +469,7 @@ class SstvReceiver {
         }
         when (state) {
             State.SEARCH -> compact(maxOf(base, end - ms(1200.0).toLong()))
-            State.IMAGE -> compact(maxOf(base, lineStart.toLong() - ms(200.0).toLong()))
+            State.IMAGE -> compact(maxOf(base, lineStart.toLong() - ms(keepBackMs).toLong()))
         }
     }
 
@@ -427,8 +523,10 @@ class SstvReceiver {
         }
         val pa = s + ms(273.0); val pb = s + ms(297.0)
         val stop = energy(T1200, pa, pb)
-        if (code != Sstv.ROBOT36 || ones % 2 != 0 || stop < energy(T1100, pa, pb) || stop < energy(T1300, pa, pb)) return false
-        begin(s + ms(300.0), 0)
+        if (ones % 2 != 0 || stop < energy(T1100, pa, pb) || stop < energy(T1300, pa, pb)) return false
+        if (code == Sstv.ROBOT36) { begin(s + ms(300.0), 0); return true }
+        val m = Sstv.MODES[code] ?: return false
+        beginMode(m, s + ms(300.0))
         return true
     }
 
@@ -453,6 +551,7 @@ class SstvReceiver {
     }
 
     private fun begin(at: Double, row: Int) {
+        mode = null; syncMs = Sstv.SYNC_MS; height = Sstv.H; modeName = "Robot36"; keepBackMs = 200.0
         lineStart = at
         pulseLevel = energy(T1200, at, at + ms(Sstv.SYNC_MS))
         period = ms(Sstv.LINE_MS)
@@ -467,8 +566,91 @@ class SstvReceiver {
     private var lastGood = 0 // last row whose pulse was heard
     private var pulseLevel = 0.0 // typical energy of this picture's pulses
 
+    /** F77: a Martin, Scottie or PD picture starts; [visEnd] is the end of its header. */
+    private fun beginMode(m: SstvMode, visEnd: Double) {
+        mode = m; syncMs = m.syncMs; height = m.rows; modeName = m.name
+        keepBackMs = 200.0 + maxOf(0.0, -m.channels.min())
+        lineStart = visEnd + ms(m.firstSyncMs)
+        pulseLevel = energy(T1200, lineStart, lineStart + ms(syncMs))
+        period = ms(m.periodMs)
+        lines = 0; periodsRead = 0; firstRow = 0; lastGood = 0; tracked = 0; havePrev = false; heardCount = 0
+        pixels.fill(0xFF202020.toInt())
+        state = State.IMAGE
+        searchFrom = lineStart.toLong()
+    }
+
+    private fun rowsOf(m: SstvMode, periods: Int) = if (m.rows == m.periods) periods else periods * 2
+
+    /** F77: the next period of a Martin, Scottie or PD picture; same pulse following as Robot36. */
+    private fun nextModeLine(m: SstvMode): Boolean {
+        val half = ms(3.0)
+        val last = maxOf(m.periodMs, m.channels.max() + m.scanMs)
+        if (lineStart + ms(last) + half + ms(12.0) > end) return false
+        val found = bestPulse(lineStart, half)
+        val level = energy(T1200, found, found + ms(syncMs))
+        val heard = pulse(found) >= 4 && level > pulseLevel * 0.1
+        if (heard) { lastGood = periodsRead; heardCount++; pulseLevel = pulseLevel * 0.9 + level * 0.1 }
+        else if (periodsRead - lastGood >= LOST_LINES) {
+            lines = if (heardCount >= 2) rowsOf(m, lastGood + 1) else 0 // a header with no picture after it leaves nothing
+            for (i in lines * Sstv.W until pixels.size) pixels[i] = 0xFF202020.toInt()
+            if (lastGood >= MIN_LINES) completed++
+            state = State.SEARCH
+            searchFrom = (lineStart - LOST_LINES * period).toLong()
+            return true
+        }
+        val p = if (!heard) lineStart else {
+            val err = found - lineStart
+            if (tracked > 0) period = (period + 0.05 * err).coerceIn(ms(m.periodMs * 0.99), ms(m.periodMs * 1.01))
+            lineStart + (if (tracked < 4) 1.0 else 0.5) * err
+        }
+        tracked++
+        val v = Array(m.channels.size) { DoubleArray(Sstv.W) }
+        for ((k, o) in m.channels.withIndex()) {
+            val from = p + ms(o); val to = from + ms(m.scanMs)
+            for (c in 0 until Sstv.W) {
+                val a = from + ms(m.scanMs * c / Sstv.W)
+                v[k][c] = Sstv.valueOf(within(a, a + ms(m.scanMs / Sstv.W), from, to))
+            }
+        }
+        val k = periodsRead
+        when (m.kind) {
+            SstvMode.Kind.GBR -> for (c in 0 until Sstv.W) {
+                val g = v[0][c].roundToInt(); val b = v[1][c].roundToInt(); val r = v[2][c].roundToInt()
+                pixels[k * Sstv.W + c] = (0xFF shl 24) or (r shl 16) or (g shl 8) or b
+            }
+            SstvMode.Kind.PD -> {
+                for (c in 0 until Sstv.W / 2) { cr[c] = (v[1][2 * c] + v[1][2 * c + 1]) / 2; cb[c] = (v[2][2 * c] + v[2][2 * c + 1]) / 2 }
+                if (m.rows == m.periods) {
+                    for (c in 0 until Sstv.W) yLine[c] = (v[0][c] + v[3][c]) / 2
+                    paintChroma(k, yLine, v[1], v[2])
+                } else { paintChroma(2 * k, v[0], v[1], v[2]); paintChroma(2 * k + 1, v[3], v[1], v[2]) }
+            }
+        }
+        periodsRead++
+        lines = rowsOf(m, periodsRead)
+        lineStart = p + period
+        if (periodsRead >= m.periods) {
+            completed++
+            state = State.SEARCH
+            searchFrom = lineStart.toLong()
+        }
+        return true
+    }
+
+    /** One row from Y and full-width R-Y / B-Y (PD). */
+    private fun paintChroma(row: Int, y: DoubleArray, crRow: DoubleArray, cbRow: DoubleArray) {
+        for (c in 0 until Sstv.W) {
+            val yy = 1.164 * (y[c] - 16); val u = cbRow[c] - 128; val v = crRow[c] - 128
+            val R = (yy + 1.596 * v).roundToInt().coerceIn(0, 255)
+            val G = (yy - 0.813 * v - 0.391 * u).roundToInt().coerceIn(0, 255)
+            val B = (yy + 2.018 * u).roundToInt().coerceIn(0, 255)
+            pixels[row * Sstv.W + c] = (0xFF shl 24) or (R shl 16) or (G shl 8) or B
+        }
+    }
+
     /** Reads the next line if all its sound has arrived; true if a line was read. */
     private fun nextLine(): Boolean {
+        mode?.let { return nextModeLine(it) }
         val half = ms(3.0)
         if (lineStart + ms(Sstv.LINE_MS) + half + ms(12.0) > end) return false
         // Follow the pulses smoothly (a timing loop): one pulse moved by an echo or noise barely shifts the picture,

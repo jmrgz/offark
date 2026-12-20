@@ -138,15 +138,16 @@ class SstvTest {
     }
 
     @Test
-    fun twoPicturesInARowAndOtherModesIgnored() {
+    fun twoPicturesInARowAndHeadersWithoutPictures() {
         val sound = Sstv.encode(picture)
         val r = receive(hear(sound + ShortArray(8000) + sound, delay = 300))
         assertEquals(2, r.completed)
-        // A header for another mode (Martin M1, code 44) is not taken for Robot36
+        // A Martin M1 header (code 44, received since F77) with no picture after it leaves nothing
         val other = martinHeader()
-        val r2 = receive(hear(other + ShortArray(Sstv.RATE * 3), delay = 10))
-        assertEquals(SstvReceiver.State.SEARCH, r2.state)
-        assertEquals(0, r2.lines)
+        val r2 = receive(hear(other + ShortArray(Sstv.RATE * 6), delay = 10))
+        assertEquals(0, r2.completed, "completed")
+        assertEquals(SstvReceiver.State.SEARCH, r2.state, "state")
+        assertEquals(0, r2.lines, "lines ${r2.modeName}")
         // Plain noise is nothing
         val rnd = Random(3)
         val r3 = receive(ShortArray(Sstv.RATE * 10) { ((rnd.nextDouble() * 2 - 1) * 9000).toInt().toShort() })
@@ -209,4 +210,30 @@ class SstvTest {
         val bmp = Sstv.toBmp(fitted)
         assertEquals('B'.code.toByte(), bmp[0]); assertEquals(54 + Sstv.W * 3 * Sstv.H, bmp.size)
     }
+
+    // ---- F77: Martin, Scottie and PD received ----
+    private fun pictureOf(rows: Int) = IntArray(Sstv.W * rows) { i -> picture[(i / Sstv.W).coerceAtMost(Sstv.H - 1) * Sstv.W + i % Sstv.W] }
+
+    private fun roundTrip(name: String, maxError: Double) {
+        val m = Sstv.MODES.values.first { it.name == name }
+        val pic = pictureOf(m.rows)
+        val r = receive(hear(Sstv.encodeMode(m, pic), delay = 3000, noise = 0.01))
+        assertEquals(1, r.completed, name)
+        assertEquals(name, r.modeName)
+        assertEquals(m.rows, r.height)
+        assertEquals(m.rows, r.lines)
+        var sum = 0.0; var n = 0
+        for (y in 0 until m.rows) for (x in 6 until Sstv.W - 6) {
+            val p = pic[y * Sstv.W + x]; val q = r.pixels[y * Sstv.W + x]
+            for (s in intArrayOf(16, 8, 0)) { sum += abs(((p shr s) and 255) - ((q shr s) and 255)); n++ }
+        }
+        assertTrue(sum / n < maxError, "$name mean error ${sum / n}")
+    }
+
+    @Test fun martinM1() = roundTrip("Martin M1", 14.0)
+    @Test fun martinM2() = roundTrip("Martin M2", 16.0)
+    @Test fun scottieS1() = roundTrip("Scottie S1", 14.0)
+    @Test fun scottieS2() = roundTrip("Scottie S2", 16.0)
+    @Test fun pd90() = roundTrip("PD90", 16.0)
+    @Test fun pd120() = roundTrip("PD120", 18.0)
 }
