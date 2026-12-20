@@ -5,6 +5,8 @@
 
 ## ▶ Retomar aquí (20 dic, tarde): 0.1.6 probada en el móvil y lista para subir
 
+**20 dic, 18:30: 0.1.6 (versionCode 8) enviada a revisión en Google Play**, 100 %, publicación gestionada desactivada (sale sola si la aprueban). Servicios en primer plano: `health` declarado («Other») con vídeo oculto https://youtu.be/FREnPZ46ylI; cámara y micrófono con descripción nueva acorde a la política. Cuando se publique: merge de `feat/0.1.6` a `main`, pasar 0.1.6 a `RELEASES` en `tools/build-site.py` (vaciar `NEXT`) y republicar la web.
+
 - **Tarde del 20 dic, pruebas en el móvil con el dueño** (AAB rehecho a las 17:51 con todo): caídas ✅ (arreglado: la
   vibración no paraba con «Estoy bien»), turnos, sismógrafo, recordatorio con la app cerrada, seguir ruta ✅; punto por QR:
   mostrar ✅, leer con foto falló → **lector con la cámara en directo** en Mensajes ✅; Pizarra por QR ida y vuelta ✅;
