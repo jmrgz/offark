@@ -239,6 +239,18 @@
             android:name=".sentinel.SentinelService"
             android:exported="false"
             android:foregroundServiceType="microphone|camera|connectedDevice" />
+        <!-- Recordatorios (F33…): timers, doses and pantry expiries with the app closed (org.offark.app.reminders) -->
+        <receiver
+            android:name=".reminders.RemindersReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".reminders.RemindersBoot"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
         <!-- Detector de caídas (F48): only while the user has it on (org.offark.app.fall.FallService) -->
         <service
             android:name=".fall.FallService"

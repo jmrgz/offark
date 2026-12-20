@@ -22,6 +22,8 @@ object NotificationIds {
     const val ROUTE_OFF = 4724
     const val FALL = 4725
     const val FALL_ALARM = 4726
+    /** Reminders use this id and the 50 after it. */
+    const val REMINDER = 4800
 
     /** Mesh message notices: MESH_NEWS + 0..255, + 300.., + 600.. (MeshService.notifyNews). */
     const val MESH_NEWS = 5000

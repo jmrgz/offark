@@ -23,7 +23,7 @@ import org.offark.app.tools.algo.Angles
  * leaving the screen never loses a save. "Borrar mis datos" wipes the store (SecurePlanStore.deleteAll)
  * and calls [reset]; the generation counter stops a save queued before the wipe from writing back.
  */
-class SecureRecordList<T>(private val doc: String, private val serializer: KSerializer<T>) {
+class SecureRecordList<T>(private val doc: String, private val serializer: KSerializer<T>, private val onChange: (List<T>) -> Unit = {}) {
     internal var store: SecretDocs = SecurePlanDocs
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
     private val lock = Mutex()
@@ -43,6 +43,7 @@ class SecureRecordList<T>(private val doc: String, private val serializer: KSeri
             if (loaded) return
             items = decode(runCatching { store.read(doc) }.getOrNull())
             loaded = true
+            onChange(items) // data saved before the reminders existed
         }
     }
 
@@ -56,6 +57,7 @@ class SecureRecordList<T>(private val doc: String, private val serializer: KSeri
                 val next = change(items)
                 items = next
                 if (next.isEmpty()) runCatching { store.delete(doc) } else store.write(doc, encode(next))
+                onChange(next)
             }
         }
     }
@@ -75,6 +77,7 @@ class SecureRecordList<T>(private val doc: String, private val serializer: KSeri
         generation++
         items = emptyList()
         loaded = false
+        onChange(emptyList())
     }
 }
 
@@ -155,7 +158,7 @@ object Pantry {
     /** "Rota esto pronto": expired or expiring within this many days. */
     const val SOON_DAYS = 30
 
-    val list = SecureRecordList(DOC, PantryItem.serializer())
+    val list = SecureRecordList(DOC, PantryItem.serializer()) { items -> org.offark.app.reminders.Reminders.setPantryExpiries(items.mapNotNull { it.expiry }) }
 
     enum class Status { EXPIRED, SOON, OK, NO_DATE }
 

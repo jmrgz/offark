@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recordatorios con la app cerrada: temporizadores, tomas, despensa -->
+<resources>
+    <string name="rem_channel">Rappels</string>
+    <string name="rem_timer_title">Minuteur terminé</string>
+    <string name="rem_timer_text">Le temps est écoulé.</string>
+    <string name="rem_dose_title">Heure de la prise</string>
+    <string name="rem_dose_text">C’est l’heure de %1$s.</string>
+    <string name="rem_pantry_title">Réserve</string>
+    <plurals name="rem_pantry_expired">
+        <item quantity="one">%d produit expire aujourd’hui.</item>
+        <item quantity="many">%d produits expirent aujourd’hui.</item>
+        <item quantity="other">%d produits expirent aujourd’hui.</item>
+    </plurals>
+    <plurals name="rem_pantry_soon">
+        <item quantity="one">%d produit expire dans 30 jours : utilisez-le ou faites-le tourner.</item>
+        <item quantity="many">%d produits expirent dans 30 jours : utilisez-les ou faites-les tourner.</item>
+        <item quantity="other">%d produits expirent dans 30 jours : utilisez-les ou faites-les tourner.</item>
+    </plurals>
+</resources>

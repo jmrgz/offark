@@ -76,9 +76,10 @@ object ToolsData {
         val now = nowMillis()
         timers += RunningTimer(now, label, now + ms, ms)
         saveTimers()
+        org.offark.app.reminders.Reminders.sync()
     }
 
-    fun removeTimer(id: Long) { timers.removeAll { it.id == id }; saveTimers() }
+    fun removeTimer(id: Long) { timers.removeAll { it.id == id }; saveTimers(); org.offark.app.reminders.Reminders.sync() }
 
     // --- logs: tourniquet ("tq") and medication ("med") ------------------------------------------
     val tourniquets = loadLog("tools.tq")
@@ -110,9 +111,10 @@ object ToolsData {
     fun addMedication(name: String, intervalH: Double?) {
         medications.add(0, LogEntry(newId(), nowMillis(), name.trim(), intervalH))
         saveLog("tools.med", medications)
+        org.offark.app.reminders.Reminders.sync()
     }
 
-    fun removeMedication(id: Long) { medications.removeAll { it.id == id }; saveLog("tools.med", medications) }
+    fun removeMedication(id: Long) { medications.removeAll { it.id == id }; saveLog("tools.med", medications); org.offark.app.reminders.Reminders.sync() }
 
     // --- barometer (F30): readings of the last 48 h and the sea-level pressure ------------------
     // Plain preferences: air pressure says nothing about the user (no position is stored with it).
