@@ -1,0 +1,8 @@
+• Tableaux : annonces et kanban du groupe par Wi-Fi, sans internet.
+• Alerte si je ne reviens pas, détecteur de chutes et tours de garde.
+• Sentinelle avec caméra en direct, historique et babyphone.
+• Textes et photos par le son, fichiers par QR, panneau Wi-Fi.
+• Suivre un itinéraire avec alerte hors trajet et profil d'altitude.
+• Rappels de prises, minuteurs et dates de péremption.
+• Alerte tempête, sismographe et documents chiffrés.
+• Guides des plantes et champignons dangereux par région.
