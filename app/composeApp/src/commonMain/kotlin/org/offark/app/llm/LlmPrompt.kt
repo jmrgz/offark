@@ -79,6 +79,32 @@ object LlmPromptBuilder {
     fun block(question: String, lang: String): LlmBlock? =
         if (LlmHealthWords.mentions(question, lang)) LlmBlock.MEDICAL else null
 
+    /**
+     * Guide categories that never get "Preguntar o resumir con IA": a summary there can turn a figure into a wrong
+     * dose (on the test phone the 1.5B model summarised the water guide as "bleach at a dose of 5-6%"; 5-6% is the
+     * bleach's strength, the dose is 2 drops per litre). The number check cannot see that: 5-6% is in the text.
+     */
+    val NO_AI_CATEGORIES = setOf("salud", "primeros_auxilios", "agua", "comida", "vulnerables", "mascotas")
+
+    /**
+     * Whether a whole text (a library article) is about health, doses or wild food, so the AI must not summarise
+     * or answer about it: the title names a risky subject, a dose per litre/kilo appears, or risky words are
+     * frequent (one passing mention in a long history article does not count).
+     */
+    fun blockText(doc: AiDoc): Boolean {
+        if (LlmHealthWords.mentions(doc.title, doc.lang)) return true
+        val text = doc.fullText()
+        if (DOSE.containsMatchIn(buildString { text.forEach { append(QaText.fold(it)) } })) return true
+        val words = QaText.words(text).size
+        val hits = LlmHealthWords.count(text)
+        return hits >= 5 && hits * 200 >= words
+    }
+
+    /** "2 gotas por litro", "5 ml/l", "10 mg per kg", "3 gouttes par litre"… on folded text. */
+    private val DOSE = Regex(
+        """\d+([.,]\d+)?\s*(gotas?|drops?|gouttes?|ml|mg|mcg|g|gramos?|grams?|cucharad\w*|teaspoons?|tablespoons?|cuilleres?|colheres?)\s*(\w+\s+){0,3}?(por|per|par|a cada|/)\s*(cada\s+)?(\d+\s*)?(litros?|liters?|litres?|l|kg|kilos?|galon\w*|gallons?)\b"""
+    )
+
     // ------------------------------------------------------------------ chat
 
     private fun chatSystem(lang: String): String = when (lang) {
@@ -266,6 +292,21 @@ object LlmHealthWords {
      * "bite" in "bitumen", "pill" in "pillow", "drop" in "dropdown", "gota" in "gotas" is fine but not "gotera").
      */
     private val whole = setOf("dor", "avc", "rcp", "cpr", "pill", "pain", "sick", "hurt", "bite", "soro", "dose", "parto", "labor", "bebe", "drop", "gota", "iode", "iodo", "yodo", "seta")
+
+    /** How many words of [text] are health, dose or wild-food words (same rules as [mentions]). */
+    fun count(text: String): Int {
+        val words = QaText.words(text).map { it.first }
+        var n = 0
+        for ((i, w) in words.withIndex()) {
+            val next = words.getOrNull(i + 1)
+            if (prefixes.any { p ->
+                    if (' ' in p) next != null && "$w $next".startsWith(p)
+                    else if (p in whole) w == p || w == p + "s"
+                    else w.startsWith(p)
+                }) n++
+        }
+        return n
+    }
 
     fun mentions(question: String, lang: String): Boolean {
         val words = QaText.words(question).map { it.first }

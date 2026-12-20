@@ -27,6 +27,7 @@
     <string name="llm_chat_hint">Write a message</string>
     <string name="llm_chat_send">Send</string>
     <string name="llm_chat_new">New conversation</string>
+    <string name="llm_text_risky">The AI does not summarise or answer about this text: it talks about health, doses or food, and a mistake there can be serious. Read the text itself.</string>
     <string name="llm_chat_medical">The AI does not answer about health, first aid, making water safe to drink, or mushrooms and plants to eat: a mistake there can be serious. Look it up in the guides.</string>
     <string name="llm_chat_go_guides">Search the guides</string>
     <string name="llm_text_button">Ask or summarise with AI</string>

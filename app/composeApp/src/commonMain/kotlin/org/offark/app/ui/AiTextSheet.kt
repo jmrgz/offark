@@ -95,6 +95,7 @@ fun AiTextSheet(doc: AiDoc?, onDismiss: () -> Unit, onKit: () -> Unit) {
             when {
                 doc == null || m == null -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
                 doc.isEmpty -> Text(stringResource(Res.string.llm_text_empty), style = MaterialTheme.typography.bodyMedium)
+                LlmPromptBuilder.blockText(doc) -> NoteCard(stringResource(Res.string.llm_text_risky), warning = true)
                 else -> if (!AiNotReady(m, onKit)) AiTextBody(doc, m)
             }
         }

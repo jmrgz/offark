@@ -146,6 +146,18 @@ class LlmTest {
     }
 
     @Test
+    fun riskyTextsGetNoSummary() {
+        fun doc(title: String, text: String, lang: String = "es") = AiDoc(title, lang, listOf(AiSection("", text)))
+        assertTrue(LlmPromptBuilder.blockText(doc("Potabilizar agua", "Si no puedes hervir, usa lejía sin perfume.")))
+        assertTrue(LlmPromptBuilder.blockText(doc("Depósitos", "Añade 2 gotas por litro y espera 30 minutos.")))
+        assertTrue(LlmPromptBuilder.blockText(doc("Tank", "Use 8 drops of bleach per gallon.", "en")))
+        assertTrue(LlmPromptBuilder.blockText(doc("Paracetamol", "Analgésico y antipirético.")))
+        assertFalse(LlmPromptBuilder.blockText(doc("Historia de Roma", "La ciudad fue fundada hace siglos. " + "Tiene catedral, universidad y un casco antiguo. ".repeat(20) + "Hubo una epidemia de fiebre en 1599.")))
+        assertFalse(LlmPromptBuilder.blockText(doc("Nudo as de guía", "Haz una gaza fija que no se corre. Sirve para atar una cuerda a un poste.")))
+        assertTrue("agua" in LlmPromptBuilder.NO_AI_CATEGORIES && "salud" in LlmPromptBuilder.NO_AI_CATEGORIES)
+    }
+
+    @Test
     fun waterTreatmentAndWildFoodAreBlockedToo() {
         val blocked = listOf(
             "es" to "Cuantas gotas de lejia por litro para beber", "es" to "¿Cómo potabilizo el agua con cloro?", "es" to "¿Esta seta se puede comer?", "es" to "plantas comestibles del monte",

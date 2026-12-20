@@ -274,8 +274,8 @@ fun GuideScreen(library: Library, guideId: String, nav: AppNav) {
                 if (blocks != null) Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (speech.size > 1) ListenButton(reader, voice, langName, org.offark.app.tools.Device.isAndroid)
                     EasyReadChip(easyOn)
-                    // "Preguntar o resumir con IA" on this guide; never on health guides (a wrong word there is serious).
-                    if (!org.offark.app.data.QaIndex.isMedical(guide)) AiTextButton(onClick = { aiOpen = true })
+                    // "Preguntar o resumir con IA" on this guide; never on health, water, food or pet guides (a wrong word or dose there is serious).
+                    if (!org.offark.app.data.QaIndex.isMedical(guide) && guide.category !in org.offark.app.llm.LlmPromptBuilder.NO_AI_CATEGORIES) AiTextButton(onClick = { aiOpen = true })
                 }
             }
             if (tasks.isNotEmpty()) item(key = "progress") { ChecklistProgress(guide, tasks.map { it.text }) }
