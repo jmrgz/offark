@@ -289,6 +289,7 @@ fun GuideScreen(library: Library, guideId: String, nav: AppNav) {
             }
             if (guide.usb.isNotEmpty()) item(key = "usb") { UsbFooter(guide) { nav.openUsb() } }
             if (guide.sources.isNotEmpty()) item(key = "sources") { SourcesFooter(guide) }
+            item(key = "report") { ReportErrorFooter(guide) }
         }
        }
         ReadAloudBar(reader, Modifier.align(Alignment.BottomCenter))
@@ -358,6 +359,52 @@ private fun ChecklistProgress(guide: Guide, items: List<String>) {
             )
         }
     }
+}
+
+/** M9: «Informar de un error en esta guía»: kept on the phone, sent by e-mail when the reader wants. */
+@Composable
+private fun ReportErrorFooter(guide: Guide) {
+    var open by remember { mutableStateOf(false) }
+    var text by remember { mutableStateOf("") }
+    var pending by remember { mutableStateOf(org.offark.app.data.ErrorReports.all()) }
+    var note by remember { mutableStateOf<String?>(null) }
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    val lang = org.offark.app.data.AppSettings.effectiveLanguage
+    val saved = stringResource(Res.string.report_saved)
+    val subject = stringResource(Res.string.report_subject)
+    val noMail = stringResource(Res.string.report_no_mail)
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 8.dp, bottom = 96.dp)) {
+        HorizontalDivider(Modifier.padding(vertical = 8.dp))
+        TextButton(onClick = { open = true; note = null }) { Text("⚠️ " + stringResource(Res.string.report_button)) }
+        note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+        if (pending.isNotEmpty()) {
+            Text(stringResource(Res.string.report_pending, pending.size), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = {
+                    val body = org.offark.app.data.ErrorReports.body(pending, org.offark.app.platform.appVersion) { org.offark.app.platform.formatDateTime(it, lang) }
+                    if (runCatching { uri.openUri(org.offark.app.data.ErrorReports.mailto(subject, body)) }.isFailure) note = noMail
+                }) { Text(stringResource(Res.string.report_send)) }
+                TextButton(onClick = { org.offark.app.data.ErrorReports.clear(); pending = emptyList() }) { Text(stringResource(Res.string.report_clear)) }
+            }
+        }
+    }
+    if (open) androidx.compose.material3.AlertDialog(
+        onDismissRequest = { open = false },
+        title = { Text(stringResource(Res.string.report_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(Res.string.report_hint), style = MaterialTheme.typography.bodyMedium)
+                androidx.compose.material3.OutlinedTextField(text, { text = it.take(2_000) }, minLines = 4, modifier = Modifier.fillMaxWidth())
+            }
+        },
+        confirmButton = {
+            TextButton(enabled = text.isNotBlank(), onClick = {
+                org.offark.app.data.ErrorReports.add(org.offark.app.data.ErrorReport(guide.id, guide.title, guide.lang, text, org.offark.app.platform.nowMillis()))
+                pending = org.offark.app.data.ErrorReports.all(); text = ""; open = false; note = saved
+            }) { Text(stringResource(Res.string.report_save)) }
+        },
+        dismissButton = { TextButton(onClick = { open = false }) { Text(stringResource(Res.string.report_cancel)) } },
+    )
 }
 
 @Composable

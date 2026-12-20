@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M9 Informar de un error en una guía. -->
+<resources>
+    <string name="report_button">Report a mistake in this guide</string>
+    <string name="report_title">What is wrong?</string>
+    <string name="report_hint">Say which sentence or figure and how it should be. It is kept on the phone; you send it by e-mail whenever you like (when there is internet).</string>
+    <string name="report_save">Save</string>
+    <string name="report_cancel">Cancel</string>
+    <string name="report_saved">Saved. Send it when you have internet.</string>
+    <string name="report_pending">%1$d mistake reports not sent yet (from all guides)</string>
+    <string name="report_send">Send by e-mail</string>
+    <string name="report_clear">Already sent: clear</string>
+    <string name="report_subject">Mistakes in OffArk guides</string>
+    <string name="report_no_mail">There is no e-mail app on this phone.</string>
+</resources>

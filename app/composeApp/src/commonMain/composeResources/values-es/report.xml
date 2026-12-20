@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M9 Informar de un error en una guía. -->
+<resources>
+    <string name="report_button">Informar de un error en esta guía</string>
+    <string name="report_title">¿Qué está mal?</string>
+    <string name="report_hint">Di qué frase o dato y cómo debería ser. Se guarda en el móvil; lo envías por correo cuando quieras (cuando haya internet).</string>
+    <string name="report_save">Guardar</string>
+    <string name="report_cancel">Cancelar</string>
+    <string name="report_saved">Guardado. Envíalo cuando tengas internet.</string>
+    <string name="report_pending">%1$d avisos de error sin enviar (de todas las guías)</string>
+    <string name="report_send">Enviar por correo</string>
+    <string name="report_clear">Ya enviados: borrar</string>
+    <string name="report_subject">Errores en guías de OffArk</string>
+    <string name="report_no_mail">No hay app de correo en este móvil.</string>
+</resources>

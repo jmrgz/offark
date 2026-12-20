@@ -66,17 +66,20 @@ fun BoardsTool() {
         androidx.compose.runtime.LaunchedEffect(st.serving, st.communityOn) {
             if (st.serving && !st.communityOn) LocalShare.shareCommunity(true, lang)
         }
+        // The notification is how the boards are closed with the screen off: ask for it first (Android 13+, once).
+        var next by remember { mutableStateOf<(() -> Unit)?>(null) }
+        val askNotifications = org.offark.app.kit.rememberNotificationPermissionRequest { next?.invoke(); next = null }
         val open = st.serving || st.hotspot != null || st.hotspotStarting
         if (!open) {
             Button(
-                onClick = { LocalShare.shareCommunity(true, lang); LocalShare.startServer() },
+                onClick = { next = { LocalShare.shareCommunity(true, lang); LocalShare.startServer() }; askNotifications() },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
             ) {
                 Icon(painterResource(Res.drawable.ic_wifi), null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp))
                 Text(stringResource(Res.string.bd_open_same))
             }
             Text(stringResource(Res.string.bd_open_same_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            OutlinedButton(onClick = askPermission, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+            OutlinedButton(onClick = { next = askPermission; askNotifications() }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
                 Text(stringResource(Res.string.bd_open_hotspot))
             }
             Text(stringResource(Res.string.bd_open_hotspot_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
