@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dónde estoy sin GPS (F87; Trail Sense lo llama Triangulate, MIT; código propio) -->
+<resources>
+    <string name="tool_resection">Onde estou sem GPS</string>
+    <string name="tool_resection_sub">Com a bússola e dois lugares conhecidos</string>
+    <string name="rs_intro">Procure dois lugares que você veja e cuja posição saiba (um pico, uma antena, uma vila, um dos seus pontos). Aponte o celular para cada um e tome o rumo: você está onde as duas linhas se cruzam.</string>
+    <string name="rs_place1">Lugar 1</string>
+    <string name="rs_place2">Lugar 2</string>
+    <string name="rs_coords">Coordenadas do lugar</string>
+    <string name="rs_from_points">Escolher dos meus pontos</string>
+    <string name="rs_bearing">Rumo até o lugar (°)</string>
+    <string name="rs_take">Tomar rumo: %1$s° %2$s</string>
+    <string name="rs_no_cross">As duas linhas não se cruzam à frente: revise os rumos (apontou para o lugar certo?) ou escolha lugares em direções mais diferentes.</string>
+    <string name="rs_error">Margem aproximada: ± %1$s (com 3° de erro da bússola)</string>
+    <string name="rs_bad_angle">As linhas se cruzam com só %1$s°: o resultado é pouco confiável. O melhor é os dois lugares estarem separados entre 60° e 120° vistos de você.</string>
+    <string name="rs_use">Usar como meu lugar</string>
+    <string name="rs_save">Salvar nos meus pontos</string>
+    <string name="rs_point_name">Minha posição (por bússola)</string>
+    <string name="rs_used">Salvo como seu lugar: o sol, a bússola e o mais próximo o usam.</string>
+    <string name="rs_saved">Salvo nos seus pontos do mapa.</string>
+    <string name="rs_note">Segure o celular plano e longe de metal, carros e cercas. Os rumos são ao norte verdadeiro (com a declinação do último lugar conhecido). Um terceiro lugar serve para conferir: se a linha dele passa perto, o resultado é bom.</string>
+</resources>

@@ -108,6 +108,7 @@ enum class ToolId(
     SENTINEL("centinela", setOf("sentinel", "sentinelle", "sentinela", "vigilancia", "guardia", "guard", "alarma-puerta", "intruso"), Res.string.tool_sentinel, Res.string.tool_sentinel_sub, Res.drawable.tool_sentinel),
     LIGHT_ALARM("luz-alarma", setOf("luxometro", "lux", "light-meter", "alarma-fuerte", "loud-alarm"), Res.string.tool_lightalarm, Res.string.tool_lightalarm_sub, Res.drawable.tool_lightalarm),
     RADAR("radar-bluetooth", setOf("radar", "bluetooth-radar", "sensores", "sensors", "capteurs", "co2", "dioxido-de-carbono", "aire", "air", "ventilar", "termometro", "thermometer", "higrometro", "presencia", "presence", "presenca", "aparatos-cerca", "intrusos"), Res.string.tool_radar, Res.string.tool_radar_sub, Res.drawable.tool_radar),
+    RESECTION("sin-gps", setOf("donde-estoy", "triangular", "triangulate", "resection", "rumbos", "sans-gps", "sem-gps", "without-gps", "where-am-i"), Res.string.tool_resection, Res.string.tool_resection_sub, Res.drawable.tool_resection),
     SOLAR("panel-solar", setOf("solar", "placa-solar", "panneau-solaire", "painel-solar", "solar-panel", "cargador-solar", "solar-charger"), Res.string.tool_solar, Res.string.tool_solar_sub, Res.drawable.tool_solar),
     LIGHTNING("rayos", setOf("rayo", "lightning", "trueno", "thunder", "tormenta-electrica", "foudre", "eclair", "orage", "raio", "trovao", "30-30"), Res.string.tool_lightning, Res.string.tool_lightning_sub, Res.drawable.tool_lightning),
     METAL("detector-metales", setOf("metal", "metales", "metal-detector", "metaux", "metais", "iman", "magnet", "magnetometro", "magnetometer", "buscar-llaves"), Res.string.tool_metal, Res.string.tool_metal_sub, Res.drawable.tool_metal),
@@ -166,7 +167,7 @@ object ToolLink {
 /** Sections of the Tools tab, in order. Every [ToolId] is in exactly one (checked by ToolGroupsTest). */
 enum class ToolGroup(val title: StringResource, val tools: List<ToolId>) {
     EMERGENCY(Res.string.tools_group_emergency, listOf(ToolId.CPR, ToolId.SIGNALS, ToolId.FLASHLIGHT, ToolId.WHISTLE, ToolId.TOURNIQUET, ToolId.CHECK_IN, ToolId.FALL)),
-    ORIENTATION(Res.string.tools_group_orient, listOf(ToolId.COMPASS, ToolId.GPS, ToolId.MAP, ToolId.BAROMETER, ToolId.LIGHTNING, ToolId.SUN_MOON, ToolId.SOLAR, ToolId.STARS)),
+    ORIENTATION(Res.string.tools_group_orient, listOf(ToolId.COMPASS, ToolId.GPS, ToolId.RESECTION, ToolId.MAP, ToolId.BAROMETER, ToolId.LIGHTNING, ToolId.SUN_MOON, ToolId.SOLAR, ToolId.STARS)),
     MEASURE(Res.string.tools_group_measure, listOf(ToolId.LEVEL, ToolId.PEDOMETER, ToolId.LIGHT_ALARM, ToolId.QUAKE, ToolId.RADAR, ToolId.METAL, ToolId.CALCULATORS)),
     ORGANISE(Res.string.tools_group_org, listOf(ToolId.BOARDS, ToolId.SHIFTS, ToolId.TIMERS, ToolId.MEDS, ToolId.PANTRY, ToolId.DIARY, ToolId.DOCS)),
     COMMUNICATE(Res.string.tools_group_comm, listOf(ToolId.MESSAGES, ToolId.SOUND_MSG, ToolId.QR_FILES, ToolId.BOARD, ToolId.RADIO, ToolId.PHRASES, ToolId.TRANSLATE, ToolId.PICTOS, ToolId.WHITEBOARD)),
@@ -298,6 +299,7 @@ fun ToolScreen(id: ToolId, params: Map<String, String>, onLink: (String) -> Unit
         ToolId.RADAR -> RadarTool()
         ToolId.LIGHTNING -> LightningTool()
         ToolId.SOLAR -> SolarTool(onTool)
+        ToolId.RESECTION -> ResectionTool()
         ToolId.METAL -> MetalTool()
         ToolId.FALL -> org.offark.app.fall.ui.FallTool(onOpenMessages = { onTool(ToolId.MESSAGES) })
         ToolId.CHECK_IN -> org.offark.app.checkin.ui.CheckInTool(onOpenMessages = { onTool(ToolId.MESSAGES) })

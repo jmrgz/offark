@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dónde estoy sin GPS (F87; Trail Sense lo llama Triangulate, MIT; código propio) -->
+<resources>
+    <string name="tool_resection">Où suis-je sans GPS</string>
+    <string name="tool_resection_sub">Avec la boussole et deux lieux connus</string>
+    <string name="rs_intro">Trouvez deux lieux visibles dont vous connaissez la position (un sommet, une antenne, un village, un de vos points). Visez chacun avec le téléphone et prenez le cap : vous êtes là où les deux lignes se croisent.</string>
+    <string name="rs_place1">Lieu 1</string>
+    <string name="rs_place2">Lieu 2</string>
+    <string name="rs_coords">Coordonnées du lieu</string>
+    <string name="rs_from_points">Choisir parmi mes points</string>
+    <string name="rs_bearing">Cap vers le lieu (°)</string>
+    <string name="rs_take">Prendre le cap : %1$s° %2$s</string>
+    <string name="rs_no_cross">Les deux lignes ne se croisent pas devant : vérifiez les caps (avez-vous visé le bon lieu ?) ou choisissez des lieux dans des directions plus différentes.</string>
+    <string name="rs_error">Marge approximative : ± %1$s (avec 3° d’erreur de boussole)</string>
+    <string name="rs_bad_angle">Les lignes se croisent à seulement %1$s° : résultat peu fiable. Idéalement, les deux lieux sont écartés de 60° à 120° vus depuis vous.</string>
+    <string name="rs_use">Utiliser comme mon lieu</string>
+    <string name="rs_save">Enregistrer dans mes points</string>
+    <string name="rs_point_name">Ma position (par boussole)</string>
+    <string name="rs_used">Enregistré comme votre lieu : le soleil, la boussole et les lieux proches l’utilisent.</string>
+    <string name="rs_saved">Enregistré dans vos points de la carte.</string>
+    <string name="rs_note">Tenez le téléphone à plat, loin du métal, des voitures et des clôtures. Les caps sont vers le nord vrai (avec la déclinaison du dernier lieu connu). Un troisième lieu sert de contrôle : si sa ligne passe près, le résultat est bon.</string>
+</resources>

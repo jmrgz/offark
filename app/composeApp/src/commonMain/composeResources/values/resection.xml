@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dónde estoy sin GPS (F87; Trail Sense lo llama Triangulate, MIT; código propio) -->
+<resources>
+    <string name="tool_resection">Where am I without GPS</string>
+    <string name="tool_resection_sub">With the compass and two known places</string>
+    <string name="rs_intro">Find two places you can see and whose position you know (a peak, a mast, a village, one of your points). Point the phone at each one and take the bearing: you are where the two lines cross.</string>
+    <string name="rs_place1">Place 1</string>
+    <string name="rs_place2">Place 2</string>
+    <string name="rs_coords">Coordinates of the place</string>
+    <string name="rs_from_points">Choose from my points</string>
+    <string name="rs_bearing">Bearing to the place (°)</string>
+    <string name="rs_take">Take bearing: %1$s° %2$s</string>
+    <string name="rs_no_cross">The two lines do not cross ahead: check the bearings (did you point at the right place?) or choose places in more different directions.</string>
+    <string name="rs_error">Rough margin: ± %1$s (with a 3° compass error)</string>
+    <string name="rs_bad_angle">The lines cross at only %1$s°: the result is unreliable. Best when the two places are 60° to 120° apart as seen from you.</string>
+    <string name="rs_use">Use as my place</string>
+    <string name="rs_save">Save to my points</string>
+    <string name="rs_point_name">My position (by compass)</string>
+    <string name="rs_used">Saved as your place: the sun, the compass and nearest places use it.</string>
+    <string name="rs_saved">Saved to your map points.</string>
+    <string name="rs_note">Hold the phone flat and away from metal, cars and fences. Bearings are to true north (with the declination of the last known place). A third place is a check: if its line passes close, the result is good.</string>
+</resources>

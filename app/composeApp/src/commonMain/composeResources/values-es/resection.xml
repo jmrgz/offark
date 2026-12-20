@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dónde estoy sin GPS (F87; Trail Sense lo llama Triangulate, MIT; código propio) -->
+<resources>
+    <string name="tool_resection">Dónde estoy sin GPS</string>
+    <string name="tool_resection_sub">Con la brújula y dos sitios conocidos</string>
+    <string name="rs_intro">Busca dos sitios que veas y cuya posición sepas (un pico, una antena, un pueblo, uno de tus puntos). Apunta con el móvil a cada uno y toma el rumbo: donde se cruzan las dos líneas estás tú.</string>
+    <string name="rs_place1">Sitio 1</string>
+    <string name="rs_place2">Sitio 2</string>
+    <string name="rs_coords">Coordenadas del sitio</string>
+    <string name="rs_from_points">Elegir de mis puntos</string>
+    <string name="rs_bearing">Rumbo hacia el sitio (°)</string>
+    <string name="rs_take">Tomar rumbo: %1$s° %2$s</string>
+    <string name="rs_no_cross">Las dos líneas no se cruzan delante: revisa los rumbos (¿apuntaste al sitio correcto?) o elige sitios en direcciones más distintas.</string>
+    <string name="rs_error">Margen aproximado: ± %1$s (con 3° de error de brújula)</string>
+    <string name="rs_bad_angle">Las líneas se cruzan con solo %1$s°: el resultado es poco fiable. Lo mejor es que los dos sitios estén separados entre 60° y 120° vistos desde ti.</string>
+    <string name="rs_use">Usar como mi sitio</string>
+    <string name="rs_save">Guardar en mis puntos</string>
+    <string name="rs_point_name">Mi posición (por brújula)</string>
+    <string name="rs_used">Guardado como tu sitio: el sol, la brújula y lo más cercano lo usan.</string>
+    <string name="rs_saved">Guardado en tus puntos del mapa.</string>
+    <string name="rs_note">Sujeta el móvil plano y lejos de metal, coches y vallas. Los rumbos son al norte verdadero (con la declinación del último sitio conocido). Un tercer sitio sirve para comprobar: si su línea pasa cerca, el resultado es bueno.</string>
+</resources>
