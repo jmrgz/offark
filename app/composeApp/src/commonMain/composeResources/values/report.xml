@@ -7,7 +7,11 @@
     <string name="report_save">Save</string>
     <string name="report_cancel">Cancel</string>
     <string name="report_saved">Saved. Send it when you have internet.</string>
-    <string name="report_pending">%1$d mistake reports not sent yet (from all guides)</string>
+    <plurals name="report_pending">
+        <item quantity="one">%1$d mistake report not sent yet (from all guides)</item>
+        <item quantity="many">%1$d mistake reports not sent yet (from all guides)</item>
+        <item quantity="other">%1$d mistake reports not sent yet (from all guides)</item>
+    </plurals>
     <string name="report_send">Send by e-mail</string>
     <string name="report_clear">Already sent: clear</string>
     <string name="report_subject">Mistakes in OffArk guides</string>

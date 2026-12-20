@@ -7,7 +7,11 @@
     <string name="report_save">Salvar</string>
     <string name="report_cancel">Cancelar</string>
     <string name="report_saved">Salvo. Envie quando tiver internet.</string>
-    <string name="report_pending">%1$d avisos de erro não enviados (de todos os guias)</string>
+    <plurals name="report_pending">
+        <item quantity="one">%1$d aviso de erro não enviado (de todos os guias)</item>
+        <item quantity="many">%1$d avisos de erro não enviados (de todos os guias)</item>
+        <item quantity="other">%1$d avisos de erro não enviados (de todos os guias)</item>
+    </plurals>
     <string name="report_send">Enviar por e-mail</string>
     <string name="report_clear">Já enviados: apagar</string>
     <string name="report_subject">Erros nos guias do OffArk</string>

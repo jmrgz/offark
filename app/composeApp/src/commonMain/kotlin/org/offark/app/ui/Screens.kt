@@ -378,7 +378,7 @@ private fun ReportErrorFooter(guide: Guide) {
         TextButton(onClick = { open = true; note = null }) { Text("⚠️ " + stringResource(Res.string.report_button)) }
         note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         if (pending.isNotEmpty()) {
-            Text(stringResource(Res.string.report_pending, pending.size), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(org.jetbrains.compose.resources.pluralStringResource(Res.plurals.report_pending, pending.size, pending.size), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = {
                     val body = org.offark.app.data.ErrorReports.body(pending, org.offark.app.platform.appVersion) { org.offark.app.platform.formatDateTime(it, lang) }
