@@ -6,7 +6,7 @@
     <string name="sen_web">Le mode sentinelle fonctionne dans l’appli Android.</string>
     <string name="sen_intro">Un téléphone reste en veille (bruit, coups et mouvement avec la caméra) et prévient un autre par le wifi, le point d’accès du gardien ou le réseau hors ligne d’OffArk.</string>
     <string name="sen_role_watch">Ce téléphone surveille</string>
-    <string name="sen_role_watch_sub">Laissez-le branché près de la porte, de la fenêtre ou du couloir</string>
+    <string name="sen_role_watch_sub">Laissez-le branché près de ce que vous voulez surveiller : une porte, le berceau, la tente…</string>
     <string name="sen_role_guard">Ce téléphone reçoit les alertes</string>
     <string name="sen_role_guard_sub">Vibre, s’allume ou sonne : vous choisissez</string>
     <string name="sen_keep_open">Continue écran éteint et appli en arrière-plan (une notification s’affiche). Pour l’arrêter : « Arrêter », ici ou dans la notification. Laissez-le branché : il consomme de la batterie.</string>
@@ -107,7 +107,7 @@
 
     <string name="sen_feature_title">Mode sentinelle</string>
     <string name="sen_beta">BÊTA</string>
-    <string name="sen_feature_sub">Un téléphone surveille votre maison (bruit, coups, mouvement) et prévient un autre téléphone. Sans internet.</string>
+    <string name="sen_feature_sub">Un téléphone surveille ce que vous voulez (une porte, un bébé, le campement, la réserve…) : bruit, coups, pleurs et mouvement, et prévient un autre téléphone. Sans internet.</string>
     <string name="sen_beta_note">En test (bêta) : il fonctionne sur un téléphone, mais entre deux téléphones il a été peu testé. Faites un essai avant de vous y fier.</string>
     <string name="sen_w_sched">Armement programmé</string>
     <string name="sen_w_sched_text">S’arme seul chaque jour à l’heure de début et se désarme à l’heure de fin. L’armer ou le désarmer à la main est respecté jusqu’au changement suivant.</string>

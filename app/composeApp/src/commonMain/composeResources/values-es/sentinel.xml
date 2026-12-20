@@ -6,7 +6,7 @@
     <string name="sen_web">El modo centinela funciona en la app de Android.</string>
     <string name="sen_intro">Un móvil se queda vigilando (ruido, golpes y movimiento con la cámara) y avisa a otro por la wifi, el punto de acceso del guardia o la red sin internet de OffArk.</string>
     <string name="sen_role_watch">Este móvil vigila</string>
-    <string name="sen_role_watch_sub">Déjalo enchufado junto a la puerta, la ventana o el pasillo</string>
+    <string name="sen_role_watch_sub">Déjalo enchufado junto a lo que quieras vigilar: una puerta, la cuna, la tienda de campaña…</string>
     <string name="sen_role_guard">Este móvil recibe los avisos</string>
     <string name="sen_role_guard_sub">Vibra, se enciende o suena: tú eliges</string>
     <string name="sen_keep_open">Sigue vigilando con la pantalla apagada y la app en segundo plano (verás una notificación). Para pararlo: «Detener», aquí o en la notificación. Déjalo enchufado: gasta batería.</string>
@@ -107,7 +107,7 @@
 
     <string name="sen_feature_title">Modo centinela</string>
     <string name="sen_beta">BETA</string>
-    <string name="sen_feature_sub">Un móvil vigila tu casa (ruido, golpes, movimiento) y avisa a otro móvil. Sin internet.</string>
+    <string name="sen_feature_sub">Un móvil vigila lo que quieras (una puerta, a un bebé, el campamento, el almacén…) con ruido, golpes, llanto y movimiento, y avisa a otro móvil. Sin internet.</string>
     <string name="sen_beta_note">En pruebas (beta): funciona en un móvil, pero entre dos móviles se ha probado poco. Haz una prueba antes de confiar en él.</string>
     <string name="sen_w_sched">Armado programado</string>
     <string name="sen_w_sched_text">Se arma solo cada día a la hora de inicio y se desarma a la de fin. Si lo armas o desarmas a mano, se respeta hasta el siguiente cambio.</string>

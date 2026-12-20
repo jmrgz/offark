@@ -6,7 +6,7 @@
     <string name="sen_web">O modo sentinela funciona no app Android.</string>
     <string name="sen_intro">Um celular fica vigiando (ruído, batidas e movimento com a câmera) e avisa outro pelo wi-fi, o ponto de acesso do guarda ou a rede sem internet do OffArk.</string>
     <string name="sen_role_watch">Este celular vigia</string>
-    <string name="sen_role_watch_sub">Deixe-o carregando perto da porta, da janela ou do corredor</string>
+    <string name="sen_role_watch_sub">Deixe-o carregando perto do que quiser vigiar: uma porta, o berço, a barraca…</string>
     <string name="sen_role_guard">Este celular recebe os avisos</string>
     <string name="sen_role_guard_sub">Vibra, acende ou toca: você escolhe</string>
     <string name="sen_keep_open">Continua com a tela apagada e o app em segundo plano (aparece uma notificação). Para parar: “Parar”, aqui ou na notificação. Deixe carregando: gasta bateria.</string>
@@ -107,7 +107,7 @@
 
     <string name="sen_feature_title">Modo sentinela</string>
     <string name="sen_beta">BETA</string>
-    <string name="sen_feature_sub">Um celular vigia sua casa (ruído, batidas, movimento) e avisa outro celular. Sem internet.</string>
+    <string name="sen_feature_sub">Um celular vigia o que você quiser (uma porta, um bebê, o acampamento, o depósito…) com ruído, batidas, choro e movimento, e avisa outro celular. Sem internet.</string>
     <string name="sen_beta_note">Em teste (beta): funciona em um celular, mas entre dois celulares foi pouco testado. Faça um teste antes de confiar nele.</string>
     <string name="sen_w_sched">Armar por horário</string>
     <string name="sen_w_sched_text">Arma sozinho todos os dias na hora de início e desarma na hora de fim. Armar ou desarmar à mão é respeitado até a próxima mudança.</string>

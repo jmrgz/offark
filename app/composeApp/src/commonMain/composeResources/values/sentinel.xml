@@ -6,7 +6,7 @@
     <string name="sen_web">Sentinel mode works in the Android app.</string>
     <string name="sen_intro">One phone stays on watch (noise, knocks and movement with the camera) and alerts another over Wi-Fi, the guard\'s hotspot or OffArk\'s offline network.</string>
     <string name="sen_role_watch">This phone watches</string>
-    <string name="sen_role_watch_sub">Leave it plugged in by the door, window or hallway</string>
+    <string name="sen_role_watch_sub">Leave it plugged in next to whatever you want to watch: a door, the cot, the tent…</string>
     <string name="sen_role_guard">This phone gets the alerts</string>
     <string name="sen_role_guard_sub">Vibrates, lights up or sounds: you choose</string>
     <string name="sen_keep_open">It keeps working with the screen off and the app in the background (you’ll see a notification). To end it: “Stop”, here or in the notification. Keep it plugged in: it uses battery.</string>
@@ -107,7 +107,7 @@
 
     <string name="sen_feature_title">Sentinel mode</string>
     <string name="sen_beta">BETA</string>
-    <string name="sen_feature_sub">A phone watches your home (noise, knocks, movement) and alerts another phone. No internet.</string>
+    <string name="sen_feature_sub">A phone watches whatever you need (a door, a baby, the camp, the store room…) for noise, knocks, crying and movement, and alerts another phone. No internet.</string>
     <string name="sen_beta_note">In testing (beta): it works on one phone, but between two phones it has had little testing. Try it before you rely on it.</string>
     <string name="sen_w_sched">Scheduled arming</string>
     <string name="sen_w_sched_text">Arms itself every day at the start time and disarms at the end time. Arming or disarming by hand is respected until the next change.</string>
