@@ -86,6 +86,10 @@ expect object Device {
     fun hasAccelerometer(): Boolean
     /** Cold flow of low-pass-filtered acceleration (gravity) in SCREEN axes (see [Vec3]). */
     fun gravity(): Flow<Vec3>
+    /** F53: raw acceleration magnitude (m/s², with gravity) about 50 times a second. Empty without a sensor. */
+    fun shake(): Flow<Double>
+    /** F53: pressure (hPa) about 10 times a second, to catch sudden jumps. Empty without a barometer. */
+    fun pressureFast(): Flow<Double>
     fun hasStepCounter(): Boolean
     /** True if the step counter may be read (ACTIVITY_RECOGNITION on Android 10+). */
     fun stepPermission(): Boolean

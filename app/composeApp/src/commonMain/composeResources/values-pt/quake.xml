@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F53 Sismógrafo -->
+<resources>
+    <string name="tool_quake">Sismógrafo</string>
+    <string name="tool_quake_sub">Tremores e saltos de pressão, com hora</string>
+    <string name="qk_intro">Deixe o celular parado sobre algo firme (chão, mesa). Detecta tremores (terremoto, veículo pesado, explosão distante) e, se tiver barômetro, saltos bruscos de pressão (onda de choque, porta do abrigo). Anota cada um com a hora enquanto esta tela está aberta.</string>
+    <string name="qk_no_sensor">Este celular não tem acelerômetro nem barômetro, ou é a versão web.</string>
+    <string name="qk_shaking_now">⚠️ Movimento sentido</string>
+    <string name="qk_quiet">Tranquilo</string>
+    <string name="qk_pressure">Pressão: %1$s hPa</string>
+    <string name="qk_sensitivity">Sensibilidade</string>
+    <string name="qk_low">Baixa</string>
+    <string name="qk_normal">Normal</string>
+    <string name="qk_high">Alta</string>
+    <string name="qk_vibrate">Vibrar ao detectar algo</string>
+    <string name="qk_log">Registro</string>
+    <string name="qk_log_empty">Nada ainda.</string>
+    <string name="qk_ev_shake">Tremor de %1$s s (pico %2$s m/s²)</string>
+    <string name="qk_ev_pressure">Salto de pressão %1$s hPa</string>
+    <string name="qk_clear">Apagar o registro</string>
+    <string name="qk_note">Experimental e orientativo: um celular não é um sismógrafo nem um detector de explosões. Passos, batidas na mesa ou vento também contam. Num terremoto: abaixe-se, proteja-se e segure-se; veja o guia.</string>
+</resources>

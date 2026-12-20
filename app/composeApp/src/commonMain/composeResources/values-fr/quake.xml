@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F53 Sismógrafo -->
+<resources>
+    <string name="tool_quake">Sismographe</string>
+    <string name="tool_quake_sub">Secousses et sauts de pression, avec l’heure</string>
+    <string name="qk_intro">Posez le téléphone immobile sur quelque chose de stable (sol, table). Il détecte les secousses (séisme, véhicule lourd, explosion lointaine) et, s’il a un baromètre, les sauts de pression (onde de choc, porte de l’abri). Il note chacun avec l’heure tant que cet écran est ouvert.</string>
+    <string name="qk_no_sensor">Ce téléphone n’a ni accéléromètre ni baromètre, ou c’est la version web.</string>
+    <string name="qk_shaking_now">⚠️ Mouvement ressenti</string>
+    <string name="qk_quiet">Calme</string>
+    <string name="qk_pressure">Pression : %1$s hPa</string>
+    <string name="qk_sensitivity">Sensibilité</string>
+    <string name="qk_low">Faible</string>
+    <string name="qk_normal">Normale</string>
+    <string name="qk_high">Élevée</string>
+    <string name="qk_vibrate">Vibrer en cas de détection</string>
+    <string name="qk_log">Journal</string>
+    <string name="qk_log_empty">Rien pour l’instant.</string>
+    <string name="qk_ev_shake">Secousse de %1$s s (pic %2$s m/s²)</string>
+    <string name="qk_ev_pressure">Saut de pression %1$s hPa</string>
+    <string name="qk_clear">Effacer le journal</string>
+    <string name="qk_note">Expérimental et indicatif : un téléphone n’est ni un sismographe ni un détecteur d’explosions. Pas, coups sur la table ou vent comptent aussi. En cas de séisme : à genoux, abritez-vous, tenez-vous ; voir le guide.</string>
+</resources>

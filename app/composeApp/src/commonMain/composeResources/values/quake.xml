@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F53 Sismógrafo -->
+<resources>
+    <string name="tool_quake">Seismograph</string>
+    <string name="tool_quake_sub">Shaking and pressure jumps, with the time</string>
+    <string name="qk_intro">Leave the phone still on something firm (floor, table). It detects shaking (earthquake, heavy vehicle, distant explosion) and, if it has a barometer, sudden pressure jumps (blast wave, shelter door). It logs each one with the time while this screen is open.</string>
+    <string name="qk_no_sensor">This phone has no accelerometer or barometer, or this is the web version.</string>
+    <string name="qk_shaking_now">⚠️ Shaking felt</string>
+    <string name="qk_quiet">Quiet</string>
+    <string name="qk_pressure">Pressure: %1$s hPa</string>
+    <string name="qk_sensitivity">Sensitivity</string>
+    <string name="qk_low">Low</string>
+    <string name="qk_normal">Normal</string>
+    <string name="qk_high">High</string>
+    <string name="qk_vibrate">Vibrate when something is detected</string>
+    <string name="qk_log">Log</string>
+    <string name="qk_log_empty">Nothing yet.</string>
+    <string name="qk_ev_shake">Shaking for %1$s s (peak %2$s m/s²)</string>
+    <string name="qk_ev_pressure">Pressure jump %1$s hPa</string>
+    <string name="qk_clear">Clear the log</string>
+    <string name="qk_note">Experimental and approximate: a phone is not a seismograph or a blast detector. Footsteps, knocks on the table or wind also count. In an earthquake: drop, cover and hold on; see the guide.</string>
+</resources>

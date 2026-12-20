@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F53 Sismógrafo -->
+<resources>
+    <string name="tool_quake">Sismógrafo</string>
+    <string name="tool_quake_sub">Temblores y golpes de presión, con hora</string>
+    <string name="qk_intro">Deja el móvil quieto sobre algo firme (suelo, mesa). Detecta temblores (terremoto, vehículo pesado, explosión lejana) y, si tiene barómetro, saltos bruscos de presión (onda expansiva, puerta del refugio). Apunta cada uno con la hora mientras esta pantalla está abierta.</string>
+    <string name="qk_no_sensor">Este móvil no tiene acelerómetro ni barómetro, o es la versión web.</string>
+    <string name="qk_shaking_now">⚠️ Se nota movimiento</string>
+    <string name="qk_quiet">Tranquilo</string>
+    <string name="qk_pressure">Presión: %1$s hPa</string>
+    <string name="qk_sensitivity">Sensibilidad</string>
+    <string name="qk_low">Baja</string>
+    <string name="qk_normal">Normal</string>
+    <string name="qk_high">Alta</string>
+    <string name="qk_vibrate">Vibrar al detectar algo</string>
+    <string name="qk_log">Registro</string>
+    <string name="qk_log_empty">Nada todavía.</string>
+    <string name="qk_ev_shake">Temblor de %1$s s (pico %2$s m/s²)</string>
+    <string name="qk_ev_pressure">Salto de presión %1$s hPa</string>
+    <string name="qk_clear">Borrar el registro</string>
+    <string name="qk_note">Experimental y orientativo: un móvil no es un sismógrafo ni un detector de explosiones. Pasos, golpes en la mesa o el viento también cuentan. Para un terremoto: agáchate, cúbrete y agárrate; mira la guía.</string>
+</resources>

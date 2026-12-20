@@ -310,6 +310,12 @@ actual object Device {
         }
     }
 
+    actual fun shake(): Flow<Double> = single(Sensor.TYPE_ACCELEROMETER, 20_000) { v ->
+        kotlin.math.sqrt((v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).toDouble())
+    }
+
+    actual fun pressureFast(): Flow<Double> = single(Sensor.TYPE_PRESSURE, 100_000) { v -> v[0].toDouble().takeIf { it in 300.0..1200.0 } }
+
     actual fun hasStepCounter(): Boolean = sensors?.getDefaultSensor(Sensor.TYPE_STEP_COUNTER) != null
 
     actual fun stepPermission(): Boolean = Build.VERSION.SDK_INT < 29 ||
