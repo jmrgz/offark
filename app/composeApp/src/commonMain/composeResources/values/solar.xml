@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Panel solar (F86; idea de Trail Sense, MIT; código propio) -->
+<resources>
+    <string name="tool_solar">Solar panel</string>
+    <string name="tool_solar_sub">Which way to face it and how much to tilt it</string>
+    <string name="sol_now">Follow the sun now</string>
+    <string name="sol_day">Fixed all day</string>
+    <string name="sol_night">The sun is below the horizon. Come back by day or see “Fixed all day”.</string>
+    <string name="sol_polar_night">The sun does not rise here today.</string>
+    <string name="sol_target">Towards %1$s° %2$s, tilted %3$s°</string>
+    <string name="sol_day_share">Fixed like this you collect %1$s% of what turning it with the sun would give; lying flat on the ground, %2$s%.</string>
+    <string name="sol_how">Lay the phone on the panel, screen up, with the top of the phone towards the panel’s upper edge.</string>
+    <string name="sol_tilt_ok">✓ Tilt right (%1$s°)</string>
+    <string name="sol_tilt_up">Raise it %1$s° more (now %2$s°)</string>
+    <string name="sol_tilt_down">Lower it %1$s° (now %2$s°)</string>
+    <string name="sol_lift_first">Tilt it first; then I will tell you which way to turn it.</string>
+    <string name="sol_turn_ok">✓ Direction right (%1$s° %2$s)</string>
+    <string name="sol_turn_right">Turn it %1$s° right (clockwise, seen from above)</string>
+    <string name="sol_turn_left">Turn it %1$s° left (anticlockwise, seen from above)</string>
+    <string name="sol_note">Under clouds the exact direction matters less. If you can move it, re-aim it every 1-2 hours. Keep away from metal and speakers: the compass is thrown off. Avoid partial shade: a small shadow on one cell cuts charging a lot.</string>
+</resources>

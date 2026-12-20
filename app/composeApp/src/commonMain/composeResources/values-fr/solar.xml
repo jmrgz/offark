@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Panel solar (F86; idea de Trail Sense, MIT; código propio) -->
+<resources>
+    <string name="tool_solar">Panneau solaire</string>
+    <string name="tool_solar_sub">Dans quelle direction et avec quelle inclinaison le poser</string>
+    <string name="sol_now">Suivre le soleil maintenant</string>
+    <string name="sol_day">Fixe toute la journée</string>
+    <string name="sol_night">Le soleil est sous l’horizon. Revenez de jour ou voyez « Fixe toute la journée ».</string>
+    <string name="sol_polar_night">Le soleil ne se lève pas ici aujourd’hui.</string>
+    <string name="sol_target">Vers %1$s° %2$s, incliné de %3$s°</string>
+    <string name="sol_day_share">Fixé ainsi, vous récoltez %1$s % de ce que donnerait le suivi du soleil ; à plat au sol, %2$s %.</string>
+    <string name="sol_how">Posez le téléphone sur le panneau, écran vers le haut, le haut du téléphone vers le bord supérieur du panneau.</string>
+    <string name="sol_tilt_ok">✓ Inclinaison correcte (%1$s°)</string>
+    <string name="sol_tilt_up">Relevez-le de %1$s° (maintenant %2$s°)</string>
+    <string name="sol_tilt_down">Abaissez-le de %1$s° (maintenant %2$s°)</string>
+    <string name="sol_lift_first">Inclinez-le d’abord ; ensuite je vous dirai dans quel sens le tourner.</string>
+    <string name="sol_turn_ok">✓ Orientation correcte (%1$s° %2$s)</string>
+    <string name="sol_turn_right">Tournez-le de %1$s° vers la droite (sens horaire, vu d’en haut)</string>
+    <string name="sol_turn_left">Tournez-le de %1$s° vers la gauche (sens antihoraire, vu d’en haut)</string>
+    <string name="sol_note">Par temps nuageux, l’orientation exacte compte moins. Si vous pouvez, réorientez-le toutes les 1-2 heures. Loin du métal et des haut-parleurs : la boussole dévie. Évitez l’ombre partielle : une petite ombre sur une cellule réduit beaucoup la charge.</string>
+</resources>

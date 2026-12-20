@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Panel solar (F86; idea de Trail Sense, MIT; código propio) -->
+<resources>
+    <string name="tool_solar">Painel solar</string>
+    <string name="tool_solar_sub">Para onde virá-lo e com que inclinação</string>
+    <string name="sol_now">Seguir o sol agora</string>
+    <string name="sol_day">Fixo o dia todo</string>
+    <string name="sol_night">O sol está abaixo do horizonte. Volte de dia ou veja «Fixo o dia todo».</string>
+    <string name="sol_polar_night">Hoje o sol não nasce aqui.</string>
+    <string name="sol_target">Para %1$s° %2$s, inclinado %3$s°</string>
+    <string name="sol_day_share">Fixo assim você recolhe %1$s % do que daria ir girando com o sol; deitado no chão, %2$s %.</string>
+    <string name="sol_how">Ponha o celular sobre o painel, tela para cima, com a parte de cima do celular para a borda alta do painel.</string>
+    <string name="sol_tilt_ok">✓ Inclinação certa (%1$s°)</string>
+    <string name="sol_tilt_up">Levante %1$s° mais (agora %2$s°)</string>
+    <string name="sol_tilt_down">Abaixe %1$s° (agora %2$s°)</string>
+    <string name="sol_lift_first">Primeiro incline-o; depois digo para onde girá-lo.</string>
+    <string name="sol_turn_ok">✓ Orientação certa (%1$s° %2$s)</string>
+    <string name="sol_turn_right">Gire %1$s° para a direita (sentido horário, visto de cima)</string>
+    <string name="sol_turn_left">Gire %1$s° para a esquerda (sentido anti-horário, visto de cima)</string>
+    <string name="sol_note">Com nuvens a orientação exata conta menos. Se puder movê-lo, reoriente a cada 1-2 horas. Longe de metal e alto-falantes: a bússola se desvia. Evite sombra parcial: uma sombra pequena numa célula reduz muito a carga.</string>
+</resources>
