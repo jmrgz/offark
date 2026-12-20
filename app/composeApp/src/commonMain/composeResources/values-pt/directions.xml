@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- F81 «Cómo llegar»: walking route over the downloaded maps, plus bike and car estimates. -->
+    <string name="dir_button">Como chegar</string>
+    <string name="dir_title">Como chegar</string>
+    <string name="dir_waiting_gps">À espera da tua posição GPS…</string>
+    <string name="dir_working">A preparar o mapa de ruas (só da primeira vez)…</string>
+    <string name="dir_working_n">A preparar o mapa de ruas (só da primeira vez)… %1$d zonas</string>
+    <string name="dir_foot">🚶 A pé: %1$s · %2$s</string>
+    <string name="dir_bike">🚲 De bicicleta: cerca de %1$s</string>
+    <string name="dir_car">🚗 De carro: cerca de %1$s</string>
+    <string name="dir_none">sem caminho</string>
+    <string name="dir_warning">⚠️ Apenas uma estimativa para emergências: não tem em conta proibições de virar, sinais nem cortes. Numa situação normal usa um navegador a sério.</string>
+    <string name="dir_go">Ir</string>
+    <string name="dir_recalc">Recalcular a partir daqui</string>
+    <string name="dir_retry">Tentar de novo</string>
+    <string name="dir_route_name">Para %1$s</string>
+    <string name="dir_here">o ponto marcado</string>
+    <string name="dir_min">%1$d min</string>
+    <string name="dir_hours">%1$d h %2$d min</string>
+    <string name="dir_no_zone">Fora dos mapas descarregados: a tua posição e o destino têm de estar dentro de uma zona descarregada.</string>
+    <string name="dir_no_detail">Esta zona não tem detalhe de ruas (zoom 15). Descarrega uma zona com detalhe completo para calcular rotas.</string>
+    <string name="dir_no_road">Não há nenhuma rua nem caminho perto da tua posição ou do destino.</string>
+    <string name="dir_not_found">Não foi encontrado um caminho entre os dois pontos no mapa.</string>
+    <string name="dir_too_big">A rota é demasiado longa para ser calculada no telemóvel.</string>
+    <string name="dir_error">Não foi possível calcular a rota.</string>
+    <string name="dir_following">Rota a pé</string>
+</resources>

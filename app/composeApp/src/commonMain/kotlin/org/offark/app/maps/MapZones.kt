@@ -179,6 +179,7 @@ object MapZones {
         version++
         // Place search (F4): index new or updated zones in the background, drop those of deleted ones.
         org.offark.app.maps.search.MapSearchIndex.sync(zones)
+        org.offark.app.maps.route.Directions.sync(zones)
     }
 
     fun setHidden(id: String, hide: Boolean) {

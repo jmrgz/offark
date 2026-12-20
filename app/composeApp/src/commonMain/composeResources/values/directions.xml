@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- F81 «Cómo llegar»: walking route over the downloaded maps, plus bike and car estimates. -->
+    <string name="dir_button">Directions</string>
+    <string name="dir_title">Directions</string>
+    <string name="dir_waiting_gps">Waiting for your GPS position…</string>
+    <string name="dir_working">Preparing the street map (first time only)…</string>
+    <string name="dir_working_n">Preparing the street map (first time only)… %1$d areas</string>
+    <string name="dir_foot">🚶 On foot: %1$s · %2$s</string>
+    <string name="dir_bike">🚲 By bike: about %1$s</string>
+    <string name="dir_car">🚗 By car: about %1$s</string>
+    <string name="dir_none">no way found</string>
+    <string name="dir_warning">⚠️ Only an estimate for emergencies: it does not know turn bans, signs or closures. In a normal situation use a real navigation app.</string>
+    <string name="dir_go">Go</string>
+    <string name="dir_recalc">Recalculate from here</string>
+    <string name="dir_retry">Try again</string>
+    <string name="dir_route_name">To %1$s</string>
+    <string name="dir_here">the marked point</string>
+    <string name="dir_min">%1$d min</string>
+    <string name="dir_hours">%1$d h %2$d min</string>
+    <string name="dir_no_zone">Outside your downloaded maps: both your position and the destination must be inside a downloaded zone.</string>
+    <string name="dir_no_detail">This zone has no street detail (zoom 15). Download a zone with full detail to work out routes.</string>
+    <string name="dir_no_road">There is no street or path near your position or the destination.</string>
+    <string name="dir_not_found">No way found between the two points on the map.</string>
+    <string name="dir_too_big">The route is too long to work out on the phone.</string>
+    <string name="dir_error">The route could not be worked out.</string>
+    <string name="dir_following">Walking route</string>
+</resources>
