@@ -117,4 +117,8 @@
     <string name="msg_partial_row">%1$d de %2$d códigos QR · faltam: %3$s</string>
     <string name="msg_partial_help">Continue tirando foto dos QR que faltam, em qualquer ordem. As mensagens incompletas ficam guardadas por 7 dias.</string>
     <string name="msg_parts_only">Longa: %1$d códigos QR, só por QR</string>
+    <string name="msg_live_scan">Ler com a câmera</string>
+    <string name="msg_live_title">Lendo o QR</string>
+    <string name="msg_live_aim">Aponte a câmera para o código e fique parado. Ele lê sozinho, também de uma tela.</string>
+    <string name="msg_live_denied">A câmera precisa de permissão para ler o código.</string>
 </resources>

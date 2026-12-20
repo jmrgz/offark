@@ -151,7 +151,10 @@ fun MessagesTool(params: Map<String, String>) {
 // Reading QR codes / text: shared by Home and Contacts
 // ---------------------------------------------------------------------------
 
-private class Reading(val reader: org.offark.app.messages.QrReader, val paste: () -> Unit)
+private class Reading(val reader: org.offark.app.messages.QrReader, val paste: () -> Unit, val live: (() -> Unit)?) {
+    /** The best way to read the next code: the live camera where there is one, else a photo. */
+    val next: (() -> Unit)? get() = live ?: reader.takePhoto.takeIf { reader.available }
+}
 
 /** Reader launchers + the result dialogs (new message, carried, new contact, errors). */
 @Composable
@@ -160,6 +163,9 @@ private fun rememberReading(): Reading {
     var result by remember { mutableStateOf<Ingest?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var pasting by remember { mutableStateOf(false) }
+    var scanning by remember { mutableStateOf(false) }
+    val camDenied = stringResource(Res.string.msg_live_denied)
+    val askCamera = org.offark.app.sentinel.rememberCameraPermissionRequest { ok -> if (ok) scanning = true else error = camDenied }
     val noQr = stringResource(Res.string.msg_result_noqr)
     val noCamera = stringResource(Res.string.msg_result_nocamera)
     val handle: (String) -> Unit = { text -> scope.launch { result = Messages.ingest(text) } }
@@ -175,7 +181,11 @@ private fun rememberReading(): Reading {
     val pending = IncomingLinks.pending
     LaunchedEffect(pending) { if (pending != null) { IncomingLinks.pending = null; handle(pending) } }
 
-    val next = reader.takePhoto.takeIf { reader.available }
+    val live: (() -> Unit)? = if (org.offark.app.qrfile.QrCamera.supported) {
+        { if (org.offark.app.sentinel.SentinelPlatform.cameraPermission()) scanning = true else askCamera() }
+    } else null
+    if (scanning) LiveQrScanDialog(onText = { scanning = false; handle(it) }, onClose = { scanning = false })
+    val next = live ?: reader.takePhoto.takeIf { reader.available }
     result?.let { r ->
         if (r is Ingest.PartProgress || r is Ingest.PartsMismatch || r is Ingest.PartDamaged || r is Ingest.PartNewer) {
             PartIngestDialog(r, onNext = next) { result = null }
@@ -189,12 +199,18 @@ private fun rememberReading(): Reading {
         )
     }
     if (pasting) PasteDialog(onDismiss = { pasting = false }) { pasting = false; handle(it) }
-    return remember(reader) { Reading(reader, paste = { pasting = true }) }
+    return remember(reader) { Reading(reader, paste = { pasting = true }, live = live) }
 }
 
 @Composable
 private fun ReadButtons(reading: Reading) {
     @OptIn(ExperimentalLayoutApi::class)
+    reading.live?.let { scan ->
+        Button(onClick = scan, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+            Icon(painterResource(Res.drawable.ic_qr), null, Modifier.size(22.dp)); Spacer(Modifier.width(8.dp))
+            Text(stringResource(Res.string.msg_live_scan), style = MaterialTheme.typography.titleMedium)
+        }
+    }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(onClick = reading.reader.takePhoto, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(painterResource(Res.drawable.ic_camera), null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp))
@@ -372,10 +388,10 @@ private fun HomeView() {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             Button(onClick = { MessagesNav.open("tool:tablon?v=new") }, enabled = org.offark.app.messages.Tablon.canPost, modifier = Modifier.weight(1f).heightIn(min = 52.dp)) {
                 Icon(painterResource(Res.drawable.ic_plus), null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                Text(stringResource(Res.string.tb_new), maxLines = 1)
+                Text(stringResource(Res.string.tb_new), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
             OutlinedButton(onClick = { MessagesNav.open("tool:tablon") }, modifier = Modifier.weight(1f).heightIn(min = 52.dp)) {
-                Text(stringResource(Res.string.msg_board_all), maxLines = 1)
+                Text(stringResource(Res.string.msg_board_all), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
         }
 
@@ -389,11 +405,11 @@ private fun HomeView() {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             OutlinedButton(onClick = { startCompose(MsgKind.OK) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                 Icon(painterResource(Res.drawable.ic_check_circle), null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                Text(stringResource(Res.string.msg_ok_button), maxLines = 1)
+                Text(stringResource(Res.string.msg_ok_button), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
             OutlinedButton(onClick = { startCompose(MsgKind.SOS) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                 Icon(painterResource(Res.drawable.ic_pin), null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.error); Spacer(Modifier.width(6.dp))
-                Text(stringResource(Res.string.msg_sos_button), maxLines = 1, color = MaterialTheme.colorScheme.error)
+                Text(stringResource(Res.string.msg_sos_button), textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = MaterialTheme.colorScheme.error)
             }
         }
 
@@ -415,7 +431,7 @@ private fun HomeView() {
         // Plan B (docs/DISENO_MESH.md): messages and contacts by QR code, without the mesh.
         Section(stringResource(Res.string.mesh_send_qr))
         Text(stringResource(Res.string.msg_read_qr), style = MaterialTheme.typography.bodyMedium)
-        PartialsCard(onNext = reading.reader.takePhoto.takeIf { reading.reader.available })
+        PartialsCard(onNext = reading.next)
         ReadButtons(reading)
         Text(stringResource(Res.string.msg_camera_tip), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(stringResource(Res.string.msg_metadata_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

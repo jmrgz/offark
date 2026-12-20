@@ -283,7 +283,7 @@ private fun PointQrDialog(p: MyPoint, onDismiss: () -> Unit) {
                 Text(stringResource(Res.string.pt_qr_note), style = MaterialTheme.typography.bodySmall)
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.msg_close)) } },
     )
 }
 

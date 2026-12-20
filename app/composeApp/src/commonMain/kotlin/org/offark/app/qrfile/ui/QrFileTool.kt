@@ -210,7 +210,7 @@ private fun ReceivePane() {
     }
 }
 
-private fun bitmapOf(p: Preview): ImageBitmap? = runCatching {
+internal fun bitmapOf(p: Preview): ImageBitmap? = runCatching {
     val argb = IntArray(p.w * p.h) { i -> val g = p.gray[i].toInt() and 0xff; (0xff shl 24) or (g shl 16) or (g shl 8) or g }
     Sstv.toBmp(argb, p.w, p.h).decodeToImageBitmap()
 }.getOrNull()
