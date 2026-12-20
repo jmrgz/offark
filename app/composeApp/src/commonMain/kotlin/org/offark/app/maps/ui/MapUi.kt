@@ -113,6 +113,7 @@ import org.offark.app.tools.LocationPermission
 import org.offark.app.tools.ToolsData
 import org.offark.app.tools.algo.Coords
 import org.offark.app.tools.rememberLocationPermissionRequest
+import org.offark.app.maps.route.Directions
 import org.offark.app.tools.ui.NoteCard
 import org.offark.app.tools.ui.OnlyAndroidCard
 import org.offark.app.tools.ui.ToolColumn
@@ -295,14 +296,12 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
     val notifNeeded = org.offark.app.kit.KitEngine.notificationPermissionNeeded() != null
     val askNotif = org.offark.app.kit.rememberNotificationPermissionRequest { TrackRecorder.start() }
     val askNotifFollow = org.offark.app.kit.rememberNotificationPermissionRequest { followPending?.let { org.offark.app.maps.mine.RouteFollow.follow(it) }; followPending = null }
-    val startFollowing: (String) -> Unit = { id ->
-        MyMap.scope.launch {
-            val r = MyMap.route(id) ?: return@launch
-            followPending = r
-            val go = { MapZones.setGps(true); if (notifNeeded) askNotifFollow() else { org.offark.app.maps.mine.RouteFollow.follow(r); followPending = null } }
-            if (perm == LocationPermission.NONE) { afterPermission = go; request() } else go()
-        }
+    val followRoute: (org.offark.app.maps.mine.MyRoute) -> Unit = { r ->
+        followPending = r
+        val go = { MapZones.setGps(true); if (notifNeeded) askNotifFollow() else { org.offark.app.maps.mine.RouteFollow.follow(r); followPending = null } }
+        if (perm == LocationPermission.NONE) { afterPermission = go; request() } else go()
     }
+    val startFollowing: (String) -> Unit = { id -> MyMap.scope.launch { MyMap.route(id)?.let(followRoute) } }
     val startRecording: () -> Unit = {
         val go = { MapZones.setGps(true); if (notifNeeded) askNotif() else TrackRecorder.start() }
         if (perm == LocationPermission.NONE) { afterPermission = go; request() } else go()
@@ -319,13 +318,42 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
     val pointsGeo = remember(MyMap.version, MyMap.points, MyMap.planPoints, MyMap.showPoints, MyMap.showPlan, MyMap.hiddenTypes, boardMarks) {
         MyMapGeo.points(if (MyMap.showPoints) MyMap.points else emptyList(), if (MyMap.showPlan) MyMap.planPoints else emptyList(), MyMap.hiddenTypes, boardMarks)
     }
-    val routesGeo = remember(MyMap.routes, MyMap.routeLines, MyMap.showRoutes) {
-        if (MyMap.showRoutes) MyMapGeo.routes(MyMap.routes, MyMap.routeLines) else MyMapGeo.EMPTY
+    val dirLeg = Directions.shown
+    val dirName = Directions.target?.let { stringResource(Res.string.dir_route_name, it.name) } ?: ""
+    val routesGeo = remember(MyMap.routes, MyMap.routeLines, MyMap.showRoutes, dirLeg) {
+        MyMapGeo.withDirections(
+            if (MyMap.showRoutes) MyMapGeo.routes(MyMap.routes, MyMap.routeLines) else MyMapGeo.EMPTY,
+            Directions.ROUTE_ID, dirName, dirLeg?.points(),
+        )
     }
     val recGeo = remember(TrackRecorder.state) { MyMapGeo.recording(TrackRecorder.state?.segments) }
     // Until the GPS answers again, a fix of the last 2 minutes is good enough to point the way.
     val navFrom = fix ?: ToolsData.lastFix?.takeIf { MapZones.gpsOn && nowMillis() - it.timeMillis < 120_000 }
     val navGeo = remember(navFrom, MyMap.navTarget) { MyMapGeo.nav(navFrom?.lat, navFrom?.lon, MyMap.navTarget) }
+    // «Cómo llegar» (F81)
+    var dirOpen by remember { mutableStateOf(Directions.target != null && Directions.state !is Directions.State.Done) }
+    val dirFollowing = org.offark.app.maps.mine.RouteFollow.state?.routeId == Directions.ROUTE_ID
+    val dirWaiting = Directions.state == Directions.State.WaitingGps
+    val dirScope = rememberCoroutineScope()
+    LaunchedEffect(Directions.target, dirWaiting, navFrom != null) {
+        if (dirWaiting) navFrom?.let { Directions.start(dirScope, it.lat, it.lon) }
+    }
+    LaunchedEffect(dirLeg) {
+        if (dirLeg != null && dirOpen) {
+            follow = false
+            controller.fit(listOf(dirLeg.lons.min(), dirLeg.lats.min(), dirLeg.lons.max(), dirLeg.lats.max()))
+        }
+    }
+    val dirPending = followPending?.id == Directions.ROUTE_ID
+    LaunchedEffect(dirOpen, dirFollowing, dirPending) { if (!dirOpen && !dirFollowing && !dirPending) Directions.close() }
+    LaunchedEffect(press, selected, selectedRoute, selPoi, nearOpen) {
+        if (press != null || selected != null || selectedRoute != null || selPoi != null || nearOpen) dirOpen = false
+    }
+    val openDirections: (String, Double, Double) -> Unit = { name, lat, lon ->
+        press = null; selected = null; selectedRoute = null; selPoi = null; nearOpen = false; layersOpen = false; addOpen = false
+        Directions.open(Directions.Target(name, lat, lon)); dirOpen = true
+        if (perm == LocationPermission.NONE) { afterPermission = {}; request() } else if (!MapZones.gpsOn) MapZones.setGps(true)
+    }
     val myGeo = MyLayersGeo(pointsGeo, routesGeo, recGeo, navGeo, night = theme == AppTheme.NIGHT, halo = colors.pinHalo, poi = MapPoi.shown, relief = reliefLayers)
     LaunchedEffect(MyMap.pendingFit) { MyMap.pendingFit?.let { b -> follow = false; delay(300); controller.fit(b); MyMap.pendingFit = null } }
     val selPoint = selected?.let { MyMap.point(it) }
@@ -335,7 +363,7 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
         MyMap.navTarget = t
         if (perm == LocationPermission.NONE) { afterPermission = {}; request() } else if (!MapZones.gpsOn) MapZones.setGps(true)
     }
-    val cardOpen = press != null || selPoint != null || selNotice != null || selRoute != null || moving != null || selPoi != null || nearOpen || pick || searchOpen
+    val cardOpen = dirOpen || press != null || selPoint != null || selNotice != null || selRoute != null || moving != null || selPoi != null || nearOpen || pick || searchOpen
     // "Lo más cercano": from my live position, else the last fix I had, else the centre of the map.
     val nearLang = AppSettings.effectiveLanguage
     LaunchedEffect(nearRun) {
@@ -364,7 +392,7 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
             onTap = { kind, id ->
                 if (moving == null && !pick) when (kind) {
                     "point" -> { selected = id; selectedRoute = null; press = null; selPoi = null; nearOpen = false; layersOpen = false; addOpen = false }
-                    "route" -> { selectedRoute = id; selected = null; press = null; selPoi = null; nearOpen = false; layersOpen = false; addOpen = false }
+                    "route" -> if (id == Directions.ROUTE_ID) dirOpen = true else { selectedRoute = id; selected = null; press = null; selPoi = null; nearOpen = false; layersOpen = false; addOpen = false }
                     else -> { layersOpen = false; addOpen = false }
                 }
             },
@@ -393,6 +421,7 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
         Column(Modifier.align(Alignment.TopStart).padding(10.dp).widthIn(max = 280.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (TrackRecorder.active) RecordingBar(onFinish = { finishOpen = true })
             MyMap.navTarget?.let { t -> NavBanner(t, navFrom, onStop = { MyMap.navTarget = null }) }
+            if (!dirOpen) DirectionsBanner(onRecalc = { Directions.recalc(dirName) }, onOpen = { dirOpen = true })
             if (status != null) Text(
                 status,
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface,
@@ -477,14 +506,25 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
             onClose = { nearOpen = false }, onAgain = { nearRun++ },
             onPick = { p -> nearOpen = false; selPoi = p; follow = false; controller.moveTo(p.lat, p.lon, if (camera.zoom < 15) 16.0 else null) },
         )
+        val markedName = stringResource(Res.string.dir_here)
         press?.let { p ->
-            PointCard(p.first, p.second, cardMod, onSave = { MapNav.open("tool:mapa?v=punto&lat=${Coords.fixed(p.first, 6)}&lon=${Coords.fixed(p.second, 6)}"); press = null }) { press = null }
+            PointCard(
+                p.first, p.second, cardMod, onSave = { MapNav.open("tool:mapa?v=punto&lat=${Coords.fixed(p.first, 6)}&lon=${Coords.fixed(p.second, 6)}"); press = null },
+                onDirections = if (Directions.supported) ({ openDirections(markedName, p.first, p.second) }) else null,
+            ) { press = null }
         }
+        if (dirOpen) DirectionsCard(
+            cardMod,
+            onGo = { Directions.followable(dirName)?.let(followRoute); dirOpen = false },
+            onRetry = { Directions.retry() },
+            onClose = { dirOpen = false },
+        )
         if (moving == null) selPoint?.let { p ->
             MyPointCard(
                 p, fix ?: ToolsData.lastFix, cardMod, onClose = { selected = null },
                 onNavigate = { navigateTo(NavTarget(p.name, p.lat, p.lon, p.id)); selected = null },
                 onMove = { moving = p.id; controller.moveTo(p.lat, p.lon, if (camera.zoom < 15) 16.0 else null) },
+                onDirections = if (Directions.supported) ({ openDirections(p.name, p.lat, p.lon) }) else null,
             )
         }
         selNotice?.let { e ->
@@ -659,7 +699,7 @@ private fun ScaleBar(c: MapCamera) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PointCard(lat: Double, lon: Double, modifier: Modifier, onSave: () -> Unit, onClose: () -> Unit) {
+private fun PointCard(lat: Double, lon: Double, modifier: Modifier, onSave: () -> Unit, onDirections: (() -> Unit)? = null, onClose: () -> Unit) {
     val clipboard = LocalClipboardManager.current
     var info by remember(lat, lon) { mutableStateOf<String?>(null) }
     val utm = Coords.toUtm(lat, lon)?.format()
@@ -686,6 +726,11 @@ private fun PointCard(lat: Double, lon: Double, modifier: Modifier, onSave: () -
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = onSave) {
                     Icon(painterResource(Res.drawable.ic_plus), null, modifier = Modifier.size(18.dp)); Text("  " + stringResource(Res.string.my_save_as_point))
+                }
+                onDirections?.let { go ->
+                    OutlinedButton(onClick = go) {
+                        Icon(painterResource(Res.drawable.ic_route), null, modifier = Modifier.size(18.dp)); Text("  " + stringResource(Res.string.dir_button))
+                    }
                 }
                 OutlinedButton(onClick = { clipboard.setText(AnnotatedString(text)); info = copied }) {
                     Icon(painterResource(Res.drawable.ic_copy), null, modifier = Modifier.size(18.dp)); Text("  " + stringResource(Res.string.gps_copy))

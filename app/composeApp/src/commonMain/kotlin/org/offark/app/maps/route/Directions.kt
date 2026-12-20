@@ -3,7 +3,10 @@ package org.offark.app.maps.route
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -11,6 +14,7 @@ import kotlinx.coroutines.withContext
 import org.offark.app.maps.MapZone
 import org.offark.app.maps.MapZones
 import org.offark.app.maps.mine.MyRoute
+import org.offark.app.maps.mine.RouteFollow
 import org.offark.app.maps.mine.TrackPt
 import org.offark.app.maps.poi.PoiFiles
 import org.offark.app.maps.poi.PoiTiles
@@ -53,22 +57,70 @@ object Directions {
     private var net: RoadNet? = null
     private var netKey = ""
 
-    fun open(t: Target) { target = t; state = State.WaitingGps }
+    /** After [recalc]: the new walking route replaces the one being followed. */
+    private var refollow: String? = null
 
-    fun close() { target = null; state = null }
+    fun open(t: Target) { target = t; state = State.WaitingGps; refollow = null }
+
+    fun close() { job?.cancel(); job = null; target = null; state = null; refollow = null }
+
+    private var job: Job? = null
+
+    /** Starts working out the routes from ([lat], [lon]) if they are waiting for a position; runs in [scope]. */
+    fun start(scope: CoroutineScope, lat: Double, lon: Double) {
+        if (state != State.WaitingGps || target == null) return
+        state = State.Working(0)
+        job = scope.launch { plan(lat, lon) }
+    }
+
+    /** Works it out again from the next GPS fix. */
+    fun retry() { if (target != null) state = State.WaitingGps }
+
+    /** «Recalcular desde aquí» while following: a new route from where one is, followed at once. */
+    fun recalc(routeName: String) { if (target != null) { refollow = routeName; state = State.WaitingGps } }
 
     /** The walking route as a temporary route for «Seguir esta ruta» (never saved). */
     fun followable(name: String): MyRoute? = shown?.let { MyRoute(ROUTE_ID, name, listOf(it.points()), origin = "nav") }
 
+    /**
+     * The maps changed (MapZones reload): forget the network in memory, and delete the cache of zones gone or
+     * replaced by a newer copy (a block's cache says which copy it was built from).
+     */
+    fun sync(zones: List<MapZone>) {
+        if (!RouteStore.supported) return
+        kotlinx.coroutines.CoroutineScope(Dispatchers.Default).launch {
+            lock.withLock {
+                net = null; netKey = ""
+                val current = zones.associateBy { safeName(it.id) }
+                for (dir in RouteStore.zones()) {
+                    val z = current[dir]
+                    if (z == null || RouteStore.meta(dir) != metaOf(z)) RouteStore.delete(dir)
+                }
+            }
+        }
+    }
+
+    private fun metaOf(z: MapZone) = "route:1:${z.id}:${z.installed}:${z.size}"
+
     /** Works out the routes from ([fromLat], [fromLon]) to the [target]; updates [state] as it goes. */
-    suspend fun plan(fromLat: Double, fromLon: Double): State {
+    private suspend fun plan(fromLat: Double, fromLon: Double): State {
         val t = target ?: return State.Failed(Problem.ERROR)
         state = State.Working(0)
-        val result = runCatching { compute(fromLat, fromLon, t) }.getOrElse { e ->
-            if (e is kotlinx.coroutines.CancellationException) throw e
+        val result = try {
+            compute(fromLat, fromLon, t)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            // The map was left: start again when it comes back.
+            if (target == t) state = State.WaitingGps
+            throw e
+        } catch (e: Throwable) {
             State.Failed(Problem.ERROR)
         }
-        if (target == t) state = result
+        if (target == t) {
+            state = result
+            val name = refollow
+            if (name != null && result is State.Done && RouteFollow.state?.routeId == ROUTE_ID) followable(name)?.let { RouteFollow.follow(it) }
+            refollow = null
+        }
         return result
     }
 
@@ -77,10 +129,6 @@ object Directions {
             val ctx = coroutineContext
             val maps = MapZones.zones.filter { it.kind == MapZone.KIND_MAP && !it.world }
             val detailed = maps.mapNotNull { z -> PoiFiles.open(z)?.takeIf { it.maxZoom >= RoadBlock.TILE_Z }?.let { z to it } }
-            // Caches of zones no longer installed.
-            val keep = detailed.map { safeName(it.first.id) }.toSet()
-            RouteStore.zones().filter { it !in keep }.forEach { RouteStore.delete(it) }
-
             fun inside(z: MapZone, lat: Double, lon: Double) = z.bbox.size == 4 && lon >= z.bbox[0] && lon <= z.bbox[2] && lat >= z.bbox[1] && lat <= z.bbox[3]
             for ((la, lo) in listOf(fromLat to fromLon, t.lat to t.lon)) {
                 if (detailed.none { inside(it.first, la, lo) }) {
@@ -145,7 +193,7 @@ object Directions {
             val (zone, tiles) = pick
             val dir = zone.id
             if (dir !in metaOk) {
-                val meta = "route:1:${zone.id}:${zone.installed}:${zone.size}"
+                val meta = metaOf(zone)
                 if (RouteStore.meta(dir) != meta) { RouteStore.delete(dir); RouteStore.setMeta(dir, meta) }
                 metaOk += dir
             }

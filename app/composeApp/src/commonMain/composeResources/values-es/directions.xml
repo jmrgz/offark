@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- F81 «Cómo llegar»: walking route over the downloaded maps, plus bike and car estimates. -->
+    <string name="dir_button">Cómo llegar</string>
+    <string name="dir_title">Cómo llegar</string>
+    <string name="dir_waiting_gps">Esperando tu posición GPS…</string>
+    <string name="dir_working">Preparando el mapa de calles (solo la primera vez)…</string>
+    <string name="dir_working_n">Preparando el mapa de calles (solo la primera vez)… %1$d zonas</string>
+    <string name="dir_foot">🚶 A pie: %1$s · %2$s</string>
+    <string name="dir_bike">🚲 En bici: unos %1$s</string>
+    <string name="dir_car">🚗 En coche: unos %1$s</string>
+    <string name="dir_none">no hay camino</string>
+    <string name="dir_warning">⚠️ Solo una estimación para emergencias: no tiene en cuenta giros prohibidos, señales ni cortes. En una situación normal usa un navegador de verdad.</string>
+    <string name="dir_go">Ir</string>
+    <string name="dir_recalc">Recalcular desde aquí</string>
+    <string name="dir_retry">Reintentar</string>
+    <string name="dir_route_name">A %1$s</string>
+    <string name="dir_here">el punto marcado</string>
+    <string name="dir_min">%1$d min</string>
+    <string name="dir_hours">%1$d h %2$d min</string>
+    <string name="dir_no_zone">Fuera de los mapas descargados: tu posición y el destino tienen que estar dentro de una zona descargada.</string>
+    <string name="dir_no_detail">Esta zona no tiene detalle de calles (zoom 15). Descarga una zona con detalle completo para calcular rutas.</string>
+    <string name="dir_no_road">No hay ninguna calle ni camino cerca de tu posición o del destino.</string>
+    <string name="dir_not_found">No se ha encontrado un camino entre los dos puntos en el mapa.</string>
+    <string name="dir_too_big">La ruta es demasiado larga para calcularla en el teléfono.</string>
+    <string name="dir_error">No se ha podido calcular la ruta.</string>
+    <string name="dir_following">Ruta a pie</string>
+</resources>

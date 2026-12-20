@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- F81 «Cómo llegar»: walking route over the downloaded maps, plus bike and car estimates. -->
+    <string name="dir_button">Itinéraire</string>
+    <string name="dir_title">Itinéraire</string>
+    <string name="dir_waiting_gps">En attente de votre position GPS…</string>
+    <string name="dir_working">Préparation du plan des rues (la première fois seulement)…</string>
+    <string name="dir_working_n">Préparation du plan des rues (la première fois seulement)… %1$d zones</string>
+    <string name="dir_foot">🚶 À pied : %1$s · %2$s</string>
+    <string name="dir_bike">🚲 À vélo : environ %1$s</string>
+    <string name="dir_car">🚗 En voiture : environ %1$s</string>
+    <string name="dir_none">aucun chemin</string>
+    <string name="dir_warning">⚠️ Simple estimation pour les urgences : elle ne tient compte ni des interdictions de tourner, ni des panneaux, ni des fermetures. En temps normal, utilisez un vrai GPS de navigation.</string>
+    <string name="dir_go">Y aller</string>
+    <string name="dir_recalc">Recalculer d’ici</string>
+    <string name="dir_retry">Réessayer</string>
+    <string name="dir_route_name">Vers %1$s</string>
+    <string name="dir_here">le point marqué</string>
+    <string name="dir_min">%1$d min</string>
+    <string name="dir_hours">%1$d h %2$d min</string>
+    <string name="dir_no_zone">Hors des cartes téléchargées : votre position et la destination doivent être dans une zone téléchargée.</string>
+    <string name="dir_no_detail">Cette zone n’a pas le détail des rues (zoom 15). Téléchargez une zone en détail complet pour calculer des itinéraires.</string>
+    <string name="dir_no_road">Aucune rue ni chemin près de votre position ou de la destination.</string>
+    <string name="dir_not_found">Aucun chemin trouvé entre les deux points sur la carte.</string>
+    <string name="dir_too_big">L’itinéraire est trop long pour être calculé sur le téléphone.</string>
+    <string name="dir_error">Impossible de calculer l’itinéraire.</string>
+    <string name="dir_following">Itinéraire à pied</string>
+</resources>

@@ -175,7 +175,7 @@ internal suspend fun oneFix(timeoutMs: Long = 60_000): GeoFix? {
 // ---------------------------------------------------------------------------
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun MyPointCard(p: MyPoint, here: GeoFix?, modifier: Modifier, onClose: () -> Unit, onNavigate: () -> Unit, onMove: () -> Unit) {
+internal fun MyPointCard(p: MyPoint, here: GeoFix?, modifier: Modifier, onClose: () -> Unit, onNavigate: () -> Unit, onMove: () -> Unit, onDirections: (() -> Unit)? = null) {
     val lang = AppSettings.effectiveLanguage
     val fromPlan = p.id.startsWith("plan:")
     var askDelete by remember { mutableStateOf(false) }
@@ -221,6 +221,11 @@ internal fun MyPointCard(p: MyPoint, here: GeoFix?, modifier: Modifier, onClose:
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = onNavigate) {
                     Icon(painterResource(Res.drawable.ic_navigation), null, modifier = Modifier.size(18.dp)); Text("  " + stringResource(Res.string.my_navigate))
+                }
+                onDirections?.let { go ->
+                    OutlinedButton(onClick = go) {
+                        Icon(painterResource(Res.drawable.ic_route), null, modifier = Modifier.size(18.dp)); Text("  " + stringResource(Res.string.dir_button))
+                    }
                 }
                 OutlinedButton(onClick = { sharing = true }) {
                     Icon(painterResource(Res.drawable.ic_share), null, modifier = Modifier.size(18.dp)); Text("  " + stringResource(Res.string.gps_share))

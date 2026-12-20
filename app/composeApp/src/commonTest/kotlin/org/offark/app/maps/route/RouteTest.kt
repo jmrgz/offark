@@ -204,6 +204,16 @@ class RouteTest {
         assertTrue(f and RoadClass.F_ONEWAY != 0 && f and RoadClass.F_ACCESS_PRIVATE != 0 && f and RoadClass.F_GRADE != 0)
     }
 
+    @Test fun walkingRouteIsDrawnWithTheRoutes() {
+        val pts = listOf(org.offark.app.maps.mine.TrackPt(40.0, -3.0), org.offark.app.maps.mine.TrackPt(40.001, -3.001))
+        val geo = org.offark.app.maps.mine.MyMapGeo
+        val alone = kotlinx.serialization.json.Json.parseToJsonElement(geo.withDirections(geo.EMPTY, "directions", "A \"x\"", pts))
+        assertTrue(alone.toString().contains("\"directions\""))
+        val both = geo.withDirections("{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\"}]}", "directions", "x", pts)
+        assertEquals(2, (kotlinx.serialization.json.Json.parseToJsonElement(both) as kotlinx.serialization.json.JsonObject)["features"].toString().split("\"Feature\"").size - 1)
+        assertEquals(geo.EMPTY, geo.withDirections(geo.EMPTY, "directions", "x", null))
+    }
+
     @Test fun buildsFromVectorTiles() {
         // Two streets crossing in an X in one z15 tile, plus a railway; built through the MVT reader.
         val tx = bx * RoadBlock.TILES + 3; val ty = by * RoadBlock.TILES + 4

@@ -48,6 +48,13 @@ object MyMapGeo {
         return if (fs.isEmpty()) EMPTY else fs.joinToString(",", "{\"type\":\"FeatureCollection\",\"features\":[", "]}")
     }
 
+    /** [routes] plus the walking route of «Cómo llegar» (F81), drawn like a route of my plan, on top. */
+    fun withDirections(routes: String, id: String, name: String, pts: List<TrackPt>?): String {
+        if (pts == null || pts.size < 2) return routes
+        val f = "{\"type\":\"Feature\",\"geometry\":${line(listOf(pts))},\"properties\":{\"id\":${str(id)},\"n\":${str(name)},\"plan\":true}}"
+        return if (routes == EMPTY) "{\"type\":\"FeatureCollection\",\"features\":[$f]}" else routes.removeSuffix("]}") + ",$f]}"
+    }
+
     fun recording(segs: List<List<TrackPt>>?): String {
         val s = segs?.filter { it.size >= 2 }.orEmpty()
         if (s.isEmpty()) return EMPTY
