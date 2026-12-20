@@ -16,9 +16,20 @@ expect object QrCamera {
     fun frames(): Flow<QrSeen>
 }
 
-/** Opens any file; [onPicked] gets its name and bytes (null bytes: too big or unreadable). Null where not available. */
+/** A photo too big to send, made smaller: JPEG with its long side at [side] px, without location or other metadata. */
+class PhotoOption(val side: Int, val bytes: ByteArray)
+
+/**
+ * Opens any file; [onPicked] gets its name and bytes (null bytes: too big or unreadable). A photo above [maxBytes]
+ * goes instead to [onPhoto], when given: its name (as .jpg), its real size and the smaller versions that fit.
+ * Null where not available.
+ */
 @Composable
-expect fun rememberAnyFilePicker(maxBytes: Int, onPicked: (name: String, bytes: ByteArray?) -> Unit): (() -> Unit)?
+expect fun rememberAnyFilePicker(
+    maxBytes: Int,
+    onPhoto: ((name: String, size: Long, options: List<PhotoOption>) -> Unit)? = null,
+    onPicked: (name: String, bytes: ByteArray?) -> Unit,
+): (() -> Unit)?
 
 /** Saves [bytes] where the person chooses, suggesting [name]; [onDone] gets success. Null where not available. */
 @Composable

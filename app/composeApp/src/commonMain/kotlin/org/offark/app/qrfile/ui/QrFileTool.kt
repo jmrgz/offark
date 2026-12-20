@@ -83,8 +83,15 @@ private fun SendPane() {
     var tooBig by remember { mutableStateOf(false) }
     var speed by remember { mutableIntStateOf(4) }
     var showing by remember { mutableStateOf(false) }
-    val pick = rememberAnyFilePicker(QrFile.MAX_BYTES) { n, bytes ->
-        showing = false
+    // A photo too big to send: the smaller versions offered, and its name and real size.
+    var photos by remember { mutableStateOf<List<org.offark.app.qrfile.PhotoOption>>(emptyList()) }
+    var photoName by remember { mutableStateOf("") }
+    var photoSize by remember { mutableStateOf(0L) }
+    val pick = rememberAnyFilePicker(
+        QrFile.MAX_BYTES,
+        onPhoto = { n, sz, opts -> showing = false; tooBig = false; name = null; frames = emptyList(); photos = opts; photoName = n; photoSize = sz },
+    ) { n, bytes ->
+        showing = false; photos = emptyList()
         if (bytes == null) { tooBig = true; name = null; frames = emptyList(); return@rememberAnyFilePicker }
         tooBig = false; name = QrFile.safeName(n); size = bytes.size
         frames = QrFile.frames(n, bytes)
@@ -100,6 +107,21 @@ private fun SendPane() {
     if (!showing) {
         if (pick != null) OutlinedButton(onClick = pick, modifier = Modifier.fillMaxWidth()) { Text(stringResource(Res.string.qf_pick)) }
         if (tooBig) NoteCard(stringResource(Res.string.qf_too_big, QrFile.MAX_BYTES / 1024), warning = true)
+        if (photos.isNotEmpty()) {
+            val mb = if (photoSize > 0) org.offark.app.data.localDecimal(
+                "${photoSize / 1_048_576}.${(photoSize % 1_048_576) * 10 / 1_048_576}", org.offark.app.data.AppSettings.effectiveLanguage,
+            ) + " MB" else "?"
+            NoteCard(stringResource(Res.string.qf_photo_big, mb, QrFile.MAX_BYTES / 1024))
+            for (o in photos) {
+                val codes = remember(o) { QrFile.frames(photoName, o.bytes).size }
+                val secs = (codes.toDouble() / speed).roundToInt().coerceAtLeast(1)
+                val turn = if (secs < 90) stringResource(Res.string.qf_secs, secs) else stringResource(Res.string.qf_mins, (secs + 30) / 60)
+                OutlinedButton(
+                    onClick = { name = QrFile.safeName(photoName); size = o.bytes.size; frames = QrFile.frames(photoName, o.bytes); photos = emptyList() },
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text(stringResource(Res.string.qf_photo_opt, o.side, kb(o.bytes.size), turn)) }
+            }
+        }
         name?.let { n ->
             Text(n, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(stringResource(Res.string.qf_info, kb(size), frames.size), style = MaterialTheme.typography.bodyMedium)

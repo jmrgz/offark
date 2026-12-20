@@ -29,4 +29,8 @@
     <string name="qf_save_failed">No se pudo guardar.</string>
     <string name="qf_another">Recibir otro</string>
     <string name="qf_note">Los códigos se repiten, así que el que se pierde vuelve a pasar. El archivo solo se da cuando han llegado todos y su comprobación cuadra. Sube el brillo de la pantalla y evita reflejos.</string>
+    <string name="qf_photo_big">La foto ocupa %1$s, más de %2$d KB. Elige un tamaño más pequeño para enviarla (se quitan la ubicación y los demás datos de la foto):</string>
+    <string name="qf_photo_opt">%1$d px · %2$s · una vuelta de %3$s</string>
+    <string name="qf_secs">%1$d s</string>
+    <string name="qf_mins">%1$d min</string>
 </resources>

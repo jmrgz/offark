@@ -29,4 +29,8 @@
     <string name="qf_save_failed">Impossible d’enregistrer.</string>
     <string name="qf_another">En recevoir un autre</string>
     <string name="qf_note">Les codes se répètent : un code manqué repasse. Le fichier n’est donné que lorsque tous les codes sont arrivés et que sa vérification concorde. Augmentez la luminosité et évitez les reflets.</string>
+    <string name="qf_photo_big">La photo fait %1$s, plus de %2$d Ko. Choisissez une taille plus petite pour l’envoyer (la position et les autres données de la photo sont retirées) :</string>
+    <string name="qf_photo_opt">%1$d px · %2$s · un tour dure %3$s</string>
+    <string name="qf_secs">%1$d s</string>
+    <string name="qf_mins">%1$d min</string>
 </resources>

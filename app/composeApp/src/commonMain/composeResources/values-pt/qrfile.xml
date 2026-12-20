@@ -29,4 +29,8 @@
     <string name="qf_save_failed">Não foi possível salvar.</string>
     <string name="qf_another">Receber outro</string>
     <string name="qf_note">Os códigos se repetem, então o que se perde volta a passar. O arquivo só é entregue quando todos chegaram e a conferência bate. Aumente o brilho da tela e evite reflexos.</string>
+    <string name="qf_photo_big">A foto ocupa %1$s, mais de %2$d KB. Escolhe um tamanho menor para a enviar (tiram-se a localização e os outros dados da foto):</string>
+    <string name="qf_photo_opt">%1$d px · %2$s · uma volta leva %3$s</string>
+    <string name="qf_secs">%1$d s</string>
+    <string name="qf_mins">%1$d min</string>
 </resources>

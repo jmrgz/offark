@@ -160,8 +160,13 @@ actual object QrCamera {
 }
 
 @Composable
-actual fun rememberAnyFilePicker(maxBytes: Int, onPicked: (name: String, bytes: ByteArray?) -> Unit): (() -> Unit)? {
+actual fun rememberAnyFilePicker(
+    maxBytes: Int,
+    onPhoto: ((name: String, size: Long, options: List<PhotoOption>) -> Unit)?,
+    onPicked: (name: String, bytes: ByteArray?) -> Unit,
+): (() -> Unit)? {
     val cb = rememberUpdatedState(onPicked)
+    val photoCb = rememberUpdatedState(onPhoto)
     val scope = rememberCoroutineScope()
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
@@ -177,10 +182,68 @@ actual fun rememberAnyFilePicker(maxBytes: Int, onPicked: (name: String, bytes: 
             val bytes = if (size > maxBytes) null else withContext(Dispatchers.IO) {
                 runCatching { cr.openInputStream(uri)?.use { readAtMost(it, maxBytes) } }.getOrNull()
             }
+            val photo = photoCb.value
+            val isImage = runCatching { cr.getType(uri) }.getOrNull()?.startsWith("image/") == true ||
+                name.substringAfterLast('.', "").lowercase() in setOf("jpg", "jpeg", "png", "webp", "heic", "heif")
+            if (bytes == null && photo != null && isImage) {
+                val options = withContext(Dispatchers.Default) { runCatching { shrinkPhoto(uri, maxBytes) }.getOrDefault(emptyList()) }
+                if (options.isNotEmpty()) {
+                    val real = if (size > 0) size else runCatching { cr.openAssetFileDescriptor(uri, "r")?.use { it.length } }.getOrNull() ?: -1L
+                    photo(name.substringBeforeLast('.', name) + ".jpg", real, options)
+                    return@launch
+                }
+            }
             cb.value(name, bytes)
         }
     }
     return { runCatching { launcher.launch(arrayOf("*/*")) } }
+}
+
+/** Long sides offered for a photo too big to send: small and quick first. */
+private val PHOTO_SIDES = intArrayOf(640, 1024, 1600)
+
+/**
+ * The photo at [uri] as JPEGs with the long side at each of [PHOTO_SIDES] (never larger than the original), upright
+ * (EXIF orientation applied) and with no metadata at all (a fresh JPEG carries no location). Only those that fit [max].
+ */
+private fun shrinkPhoto(uri: Uri, max: Int): List<PhotoOption> {
+    val cr = AndroidPlatform.appContext.contentResolver
+    val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    cr.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, bounds) }
+    val w = bounds.outWidth; val h = bounds.outHeight
+    if (w <= 0 || h <= 0) return emptyList()
+    val long = maxOf(w, h)
+    val biggest = PHOTO_SIDES.last().coerceAtMost(long)
+    var sample = 1
+    while (long / (sample * 2) >= biggest) sample *= 2
+    val src = cr.openInputStream(uri)?.use {
+        android.graphics.BitmapFactory.decodeStream(it, null, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample })
+    } ?: return emptyList()
+    val rotation = runCatching {
+        cr.openInputStream(uri)?.use {
+            when (android.media.ExifInterface(it).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION, 1)) {
+                6 -> 90; 3 -> 180; 8 -> 270; else -> 0
+            }
+        }
+    }.getOrNull() ?: 0
+    val out = ArrayList<PhotoOption>()
+    try {
+        for (side in PHOTO_SIDES.map { it.coerceAtMost(long) }.distinct()) {
+            val scale = side.toFloat() / maxOf(src.width, src.height)
+            val m = android.graphics.Matrix().apply { if (scale < 1f) postScale(scale, scale); if (rotation != 0) postRotate(rotation.toFloat()) }
+            val bmp = android.graphics.Bitmap.createBitmap(src, 0, 0, src.width, src.height, m, true)
+            try {
+                var q = 82
+                while (q >= 50) {
+                    val buf = java.io.ByteArrayOutputStream()
+                    bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, q, buf)
+                    if (buf.size() <= max) { out += PhotoOption(side, buf.toByteArray()); break }
+                    q -= 12
+                }
+            } finally { if (bmp !== src) bmp.recycle() }
+        }
+    } finally { src.recycle() }
+    return out
 }
 
 /** The whole stream if it is at most [max] bytes, else null (the size the system gives can be missing or wrong). */

@@ -29,4 +29,8 @@
     <string name="qf_save_failed">It could not be saved.</string>
     <string name="qf_another">Receive another</string>
     <string name="qf_note">The codes repeat, so any missed one comes back. The file is only given when every code is in and its checksum matches. Turn the screen brightness up and avoid reflections.</string>
+    <string name="qf_photo_big">The photo is %1$s, over %2$d KB. Pick a smaller size to send it (its location and other photo data are removed):</string>
+    <string name="qf_photo_opt">%1$d px · %2$s · one turn takes %3$s</string>
+    <string name="qf_secs">%1$d s</string>
+    <string name="qf_mins">%1$d min</string>
 </resources>

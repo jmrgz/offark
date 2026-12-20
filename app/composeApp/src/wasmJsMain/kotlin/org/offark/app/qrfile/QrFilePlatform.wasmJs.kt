@@ -10,7 +10,11 @@ actual object QrCamera {
 }
 
 @Composable
-actual fun rememberAnyFilePicker(maxBytes: Int, onPicked: (name: String, bytes: ByteArray?) -> Unit): (() -> Unit)? = null
+actual fun rememberAnyFilePicker(
+    maxBytes: Int,
+    onPhoto: ((name: String, size: Long, options: List<PhotoOption>) -> Unit)?,
+    onPicked: (name: String, bytes: ByteArray?) -> Unit,
+): (() -> Unit)? = null
 
 @Composable
 actual fun rememberAnyFileSaver(onDone: (Boolean) -> Unit): ((name: String, bytes: ByteArray) -> Unit)? = null
