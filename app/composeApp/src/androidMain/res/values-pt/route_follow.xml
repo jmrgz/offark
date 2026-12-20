@@ -11,4 +11,5 @@
     <string name="rf_notif_stop">Parar de seguir</string>
     <string name="rf_short_off">⚠️ fora da rota</string>
     <string name="rf_short_on">na rota</string>
+    <string name="rf_notif_recalc">Recalcular</string>
 </resources>

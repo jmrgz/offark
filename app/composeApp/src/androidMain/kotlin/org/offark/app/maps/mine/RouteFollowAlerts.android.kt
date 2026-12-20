@@ -35,6 +35,15 @@ actual object RouteFollowAlerts {
             .setContentText(ctx.getString(R.string.rf_off_text, Coords.formatDistance(distanceM), routeName))
             .setAutoCancel(true)
             .setContentIntent(open)
+            .apply {
+                if (RouteFollow.state?.routeId == org.offark.app.maps.route.Directions.ROUTE_ID) {
+                    val recalc = PendingIntent.getService(
+                        ctx, 4, Intent(ctx, TrackService::class.java).setAction(TrackService.ACTION_RECALC),
+                        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                    )
+                    addAction(android.app.Notification.Action.Builder(null, ctx.getString(R.string.rf_notif_recalc), recalc).build())
+                }
+            }
             .build()
         runCatching { nm.notify(NotificationIds.ROUTE_OFF, n) }
     }

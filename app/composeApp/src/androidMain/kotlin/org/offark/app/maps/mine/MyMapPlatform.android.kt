@@ -75,6 +75,7 @@ class TrackService : Service() {
             val acc = if (l.hasAccuracy()) l.accuracy.toDouble() else null
             TrackRecorder.onFix(l.latitude, l.longitude, acc, if (l.hasAltitude()) l.altitude else null, l.time)
             RouteFollow.onFix(l.latitude, l.longitude, acc)
+            org.offark.app.maps.route.Directions.onFix(scope, l.latitude, l.longitude, acc)
         }
         override fun onProviderEnabled(provider: String) {}
         override fun onProviderDisabled(provider: String) {}
@@ -89,6 +90,7 @@ class TrackService : Service() {
             ACTION_PAUSE -> TrackRecorder.pause()
             ACTION_RESUME -> TrackRecorder.resume()
             ACTION_UNFOLLOW -> RouteFollow.stop()
+            ACTION_RECALC -> org.offark.app.maps.route.Directions.recalcFollowing()
         }
         if (!started) {
             started = true
@@ -163,6 +165,7 @@ class TrackService : Service() {
                 .setContentIntent(open)
                 .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
                 .addAction(0, getString(R.string.rf_notif_stop), action(ACTION_UNFOLLOW, 2))
+                .apply { if (fol.routeId == org.offark.app.maps.route.Directions.ROUTE_ID) addAction(0, getString(R.string.rf_notif_recalc), action(ACTION_RECALC, 3)) }
                 .build()
         }
         val text = Coords.formatDistance(TrackRecorder.lengthM) + " · " + getString(R.string.track_notif_points, TrackRecorder.pointCount) +
@@ -186,6 +189,7 @@ class TrackService : Service() {
         private const val NOTIFICATION_ID = org.offark.app.platform.NotificationIds.TRACK
         private const val ACTION_PAUSE = "org.offark.app.track.PAUSE"
         private const val ACTION_UNFOLLOW = "org.offark.app.track.UNFOLLOW"
+        internal const val ACTION_RECALC = "org.offark.app.track.RECALC"
         private const val ACTION_RESUME = "org.offark.app.track.RESUME"
 
         private fun ensureChannel(ctx: Context) {

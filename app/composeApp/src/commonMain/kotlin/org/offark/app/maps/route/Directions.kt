@@ -92,6 +92,19 @@ object Directions {
     /** «Recalcular desde aquí» while following: a new route from where one is, followed at once. */
     fun recalc(routeName: String) { if (target != null) { refollow = routeName; state = State.WaitingGps } }
 
+    /** «Recalcular» from the notification: the same, for the walking route being followed now. */
+    fun recalcFollowing() { RouteFollow.state?.takeIf { it.routeId == ROUTE_ID }?.let { recalc(it.name) } }
+
+    /**
+     * A GPS fix from the location service (the map may be closed and the phone locked): starts a recalculation
+     * that is waiting for one. A fix worse than [RouteFollow.MAX_ACCURACY_M] does not count.
+     */
+    fun onFix(scope: CoroutineScope, lat: Double, lon: Double, accuracyM: Double?) {
+        if (refollow == null || state != State.WaitingGps) return
+        if (accuracyM != null && accuracyM > RouteFollow.MAX_ACCURACY_M) return
+        start(scope, lat, lon)
+    }
+
     /** The walking route as a temporary route for «Seguir esta ruta» (never saved). */
     fun followable(name: String): MyRoute? = shown?.let { MyRoute(ROUTE_ID, name, listOf(it.points()), origin = "nav") }
 
