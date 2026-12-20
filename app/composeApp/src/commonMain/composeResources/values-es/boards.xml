@@ -28,7 +28,7 @@
     <string name="bd_saved">Copia guardada.</string>
     <string name="bd_restored">Copia recuperada.</string>
     <string name="bd_copy_failed">No se ha podido usar ese archivo.</string>
-    <string name="bd_restore_text">Lo que hay ahora en los tableros se sustituye por la copia que elijas (lo actual queda de repuesto en este móvil).</string>
+    <string name="bd_restore_text">Lo que hay ahora en los tableros se sustituye por esa copia (lo actual queda de repuesto en este móvil).</string>
     <string name="bd_cancel">Cancelar</string>
     <plurals name="bd_channels">
         <item quantity="one">%1$d canal de avisos</item>
@@ -39,4 +39,9 @@
         <item quantity="other">%1$d tableros</item>
     </plurals>
     <string name="bd_open_title">Abrid los tableros</string>
+    <string name="bd_sd_none">Sin copia automática: elige en Packs la tarjeta microSD o el pendrive de OffArk y se hará sola.</string>
+    <string name="bd_sd_soon">Copia automática en la tarjeta: se hará con el primer cambio.</string>
+    <string name="bd_sd_at">Copia automática en la tarjeta: %1$s</string>
+    <string name="bd_sd_restore">Recuperar la de la tarjeta</string>
+    <string name="bd_copies_manual">También puedes guardar o recuperar una copia en el sitio que elijas:</string>
 </resources>

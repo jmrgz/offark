@@ -103,6 +103,12 @@ expect object LocalShare {
     /** Stops the page and the hotspot. Called when leaving the screen. */
     fun stop()
 
+    /** F80: (a card or drive is chosen in Packs and writable, time of the last automatic copy on it, 0 = none). */
+    suspend fun boardsSdInfo(): Pair<Boolean, Long>
+
+    /** F80: replaces the boards with the automatic copy on the card; false if there is none. */
+    suspend fun restoreBoardsFromSd(): Boolean
+
     /** Leaving «Compartir OffArk»: stops sharing, but leaves the server up if the boards (F80) are open. */
     fun leaveShare()
 

@@ -343,6 +343,15 @@ actual object LocalShare {
         }.start()
     }
 
+    actual suspend fun boardsSdInfo(): Pair<Boolean, Long> =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { org.offark.app.community.BoardsSdCopy.info() }
+
+    actual suspend fun restoreBoardsFromSd(): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val ok = org.offark.app.community.BoardsSdCopy.restore()
+        if (ok) { val (ch, bo) = org.offark.app.community.CommunityStore.counts(); update { it.copy(communityChannels = ch, communityBoards = bo) } }
+        ok
+    }
+
     actual fun leaveShare() {
         if (communityLang == null) { stop(); return }
         // The boards stay open; what this screen offered does not (privacy first, as in stop()).

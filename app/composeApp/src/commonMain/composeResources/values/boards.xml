@@ -28,7 +28,7 @@
     <string name="bd_saved">Copy saved.</string>
     <string name="bd_restored">Copy restored.</string>
     <string name="bd_copy_failed">That file could not be used.</string>
-    <string name="bd_restore_text">What is in the boards now is replaced by the copy you choose (the current one is kept as a spare on this phone).</string>
+    <string name="bd_restore_text">What is in the boards now is replaced by that copy (the current one is kept as a spare on this phone).</string>
     <string name="bd_cancel">Cancel</string>
     <plurals name="bd_channels">
         <item quantity="one">%1$d notice channel</item>
@@ -39,4 +39,9 @@
         <item quantity="other">%1$d boards</item>
     </plurals>
     <string name="bd_open_title">Open the boards</string>
+    <string name="bd_sd_none">No automatic copy: choose OffArk's microSD card or USB drive in Packs and it will be made by itself.</string>
+    <string name="bd_sd_soon">Automatic copy on the card: made with the first change.</string>
+    <string name="bd_sd_at">Automatic copy on the card: %1$s</string>
+    <string name="bd_sd_restore">Restore the one on the card</string>
+    <string name="bd_copies_manual">You can also save or restore a copy wherever you choose:</string>
 </resources>

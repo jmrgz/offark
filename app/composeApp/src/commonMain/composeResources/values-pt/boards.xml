@@ -28,7 +28,7 @@
     <string name="bd_saved">Cópia salva.</string>
     <string name="bd_restored">Cópia recuperada.</string>
     <string name="bd_copy_failed">Não foi possível usar esse arquivo.</string>
-    <string name="bd_restore_text">O que há agora nos quadros é substituído pela cópia que você escolher (o atual fica de reserva neste celular).</string>
+    <string name="bd_restore_text">O que há agora nos quadros é substituído por essa cópia (o atual fica de reserva neste celular).</string>
     <string name="bd_cancel">Cancelar</string>
     <plurals name="bd_channels">
         <item quantity="one">%1$d canal de avisos</item>
@@ -39,4 +39,9 @@
         <item quantity="other">%1$d quadros</item>
     </plurals>
     <string name="bd_open_title">Abram os quadros</string>
+    <string name="bd_sd_none">Sem cópia automática: escolha em Packs o cartão microSD ou o pendrive do OffArk e ela será feita sozinha.</string>
+    <string name="bd_sd_soon">Cópia automática no cartão: feita na primeira mudança.</string>
+    <string name="bd_sd_at">Cópia automática no cartão: %1$s</string>
+    <string name="bd_sd_restore">Recuperar a do cartão</string>
+    <string name="bd_copies_manual">Você também pode salvar ou recuperar uma cópia onde quiser:</string>
 </resources>

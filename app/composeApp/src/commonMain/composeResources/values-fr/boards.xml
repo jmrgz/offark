@@ -28,7 +28,7 @@
     <string name="bd_saved">Copie enregistrée.</string>
     <string name="bd_restored">Copie restaurée.</string>
     <string name="bd_copy_failed">Ce fichier n’a pas pu être utilisé.</string>
-    <string name="bd_restore_text">Le contenu actuel des tableaux est remplacé par la copie choisie (l’actuel reste en réserve sur ce téléphone).</string>
+    <string name="bd_restore_text">Le contenu actuel des tableaux est remplacé par cette copie (l’actuel reste en réserve sur ce téléphone).</string>
     <string name="bd_cancel">Annuler</string>
     <plurals name="bd_channels">
         <item quantity="one">%1$d canal d’annonces</item>
@@ -39,4 +39,9 @@
         <item quantity="other">%1$d tableaux</item>
     </plurals>
     <string name="bd_open_title">Ouvrez les tableaux</string>
+    <string name="bd_sd_none">Pas de copie automatique : choisissez dans Packs la carte microSD ou la clé USB d’OffArk et elle se fera toute seule.</string>
+    <string name="bd_sd_soon">Copie automatique sur la carte : faite au premier changement.</string>
+    <string name="bd_sd_at">Copie automatique sur la carte : %1$s</string>
+    <string name="bd_sd_restore">Restaurer celle de la carte</string>
+    <string name="bd_copies_manual">Vous pouvez aussi enregistrer ou restaurer une copie où vous voulez :</string>
 </resources>

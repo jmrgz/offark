@@ -25,6 +25,8 @@ actual object LocalShare {
     actual fun shareCommunity(on: Boolean, hostLang: String) {}
     actual fun newCommunityKey() {}
     actual fun leaveShare() {}
+    actual suspend fun boardsSdInfo(): Pair<Boolean, Long> = false to 0L
+    actual suspend fun restoreBoardsFromSd(): Boolean = false
     @androidx.compose.runtime.Composable
     actual fun rememberCommunityExport(onDone: (Boolean) -> Unit): () -> Unit = {}
     @androidx.compose.runtime.Composable

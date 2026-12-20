@@ -35,6 +35,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.offark.app.data.AppSettings
 import org.offark.app.generated.resources.*
 import org.offark.app.messages.ui.QrBox
+import kotlinx.coroutines.launch
 import org.offark.app.share.LocalShare
 import org.offark.app.share.LocalShareModel
 import org.offark.app.share.ShareProblem
@@ -142,6 +143,41 @@ private fun BoardsCopies() {
     val export = LocalShare.rememberCommunityExport { ok -> message = if (ok) saved else failed }
     val import = LocalShare.rememberCommunityImport { ok -> message = if (ok) restored else failed }
     Text(stringResource(Res.string.bd_copies_title), style = MaterialTheme.typography.titleSmall)
+    // The automatic copy on the card or drive chosen in Packs.
+    var sd by remember { mutableStateOf<Pair<Boolean, Long>?>(null) }
+    var refresh by remember { mutableStateOf(0) }
+    var confirmSd by remember { mutableStateOf(false) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    androidx.compose.runtime.LaunchedEffect(refresh) {
+        while (true) { sd = LocalShare.boardsSdInfo(); kotlinx.coroutines.delay(20_000) }
+    }
+    val lang = AppSettings.effectiveLanguage
+    sd?.let { (card, at) ->
+        Text(
+            when {
+                !card -> stringResource(Res.string.bd_sd_none)
+                at == 0L -> stringResource(Res.string.bd_sd_soon)
+                else -> stringResource(Res.string.bd_sd_at, org.offark.app.platform.formatDateTime(at, lang))
+            },
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        if (card && at != 0L) OutlinedButton(onClick = { message = null; confirmSd = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(Res.string.bd_sd_restore))
+        }
+    }
+    if (confirmSd) AlertDialog(
+        onDismissRequest = { confirmSd = false },
+        title = { Text(stringResource(Res.string.bd_sd_restore)) },
+        text = { Text(stringResource(Res.string.bd_restore_text)) },
+        confirmButton = {
+            TextButton(onClick = {
+                confirmSd = false
+                scope.launch { message = if (LocalShare.restoreBoardsFromSd()) restored else failed; refresh++ }
+            }) { Text(stringResource(Res.string.bd_sd_restore)) }
+        },
+        dismissButton = { TextButton(onClick = { confirmSd = false }) { Text(stringResource(Res.string.bd_cancel)) } },
+    )
+    Text(stringResource(Res.string.bd_copies_manual), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(onClick = { message = null; export() }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.bd_save)) }
         OutlinedButton(onClick = { message = null; confirm = true }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.bd_restore)) }

@@ -46,6 +46,7 @@ object CommunityStore : CommunityRepo {
         }.isSuccess
         if (!ok) return CommunityUpdate.NO_CHANGE
         cached = new
+        BoardsSdCopy.schedule()
         CommunityUpdate.DONE
     }
 
