@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wb_send_qr">Pasar por QR a otro móvil</string>
+    <string name="wb_open_received">Abrir en la Pizarra</string>
+    <string name="wb_received">Dibujo recibido. Si tenías otro, está en «Pizarras guardadas».</string>
+    <string name="wb_received_bad">Ese archivo no es un dibujo de la Pizarra.</string>
+</resources>

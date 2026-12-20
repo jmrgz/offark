@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wb_send_qr">Pass to another phone by QR</string>
+    <string name="wb_open_received">Open in the Whiteboard</string>
+    <string name="wb_received">Drawing received. If you had another one, it is in Saved whiteboards.</string>
+    <string name="wb_received_bad">That file is not a Whiteboard drawing.</string>
+</resources>

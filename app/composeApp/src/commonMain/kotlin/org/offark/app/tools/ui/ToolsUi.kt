@@ -283,7 +283,7 @@ fun ToolScreen(id: ToolId, params: Map<String, String>, onLink: (String) -> Unit
         ToolId.PHRASES -> PhrasesTool(onOpenPictograms = { onTool(ToolId.PICTOS) }, onOpenTranslate = { onTool(ToolId.TRANSLATE) })
         ToolId.TRANSLATE -> TranslateTool(params, onOpenPhrases = { onTool(ToolId.PHRASES) }, onLink = onLink)
         ToolId.PICTOS -> PictogramsTool(onOpenPhrases = { onTool(ToolId.PHRASES) })
-        ToolId.WHITEBOARD -> WhiteboardTool(params["cartel"] ?: params["texto"] ?: params["text"], params["abrir"] ?: params["open"])
+        ToolId.WHITEBOARD -> WhiteboardTool(params["cartel"] ?: params["texto"] ?: params["text"], params["abrir"] ?: params["open"], onSendQr = { onTool(ToolId.QR_FILES) })
         ToolId.MESSAGES -> org.offark.app.messages.ui.MessagesTool(params)
         ToolId.BOARD -> org.offark.app.messages.ui.BoardTool(params)
         ToolId.BOARDS -> org.offark.app.community.ui.BoardsTool()
@@ -302,7 +302,7 @@ fun ToolScreen(id: ToolId, params: Map<String, String>, onLink: (String) -> Unit
         ToolId.DIARY -> DiaryTool(params["cat"], params["texto"] ?: params["text"])
         ToolId.DOCS -> DocumentsTool()
         ToolId.SOUND_MSG -> SoundMessagesTool()
-        ToolId.QR_FILES -> org.offark.app.qrfile.ui.QrFileTool()
+        ToolId.QR_FILES -> org.offark.app.qrfile.ui.QrFileTool(onOpenWhiteboard = { onTool(ToolId.WHITEBOARD) })
         // The quiz links each answer to its guide.
         ToolId.GAMES -> androidx.compose.runtime.CompositionLocalProvider(org.offark.app.games.LocalGameLink provides onLink) {
             org.offark.app.games.ui.GamesTool(params)

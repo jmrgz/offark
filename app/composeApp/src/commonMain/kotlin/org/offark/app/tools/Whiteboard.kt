@@ -277,6 +277,13 @@ object Whiteboard {
         saveIndex()
     }
 
+    /** A drawing received by QR (its WbCodec text) replaces the current one (the caller saves that one first). */
+    fun openText(text: String): Boolean {
+        val (bg, list) = WbCodec.decode(text) ?: return false
+        replaceWith(bg, list); changed()
+        return true
+    }
+
     suspend fun open(item: WbSaved): Boolean {
         val (bg, list) = read(item) ?: return false
         replaceWith(bg, list); changed()

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wb_send_qr">Passer à un autre téléphone par QR</string>
+    <string name="wb_open_received">Ouvrir dans le Tableau blanc</string>
+    <string name="wb_received">Dessin reçu. Si vous en aviez un autre, il est dans « Tableaux enregistrés ».</string>
+    <string name="wb_received_bad">Ce fichier n’est pas un dessin du Tableau blanc.</string>
+</resources>

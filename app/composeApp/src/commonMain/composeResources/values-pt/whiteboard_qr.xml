@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wb_send_qr">Passar para outro celular por QR</string>
+    <string name="wb_open_received">Abrir no Quadro branco</string>
+    <string name="wb_received">Desenho recebido. Se tinha outro, está em «Quadros salvos».</string>
+    <string name="wb_received_bad">Esse arquivo não é um desenho do Quadro branco.</string>
+</resources>

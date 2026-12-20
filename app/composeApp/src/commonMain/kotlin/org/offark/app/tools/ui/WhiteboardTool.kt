@@ -396,7 +396,7 @@ private fun TextLabelDialog(onAdd: (String) -> Unit, onDismiss: () -> Unit) {
  * [openId] from `tool:pizarra?abrir=<id>` (the list in "Mi plan") opens that saved copy.
  */
 @Composable
-fun WhiteboardTool(signText: String? = null, openId: String? = null) {
+fun WhiteboardTool(signText: String? = null, openId: String? = null, onSendQr: () -> Unit = {}) {
     val lang = AppSettings.effectiveLanguage
     val density = LocalDensity.current
     val tm = rememberTextMeasurer()
@@ -410,6 +410,8 @@ fun WhiteboardTool(signText: String? = null, openId: String? = null) {
     var message by remember { mutableStateOf<String?>(null) }
     var openAsk by remember { mutableStateOf<WbSaved?>(null) }
 
+    val receivedOk = stringResource(Res.string.wb_received)
+    val receivedBad = stringResource(Res.string.wb_received_bad)
     // Restore after process death; autosave (debounced) and once more when leaving.
     var restored by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
@@ -419,6 +421,11 @@ fun WhiteboardTool(signText: String? = null, openId: String? = null) {
         if (!openId.isNullOrBlank()) Whiteboard.savedById(openId)?.let { item ->
             // Same rule as the "Saved whiteboards" list: ask before replacing a drawing in progress.
             if (Whiteboard.isEmpty) Whiteboard.open(item) else openAsk = item
+        }
+        org.offark.app.qrfile.QrFileHandoff.drawing?.let { text ->
+            org.offark.app.qrfile.QrFileHandoff.drawing = null
+            if (!Whiteboard.isEmpty) Whiteboard.saveCopy(formatDateTime(nowMillis(), lang))
+            message = if (Whiteboard.openText(text)) receivedOk else receivedBad
         }
     }
     val v = Whiteboard.version
@@ -491,6 +498,14 @@ fun WhiteboardTool(signText: String? = null, openId: String? = null) {
                 }
             },
             onShare = shareCurrent,
+            onQr = {
+                if (Whiteboard.isEmpty) message = nothing
+                else {
+                    org.offark.app.qrfile.QrFileHandoff.pending =
+                        ("pizarra-" + formatDateTime(nowMillis(), lang).replace(Regex("[^0-9A-Za-z]+"), "-").trim('-') + org.offark.app.qrfile.QrFileHandoff.DRAWING_SUFFIX) to Whiteboard.encode().encodeToByteArray()
+                    onSendQr()
+                }
+            },
             onSaved = { savedDialog = true },
         )
     }
@@ -621,7 +636,7 @@ private fun ToggleIcon(icon: DrawableResource, label: StringResource, selected: 
 
 /** Undo, redo, clear, background, sign mode, "more" (image / saved). Icon + short label each. */
 @Composable
-private fun ActionBar(onClear: () -> Unit, onSign: () -> Unit, onSavePng: () -> Unit, onShare: () -> Unit, onSaved: () -> Unit) {
+private fun ActionBar(onClear: () -> Unit, onSign: () -> Unit, onSavePng: () -> Unit, onShare: () -> Unit, onQr: () -> Unit, onSaved: () -> Unit) {
     var bgMenu by remember { mutableStateOf(false) }
     var moreMenu by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp)) {
@@ -657,6 +672,11 @@ private fun ActionBar(onClear: () -> Unit, onSign: () -> Unit, onSavePng: () -> 
                     text = { Text(stringResource(Res.string.wb_share_png)) },
                     leadingIcon = { Icon(painterResource(Res.drawable.ic_share), null, Modifier.size(22.dp)) },
                     onClick = { moreMenu = false; onShare() },
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(Res.string.wb_send_qr)) },
+                    leadingIcon = { Icon(painterResource(Res.drawable.ic_qr), null, Modifier.size(22.dp)) },
+                    onClick = { moreMenu = false; onQr() },
                 )
                 DropdownMenuItem(
                     text = { Text(stringResource(Res.string.wb_saved)) },

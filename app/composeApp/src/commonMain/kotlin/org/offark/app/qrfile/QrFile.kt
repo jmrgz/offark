@@ -16,6 +16,17 @@ import org.offark.app.messages.LxCrypto
  * The file is only given when every slice is in and the SHA-256 matches: never a damaged file.
  * With ~500 characters a code is a version-15 QR at low correction (a screen is clean): easy for a camera.
  */
+/**
+ * A file another tool hands to «Archivos por QR» to show (the Pizarra's drawing, F31j + F73): the send pane picks it up
+ * once instead of asking to pick a file.
+ */
+object QrFileHandoff {
+    var pending: Pair<String, ByteArray>? = null
+    /** A received drawing to open in the Pizarra (its text, WbCodec). */
+    var drawing: String? = null
+    const val DRAWING_SUFFIX = ".pizarra.txt"
+}
+
 object QrFile {
     const val PREFIX = "oaq1:"
     const val CHUNK = 360

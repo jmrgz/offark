@@ -61,8 +61,9 @@ private val SPEEDS = listOf(2, 4, 6) // codes a second
 
 /** F73: files from screen to camera as a loop of QR codes. */
 @Composable
-fun QrFileTool() {
+fun QrFileTool(onOpenWhiteboard: () -> Unit = {}) {
     var receiving by remember { mutableStateOf(false) }
+    QrFileWhiteboard.open = onOpenWhiteboard
     ToolColumn {
         Text(stringResource(Res.string.qf_intro), style = MaterialTheme.typography.bodyLarge)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -88,10 +89,16 @@ private fun SendPane() {
         tooBig = false; name = QrFile.safeName(n); size = bytes.size
         frames = QrFile.frames(n, bytes)
     }
-    if (pick == null) { OnlyAndroidCard(stringResource(Res.string.qf_web)); return }
+    LaunchedEffect(Unit) {
+        org.offark.app.qrfile.QrFileHandoff.pending?.let { (n, bytes) ->
+            org.offark.app.qrfile.QrFileHandoff.pending = null
+            tooBig = false; name = QrFile.safeName(n); size = bytes.size; frames = QrFile.frames(n, bytes)
+        }
+    }
+    if (pick == null && frames.isEmpty()) { OnlyAndroidCard(stringResource(Res.string.qf_web)); return }
 
     if (!showing) {
-        OutlinedButton(onClick = pick, modifier = Modifier.fillMaxWidth()) { Text(stringResource(Res.string.qf_pick)) }
+        if (pick != null) OutlinedButton(onClick = pick, modifier = Modifier.fillMaxWidth()) { Text(stringResource(Res.string.qf_pick)) }
         if (tooBig) NoteCard(stringResource(Res.string.qf_too_big, QrFile.MAX_BYTES / 1024), warning = true)
         name?.let { n ->
             Text(n, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -174,6 +181,9 @@ private fun ReceivePane() {
                 Text(stringResource(Res.string.qf_received), style = MaterialTheme.typography.bodyMedium)
                 Text(file.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(stringResource(Res.string.qf_size, kb(file.bytes.size)), style = MaterialTheme.typography.bodyMedium)
+                if (file.name.endsWith(org.offark.app.qrfile.QrFileHandoff.DRAWING_SUFFIX)) BigButton(stringResource(Res.string.wb_open_received), onClick = {
+                    org.offark.app.qrfile.QrFileHandoff.drawing = file.bytes.decodeToString(); QrFileWhiteboard.open()
+                }, modifier = Modifier.fillMaxWidth())
                 if (save != null) BigButton(stringResource(Res.string.qf_save), onClick = { save(file.name, file.bytes) }, modifier = Modifier.fillMaxWidth())
                 saved?.let { Text(stringResource(if (it) Res.string.qf_saved else Res.string.qf_save_failed), color = if (it) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error) }
             }
@@ -206,3 +216,5 @@ private fun bitmapOf(p: Preview): ImageBitmap? = runCatching {
 }.getOrNull()
 
 private fun kb(bytes: Int): String = if (bytes < 1024) "$bytes B" else "${(bytes + 512) / 1024} KB"
+
+private object QrFileWhiteboard { var open: () -> Unit = {} }
