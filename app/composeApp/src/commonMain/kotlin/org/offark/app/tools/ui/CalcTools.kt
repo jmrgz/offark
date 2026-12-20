@@ -22,7 +22,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.offark.app.generated.resources.*
 import org.offark.app.tools.algo.Calcs
 
-private enum class CalcTab { BLEACH, RATIONS, BATTERY, UNITS }
+private enum class CalcTab { BLEACH, RATIONS, BATTERY, UNITS, FEELS }
 
 /**
  * "Calculadoras" (F32): bleach for water, rations, battery autonomy and unit conversions. Pure maths
@@ -37,6 +37,7 @@ fun CalculatorsTool(initial: String?, onLink: (String) -> Unit) {
                 "raciones", "rations", "agua", "water", "comida", "food" -> CalcTab.RATIONS
                 "bateria", "battery", "powerbank" -> CalcTab.BATTERY
                 "unidades", "units" -> CalcTab.UNITS
+                "sensacion", "sensacion-termica", "feels-like", "wind-chill", "frio", "calor", "heat" -> CalcTab.FEELS
                 else -> CalcTab.BLEACH
             },
         )
@@ -48,6 +49,7 @@ fun CalculatorsTool(initial: String?, onLink: (String) -> Unit) {
                 CalcTab.RATIONS to stringResource(Res.string.calc_tab_rations),
                 CalcTab.BATTERY to stringResource(Res.string.calc_tab_battery),
                 CalcTab.UNITS to stringResource(Res.string.calc_tab_units),
+                CalcTab.FEELS to stringResource(Res.string.calc_tab_feels),
             ),
             tab, { tab = it },
         )
@@ -57,6 +59,7 @@ fun CalculatorsTool(initial: String?, onLink: (String) -> Unit) {
             CalcTab.RATIONS -> RationsCalc()
             CalcTab.BATTERY -> BatteryCalc()
             CalcTab.UNITS -> UnitsCalc()
+            CalcTab.FEELS -> FeelsCalc()
         }
     }
 }
@@ -151,4 +154,56 @@ private fun UnitsCalc() {
         if (r != null) value = num(r, 2)
     }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(Res.string.units_swap)) }
     Text(stringResource(Res.string.units_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+/** Wind chill, heat index and the temperature at another altitude (FeelsLike). */
+@Composable
+private fun FeelsCalc() {
+    var temp by remember { mutableStateOf("-5") }
+    var wind by remember { mutableStateOf("30") }
+    var hum by remember { mutableStateOf("50") }
+    NumberField(temp, { temp = it }, stringResource(Res.string.feels_temp), signed = true)
+    NumberField(wind, { wind = it }, stringResource(Res.string.feels_wind), supporting = stringResource(Res.string.feels_wind_hint))
+    NumberField(hum, { hum = it }, stringResource(Res.string.feels_hum))
+    val t = parseNum(temp)
+    if (t != null) {
+        val wc = parseNum(wind)?.let { org.offark.app.tools.algo.FeelsLike.windChill(t, it) }
+        val hi = parseNum(hum)?.takeIf { it in 0.0..100.0 }?.let { org.offark.app.tools.algo.FeelsLike.heatIndex(t, it) }
+        when {
+            wc != null -> {
+                Text(stringResource(Res.string.feels_result, num(wc, 0)), style = MaterialTheme.typography.headlineSmall)
+                org.offark.app.tools.algo.FeelsLike.coldBand(wc)?.let { b ->
+                    NoteCard(stringResource(when (b) {
+                        org.offark.app.tools.algo.FeelsLike.Cold.COLD -> Res.string.feels_cold
+                        org.offark.app.tools.algo.FeelsLike.Cold.FROSTBITE_30MIN -> Res.string.feels_frost30
+                        org.offark.app.tools.algo.FeelsLike.Cold.FROSTBITE_10MIN -> Res.string.feels_frost10
+                        org.offark.app.tools.algo.FeelsLike.Cold.FROSTBITE_5MIN -> Res.string.feels_frost5
+                    }), warning = b != org.offark.app.tools.algo.FeelsLike.Cold.COLD)
+                }
+            }
+            hi != null -> {
+                Text(stringResource(Res.string.feels_result, num(hi, 0)), style = MaterialTheme.typography.headlineSmall)
+                org.offark.app.tools.algo.FeelsLike.heatBand(hi)?.let { b ->
+                    NoteCard(stringResource(when (b) {
+                        org.offark.app.tools.algo.FeelsLike.Heat.CAUTION -> Res.string.feels_heat1
+                        org.offark.app.tools.algo.FeelsLike.Heat.EXTREME_CAUTION -> Res.string.feels_heat2
+                        org.offark.app.tools.algo.FeelsLike.Heat.DANGER -> Res.string.feels_heat3
+                        org.offark.app.tools.algo.FeelsLike.Heat.EXTREME_DANGER -> Res.string.feels_heat4
+                    }), warning = true)
+                }
+            }
+            else -> Text(stringResource(Res.string.feels_none), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+    HorizontalDivider()
+    Text(stringResource(Res.string.feels_alt_title), style = MaterialTheme.typography.titleSmall)
+    var here by remember { mutableStateOf("500") }
+    var there by remember { mutableStateOf("2000") }
+    NumberField(here, { here = it }, stringResource(Res.string.feels_alt_here))
+    NumberField(there, { there = it }, stringResource(Res.string.feels_alt_there))
+    val h1 = parseNum(here); val h2 = parseNum(there)
+    if (t != null && h1 != null && h2 != null) {
+        Text(stringResource(Res.string.feels_alt_result, num(org.offark.app.tools.algo.FeelsLike.atAltitude(t, h1, h2), 0)), style = MaterialTheme.typography.headlineSmall)
+    }
+    NoteCard(stringResource(Res.string.feels_note))
 }

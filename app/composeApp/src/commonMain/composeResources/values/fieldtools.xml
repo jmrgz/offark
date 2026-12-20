@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Distancia del rayo, detector de metales, sensación térmica (ideas de Trail Sense, MIT; código propio) -->
+<resources>
+    <string name="tool_lightning">Lightning distance</string>
+    <string name="tool_lightning_sub">How far it strikes and whether the storm is coming</string>
+    <string name="lt_intro">Tap when you see the flash and again when you hear the thunder: sound takes about 3 seconds per kilometre.</string>
+    <string name="lt_flash">⚡ I saw the flash</string>
+    <string name="lt_thunder">🔊 I hear the thunder</string>
+    <string name="lt_cancel">Cancel</string>
+    <string name="lt_counting">%1$s s…</string>
+    <string name="lt_distance">%1$s km</string>
+    <string name="lt_closer">Getting closer</string>
+    <string name="lt_farther">Moving away</string>
+    <string name="lt_same">At the same distance</string>
+    <string name="lt_shelter">Thunder within 30 s (about 10 km): take shelter now, in a building or a closed car. Away from summits, lone trees, water and metal fences.</string>
+    <string name="lt_wait">Wait %1$s more min with no close thunder before going out.</string>
+    <string name="lt_wait_done">30 min have passed since the last close thunder.</string>
+    <string name="lt_history">Earlier</string>
+    <string name="lt_clear">Clear</string>
+    <string name="lt_note">30-30 rule: if thunder comes within 30 s, take shelter; wait 30 minutes after the last one. A rough guide: lightning can strike more than 15 km from the storm.</string>
+    <string name="tool_metal">Metal detector</string>
+    <string name="tool_metal_sub">Iron and steel nearby, with the phone's compass</string>
+    <string name="md_intro">Uses the compass sensor: iron and steel change the magnetic field a few centimetres away. Good for keys, nails, knives or a pipe; not for coins, gold, aluminium or copper.</string>
+    <string name="md_no_sensor">This phone has no compass (magnetometer), or this is the web version.</string>
+    <string name="md_learning">Learning… keep the phone away from any metal for a moment.</string>
+    <string name="md_metal">⚠️ Metal nearby</string>
+    <string name="md_nothing">Nothing</string>
+    <string name="md_values">Change %1$s µT · field %2$s µT</string>
+    <string name="md_threshold">Sensitivity: warn from %1$s µT</string>
+    <string name="md_sound">Beep and vibrate</string>
+    <string name="md_recal">Learn again here</string>
+    <string name="md_note">Sweep the top of the phone (where the compass usually is) slowly, 2-5 cm away. Speakers, magnets, magnetic cases and the charger also set it off.</string>
+    <string name="calc_tab_feels">Feels like</string>
+    <string name="feels_temp">Temperature (°C)</string>
+    <string name="feels_wind">Wind (km/h)</string>
+    <string name="feels_wind_hint">If unsure: breeze 10, wind moving branches 30, hard to walk 50</string>
+    <string name="feels_hum">Humidity (%)</string>
+    <string name="feels_result">Feels like %1$s °C</string>
+    <string name="feels_none">With these values it feels about like the real temperature.</string>
+    <string name="feels_cold">Cold: wrap up, cover head, face and hands.</string>
+    <string name="feels_frost30">Frostbite risk on exposed skin in 10 to 30 minutes: cover it all.</string>
+    <string name="feels_frost10">Frostbite on exposed skin in under 10 minutes: stay in unless you must go out.</string>
+    <string name="feels_frost5">Frostbite on exposed skin in under 5 minutes: danger, stay under shelter.</string>
+    <string name="feels_heat1">Caution: fatigue with long sun exposure or effort.</string>
+    <string name="feels_heat2">Extreme caution: cramps and heat exhaustion possible. Drink and rest in the shade.</string>
+    <string name="feels_heat3">Danger: heat exhaustion likely, heat stroke possible. Avoid effort.</string>
+    <string name="feels_heat4">Extreme danger: heat stroke very likely. Stay in the shade and cool the body.</string>
+    <string name="feels_alt_title">Temperature at another altitude</string>
+    <string name="feels_alt_here">Altitude where you are (m)</string>
+    <string name="feels_alt_there">Altitude you are going to (m)</string>
+    <string name="feels_alt_result">It will be about %1$s °C there</string>
+    <string name="feels_note">Formulas of the US and Canadian weather services. Altitude takes off about 6.5 °C per 1000 m (it can vary a lot with clouds, wind or temperature inversion).</string>
+</resources>

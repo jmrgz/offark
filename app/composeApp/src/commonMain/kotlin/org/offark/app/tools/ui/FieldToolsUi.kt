@@ -1,0 +1,154 @@
+package org.offark.app.tools.ui
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.stringResource
+import org.offark.app.generated.resources.*
+import org.offark.app.tools.Device
+import org.offark.app.tools.KeepScreenOn
+import org.offark.app.tools.Sound
+import org.offark.app.tools.algo.Lightning
+import org.offark.app.tools.algo.MetalDetector
+import kotlin.math.roundToInt
+
+/** Lightning distance: tap at the flash, tap at the thunder. Strikes are kept while the screen is open. */
+@Composable
+fun LightningTool() = ToolColumn {
+    Text(stringResource(Res.string.lt_intro), style = MaterialTheme.typography.bodyLarge)
+    var flashAt by remember { mutableLongStateOf(-1L) }
+    var now by remember { mutableLongStateOf(Device.elapsedMillis()) }
+    val strikes = remember { mutableStateListOf<Pair<Long, Double>>() } // (when, seconds)
+    LaunchedEffect(Unit) { while (true) { delay(100); now = Device.elapsedMillis() } }
+
+    if (flashAt < 0) {
+        BigButton(stringResource(Res.string.lt_flash), onClick = { flashAt = Device.elapsedMillis() }, modifier = Modifier.fillMaxWidth().heightIn(min = 96.dp))
+    } else {
+        val s = (now - flashAt) / 1000.0
+        Text(stringResource(Res.string.lt_counting, oneDec(s)), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        BigButton(stringResource(Res.string.lt_thunder), emergency = true, onClick = {
+            strikes.add(0, Device.elapsedMillis() to (Device.elapsedMillis() - flashAt) / 1000.0); flashAt = -1L
+            if (strikes.size > 20) strikes.removeAt(strikes.lastIndex)
+        }, modifier = Modifier.fillMaxWidth().heightIn(min = 96.dp))
+        OutlinedButton(onClick = { flashAt = -1L }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.lt_cancel)) }
+    }
+    strikes.firstOrNull()?.let { (at, secs) ->
+        val km = Lightning.distanceKm(secs)
+        Text(stringResource(Res.string.lt_distance, oneDec(km)), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
+        strikes.getOrNull(1)?.let { prev ->
+            Text(stringResource(when (Lightning.trend(Lightning.distanceKm(prev.second), km)) {
+                Lightning.Trend.CLOSER -> Res.string.lt_closer
+                Lightning.Trend.FARTHER -> Res.string.lt_farther
+                Lightning.Trend.SAME -> Res.string.lt_same
+            }), style = MaterialTheme.typography.titleMedium)
+        }
+        if (Lightning.shelter(secs)) NoteCard(stringResource(Res.string.lt_shelter), warning = true)
+        val lastAgoMin = ((now - at) / 60_000).toInt()
+        val left = Lightning.WAIT_AFTER_MIN - lastAgoMin
+        if (strikes.any { Lightning.shelter(it.second) }) {
+            Text(
+                if (left > 0) stringResource(Res.string.lt_wait, left.toString()) else stringResource(Res.string.lt_wait_done),
+                style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        if (strikes.size > 1) {
+            Text(stringResource(Res.string.lt_history), style = MaterialTheme.typography.labelLarge)
+            val sep = stringResource(Res.string.rd_dec_sep)
+            Text(strikes.drop(1).take(8).joinToString("  ·  ") { dec1(Lightning.distanceKm(it.second), sep) + " km" }, style = MaterialTheme.typography.bodyMedium)
+        }
+        OutlinedButton(onClick = { strikes.clear() }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.lt_clear)) }
+    }
+    NoteCard(stringResource(Res.string.lt_note))
+}
+
+/** Metal detector with the magnetometer: learns the field, then beeps and vibrates on changes. */
+@Composable
+fun MetalTool() = ToolColumn {
+    Text(stringResource(Res.string.md_intro), style = MaterialTheme.typography.bodyLarge)
+    if (!Device.hasCompass()) { NoteCard(stringResource(Res.string.md_no_sensor), warning = true); return@ToolColumn }
+    KeepScreenOn()
+    val det = remember { MetalDetector() }
+    var delta by remember { mutableStateOf<Double?>(null) }
+    var field by remember { mutableDoubleStateOf(0.0) }
+    var threshold by remember { mutableStateOf(8f) }
+    var sound by remember { mutableStateOf(true) }
+    val trace = remember { mutableStateListOf<Float>() }
+    DisposableEffect(Unit) { onDispose { Sound.stop() } }
+    LaunchedEffect(Unit) {
+        Device.compass().collect { r ->
+            val f = r.fieldMicroTesla ?: return@collect
+            field = f
+            delta = det.add(f)
+            trace.add((delta ?: 0.0).toFloat()); if (trace.size > 200) trace.removeAt(0)
+        }
+    }
+    det.thresholdUt = threshold.toDouble()
+    val hit = det.detected(delta)
+    if (hit && sound) LaunchedEffect(Unit) {
+        while (true) {
+            val d = delta ?: break
+            if (!det.detected(d)) break
+            Sound.beep(1200, 60); Device.vibrate(40)
+            delay(det.beepEveryMs(d))
+        }
+    }
+    val d = delta
+    if (d == null) Text(stringResource(Res.string.md_learning), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+    else {
+        Text(
+            stringResource(if (hit) Res.string.md_metal else Res.string.md_nothing),
+            style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
+            color = if (hit) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+        )
+        Text(stringResource(Res.string.md_values, d.roundToInt().toString(), field.roundToInt().toString()), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    val lineColor = MaterialTheme.colorScheme.primary
+    val limitColor = MaterialTheme.colorScheme.error
+    Canvas(Modifier.fillMaxWidth().height(110.dp)) {
+        val top = maxOf(threshold * 3f, trace.maxOrNull() ?: 0f, 1f)
+        val y = { v: Float -> size.height - size.height * (v / top).coerceIn(0f, 1f) }
+        drawLine(limitColor, Offset(0f, y(threshold)), Offset(size.width, y(threshold)), 2f)
+        val step = size.width / 199f
+        for (i in 1 until trace.size) drawLine(lineColor, Offset((i - 1) * step, y(trace[i - 1])), Offset(i * step, y(trace[i])), 4f)
+    }
+    Text(stringResource(Res.string.md_threshold, threshold.roundToInt().toString()), style = MaterialTheme.typography.labelLarge)
+    Slider(value = threshold, onValueChange = { threshold = it }, valueRange = 2f..40f)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(Res.string.md_sound), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        Switch(checked = sound, onCheckedChange = { sound = it; if (!it) Sound.stop() })
+    }
+    OutlinedButton(onClick = { det.recalibrate(); delta = null; trace.clear() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.md_recal)) }
+    NoteCard(stringResource(Res.string.md_note))
+}
+
+@Composable
+private fun oneDec(x: Double): String = dec1(x, stringResource(Res.string.rd_dec_sep))
+
+private fun dec1(x: Double, sep: String): String {
+    val t = (x * 10).roundToInt()
+    return "${t / 10}$sep${t % 10}"
+}

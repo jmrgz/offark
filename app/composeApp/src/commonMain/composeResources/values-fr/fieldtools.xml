@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Distancia del rayo, detector de metales, sensación térmica (ideas de Trail Sense, MIT; código propio) -->
+<resources>
+    <string name="tool_lightning">Distance de la foudre</string>
+    <string name="tool_lightning_sub">À quelle distance elle tombe et si l’orage approche</string>
+    <string name="lt_intro">Appuyez en voyant l’éclair, puis en entendant le tonnerre : le son met environ 3 secondes par kilomètre.</string>
+    <string name="lt_flash">⚡ J’ai vu l’éclair</string>
+    <string name="lt_thunder">🔊 J’entends le tonnerre</string>
+    <string name="lt_cancel">Annuler</string>
+    <string name="lt_counting">%1$s s…</string>
+    <string name="lt_distance">%1$s km</string>
+    <string name="lt_closer">Se rapproche</string>
+    <string name="lt_farther">S’éloigne</string>
+    <string name="lt_same">À la même distance</string>
+    <string name="lt_shelter">Tonnerre en moins de 30 s (environ 10 km) : abritez-vous tout de suite, dans un bâtiment ou une voiture fermée. Loin des sommets, des arbres isolés, de l’eau et des clôtures métalliques.</string>
+    <string name="lt_wait">Attendez encore %1$s min sans tonnerre proche avant de sortir.</string>
+    <string name="lt_wait_done">30 min sont passées depuis le dernier tonnerre proche.</string>
+    <string name="lt_history">Précédents</string>
+    <string name="lt_clear">Effacer</string>
+    <string name="lt_note">Règle 30-30 : si le tonnerre arrive en moins de 30 s, abritez-vous ; attendez 30 minutes après le dernier. Indicatif : la foudre peut tomber à plus de 15 km de l’orage.</string>
+    <string name="tool_metal">Détecteur de métaux</string>
+    <string name="tool_metal_sub">Fer et acier proches, avec la boussole du téléphone</string>
+    <string name="md_intro">Utilise le capteur de la boussole : le fer et l’acier modifient le champ magnétique à quelques centimètres. Pour des clés, clous, couteaux ou un tuyau ; pas pour les pièces, l’or, l’aluminium ni le cuivre.</string>
+    <string name="md_no_sensor">Ce téléphone n’a pas de boussole (magnétomètre), ou c’est la version web.</string>
+    <string name="md_learning">Apprentissage… éloignez le téléphone de tout métal un instant.</string>
+    <string name="md_metal">⚠️ Métal proche</string>
+    <string name="md_nothing">Rien</string>
+    <string name="md_values">Variation %1$s µT · champ %2$s µT</string>
+    <string name="md_threshold">Sensibilité : prévenir à partir de %1$s µT</string>
+    <string name="md_sound">Biper et vibrer</string>
+    <string name="md_recal">Réapprendre ici</string>
+    <string name="md_note">Passez le haut du téléphone (où se trouve souvent la boussole) lentement, à 2-5 cm. Les haut-parleurs, aimants, étuis aimantés et le chargeur le déclenchent aussi.</string>
+    <string name="calc_tab_feels">Ressenti</string>
+    <string name="feels_temp">Température (°C)</string>
+    <string name="feels_wind">Vent (km/h)</string>
+    <string name="feels_wind_hint">Si vous ne savez pas : brise 10, vent qui agite les branches 30, difficile de marcher 50</string>
+    <string name="feels_hum">Humidité (%)</string>
+    <string name="feels_result">Ressenti %1$s °C</string>
+    <string name="feels_none">Avec ces valeurs, le ressenti est proche de la température réelle.</string>
+    <string name="feels_cold">Froid : couvrez-vous, la tête, le visage et les mains.</string>
+    <string name="feels_frost30">Risque de gelure de la peau en 10 à 30 minutes : couvrez-la entièrement.</string>
+    <string name="feels_frost10">Gelure de la peau en moins de 10 minutes : ne sortez pas sans nécessité.</string>
+    <string name="feels_frost5">Gelure de la peau en moins de 5 minutes : danger, restez à l’abri.</string>
+    <string name="feels_heat1">Prudence : fatigue en cas d’exposition prolongée au soleil ou d’effort.</string>
+    <string name="feels_heat2">Grande prudence : crampes et épuisement par la chaleur possibles. Buvez et reposez-vous à l’ombre.</string>
+    <string name="feels_heat3">Danger : épuisement par la chaleur probable, coup de chaleur possible. Évitez l’effort.</string>
+    <string name="feels_heat4">Danger extrême : coup de chaleur très probable. Restez à l’ombre et refroidissez le corps.</string>
+    <string name="feels_alt_title">Température à une autre altitude</string>
+    <string name="feels_alt_here">Altitude où vous êtes (m)</string>
+    <string name="feels_alt_there">Altitude où vous allez (m)</string>
+    <string name="feels_alt_result">Il y fera environ %1$s °C</string>
+    <string name="feels_note">Formules des services météo des États-Unis et du Canada. L’altitude retire environ 6,5 °C par 1000 m (variable selon les nuages, le vent ou une inversion de température).</string>
+</resources>

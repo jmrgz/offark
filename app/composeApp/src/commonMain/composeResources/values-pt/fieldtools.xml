@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Distancia del rayo, detector de metales, sensación térmica (ideas de Trail Sense, MIT; código propio) -->
+<resources>
+    <string name="tool_lightning">Distância do raio</string>
+    <string name="tool_lightning_sub">A que distância cai e se a tempestade se aproxima</string>
+    <string name="lt_intro">Toque ao ver o relâmpago e de novo ao ouvir o trovão: o som leva uns 3 segundos por quilômetro.</string>
+    <string name="lt_flash">⚡ Vi o relâmpago</string>
+    <string name="lt_thunder">🔊 Ouço o trovão</string>
+    <string name="lt_cancel">Cancelar</string>
+    <string name="lt_counting">%1$s s…</string>
+    <string name="lt_distance">%1$s km</string>
+    <string name="lt_closer">Está se aproximando</string>
+    <string name="lt_farther">Está se afastando</string>
+    <string name="lt_same">À mesma distância</string>
+    <string name="lt_shelter">Trovão em menos de 30 s (uns 10 km): abrigue-se já, num prédio ou carro fechado. Longe de topos, árvores isoladas, água e cercas de metal.</string>
+    <string name="lt_wait">Espere mais %1$s min sem trovões perto antes de sair.</string>
+    <string name="lt_wait_done">Passaram 30 min desde o último trovão perto.</string>
+    <string name="lt_history">Anteriores</string>
+    <string name="lt_clear">Apagar</string>
+    <string name="lt_note">Regra 30-30: se o trovão chega em menos de 30 s, abrigue-se; espere 30 minutos depois do último. É orientativo: o raio pode cair a mais de 15 km da tempestade.</string>
+    <string name="tool_metal">Detector de metais</string>
+    <string name="tool_metal_sub">Ferro e aço por perto, com a bússola do celular</string>
+    <string name="md_intro">Usa o sensor da bússola: ferro e aço mudam o campo magnético a poucos centímetros. Serve para chaves, pregos, facas ou um cano; não para moedas, ouro, alumínio nem cobre.</string>
+    <string name="md_no_sensor">Este celular não tem bússola (magnetômetro), ou é a versão web.</string>
+    <string name="md_learning">Aprendendo… afaste o celular de qualquer metal por um momento.</string>
+    <string name="md_metal">⚠️ Metal perto</string>
+    <string name="md_nothing">Nada</string>
+    <string name="md_values">Mudança %1$s µT · campo %2$s µT</string>
+    <string name="md_threshold">Sensibilidade: avisar a partir de %1$s µT</string>
+    <string name="md_sound">Apitar e vibrar</string>
+    <string name="md_recal">Aprender de novo aqui</string>
+    <string name="md_note">Passe a parte de cima do celular (onde costuma ficar a bússola) devagar, a 2-5 cm. Alto-falantes, ímãs, capas com ímã e o carregador também o disparam.</string>
+    <string name="calc_tab_feels">Sensação térmica</string>
+    <string name="feels_temp">Temperatura (°C)</string>
+    <string name="feels_wind">Vento (km/h)</string>
+    <string name="feels_wind_hint">Se não souber: brisa 10, vento que mexe galhos 30, difícil andar 50</string>
+    <string name="feels_hum">Umidade (%)</string>
+    <string name="feels_result">Sensação de %1$s °C</string>
+    <string name="feels_none">Com estes dados a sensação é mais ou menos a temperatura real.</string>
+    <string name="feels_cold">Frio: agasalhe-se, cubra cabeça, rosto e mãos.</string>
+    <string name="feels_frost30">Risco de congelamento da pele em 10 a 30 minutos: cubra-a toda.</string>
+    <string name="feels_frost10">Congelamento da pele em menos de 10 minutos: não saia se não precisar.</string>
+    <string name="feels_frost5">Congelamento da pele em menos de 5 minutos: perigo, fique abrigado.</string>
+    <string name="feels_heat1">Cuidado: cansaço com muito tempo ao sol ou esforço.</string>
+    <string name="feels_heat2">Muito cuidado: cãibras e exaustão pelo calor possíveis. Beba e descanse na sombra.</string>
+    <string name="feels_heat3">Perigo: exaustão pelo calor provável e insolação possível. Evite esforço.</string>
+    <string name="feels_heat4">Perigo extremo: insolação muito provável. Fique na sombra e resfrie o corpo.</string>
+    <string name="feels_alt_title">Temperatura em outra altitude</string>
+    <string name="feels_alt_here">Altitude onde você está (m)</string>
+    <string name="feels_alt_there">Altitude para onde vai (m)</string>
+    <string name="feels_alt_result">Lá estará uns %1$s °C</string>
+    <string name="feels_note">Fórmulas dos serviços meteorológicos dos EUA e do Canadá. A altitude tira uns 6,5 °C a cada 1000 m (pode variar muito com nuvens, vento ou inversão térmica).</string>
+</resources>
