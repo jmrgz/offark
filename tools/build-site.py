@@ -106,6 +106,15 @@ NEXT = {
         "Modo discreto: los mensajes por sonido en ultrasonido, casi inaudibles para los adultos, a pocos metros.",
         "Texto de la onda corta: lee RTTY y PSK31 desde el altavoz de un receptor (solo recibir).",
         "Plantas y setas peligrosas (beta): guías por regiones con fotos, con qué se confunden y qué hacer si alguien se intoxica.",
+        "Aviso de tormenta con la app cerrada, si tu móvil tiene barómetro.",
+        "Tableros: avisos y kanban para tu grupo por wifi, desde cualquier navegador y sin internet.",
+        "Aviso si no vuelvo: si no confirmas a tiempo, manda un SOS con tu posición a tus contactos.",
+        "Detector de caídas: si te caes o no te mueves, suena y avisa a tus contactos.",
+        "Turnos de guardia, sismógrafo y recordatorios de temporizadores, tomas y caducidades con la app cerrada.",
+        "Centinela con cámara en directo desde el móvil guardia.",
+        "Seguir una ruta con aviso al salirte del camino y perfil de altura.",
+        "Puntos del mapa y dibujos de la pizarra por QR; informar de un error en cualquier guía.",
+        "Fotos por sonido: recibe también los modos Martin, Scottie y PD de los radioaficionados.",
     ],
     "en": [
         "Photos by sound (SSTV): send and receive pictures through the speaker, a walkie-talkie or a radio.",
@@ -121,6 +130,15 @@ NEXT = {
         "Discreet mode: sound messages in ultrasound, nearly inaudible to adults, over a few metres.",
         "Short-wave text: reads RTTY and PSK31 from a receiver’s speaker (receive only).",
         "Dangerous plants and mushrooms (beta): guides by region with photos, what they are mistaken for and what to do if someone is poisoned.",
+        "Storm warning with the app closed, if your phone has a barometer.",
+        "Boards: notices and kanban for your group over Wi-Fi, from any browser and with no internet.",
+        "Alert if I don't return: if you do not confirm in time, it sends an SOS with your position to your contacts.",
+        "Fall detector: if you fall or stop moving, it rings and alerts your contacts.",
+        "Watch shifts, a seismograph and reminders for timers, doses and expiry dates with the app closed.",
+        "Sentinel with a live camera from the guard phone.",
+        "Follow a route with an off-route alert and an elevation profile.",
+        "Map points and whiteboard drawings by QR; report a mistake in any guide.",
+        "Photos by sound: also receives the radio amateurs' Martin, Scottie and PD modes.",
     ],
     "fr": [
         "Photos par le son (SSTV) : envoyez et recevez des images par le haut-parleur, un talkie-walkie ou une radio.",
@@ -136,6 +154,15 @@ NEXT = {
         "Mode discret : les messages par le son en ultrasons, presque inaudibles pour les adultes, à quelques mètres.",
         "Texte des ondes courtes : lit le RTTY et le PSK31 depuis le haut-parleur d’un récepteur (réception seulement).",
         "Plantes et champignons dangereux (bêta) : guides par région avec photos, ce avec quoi on les confond et que faire en cas d’intoxication.",
+        "Alerte tempête app fermée, si votre téléphone a un baromètre.",
+        "Tableaux : annonces et kanban pour votre groupe par Wi-Fi, depuis n’importe quel navigateur et sans internet.",
+        "Alerte si je ne reviens pas : sans confirmation à temps, un SOS part avec votre position vers vos contacts.",
+        "Détecteur de chutes : en cas de chute ou d’immobilité, il sonne et prévient vos contacts.",
+        "Tours de garde, sismographe et rappels de minuteurs, prises et péremptions app fermée.",
+        "Sentinelle avec caméra en direct depuis le téléphone gardien.",
+        "Suivre un itinéraire avec alerte hors trajet et profil d’altitude.",
+        "Points de la carte et dessins du tableau blanc par QR ; signaler une erreur dans n’importe quel guide.",
+        "Photos par le son : reçoit aussi les modes Martin, Scottie et PD des radioamateurs.",
     ],
     "pt": [
         "Fotos por som (SSTV): envie e receba imagens pelo alto-falante, por um walkie-talkie ou por rádio.",
@@ -151,6 +178,15 @@ NEXT = {
         "Modo discreto: as mensagens por som em ultrassom, quase inaudíveis para adultos, a poucos metros.",
         "Texto das ondas curtas: lê RTTY e PSK31 pelo alto-falante de um receptor (só receber).",
         "Plantas e cogumelos perigosos (beta): guias por região com fotos, com o que se confundem e o que fazer se alguém se intoxicar.",
+        "Aviso de tempestade com o app fechado, se o seu celular tiver barômetro.",
+        "Quadros: avisos e kanban para o seu grupo por Wi-Fi, de qualquer navegador e sem internet.",
+        "Aviso se eu não voltar: se você não confirmar a tempo, manda um SOS com sua posição aos seus contatos.",
+        "Detector de quedas: se você cair ou parar de se mexer, toca e avisa seus contatos.",
+        "Turnos de guarda, sismógrafo e lembretes de temporizadores, doses e validades com o app fechado.",
+        "Sentinela com câmera ao vivo pelo celular guarda.",
+        "Seguir uma rota com aviso ao sair dela e perfil de altitude.",
+        "Pontos do mapa e desenhos do quadro branco por QR; informar um erro em qualquer guia.",
+        "Fotos por som: recebe também os modos Martin, Scottie e PD dos radioamadores.",
     ],
 }
 
@@ -229,7 +265,7 @@ def packs(code, cat):
 
 def news(code, lang_dir):
     t = T[code]
-    out = [f'<h3>0.1.4 <span class="tag">{e(t["next"])}</span></h3><ul>'
+    out = [f'<h3>0.1.6 <span class="tag">{e(t["next"])}</span></h3><ul>'
            + "".join(f"<li>{e(x)}</li>" for x in NEXT[code]) + "</ul>"]
     for vc, (ver, day) in sorted(RELEASES.items(), reverse=True):
         f = META / lang_dir / "changelogs" / f"{vc}.txt"

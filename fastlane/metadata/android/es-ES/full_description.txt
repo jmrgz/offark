@@ -5,7 +5,7 @@ Pensado para lo peor: apagones, guerras, caída de internet y de los pagos o cat
 MODO CENTINELA (BETA)
 • Deja un móvil viejo vigilando tu casa, tu negocio o tu campamento: oye ruidos y golpes y ve movimiento con la cámara, en la zona que elijas.
 • Avisa a tu móvil al momento por wifi, por su propio punto de acceso o por la red sin internet de OffArk, también con la pantalla apagada.
-• Historial cifrado, foto de cada alarma, armado por horario y vigilabebés.
+• Cámara en directo, historial cifrado, foto de cada alarma, horario y vigilabebés.
 
 192 GUÍAS PASO A PASO
 • Qué hacer ahora: decisiones guiadas para apagón, sin agua, sin internet o sin pagos.
@@ -14,19 +14,19 @@ MODO CENTINELA (BETA)
 • Refugio, evacuación, accidente nuclear, nube tóxica, epidemias.
 • Agricultura y ganadería: huerto, cereal, plagas, gallinas, ganado, abejas y animales enfermos.
 • Largo plazo: semillas, conservas, reparaciones, soldadura, jabón, trueque, organizar a los vecinos.
-• Lectura fácil con pictogramas, lectura en voz alta y calculadoras dentro de las guías.
+• Lectura fácil con pictogramas y lectura en voz alta.
 
-29 HERRAMIENTAS SIN RED
-• Emergencia: metrónomo RCP, SOS y Morse (también leerlo con la cámara), cartel wifi, baliza Bluetooth, linterna, silbato, torniquete.
-• Orientación y tiempo: brújula con norte verdadero, GPS con «volver al punto», barómetro y altímetro, sol y luna, mapa de estrellas.
-• Medir y calcular: nivel e inclinómetro, podómetro, luxómetro, calculadoras de lejía, raciones, baterías y unidades.
-• Organizarse: temporizadores, medicación, despensa con caducidades, diario, documentos importantes cifrados.
-• Comunicar: mensajes; textos y fotos por sonido, también por walkie; archivos por QR; avisos cercanos; radio de emergencia de 34 países y texto de onda corta; frases en 12 idiomas, traductor, 99 pictogramas, pizarra.
+34 HERRAMIENTAS SIN RED
+• Emergencia: RCP, SOS y Morse (también leerlo con la cámara), cartel wifi, baliza Bluetooth, linterna, silbato, torniquete, detector de caídas y «aviso si no vuelvo».
+• Orientación y tiempo: brújula, GPS con «volver al punto», barómetro con aviso de tormenta, sol y luna, mapa de estrellas.
+• Medir: nivel, podómetro, luxómetro, sismógrafo y calculadoras.
+• Organizarse: Tableros de avisos y kanban para tu grupo por wifi, turnos de guardia, temporizadores y medicación con recordatorios, despensa con caducidades, diario, documentos cifrados.
+• Comunicar: mensajes; textos y fotos por sonido, también por walkie; archivos por QR; avisos cercanos; radio de emergencia de 34 países y onda corta; frases en 12 idiomas, traductor, pictogramas, pizarra.
 
 MAPAS SIN CONEXIÓN
 • Mapa del mundo incluido. Descarga tu zona, un país o un continente: calles, portales, farmacias y fuentes.
 • Relieve y curvas de nivel, búsqueda sin internet, hospital, agua o refugio más cercanos.
-• Graba rutas, marca puntos de encuentro, alijos y peligros, importa y exporta GPX.
+• Graba y sigue rutas (avisa si te sales), perfil de altura, puntos de encuentro, alijos y peligros, GPX.
 
 MENSAJES SIN COBERTURA
 • Red entre móviles por Bluetooth: los mensajes saltan de bolsillo en bolsillo hasta llegar, cifrados para que solo los lea el destinatario.
@@ -36,7 +36,7 @@ PACKS OPCIONALES: EL CONOCIMIENTO DEL MUNDO, OFFLINE
 En el móvil, en una tarjeta SD o en un pendrive:
 • Elige uno o varios idiomas: español, inglés, francés y portugués.
 • Wikipedia entera y Wikipedia de medicina, MDWiki, Wikilibros, Vikidia.
-• Manuales de supervivencia y de campo (FEMA, Ejército de EE. UU.), plantas y setas peligrosas, iFixit, Appropedia, conservas (USDA) y Project Gutenberg.
+• Manuales de supervivencia (FEMA, Ejército de EE. UU.), plantas y setas peligrosas, iFixit, Appropedia, conservas (USDA) y Project Gutenberg.
 • Traductores sin internet: español, francés, portugués, ucraniano y árabe ↔ inglés.
 • IA en el propio móvil, en tres niveles según tu teléfono: charla, resume o pregunta sobre una guía o un artículo. Nada sale del móvil.
 
@@ -49,7 +49,7 @@ PRIVACIDAD Y SEGURIDAD
 • PIN o huella, PIN de pánico que borra tus datos y borrado de emergencia.
 • Modo noche rojo para conservar la visión nocturna.
 
-Y para las horas largas, 28 juegos solo o entre varios móviles: ajedrez, parchís, cartas, sudoku…
+Y 28 juegos, solo o entre varios móviles: ajedrez, parchís, cartas, sudoku…
 
 En español, inglés, francés y portugués.
 

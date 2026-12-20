@@ -5,7 +5,7 @@ Feito para o pior: apagões, guerras, queda da internet e dos pagamentos ou cat�
 MODO SENTINELA (BETA)
 • Deixe um celular antigo vigiando sua casa, seu comércio ou seu acampamento: ouve ruídos e batidas e vê movimento com a câmera, na área que você escolher.
 • Avisa seu celular na hora pelo Wi-Fi, ponto de acesso ou rede sem internet do OffArk, mesmo com a tela apagada.
-• Histórico criptografado, foto de cada alarme, ativação por horário e babá eletrônica.
+• Câmera ao vivo, histórico criptografado, foto de cada alarme, horário e babá eletrônica.
 
 192 GUIAS PASSO A PASSO
 • O que fazer agora: decisões guiadas para apagão, sem água, sem internet ou sem pagamentos.
@@ -14,19 +14,19 @@ MODO SENTINELA (BETA)
 • Abrigo, evacuação, acidente nuclear, nuvem tóxica, epidemias.
 • Agricultura e criação: horta, cereais, pragas, galinhas, criação, abelhas e animais doentes.
 • Longo prazo: sementes, conservas, consertos, solda, sabão, escambo, organizar os vizinhos.
-• Leitura fácil com pictogramas, leitura em voz alta e calculadoras dentro dos guias.
+• Leitura fácil com pictogramas e leitura em voz alta.
 
-29 FERRAMENTAS SEM REDE
-• Emergência: metrônomo de RCP, SOS e Morse (também lido pela câmera), aviso por wifi, baliza Bluetooth, lanterna, apito, registro de torniquete.
-• Orientação e clima: bússola com norte verdadeiro, GPS com "voltar ao ponto", barômetro e altímetro, sol e lua, mapa de estrelas.
-• Medir e calcular: nível e inclinômetro, pedômetro, luxímetro, calculadoras de água sanitária, rações, baterias e unidades.
-• Organizar: temporizadores, medicação, despensa com validades, diário, documentos importantes criptografados.
-• Comunicar: mensagens; textos e fotos por som, também por walkie-talkie; arquivos por QR; avisos próximos; rádio de emergência de 34 países e texto de ondas curtas; frases em 12 idiomas, tradutor, 99 pictogramas, quadro branco.
+34 FERRAMENTAS SEM REDE
+• Emergência: RCP, SOS e Morse (também lido pela câmera), aviso por wifi, baliza Bluetooth, lanterna, apito, torniquete, detector de quedas e "aviso se eu não voltar".
+• Orientação e clima: bússola, GPS com "voltar ao ponto", barômetro com aviso de tempestade, sol e lua, mapa de estrelas.
+• Medir: nível, pedômetro, luxímetro, sismógrafo e calculadoras.
+• Organizar: Quadros de avisos e kanban para o seu grupo por wifi, turnos de guarda, temporizadores e medicação com lembretes, despensa com validades, diário, documentos criptografados.
+• Comunicar: mensagens; textos e fotos por som, também por walkie-talkie; arquivos por QR; avisos próximos; rádio de emergência de 34 países e ondas curtas; frases em 12 idiomas, tradutor, pictogramas, quadro branco.
 
 MAPAS SEM CONEXÃO
 • Mapa do mundo incluído. Baixe sua região, um país ou um continente: ruas, números, farmácias e pontos de água.
 • Relevo e curvas de nível, busca sem internet, hospital, água ou abrigo mais próximos.
-• Grave rotas, marque pontos de encontro, esconderijos e perigos, importe e exporte GPX.
+• Grave e siga rotas (avisa se você sair), perfil de altitude, pontos de encontro, esconderijos e perigos, GPX.
 
 MENSAGENS SEM SINAL
 • Rede entre celulares por Bluetooth: as mensagens pulam de bolso em bolso até chegar, criptografadas para que só o destinatário as leia.
@@ -49,7 +49,7 @@ PRIVACIDADE E SEGURANÇA
 • PIN ou digital, PIN de pânico que apaga seus dados e apagamento de emergência.
 • Modo noite vermelho para preservar a visão noturna.
 
-E para as horas longas, 28 jogos sozinho ou entre vários celulares: xadrez, cartas, sudoku…
+E 28 jogos, sozinho ou entre vários celulares: xadrez, cartas, sudoku…
 
 Em português, espanhol, inglês e francês.
 

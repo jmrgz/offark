@@ -5,7 +5,7 @@ Pensé pour le pire : pannes, guerres, chute d’internet et des paiements ou ca
 MODE SENTINELLE (BÊTA)
 • Un vieux téléphone surveille votre maison, votre commerce ou votre camp : bruits, coups et mouvement à la caméra, dans la zone choisie.
 • Il prévient aussitôt votre téléphone par Wi-Fi, son point d’accès ou le réseau hors ligne d’OffArk, même écran éteint.
-• Historique chiffré, photo de chaque alarme, armement programmé et babyphone.
+• Caméra en direct, historique chiffré, photo des alarmes, horaire et babyphone.
 
 192 GUIDES PAS À PAS
 • Que faire maintenant : panne de courant, sans eau, sans internet ou sans paiements.
@@ -14,19 +14,19 @@ MODE SENTINELLE (BÊTA)
 • Abri, évacuation, accident nucléaire, nuage toxique, épidémies.
 • Agriculture : potager, céréales, poules, moutons, chèvres.
 • Long terme : semences, conserves, réparations, soudure, savon, troc, organiser le voisinage.
-• Lecture facile avec pictogrammes, lecture à voix haute et calculatrices dans les guides.
+• Lecture facile avec pictogrammes et lecture à voix haute.
 
-29 OUTILS SANS RÉSEAU
-• Urgence : métronome RCP, SOS et Morse (lu aussi par la caméra), panneau wifi, balise Bluetooth, lampe, sifflet, garrot.
-• Orientation et météo : boussole, GPS avec « retour au point », baromètre et altimètre, soleil et lune, carte des étoiles.
-• Mesurer et calculer : niveau et inclinomètre, podomètre, luxmètre, calculatrices d’eau de Javel, rations et unités.
-• S’organiser : minuteurs, médicaments, garde-manger avec dates de péremption, journal, documents importants chiffrés.
-• Communiquer : messages ; textes et photos par le son, aussi par talkie ; fichiers par QR ; annonces proches ; radio d’urgence de 34 pays et texte des ondes courtes ; phrases en 12 langues, traducteur, 99 pictogrammes, tableau blanc.
+34 OUTILS SANS RÉSEAU
+• Urgence : RCP, SOS et Morse (lu aussi par la caméra), panneau wifi, balise Bluetooth, lampe, sifflet, garrot, détecteur de chutes et « alerte si je ne reviens pas ».
+• Orientation et météo : boussole, GPS avec « retour au point », baromètre avec alerte tempête, soleil, lune, étoiles.
+• Mesurer : niveau, podomètre, luxmètre, sismographe et calculatrices.
+• S’organiser : Tableaux d’annonces et kanban du groupe par wifi, tours de garde, minuteurs et médicaments avec rappels, garde-manger avec péremptions, journal, documents chiffrés.
+• Communiquer : messages ; textes et photos par le son, aussi par talkie ; fichiers par QR ; annonces proches ; radio d’urgence de 34 pays et ondes courtes ; phrases en 12 langues, traducteur, pictogrammes, tableau blanc.
 
 CARTES HORS LIGNE
 • Carte du monde incluse. Téléchargez votre zone, un pays ou un continent : rues, numéros, pharmacies et points d’eau.
 • Relief et courbes de niveau, recherche hors ligne, hôpital, eau ou abri le plus proche.
-• Enregistrez des itinéraires, marquez rendez-vous, caches et dangers, import et export GPX.
+• Enregistrez et suivez des itinéraires (alerte hors trajet), profil d’altitude, rendez-vous, caches et dangers, GPX.
 
 MESSAGES SANS RÉSEAU
 • Réseau entre téléphones par Bluetooth : les messages passent de poche en poche jusqu’à destination, chiffrés pour que seul le destinataire les lise.
@@ -36,7 +36,7 @@ PACKS OPTIONNELS : LE SAVOIR DU MONDE, HORS LIGNE
 Sur le téléphone, une carte SD ou une clé USB :
 • Une ou plusieurs langues : français, anglais, espagnol, portugais.
 • Wikipédia complète et Wikipédia médecine, MDWiki, Wikilivres, Vikidia.
-• Manuels de survie et d’agriculture (FEMA, armée américaine), plantes et champignons dangereux, iFixit, Appropedia, conserves (USDA) et Projet Gutenberg.
+• Manuels de survie (FEMA, armée américaine), plantes et champignons dangereux, iFixit, Appropedia, conserves (USDA) et Projet Gutenberg.
 • Traducteurs hors ligne : espagnol, français, portugais, ukrainien et arabe ↔ anglais.
 • IA dans le téléphone, en trois niveaux : discutez, résumez ou interrogez un guide ou un article. Rien ne quitte le téléphone.
 
@@ -49,7 +49,7 @@ CONFIDENTIALITÉ ET SÉCURITÉ
 • PIN ou empreinte, PIN de panique qui efface vos données et effacement d’urgence.
 • Mode nuit rouge pour préserver la vision nocturne.
 
-Et pour les longues heures, 28 jeux seul ou entre plusieurs téléphones : échecs, cartes, sudoku…
+Et 28 jeux, seul ou entre plusieurs téléphones : échecs, cartes, sudoku…
 
 En français, espagnol, anglais et portugais.
 

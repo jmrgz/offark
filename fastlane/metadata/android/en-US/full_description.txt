@@ -5,7 +5,7 @@ Built for the worst: blackouts, wars, the internet and payments going down, or d
 SENTINEL MODE (BETA)
 • Leave an old phone watching your home, your shop or your camp: it hears noises and knocks and sees movement with the camera, in the area you choose.
 • It alerts your phone at once over Wi-Fi, its own hotspot or OffArk's offline network, even with the screen off.
-• Encrypted history, a photo of each alarm, scheduled arming and a baby monitor.
+• Live camera, encrypted history, a photo of each alarm, schedule and baby monitor.
 
 192 STEP-BY-STEP GUIDES
 • What to do now: guided decisions for blackouts, no water, no internet or no payments.
@@ -14,19 +14,19 @@ SENTINEL MODE (BETA)
 • Shelter, evacuation, nuclear accidents, toxic clouds, epidemics.
 • Farming and livestock: garden, grain, pests, chickens, livestock, bees and sick animals.
 • Long term: seeds, canning, repairs, welding, soap, barter, organising your neighbours.
-• Easy reading with pictograms, read aloud and calculators inside the guides.
+• Easy reading with pictograms and read aloud.
 
-29 TOOLS THAT NEED NO NETWORK
-• Emergency: CPR metronome, SOS and Morse (also read with the camera), Wi-Fi sign, Bluetooth beacon, flashlight, whistle, tourniquet log.
-• Navigation and weather: compass with true north, GPS with "back to point", barometer and altimeter, sun and moon, star map.
-• Measure and calculate: level and inclinometer, pedometer, light meter, calculators for bleach, rations, batteries and units.
-• Organise: timers, medication, pantry with expiry dates, diary, encrypted important documents.
-• Communicate: messages; texts and photos by sound, also over a walkie-talkie; files by QR; nearby notices; emergency radio for 34 countries and short-wave text; phrases in 12 languages, translator, 99 pictograms, whiteboard.
+34 TOOLS THAT NEED NO NETWORK
+• Emergency: CPR, SOS and Morse (also read with the camera), Wi-Fi sign, Bluetooth beacon, flashlight, whistle, tourniquet, fall detector and "alert if I don't return".
+• Navigation and weather: compass, GPS with "back to point", barometer with storm warning, sun and moon, star map.
+• Measure: level, pedometer, light meter, seismograph and calculators.
+• Organise: Boards of notices and kanban for your group over Wi-Fi, watch shifts, timers and medication with reminders, pantry with expiry dates, diary, encrypted documents.
+• Communicate: messages; texts and photos by sound, also over a walkie-talkie; files by QR; nearby notices; emergency radio for 34 countries and short wave; phrases in 12 languages, translator, pictograms, whiteboard.
 
 OFFLINE MAPS
 • World map included. Download your area, a country or a continent: streets, house numbers, pharmacies and water points.
 • Terrain and contour lines, offline search, nearest hospital, water or shelter.
-• Record routes, mark meeting points, caches and hazards, import and export GPX.
+• Record and follow routes (alerts if you stray), elevation profile, meeting points, caches and hazards, GPX.
 
 MESSAGES WITHOUT SIGNAL
 • Phone-to-phone network over Bluetooth: messages hop from pocket to pocket until they arrive, encrypted so only the recipient can read them.
@@ -49,7 +49,7 @@ PRIVACY AND SECURITY
 • PIN or fingerprint, a panic PIN that wipes your data and emergency wipe.
 • Red night mode to keep your night vision.
 
-And for the long hours, 28 games alone or across several phones: chess, cards, dominoes, sudoku…
+And 28 games, alone or across several phones: chess, cards, dominoes, sudoku…
 
 In English, Spanish, French and Portuguese.
 
