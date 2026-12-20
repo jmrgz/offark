@@ -124,6 +124,14 @@ expect object LocalShare {
     /** F80: a new admin key (the old one stops working). */
     fun newCommunityKey()
 
+    /** F80: saves the community to a file the user picks (to move the host to another phone, or as a backup). */
+    @Composable
+    fun rememberCommunityExport(onDone: (Boolean) -> Unit): () -> Unit
+
+    /** F80: replaces the community with a saved copy the user picks; false if the file is not one. */
+    @Composable
+    fun rememberCommunityImport(onDone: (Boolean) -> Unit): () -> Unit
+
     /**
      * System file picker (several files, any type, also from SD / USB): the files are added to
      * [LocalShareStatus.files] for this session only. Files inside OffArk's own storage are refused.

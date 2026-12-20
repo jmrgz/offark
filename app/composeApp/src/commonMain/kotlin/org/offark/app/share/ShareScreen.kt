@@ -309,6 +309,7 @@ private fun ContentChooser(st: LocalShareStatus) {
         Text(stringResource(Res.string.share_community_key, st.communityKey), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         Text(stringResource(Res.string.share_community_key_note, st.communityChannels, st.communityBoards), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         TextButton(onClick = { LocalShare.newCommunityKey() }) { Text(stringResource(Res.string.share_community_new_key)) }
+        CommunityCopies()
     }
     val offered = SharePolicy.offered(st.app, st.appOn, st.content, st.chosen, st.mine + st.files)
     if (offered.isEmpty() && !st.librariesOn && !st.communityOn) NoteCard(stringResource(Res.string.share_what_nothing), warning = true)
@@ -426,4 +427,29 @@ fun ShareAppEntry(onClick: () -> Unit) {
             Icon(painterResource(Res.drawable.ic_chevron), null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
         }
     }
+}
+
+/** F80: save the community to a file, or restore one (replaces what there is, after asking). */
+@Composable
+private fun CommunityCopies() {
+    var message by remember { mutableStateOf<String?>(null) }
+    var confirm by remember { mutableStateOf(false) }
+    val saved = stringResource(Res.string.share_community_saved)
+    val restored = stringResource(Res.string.share_community_restored)
+    val failed = stringResource(Res.string.share_community_copy_failed)
+    val export = LocalShare.rememberCommunityExport { ok -> message = if (ok) saved else failed }
+    val import = LocalShare.rememberCommunityImport { ok -> message = if (ok) restored else failed }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(onClick = { message = null; export() }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.share_community_save)) }
+        OutlinedButton(onClick = { message = null; confirm = true }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.share_community_restore)) }
+    }
+    Text(stringResource(Res.string.share_community_copy_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    message?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+    if (confirm) androidx.compose.material3.AlertDialog(
+        onDismissRequest = { confirm = false },
+        title = { Text(stringResource(Res.string.share_community_restore)) },
+        text = { Text(stringResource(Res.string.share_community_restore_text)) },
+        confirmButton = { TextButton(onClick = { confirm = false; import() }) { Text(stringResource(Res.string.share_community_restore)) } },
+        dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(Res.string.share_community_cancel)) } },
+    )
 }

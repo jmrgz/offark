@@ -192,3 +192,13 @@ class CommunityWebTest {
         assertNotNull(CommunityText.t("fr", "boards"))
     }
 }
+
+class CommunityCopyTest {
+    @Test fun onlyACommunityFileIsRestored() {
+        val d = CommunityOps.addChannel(CommunityData(), "Avisos")!!
+        assertEquals(d, CommunityOps.decodeCopy(CommunityOps.encode(d)))
+        assertNull(CommunityOps.decodeCopy("{\"format\":1,\"items\":[]}"), "another JSON (a pack index) is not a copy")
+        assertNull(CommunityOps.decodeCopy("hola"))
+        assertNull(CommunityOps.decodeCopy(""))
+    }
+}

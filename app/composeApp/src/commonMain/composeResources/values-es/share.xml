@@ -169,4 +169,12 @@
     <string name="share_community_new_key">Nueva clave</string>
     <string name="share_community_url">Comunidad: %1$s</string>
     <string name="share_community_open">Abrirla aquí</string>
+    <string name="share_community_save">Guardar copia</string>
+    <string name="share_community_restore">Recuperar copia</string>
+    <string name="share_community_copy_note">Guárdala en la SD o en un pendrive: sirve para que otro móvil tome el relevo o para recuperarla si este se rompe.</string>
+    <string name="share_community_saved">Copia guardada.</string>
+    <string name="share_community_restored">Copia recuperada.</string>
+    <string name="share_community_copy_failed">No se ha podido usar ese archivo.</string>
+    <string name="share_community_restore_text">Lo que hay ahora en la comunidad se sustituye por la copia que elijas (la actual queda de repuesto en este móvil).</string>
+    <string name="share_community_cancel">Cancelar</string>
 </resources>

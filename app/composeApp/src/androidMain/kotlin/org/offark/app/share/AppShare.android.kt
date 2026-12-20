@@ -187,6 +187,48 @@ actual object LocalShare {
         }.start()
     }
 
+    @Composable
+    actual fun rememberCommunityExport(onDone: (Boolean) -> Unit): () -> Unit {
+        val cb = androidx.compose.runtime.rememberUpdatedState(onDone)
+        val launcher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+            if (uri == null) return@rememberLauncherForActivityResult
+            Thread {
+                val text = org.offark.app.community.CommunityOps.encode(org.offark.app.community.CommunityStore.data)
+                val ok = runCatching { AndroidPlatform.appContext.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.encodeToByteArray()) } }.isSuccess
+                main.post { cb.value(ok) }
+            }.start()
+        }
+        return remember(launcher) {
+            { runCatching { launcher.launch("offark-comunidad-" + java.time.LocalDate.now() + ".json") }; Unit }
+        }
+    }
+
+    @Composable
+    actual fun rememberCommunityImport(onDone: (Boolean) -> Unit): () -> Unit {
+        val cb = androidx.compose.runtime.rememberUpdatedState(onDone)
+        val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri == null) return@rememberLauncherForActivityResult
+            Thread {
+                val max = org.offark.app.community.CommunityLimits.BYTES * 2
+                val text = runCatching {
+                    AndroidPlatform.appContext.contentResolver.openInputStream(uri)!!.use { input ->
+                        // Android 8+: no readNBytes; read at most max + 1 bytes by hand.
+                        val out = java.io.ByteArrayOutputStream()
+                        val buf = ByteArray(64 * 1024)
+                        while (out.size() <= max) { val n = input.read(buf); if (n < 0) break; out.write(buf, 0, n) }
+                        if (out.size() > max) null else out.toByteArray().decodeToString()
+                    }
+                }.getOrNull()
+                val d = org.offark.app.community.CommunityOps.decodeCopy(text)
+                val store = org.offark.app.community.CommunityStore
+                val ok = d != null && store.replace(d)
+                if (ok) { val (ch, bo) = store.counts(); update { it.copy(communityChannels = ch, communityBoards = bo) } }
+                main.post { cb.value(ok) }
+            }.start()
+        }
+        return remember(launcher) { { runCatching { launcher.launch(arrayOf("application/json", "application/octet-stream", "text/plain", "*/*")) }; Unit } }
+    }
+
     actual fun newCommunityKey() {
         val key = org.offark.app.community.CommunityStore.newAdminKey()
         update { it.copy(communityKey = key) }

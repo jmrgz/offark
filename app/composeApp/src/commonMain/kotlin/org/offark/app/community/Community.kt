@@ -87,6 +87,13 @@ object CommunityLimits {
 object CommunityOps {
     val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
 
+    /** A copy to restore: null unless it is really a community file (not any JSON). */
+    fun decodeCopy(text: String?): CommunityData? {
+        if (text.isNullOrBlank() || text.length > CommunityLimits.BYTES * 2) return null
+        val d = runCatching { json.decodeFromString(CommunityData.serializer(), text) }.getOrNull() ?: return null
+        return d.takeIf { "\"boards\"" in text || "\"channels\"" in text || "\"seq\"" in text }
+    }
+
     fun decode(text: String?): CommunityData = text?.let { runCatching { json.decodeFromString(CommunityData.serializer(), it) }.getOrNull() } ?: CommunityData()
     fun encode(d: CommunityData): String = json.encodeToString(CommunityData.serializer(), d)
 

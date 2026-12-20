@@ -66,5 +66,8 @@ object CommunityStore : CommunityRepo {
     /** A new key (the old one stops working: whoever had it must type the new one). */
     fun newAdminKey(): String = synchronized(lock) { KeyValueStore.put(KEY_ADMIN, null); adminKey() }
 
+    /** Replaces everything with a restored copy (the current data stays as ".bak"). */
+    fun replace(d: CommunityData): Boolean = update { d } == CommunityUpdate.DONE
+
     fun counts(): Pair<Int, Int> = data.let { it.channels.size to it.boards.size }
 }

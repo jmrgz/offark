@@ -169,4 +169,12 @@
     <string name="share_community_new_key">Nova chave</string>
     <string name="share_community_url">Comunidade: %1$s</string>
     <string name="share_community_open">Abrir aqui</string>
+    <string name="share_community_save">Salvar cópia</string>
+    <string name="share_community_restore">Recuperar cópia</string>
+    <string name="share_community_copy_note">Salve no cartão SD ou num pendrive: serve para outro celular assumir ou para recuperar se este quebrar.</string>
+    <string name="share_community_saved">Cópia salva.</string>
+    <string name="share_community_restored">Cópia recuperada.</string>
+    <string name="share_community_copy_failed">Não foi possível usar esse arquivo.</string>
+    <string name="share_community_restore_text">O que há agora na comunidade é substituído pela cópia que você escolher (a atual fica de reserva neste celular).</string>
+    <string name="share_community_cancel">Cancelar</string>
 </resources>

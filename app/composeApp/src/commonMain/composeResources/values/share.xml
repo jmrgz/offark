@@ -169,4 +169,12 @@
     <string name="share_community_new_key">New key</string>
     <string name="share_community_url">Community: %1$s</string>
     <string name="share_community_open">Open it here</string>
+    <string name="share_community_save">Save a copy</string>
+    <string name="share_community_restore">Restore a copy</string>
+    <string name="share_community_copy_note">Save it on the SD card or a USB drive: it lets another phone take over as host, or recovers it if this one breaks.</string>
+    <string name="share_community_saved">Copy saved.</string>
+    <string name="share_community_restored">Copy restored.</string>
+    <string name="share_community_copy_failed">That file could not be used.</string>
+    <string name="share_community_restore_text">Whatever is in the community now is replaced by the copy you choose (the current one is kept as a spare on this phone).</string>
+    <string name="share_community_cancel">Cancel</string>
 </resources>

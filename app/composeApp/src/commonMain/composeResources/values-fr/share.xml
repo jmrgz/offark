@@ -169,4 +169,12 @@
     <string name="share_community_new_key">Nouvelle clé</string>
     <string name="share_community_url">Communauté : %1$s</string>
     <string name="share_community_open">L’ouvrir ici</string>
+    <string name="share_community_save">Enregistrer une copie</string>
+    <string name="share_community_restore">Restaurer une copie</string>
+    <string name="share_community_copy_note">Enregistrez-la sur la carte SD ou une clé USB : un autre téléphone peut prendre le relais, ou la récupérer si celui-ci casse.</string>
+    <string name="share_community_saved">Copie enregistrée.</string>
+    <string name="share_community_restored">Copie restaurée.</string>
+    <string name="share_community_copy_failed">Ce fichier n’a pas pu être utilisé.</string>
+    <string name="share_community_restore_text">Ce qu’il y a maintenant dans la communauté est remplacé par la copie choisie (l’actuelle reste en réserve sur ce téléphone).</string>
+    <string name="share_community_cancel">Annuler</string>
 </resources>
