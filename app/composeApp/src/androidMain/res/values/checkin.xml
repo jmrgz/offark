@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F47 Aviso si no vuelvo -->
+<resources>
+    <string name="ci_channel">Alert if I do not come back</string>
+    <string name="ci_back">I am back</string>
+    <string name="ci_plus30">+30 min</string>
+    <string name="ci_ask_title">Are you back?</string>
+    <string name="ci_ask_text">You said you would be back by %1$s. If you do not confirm, your contacts will be alerted with your position.</string>
+    <string name="ci_sent_title">Alert sent</string>
+    <string name="ci_sent_text">You did not confirm you were back: an SOS went to %1$d contacts over the phone-to-phone network.</string>
+    <string name="ci_msg_not_back">⚠️ Automatic OffArk alert: I have not confirmed I am back (I was due back by %1$s).</string>
+    <string name="ci_msg_went">I went out to: %1$s.</string>
+    <string name="ci_msg_position">My last known position is attached (from %1$s).</string>
+</resources>

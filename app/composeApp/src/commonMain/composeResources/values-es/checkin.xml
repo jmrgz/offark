@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F47 Aviso si no vuelvo -->
+<resources>
+    <string name="tool_checkin">Aviso si no vuelvo</string>
+    <string name="tool_checkin_sub">Si no confirmas que has vuelto, avisa a tus contactos con tu posición</string>
+    <string name="ci_intro">Antes de salir (a por agua, a explorar, a una guardia) di a qué hora vuelves. Diez minutos antes el móvil te pregunta «¿Has vuelto?». Si no lo confirmas, manda solo un SOS con tu última posición a los contactos que elijas.</string>
+    <string name="ci_only_android">Funciona en la app de Android.</string>
+    <string name="ci_note">A dónde vas o qué vas a hacer</string>
+    <string name="ci_note_hint">Al río a por agua, por el camino del norte</string>
+    <string name="ci_back_in">Vuelvo en</string>
+    <string name="ci_back_at">Hora de vuelta: %1$s</string>
+    <string name="ci_grace">Margen antes de avisar</string>
+    <string name="ci_grace_none">Ninguno</string>
+    <string name="ci_who">A quién avisar</string>
+    <string name="ci_no_contacts">No tienes contactos todavía. Añádelos en Mensajes (escaneando su QR) y vuelve aquí.</string>
+    <string name="ci_open_messages">Abrir Mensajes</string>
+    <string name="ci_position">Enviar mi última posición</string>
+    <string name="ci_mesh_off">La red entre móviles está apagada: el aviso se guardará y saldrá cuando la enciendas. Enciéndela en Mensajes para que salga solo.</string>
+    <string name="ci_start">Empezar</string>
+    <string name="ci_how">El aviso viaja de móvil en móvil (Bluetooth), cifrado, hasta tus contactos: tarda más cuanto menos gente haya cerca. Con «He vuelto» no se envía nada.</string>
+    <string name="ci_active_title">Vuelves antes de las %1$s</string>
+    <string name="ci_left">Quedan %1$s</string>
+    <string name="ci_late">¡Ya es la hora! Si no confirmas, se avisará a las %1$s</string>
+    <string name="ci_will_warn">Avisará a: %1$s</string>
+    <string name="ci_back">He vuelto</string>
+    <string name="ci_was_sent">No confirmaste la vuelta y se envió el SOS a tus contactos. Si estás bien, díselo en Mensajes.</string>
+    <string name="ci_done">Entendido</string>
+    <string name="ci_min">%1$d min</string>
+    <string name="ci_hours">%1$d h</string>
+    <string name="ci_hours_min">%1$d h %2$d min</string>
+</resources>

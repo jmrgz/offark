@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F47 Aviso si no vuelvo -->
+<resources>
+    <string name="tool_checkin">Alerte si je ne reviens pas</string>
+    <string name="tool_checkin_sub">Si vous ne confirmez pas votre retour, prévient vos contacts avec votre position</string>
+    <string name="ci_intro">Avant de sortir (chercher de l’eau, explorer, une garde), dites à quelle heure vous rentrez. Dix minutes avant, le téléphone demande « Êtes-vous rentré ? ». Sans confirmation, il envoie un SOS avec votre dernière position aux contacts choisis.</string>
+    <string name="ci_only_android">Fonctionne dans l’app Android.</string>
+    <string name="ci_note">Où vous allez ou pour quoi faire</string>
+    <string name="ci_note_hint">À la rivière chercher de l’eau, par le chemin du nord</string>
+    <string name="ci_back_in">De retour dans</string>
+    <string name="ci_back_at">Retour à : %1$s</string>
+    <string name="ci_grace">Marge avant d’alerter</string>
+    <string name="ci_grace_none">Aucune</string>
+    <string name="ci_who">Qui prévenir</string>
+    <string name="ci_no_contacts">Vous n’avez pas encore de contacts. Ajoutez-les dans Messages (en scannant leur QR) et revenez ici.</string>
+    <string name="ci_open_messages">Ouvrir Messages</string>
+    <string name="ci_position">Envoyer ma dernière position</string>
+    <string name="ci_mesh_off">Le réseau entre téléphones est éteint : l’alerte attendra qu’il soit allumé. Allumez-le dans Messages pour qu’elle parte toute seule.</string>
+    <string name="ci_start">Commencer</string>
+    <string name="ci_how">L’alerte voyage de téléphone en téléphone (Bluetooth), chiffrée, jusqu’à vos contacts : plus il y a peu de monde, plus c’est long. Avec « Je suis rentré », rien n’est envoyé.</string>
+    <string name="ci_active_title">De retour avant %1$s</string>
+    <string name="ci_left">Encore %1$s</string>
+    <string name="ci_late">C’est l’heure ! Sans confirmation, l’alerte part à %1$s</string>
+    <string name="ci_will_warn">Préviendra : %1$s</string>
+    <string name="ci_back">Je suis rentré</string>
+    <string name="ci_was_sent">Retour non confirmé : le SOS a été envoyé à vos contacts. Si tout va bien, dites-le-leur dans Messages.</string>
+    <string name="ci_done">Compris</string>
+    <string name="ci_min">%1$d min</string>
+    <string name="ci_hours">%1$d h</string>
+    <string name="ci_hours_min">%1$d h %2$d min</string>
+</resources>

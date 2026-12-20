@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F47 Aviso si no vuelvo -->
+<resources>
+    <string name="ci_channel">Aviso si no vuelvo</string>
+    <string name="ci_back">He vuelto</string>
+    <string name="ci_plus30">+30 min</string>
+    <string name="ci_ask_title">¿Has vuelto?</string>
+    <string name="ci_ask_text">Dijiste que volverías a las %1$s. Si no confirmas, se avisará a tus contactos con tu posición.</string>
+    <string name="ci_sent_title">Aviso enviado</string>
+    <string name="ci_sent_text">No confirmaste la vuelta: se ha mandado un SOS a %1$d contactos por la red entre móviles.</string>
+    <string name="ci_msg_not_back">⚠️ Aviso automático de OffArk: no he confirmado que he vuelto (tenía que volver a las %1$s).</string>
+    <string name="ci_msg_went">Salí a: %1$s.</string>
+    <string name="ci_msg_position">Va mi última posición conocida (de las %1$s).</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F47 Aviso si no vuelvo -->
+<resources>
+    <string name="ci_channel">Alerte si je ne reviens pas</string>
+    <string name="ci_back">Je suis rentré</string>
+    <string name="ci_plus30">+30 min</string>
+    <string name="ci_ask_title">Êtes-vous rentré ?</string>
+    <string name="ci_ask_text">Vous deviez rentrer à %1$s. Sans confirmation, vos contacts seront prévenus avec votre position.</string>
+    <string name="ci_sent_title">Alerte envoyée</string>
+    <string name="ci_sent_text">Retour non confirmé : un SOS est parti vers %1$d contacts par le réseau entre téléphones.</string>
+    <string name="ci_msg_not_back">⚠️ Alerte automatique d’OffArk : je n’ai pas confirmé mon retour (je devais rentrer à %1$s).</string>
+    <string name="ci_msg_went">Je suis parti pour : %1$s.</string>
+    <string name="ci_msg_position">Voici ma dernière position connue (de %1$s).</string>
+</resources>

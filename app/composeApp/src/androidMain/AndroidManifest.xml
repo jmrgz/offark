@@ -235,6 +235,14 @@
             android:name=".sentinel.SentinelService"
             android:exported="false"
             android:foregroundServiceType="microphone|camera|connectedDevice" />
+        <!-- «Aviso si no vuelvo» (F47): the question and the SOS when the time is up (org.offark.app.checkin) -->
+        <service
+            android:name=".checkin.CheckInJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver
+            android:name=".checkin.CheckInActionReceiver"
+            android:exported="false" />
         <!-- Tableros (F80): runs only while the user has the boards open (org.offark.app.community.BoardsService) -->
         <service
             android:name=".community.BoardsService"

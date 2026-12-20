@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F47 Aviso si no vuelvo -->
+<resources>
+    <string name="tool_checkin">Aviso se eu não voltar</string>
+    <string name="tool_checkin_sub">Se você não confirmar a volta, avisa seus contatos com sua posição</string>
+    <string name="ci_intro">Antes de sair (buscar água, explorar, uma guarda), diga a que horas volta. Dez minutos antes o celular pergunta «Você voltou?». Se não confirmar, manda um SOS com sua última posição aos contatos que escolher.</string>
+    <string name="ci_only_android">Funciona no app de Android.</string>
+    <string name="ci_note">Aonde vai ou o que vai fazer</string>
+    <string name="ci_note_hint">Ao rio buscar água, pelo caminho do norte</string>
+    <string name="ci_back_in">Volto em</string>
+    <string name="ci_back_at">Volta às: %1$s</string>
+    <string name="ci_grace">Margem antes de avisar</string>
+    <string name="ci_grace_none">Nenhuma</string>
+    <string name="ci_who">Quem avisar</string>
+    <string name="ci_no_contacts">Você ainda não tem contatos. Adicione em Mensagens (lendo o QR deles) e volte aqui.</string>
+    <string name="ci_open_messages">Abrir Mensagens</string>
+    <string name="ci_position">Enviar minha última posição</string>
+    <string name="ci_mesh_off">A rede entre celulares está desligada: o aviso vai esperar até ligá-la. Ligue em Mensagens para ele sair sozinho.</string>
+    <string name="ci_start">Começar</string>
+    <string name="ci_how">O aviso viaja de celular em celular (Bluetooth), cifrado, até seus contatos: quanto menos gente perto, mais demora. Com «Voltei» nada é enviado.</string>
+    <string name="ci_active_title">Volta antes das %1$s</string>
+    <string name="ci_left">Faltam %1$s</string>
+    <string name="ci_late">Já é a hora! Se não confirmar, o aviso sai às %1$s</string>
+    <string name="ci_will_warn">Vai avisar: %1$s</string>
+    <string name="ci_back">Voltei</string>
+    <string name="ci_was_sent">Você não confirmou a volta e o SOS foi enviado aos seus contatos. Se está bem, avise em Mensagens.</string>
+    <string name="ci_done">Entendido</string>
+    <string name="ci_min">%1$d min</string>
+    <string name="ci_hours">%1$d h</string>
+    <string name="ci_hours_min">%1$d h %2$d min</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F47 Aviso si no vuelvo -->
+<resources>
+    <string name="tool_checkin">Alert if I don\'t return</string>
+    <string name="tool_checkin_sub">If you don\'t confirm you\'re back, it alerts your contacts with your position</string>
+    <string name="ci_intro">Before going out (for water, to explore, on watch) say when you will be back. Ten minutes before, the phone asks «Are you back?». If you do not confirm, it sends an SOS with your last position to the contacts you choose.</string>
+    <string name="ci_only_android">Works in the Android app.</string>
+    <string name="ci_note">Where you are going or what for</string>
+    <string name="ci_note_hint">To the river for water, by the north path</string>
+    <string name="ci_back_in">Back in</string>
+    <string name="ci_back_at">Back by: %1$s</string>
+    <string name="ci_grace">Margin before alerting</string>
+    <string name="ci_grace_none">None</string>
+    <string name="ci_who">Who to alert</string>
+    <string name="ci_no_contacts">You have no contacts yet. Add them in Messages (by scanning their QR) and come back here.</string>
+    <string name="ci_open_messages">Open Messages</string>
+    <string name="ci_position">Send my last position</string>
+    <string name="ci_mesh_off">The phone-to-phone network is off: the alert will wait until you turn it on. Turn it on in Messages so it leaves by itself.</string>
+    <string name="ci_start">Start</string>
+    <string name="ci_how">The alert travels phone to phone (Bluetooth), encrypted, to your contacts: the fewer people nearby, the longer it takes. With «I am back» nothing is sent.</string>
+    <string name="ci_active_title">Back by %1$s</string>
+    <string name="ci_left">%1$s left</string>
+    <string name="ci_late">Time is up! If you do not confirm, the alert goes at %1$s</string>
+    <string name="ci_will_warn">Will alert: %1$s</string>
+    <string name="ci_back">I am back</string>
+    <string name="ci_was_sent">You did not confirm you were back and the SOS was sent to your contacts. If you are fine, tell them in Messages.</string>
+    <string name="ci_done">Understood</string>
+    <string name="ci_min">%1$d min</string>
+    <string name="ci_hours">%1$d h</string>
+    <string name="ci_hours_min">%1$d h %2$d min</string>
+</resources>
