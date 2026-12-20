@@ -1,10 +1,19 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 20 dic 2026, 6:00. Rama `feat/0.1.6` (subida; sale de `feat/0.1.5`, que sale de `main` = 0.1.4).
-858 pruebas automáticas, 0 fallos. **Una sola subida a Play con todo** (decisión del dueño, 20 dic): 0.1.4 + 0.1.5 + 0.1.6.
+Última actualización: 20 dic 2026, 18:00. Rama `feat/0.1.6` (sale de `feat/0.1.5`, que sale de `main` = 0.1.4).
+879 pruebas automáticas, 0 fallos. **Una sola subida a Play con todo** (decisión del dueño, 20 dic): 0.1.4 + 0.1.5 + 0.1.6.
 
-## ▶ Retomar aquí (20 dic, mañana): 0.1.6 lista para subir
+## ▶ Retomar aquí (20 dic, tarde): 0.1.6 probada en el móvil y lista para subir
 
+- **Tarde del 20 dic, pruebas en el móvil con el dueño** (AAB rehecho a las 17:51 con todo): caídas ✅ (arreglado: la
+  vibración no paraba con «Estoy bien»), turnos, sismógrafo, recordatorio con la app cerrada, seguir ruta ✅; punto por QR:
+  mostrar ✅, leer con foto falló → **lector con la cámara en directo** en Mensajes ✅; Pizarra por QR ida y vuelta ✅;
+  informar de un error ✅ («1 aviso» en singular); títulos en inglés ✅ (arreglado: se veía `don\'t`; prueba
+  `ComposeStringsTest`); iconos nuevos sin repetir. **Nuevo: «Cómo llegar» a pie (F81)** con bici y coche estimados,
+  salida desde la última posición o elegida en el mapa, marca de destino, «Recalcular» en la notificación; probado
+  hasta 22 km (< 15 s). **Fotos de más de 512 KB por QR** se ofrecen reducidas (640/1024/1600 px, sin metadatos).
+  Archivos grandes por QR: futuro (F82). Falta en la calle: «Ir» andando y «Recalcular» de verdad. El diálogo de
+  notificaciones de Tableros no se pudo ver (permiso ya concedido en este móvil).
 - **AAB firmado**: `..\entrega-0.1.6\offark-0.1.6.aab` (+ `.apk`), versionCode 8, 0.1.6, misma firma que la 0.1.4
   (SHA-256 2119b7e8…). En Play solo está la 0.1.3 (5): los códigos 6 y 7 no se subieron, no pasa nada.
 - **Lo que hace el dueño en Play Console**: subir el AAB; novedades = `fastlane/metadata/android/*/changelogs/8.txt`;
@@ -19,8 +28,7 @@
   de altura (F3) · **Detector de caídas** (F48) · **Sismógrafo** (F53) · SSTV recibe Martin/Scottie/PD (F77) ·
   **recordatorios con la app cerrada** (temporizadores, tomas, caducidades de la despensa) · F6g v2 ya estaba completa.
   Web y ficha actualizadas y publicadas (gh-pages `1ead4ff`).
-- **Pendiente de probar en el móvil (mañana, con el dueño)**: todo lo anterior, títulos largos en inglés (R5), archivos
-  por QR con la cámara real y DTMF. Con dos móviles (después de publicar): vídeo en directo del centinela, «si no vuelvo» y
+- **Pendiente con dos móviles** (después de publicar): vídeo en directo del centinela, «si no vuelvo» y
   caídas con SOS real, baliza, sonido, vigilabebés.
 - **Prueba intermitente** `MuleAndSimulatorTest.chainABCWithReceiptBack`: explicada y arreglada (20 dic). El filtro de
   inventario GCS (P = 10) tiene ~0,1 % de falsos positivos **por diseño**, con sal nueva en cada sesión, y lo oculto pasa
