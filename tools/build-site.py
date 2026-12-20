@@ -116,6 +116,7 @@ NEXT = {
         "Centinela con cámara en directo desde el móvil guardia.",
         "Seguir una ruta con aviso al salirte del camino y perfil de altura.",
         "Puntos del mapa y dibujos de la pizarra por QR; informar de un error en cualquier guía.",
+        "Mensajes: lee los QR con la cámara en directo, al instante, también desde otra pantalla.",
         "Fotos por sonido: recibe también los modos Martin, Scottie y PD de los radioaficionados.",
     ],
     "en": [
@@ -142,6 +143,7 @@ NEXT = {
         "Sentinel with a live camera from the guard phone.",
         "Follow a route with an off-route alert and an elevation profile.",
         "Map points and whiteboard drawings by QR; report a mistake in any guide.",
+        "Messages: read QR codes with the live camera, instantly, even from another screen.",
         "Photos by sound: also receives the radio amateurs' Martin, Scottie and PD modes.",
     ],
     "fr": [
@@ -168,6 +170,7 @@ NEXT = {
         "Sentinelle avec caméra en direct depuis le téléphone gardien.",
         "Suivre un itinéraire avec alerte hors trajet et profil d’altitude.",
         "Points de la carte et dessins du tableau blanc par QR ; signaler une erreur dans n’importe quel guide.",
+        "Messages : lisez les QR avec la caméra en direct, instantanément, même sur un autre écran.",
         "Photos par le son : reçoit aussi les modes Martin, Scottie et PD des radioamateurs.",
     ],
     "pt": [
@@ -194,6 +197,7 @@ NEXT = {
         "Sentinela com câmera ao vivo pelo celular guarda.",
         "Seguir uma rota com aviso ao sair dela e perfil de altitude.",
         "Pontos do mapa e desenhos do quadro branco por QR; informar um erro em qualquer guia.",
+        "Mensagens: leia os QR com a câmera ao vivo, na hora, até de outra tela.",
         "Fotos por som: recebe também os modos Martin, Scottie e PD dos radioamadores.",
     ],
 }
