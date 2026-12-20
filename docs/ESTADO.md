@@ -1,6 +1,30 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 19 dic 2026. Rama `feat/0.1.4` (local, sin subir, sale de `feat/0.1.3`). 793 pruebas automáticas, 0 fallos.
+Última actualización: 20 dic 2026, 6:00. Rama `feat/0.1.6` (subida; sale de `feat/0.1.5`, que sale de `main` = 0.1.4).
+858 pruebas automáticas, 0 fallos. **Una sola subida a Play con todo** (decisión del dueño, 20 dic): 0.1.4 + 0.1.5 + 0.1.6.
+
+## ▶ Retomar aquí (20 dic, mañana): 0.1.6 lista para subir
+
+- **AAB firmado**: `..\entrega-0.1.6\offark-0.1.6.aab` (+ `.apk`), versionCode 8, 0.1.6, misma firma que la 0.1.4
+  (SHA-256 2119b7e8…). En Play solo está la 0.1.3 (5): los códigos 6 y 7 no se subieron, no pasa nada.
+- **Lo que hace el dueño en Play Console**: subir el AAB; novedades = `fastlane/metadata/android/*/changelogs/8.txt`;
+  descripción = `full_description.txt` (34 herramientas); **declaraciones de servicios en primer plano**: además de las que
+  ya había, `connectedDevice` también lo usan los Tableros y hay un tipo nuevo **`health`** (Detector de caídas; permisos
+  nuevos `FOREGROUND_SERVICE_HEALTH` y `HIGH_SAMPLING_RATE_SENSORS`, este de instalación, sin diálogo); cámara/micrófono del
+  centinela (ahora también vídeo en directo) y la sección de seguridad de los datos. Política de privacidad publicada el 20 dic.
+- **Noche del 19 al 20 dic (modo automático)**, todo en `feat/0.1.6`, probado solo con pruebas automáticas (el móvil no
+  estaba): Tableros pide permiso de notificaciones · «Informar de un error» en cada guía (M9) · **Aviso si no vuelvo** (F47)
+  · **Turnos de guardia** (F49) · plantillas de Tableros (habilidades, personas buscadas, turnos, almacén) · Pizarra por QR
+  · punto del mapa por QR (enlace `geo:`, lo lee el lector de Mensajes) · **seguir una ruta** con aviso al salirse y perfil
+  de altura (F3) · **Detector de caídas** (F48) · **Sismógrafo** (F53) · SSTV recibe Martin/Scottie/PD (F77) ·
+  **recordatorios con la app cerrada** (temporizadores, tomas, caducidades de la despensa) · F6g v2 ya estaba completa.
+  Web y ficha actualizadas y publicadas (gh-pages `1ead4ff`).
+- **Pendiente de probar en el móvil (mañana, con el dueño)**: todo lo anterior, títulos largos en inglés (R5), archivos
+  por QR con la cámara real y DTMF. Con dos móviles (después de publicar): vídeo en directo del centinela, «si no vuelvo» y
+  caídas con SOS real, baliza, sonido, vigilabebés.
+- **Prueba intermitente** `MuleAndSimulatorTest.chainABCWithReceiptBack`: 300/300 bien en aislamiento; el fallo solo salió
+  una vez con la suite entera (estado compartido con otra prueba, probablemente). Sin arreglar.
+- **Ramas**: `main` sigue en 0.1.4; fusionar `feat/0.1.6` en `main` cuando el dueño suba la versión.
 
 ## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4
 
