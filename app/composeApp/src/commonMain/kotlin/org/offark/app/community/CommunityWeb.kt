@@ -170,7 +170,7 @@ object CommunityWeb {
         append("<ul class=list>")
         for (ch in d.channels) {
             append("<li><a href=\"${PREFIX}t/${encode(ch.id)}\">").append(esc(ch.title)).append("</a> <span class=s>")
-                .append(esc(c.t("posts_n").replace("%d", ch.posts.size.toString()))).append("</span></li>")
+                .append(esc((if (ch.posts.size == 1) c.t("posts_1") else c.t("posts_n").replace("%d", ch.posts.size.toString())))).append("</span></li>")
         }
         append("</ul>")
         if (c.admin) {
@@ -184,7 +184,7 @@ object CommunityWeb {
         append("<ul class=list>")
         for (b in d.boards) {
             append("<li><a href=\"${PREFIX}b/${encode(b.id)}\">").append(esc(b.title)).append("</a> <span class=s>")
-                .append(esc(c.t("cards_n").replace("%d", b.cards.size.toString()))).append("</span></li>")
+                .append(esc((if (b.cards.size == 1) c.t("cards_1") else c.t("cards_n").replace("%d", b.cards.size.toString())))).append("</span></li>")
         }
         append("</ul>")
         if (c.admin) {

@@ -42,6 +42,8 @@ object CommunityText {
         ),
         "posts_n" to listOf("%d mensajes", "%d messages", "%d messages", "%d mensagens"),
         "cards_n" to listOf("%d tarjetas", "%d cards", "%d cartes", "%d cartões"),
+        "posts_1" to listOf("1 mensaje", "1 message", "1 message", "1 mensagem"),
+        "cards_1" to listOf("1 tarjeta", "1 card", "1 carte", "1 cartão"),
         "new_channel" to listOf("Nuevo canal del tablón", "New noticeboard channel", "Nouveau canal du tableau", "Novo canal do mural"),
         "new_board" to listOf("Nuevo tablero", "New board", "Nouveau tableau", "Novo quadro"),
         "name_field" to listOf("Nombre", "Name", "Nom", "Nome"),
