@@ -23,4 +23,7 @@
     <string name="sh_start">Start now</string>
     <string name="sh_start_note">The first on the list starts now.</string>
     <string name="sh_cancel">Cancel</string>
+    <string name="sh_clear">Clear the roster</string>
+    <string name="sh_clear_q">Clear the roster?</string>
+    <string name="sh_clear_text">The names and the notices are removed from this phone.</string>
 </resources>

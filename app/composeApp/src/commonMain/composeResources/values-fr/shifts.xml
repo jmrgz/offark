@@ -23,4 +23,7 @@
     <string name="sh_start">Commencer maintenant</string>
     <string name="sh_start_note">Le premier de la liste commence maintenant.</string>
     <string name="sh_cancel">Annuler</string>
+    <string name="sh_clear">Effacer le planning</string>
+    <string name="sh_clear_q">Effacer le planning ?</string>
+    <string name="sh_clear_text">Les noms et les rappels sont retirés de ce téléphone.</string>
 </resources>

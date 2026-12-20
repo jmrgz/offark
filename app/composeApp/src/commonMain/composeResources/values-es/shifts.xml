@@ -23,4 +23,7 @@
     <string name="sh_start">Empezar ahora</string>
     <string name="sh_start_note">El primero de la lista empieza ahora.</string>
     <string name="sh_cancel">Cancelar</string>
+    <string name="sh_clear">Borrar el cuadrante</string>
+    <string name="sh_clear_q">¿Borrar el cuadrante?</string>
+    <string name="sh_clear_text">Se quitan los nombres y los avisos de este móvil.</string>
 </resources>

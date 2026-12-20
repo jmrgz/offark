@@ -23,4 +23,7 @@
     <string name="sh_start">Começar agora</string>
     <string name="sh_start_note">O primeiro da lista começa agora.</string>
     <string name="sh_cancel">Cancelar</string>
+    <string name="sh_clear">Apagar a escala</string>
+    <string name="sh_clear_q">Apagar a escala?</string>
+    <string name="sh_clear_text">Os nomes e os avisos são retirados deste celular.</string>
 </resources>

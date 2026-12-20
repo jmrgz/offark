@@ -79,6 +79,16 @@ fun ShiftsTool() {
                 OutlinedButton(onClick = { editing = true }) { Text(stringResource(Res.string.sh_edit)) }
             }
             Text(stringResource(Res.string.sh_share_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // The guards are over: no roster and no more notices.
+            var confirmClear by remember { mutableStateOf(false) }
+            TextButton(onClick = { confirmClear = true }) { Text(stringResource(Res.string.sh_clear)) }
+            if (confirmClear) androidx.compose.material3.AlertDialog(
+                onDismissRequest = { confirmClear = false },
+                title = { Text(stringResource(Res.string.sh_clear_q)) },
+                text = { Text(stringResource(Res.string.sh_clear_text)) },
+                confirmButton = { androidx.compose.material3.Button(onClick = { ShiftsStore.save(Roster()); confirmClear = false; editing = true }) { Text(stringResource(Res.string.sh_clear)) } },
+                dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(Res.string.sh_cancel)) } },
+            )
             return@ToolColumn
         }
 

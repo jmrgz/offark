@@ -289,7 +289,7 @@ Probado en el móvil de pruebas. Rama `fix/ux-herramientas`.
 | R2 | Errores en lenguaje sencillo (sin espacio, pendrive quitado, carpeta sin permiso, archivo dañado, sin conexión, servidor no disponible) con el detalle técnico tras «Más información» (`UserErrors`, `ErrorNote`); también en la consola del PC | ✅ |
 | R3 | Ajustes → Licencias → «Textos completos de las licencias»: texto íntegro de cada licencia (Apache, MIT, BSD-2/3, PCRE2, 0BSD, zlib, ISC, MPL, OFL, CC BY-SA 4.0, ODbL). El zip del PC lleva los suyos en `licenses/` | ✅ |
 | R4 | `liboffark_translate.so` recompilado sin rutas del equipo (`-ffile-prefix-map` y similares, `build_info` de Marian fijo); `build.sh` falla si queda alguna | ✅ |
-| R5 | Palabras: «datos de búsqueda», «instalador de OffArk», «comprobación», «Pictogramas», «Red entre móviles»; consola del PC con «Packs». **Pendiente:** mirar en un móvil los títulos largos (sobre todo en inglés, «phone-to-phone network») | 🟡 |
+| R5 | Palabras: «datos de búsqueda», «instalador de OffArk», «comprobación», «Pictogramas», «Red entre móviles»; consola del PC con «Packs». Títulos largos en inglés mirados en el móvil el 20 dic: caben; se arregló `don\'t` con la barra visible (prueba `ComposeStringsTest`) | ✅ |
 | R6 | Restos menores: búsquedas en el texto de una en una y cancelables, mapas de `ZimTextSearch` bajo cerrojo, datos de búsqueda en el pendrive vía `.part` + renombrar, fuera `ZimPdfText.title()`, `stop()` de ZimTextService/ReceiveService con `stopSelfResult` | ✅ |
 
 ## Biblioteca del campo y otros idiomas (17 dic 2026, rama `feat/campo`)
