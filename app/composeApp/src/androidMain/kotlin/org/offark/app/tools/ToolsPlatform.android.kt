@@ -310,6 +310,37 @@ actual object Device {
         }
     }
 
+    actual fun magneticWorld(): Flow<Vec3> = callbackFlow {
+        val sm = sensors
+        val mag = sm?.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD)
+        if (sm == null || mag == null) { close(); return@callbackFlow }
+        val rot = sm.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR)
+        val r = FloatArray(9)
+        var haveR = false
+        val listener = object : SensorEventListener {
+            override fun onSensorChanged(e: SensorEvent) {
+                when (e.sensor.type) {
+                    Sensor.TYPE_GAME_ROTATION_VECTOR -> { SensorManager.getRotationMatrixFromVector(r, e.values); haveR = true }
+                    Sensor.TYPE_MAGNETIC_FIELD -> {
+                        val v = e.values
+                        if (rot != null && !haveR) return
+                        val out = if (rot == null) Vec3(v[0].toDouble(), v[1].toDouble(), v[2].toDouble())
+                        else Vec3(
+                            (r[0] * v[0] + r[1] * v[1] + r[2] * v[2]).toDouble(),
+                            (r[3] * v[0] + r[4] * v[1] + r[5] * v[2]).toDouble(),
+                            (r[6] * v[0] + r[7] * v[1] + r[8] * v[2]).toDouble(),
+                        )
+                        trySend(out)
+                    }
+                }
+            }
+            override fun onAccuracyChanged(s: Sensor?, a: Int) {}
+        }
+        rot?.let { sm.registerListener(listener, it, SensorManager.SENSOR_DELAY_GAME) }
+        sm.registerListener(listener, mag, SensorManager.SENSOR_DELAY_GAME)
+        awaitClose { sm.unregisterListener(listener) }
+    }
+
     actual fun shake(): Flow<Double> = single(Sensor.TYPE_ACCELEROMETER, 20_000) { v ->
         kotlin.math.sqrt((v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).toDouble())
     }

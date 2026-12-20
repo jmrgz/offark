@@ -43,6 +43,66 @@ class MetalDetector(var thresholdUt: Double = 8.0) {
 }
 
 /**
+ * Metal detector, "new" mode (F83, owner 20 dec 2026: try it, drop it if worse): compares the whole field VECTOR in
+ * fixed room axes (see Device.magneticWorld), not only its strength, so iron that bends the field sideways counts
+ * and turning the phone does not. The learnt field follows slow drift (gyroscope yaw, temperature) while nothing is
+ * detected. With [auto] the threshold sits at 5 times the measured noise of this phone (never under 1 µT).
+ */
+class MetalDetector3D(var manualThresholdUt: Double = 8.0, var auto: Boolean = true) {
+    private val learn = ArrayList<Vec3>()
+    private var base: Vec3? = null
+    private var smooth: Vec3? = null
+    private var noiseVar = 0.0
+    val learning: Boolean get() = base == null
+
+    /** Noise of this phone's sensor (µT, RMS), once learnt. */
+    val noiseUt: Double get() = sqrt(noiseVar)
+
+    val thresholdUt: Double get() = if (auto && base != null) maxOf(MIN_AUTO_UT, NOISE_FACTOR * noiseUt) else manualThresholdUt
+
+    /** Feeds one reading; returns the change from the learnt field in µT (null while learning). */
+    fun add(v: Vec3): Double? {
+        val sm = smooth?.let { Vec3(it.x * 0.7 + v.x * 0.3, it.y * 0.7 + v.y * 0.3, it.z * 0.7 + v.z * 0.3) } ?: v
+        smooth = sm
+        val b = base
+        if (b == null) {
+            learn += sm
+            if (learn.size >= LEARN_SAMPLES) {
+                val m = Vec3(learn.sumOf { it.x } / learn.size, learn.sumOf { it.y } / learn.size, learn.sumOf { it.z } / learn.size)
+                base = m
+                noiseVar = learn.sumOf { d2(it, m) } / learn.size
+            }
+            return null
+        }
+        val d = sqrt(d2(sm, b))
+        if (d < thresholdUt) {
+            // slow follow of drift, and of the noise level, only while nothing is near
+            base = Vec3(b.x + (sm.x - b.x) * FOLLOW, b.y + (sm.y - b.y) * FOLLOW, b.z + (sm.z - b.z) * FOLLOW)
+            noiseVar = noiseVar * 0.995 + d * d * 0.005
+        }
+        return d
+    }
+
+    fun recalibrate() { learn.clear(); base = null; smooth = null; noiseVar = 0.0 }
+
+    fun detected(delta: Double?): Boolean = delta != null && delta >= thresholdUt
+
+    fun beepEveryMs(delta: Double): Long {
+        val r = (delta / thresholdUt).coerceIn(1.0, 10.0)
+        return (2_500 / r.pow(1.4)).toLong().coerceAtLeast(100)
+    }
+
+    private fun d2(a: Vec3, b: Vec3): Double { val x = a.x - b.x; val y = a.y - b.y; val z = a.z - b.z; return x * x + y * y + z * z }
+
+    companion object {
+        const val LEARN_SAMPLES = 50
+        const val MIN_AUTO_UT = 1.0
+        const val NOISE_FACTOR = 5.0
+        const val FOLLOW = 0.003
+    }
+}
+
+/**
  * Lightning distance by "flash to bang" (Trail Sense has the same tool; own code): sound travels about 343 m/s,
  * about 3 seconds per kilometre. The 30-30 rule: thunder within 30 s (about 10 km) means shelter now, and
  * wait 30 minutes after the last thunder before going out.

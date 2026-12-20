@@ -26,6 +26,23 @@ class FieldToolsTest {
     }
 
     @Test
+    fun vectorDetectorSeesSidewaysChangesAndSetsItsOwnThreshold() {
+        val m = MetalDetector3D()
+        val rnd = kotlin.random.Random(1)
+        fun noisy(x: Double, y: Double, z: Double) = Vec3(x + rnd.nextDouble(-0.4, 0.4), y + rnd.nextDouble(-0.4, 0.4), z + rnd.nextDouble(-0.4, 0.4))
+        repeat(MetalDetector3D.LEARN_SAMPLES) { assertNull(m.add(noisy(0.0, 20.0, -40.0))) }
+        assertTrue(m.thresholdUt in 1.0..2.0, "auto ${m.thresholdUt}")
+        var d: Double? = null
+        repeat(30) { d = m.add(noisy(0.0, 20.0, -40.0)) }
+        assertFalse(m.detected(d), "quiet $d")
+        // iron bends the field 4 µT sideways: the strength barely changes (44.72 → 44.90), the vector does
+        repeat(20) { d = m.add(noisy(4.0, 20.0, -40.0)) }
+        assertTrue(m.detected(d), "sideways $d")
+        m.auto = false; m.manualThresholdUt = 8.0
+        assertFalse(m.detected(d))
+    }
+
+    @Test
     fun lightningThreeSecondsPerKilometre() {
         near(Lightning.distanceKm(3.0), 1.03, 0.01)
         near(Lightning.distanceKm(30.0), 10.3, 0.05)

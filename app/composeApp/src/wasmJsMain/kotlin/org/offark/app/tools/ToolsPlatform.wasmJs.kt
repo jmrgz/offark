@@ -95,6 +95,7 @@ actual object Device {
     actual fun light(): Flow<Double> = emptyFlow()
     actual fun hasAccelerometer(): Boolean = false
     actual fun gravity(): Flow<Vec3> = emptyFlow()
+    actual fun magneticWorld(): Flow<Vec3> = emptyFlow()
     actual fun shake(): Flow<Double> = emptyFlow()
     actual fun pressureFast(): Flow<Double> = emptyFlow()
     actual fun hasStepCounter(): Boolean = false

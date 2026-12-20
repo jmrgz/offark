@@ -50,4 +50,10 @@
     <string name="feels_alt_there">Altitude you are going to (m)</string>
     <string name="feels_alt_result">It will be about %1$s °C there</string>
     <string name="feels_note">Formulas of the US and Canadian weather services. Altitude takes off about 6.5 °C per 1000 m (it can vary a lot with clouds, wind or temperature inversion).</string>
+    <string name="md_mode_new">New (direction)</string>
+    <string name="md_mode_classic">Classic (strength)</string>
+    <string name="md_auto">Automatic sensitivity</string>
+    <string name="md_auto_learning">Measuring your sensor's noise…</string>
+    <string name="md_auto_value">Warns from %1$s µT (your sensor's noise: %2$s µT)</string>
+    <string name="md_note_new">New mode: it also compares the field's direction, and turning the phone does not affect it. Sweep slowly, 1-5 cm away. If you move far or change how you hold it, tap “Learn again here”. Speakers, magnets and the charger also set it off.</string>
 </resources>

@@ -62,6 +62,12 @@ expect object Device {
     fun hasCompass(): Boolean
     /** Cold flow; collecting registers the sensors, cancelling unregisters them. */
     fun compass(): Flow<CompassReading>
+    /**
+     * Metal detector (F83): the magnetic field vector (µT) turned to fixed room axes with the gyroscope's
+     * orientation (game rotation vector, which does not use the compass, so metal does not bend it); turning
+     * the phone then does not change it. Without that sensor, in phone axes. Empty without a compass.
+     */
+    fun magneticWorld(): Flow<Vec3>
 
     fun hasTorch(): Boolean
     fun setTorch(on: Boolean): TorchResult

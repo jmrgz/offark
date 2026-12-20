@@ -34,6 +34,7 @@ import org.offark.app.tools.KeepScreenOn
 import org.offark.app.tools.Sound
 import org.offark.app.tools.algo.Lightning
 import org.offark.app.tools.algo.MetalDetector
+import org.offark.app.tools.algo.MetalDetector3D
 import kotlin.math.roundToInt
 
 /** Lightning distance: tap at the flash, tap at the thunder. Strikes are kept while the screen is open. */
@@ -85,38 +86,54 @@ fun LightningTool() = ToolColumn {
     NoteCard(stringResource(Res.string.lt_note))
 }
 
-/** Metal detector with the magnetometer: learns the field, then beeps and vibrates on changes. */
+/**
+ * Metal detector with the magnetometer: learns the field, then beeps and vibrates on changes. Two modes while the
+ * owner compares them (20 dec 2026): "new" (field vector in room axes, automatic threshold) and "classic" (strength).
+ */
 @Composable
 fun MetalTool() = ToolColumn {
     Text(stringResource(Res.string.md_intro), style = MaterialTheme.typography.bodyLarge)
     if (!Device.hasCompass()) { NoteCard(stringResource(Res.string.md_no_sensor), warning = true); return@ToolColumn }
     KeepScreenOn()
-    val det = remember { MetalDetector() }
-    var delta by remember { mutableStateOf<Double?>(null) }
-    var field by remember { mutableDoubleStateOf(0.0) }
+    var vector by remember { mutableStateOf(true) }
+    var auto by remember { mutableStateOf(true) }
     var threshold by remember { mutableStateOf(8f) }
     var sound by remember { mutableStateOf(true) }
+    val classic = remember { MetalDetector() }
+    val modern = remember { MetalDetector3D() }
+    var delta by remember { mutableStateOf<Double?>(null) }
+    var field by remember { mutableDoubleStateOf(0.0) }
     val trace = remember { mutableStateListOf<Float>() }
     DisposableEffect(Unit) { onDispose { Sound.stop() } }
-    LaunchedEffect(Unit) {
-        Device.compass().collect { r ->
+    ChoiceChips(listOf(true to stringResource(Res.string.md_mode_new), false to stringResource(Res.string.md_mode_classic)), vector, {
+        vector = it; classic.recalibrate(); modern.recalibrate(); delta = null; trace.clear()
+    })
+    LaunchedEffect(vector) {
+        if (vector) Device.magneticWorld().collect { v ->
+            field = v.norm
+            delta = modern.add(v)
+            trace.add((delta ?: 0.0).toFloat()); if (trace.size > 200) trace.removeAt(0)
+        } else Device.compass().collect { r ->
             val f = r.fieldMicroTesla ?: return@collect
             field = f
-            delta = det.add(f)
+            delta = classic.add(f)
             trace.add((delta ?: 0.0).toFloat()); if (trace.size > 200) trace.removeAt(0)
         }
     }
-    det.thresholdUt = threshold.toDouble()
-    val hit = det.detected(delta)
+    classic.thresholdUt = threshold.toDouble()
+    modern.auto = auto; modern.manualThresholdUt = threshold.toDouble()
+    val limit = if (vector) modern.thresholdUt else classic.thresholdUt
+    val d = delta
+    val hit = d != null && d >= limit
     if (hit && sound) LaunchedEffect(Unit) {
         while (true) {
-            val d = delta ?: break
-            if (!det.detected(d)) break
+            val now = delta ?: break
+            val lim = if (vector) modern.thresholdUt else classic.thresholdUt
+            if (now < lim) break
             Sound.beep(1200, 60); Device.vibrate(40)
-            delay(det.beepEveryMs(d))
+            delay(if (vector) modern.beepEveryMs(now) else classic.beepEveryMs(now))
         }
     }
-    val d = delta
     if (d == null) Text(stringResource(Res.string.md_learning), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
     else {
         Text(
@@ -124,25 +141,38 @@ fun MetalTool() = ToolColumn {
             style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
             color = if (hit) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
         )
-        Text(stringResource(Res.string.md_values, d.roundToInt().toString(), field.roundToInt().toString()), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(Res.string.md_values, oneDec(d), field.roundToInt().toString()), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     val lineColor = MaterialTheme.colorScheme.primary
     val limitColor = MaterialTheme.colorScheme.error
     Canvas(Modifier.fillMaxWidth().height(110.dp)) {
-        val top = maxOf(threshold * 3f, trace.maxOrNull() ?: 0f, 1f)
+        val lim = limit.toFloat()
+        val top = maxOf(lim * 3f, trace.maxOrNull() ?: 0f, 1f)
         val y = { v: Float -> size.height - size.height * (v / top).coerceIn(0f, 1f) }
-        drawLine(limitColor, Offset(0f, y(threshold)), Offset(size.width, y(threshold)), 2f)
+        drawLine(limitColor, Offset(0f, y(lim)), Offset(size.width, y(lim)), 2f)
         val step = size.width / 199f
         for (i in 1 until trace.size) drawLine(lineColor, Offset((i - 1) * step, y(trace[i - 1])), Offset(i * step, y(trace[i])), 4f)
     }
-    Text(stringResource(Res.string.md_threshold, threshold.roundToInt().toString()), style = MaterialTheme.typography.labelLarge)
-    Slider(value = threshold, onValueChange = { threshold = it }, valueRange = 2f..40f)
+    if (vector) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(Res.string.md_auto), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        Switch(checked = auto, onCheckedChange = { auto = it })
+    }
+    if (vector && auto) {
+        Text(
+            if (modern.learning) stringResource(Res.string.md_auto_learning)
+            else stringResource(Res.string.md_auto_value, oneDec(modern.thresholdUt), oneDec(modern.noiseUt)),
+            style = MaterialTheme.typography.labelLarge,
+        )
+    } else {
+        Text(stringResource(Res.string.md_threshold, threshold.roundToInt().toString()), style = MaterialTheme.typography.labelLarge)
+        Slider(value = threshold, onValueChange = { threshold = it }, valueRange = if (vector) 1f..40f else 2f..40f)
+    }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(Res.string.md_sound), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
         Switch(checked = sound, onCheckedChange = { sound = it; if (!it) Sound.stop() })
     }
-    OutlinedButton(onClick = { det.recalibrate(); delta = null; trace.clear() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.md_recal)) }
-    NoteCard(stringResource(Res.string.md_note))
+    OutlinedButton(onClick = { classic.recalibrate(); modern.recalibrate(); delta = null; trace.clear() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.md_recal)) }
+    NoteCard(stringResource(if (vector) Res.string.md_note_new else Res.string.md_note))
 }
 
 @Composable
