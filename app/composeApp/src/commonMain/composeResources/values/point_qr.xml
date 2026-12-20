@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pt_share_qr">Show QR</string>
+    <string name="pt_qr_note">Let the other person read it with OffArk (Messages → “Read a message, a contact or a point”) to add it to their points, or with any camera to open it in their map. It carries only the name and the coordinates.</string>
+    <string name="pt_qr_unnamed">Received point</string>
+</resources>

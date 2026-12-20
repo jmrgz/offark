@@ -20,7 +20,7 @@
     <string name="msg_sos_position">Position: %1$s (±%2$s m) at %3$s.</string>
     <string name="msg_sos_no_position">Position unknown.</string>
     <string name="msg_write">Write</string>
-    <string name="msg_read_qr">Read a message or a contact</string>
+    <string name="msg_read_qr">Read a message, a contact or a point</string>
     <string name="msg_take_photo">Photo of a QR</string>
     <string name="msg_pick_image">From an image</string>
     <string name="msg_paste">Paste text</string>

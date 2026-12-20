@@ -157,6 +157,8 @@ sealed interface Ingest {
     data object Corrupt : Ingest
     data class ContactLink(val publicKey: ByteArray) : Ingest
     data object NotRecognised : Ingest
+    /** M2c: a `geo:` link (a point's QR, or any map app's): offered to «Mis puntos». */
+    data class Point(val point: SharedPoint) : Ingest
     /** F6b: one QR of a long message ("2 de 4 recibidos"); see [PartsCollector.Result.Progress]. */
     data class PartProgress(val item: PartialItem, val duplicate: Boolean, val other: PartialItem?) : Ingest
     /** F6b: all the parts arrived but they do not add up; they were dropped. */
@@ -418,6 +420,7 @@ object Messages {
     suspend fun ingest(text: String): Ingest {
         Lxmf.parseContact(text)?.let { return Ingest.ContactLink(it) }
         QrParts.parse(text)?.let { return ingestPart(it) }
+        org.offark.app.maps.mine.PointShare.parseGeo(text)?.let { return Ingest.Point(it) }
         val paper = Lxmf.parseUri(text) ?: return Ingest.NotRecognised
         return ingestPaper(paper)
     }

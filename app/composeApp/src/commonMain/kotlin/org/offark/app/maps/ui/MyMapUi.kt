@@ -239,8 +239,11 @@ internal fun MyPointCard(p: MyPoint, here: GeoFix?, modifier: Modifier, onClose:
         }
     }
     if (askDelete) DeletePointDialog(p, onDone = { deleted -> askDelete = false; if (deleted) onClose() })
+    var showQr by remember { mutableStateOf(false) }
+    if (showQr) PointQrDialog(p) { showQr = false }
     if (sharing) SharePointDialog(
         onDismiss = { sharing = false },
+        onQr = { sharing = false; showQr = true },
         onText = { sharing = false; shareText(p.name, PointShare.text(p, typeLabel, stockLine, confirmedLine)) },
         onContact = if (org.offark.app.messages.Messages.available) ({ sharing = false; MapNav.open("tool:mensajes?v=compose&k=org.offark.point&pt=${p.id}") }) else null,
         onBoard = if (org.offark.app.messages.Messages.available) ({ sharing = false; MapNav.open("tool:tablon?v=new&pt=${p.id}") }) else null,
@@ -249,12 +252,13 @@ internal fun MyPointCard(p: MyPoint, here: GeoFix?, modifier: Modifier, onClose:
 
 /** "Compartir" a point (F5b / M2c): as text, encrypted to a contact by the mesh, or public on the Tablón. */
 @Composable
-private fun SharePointDialog(onDismiss: () -> Unit, onText: () -> Unit, onContact: (() -> Unit)?, onBoard: (() -> Unit)?) {
+private fun SharePointDialog(onDismiss: () -> Unit, onQr: () -> Unit, onText: () -> Unit, onContact: (() -> Unit)?, onBoard: (() -> Unit)?) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.pt_share_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                PanelButton(Res.drawable.ic_qr, stringResource(Res.string.pt_share_qr), onQr)
                 PanelButton(Res.drawable.ic_share, stringResource(Res.string.pt_share_text), onText)
                 onContact?.let { PanelButton(Res.drawable.ic_send, stringResource(Res.string.pt_share_contact), it) }
                 onBoard?.let { PanelButton(Res.drawable.tool_tablon, stringResource(Res.string.pt_share_board), it) }
@@ -262,6 +266,23 @@ private fun SharePointDialog(onDismiss: () -> Unit, onText: () -> Unit, onContac
         },
         confirmButton = {},
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+    )
+}
+
+/** M2c: the point as a QR (a geo: link): another phone scans it with OffArk (Mensajes → leer QR) or any camera. */
+@Composable
+private fun PointQrDialog(p: MyPoint, onDismiss: () -> Unit) {
+    org.offark.app.tools.MaxBrightness()
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(p.name) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                org.offark.app.messages.ui.QrBox(PointShare.geoUri(p.lat, p.lon, p.name), Modifier.fillMaxWidth())
+                Text(stringResource(Res.string.pt_qr_note), style = MaterialTheme.typography.bodySmall)
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
     )
 }
 

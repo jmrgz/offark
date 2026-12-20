@@ -234,6 +234,7 @@ private fun PasteDialog(onDismiss: () -> Unit, onRead: (String) -> Unit) {
 @Composable
 private fun IngestDialog(r: Ingest, onDismiss: () -> Unit) {
     if (r is Ingest.ContactLink) { AddContactDialog(r.publicKey, onDismiss); return }
+    if (r is Ingest.Point) { ScannedPointDialog(r.point, onDismiss); return }
     val text = when (r) {
         is Ingest.NewMessage -> stringResource(Res.string.msg_result_new, senderName(r.item.from))
         is Ingest.Duplicate -> stringResource(Res.string.msg_result_dup)
@@ -260,6 +261,34 @@ private fun IngestDialog(r: Ingest, onDismiss: () -> Unit) {
             else TextButton(onClick = onDismiss) { Text(stringResource(Res.string.msg_close)) }
         },
         dismissButton = if (openId != null) ({ TextButton(onClick = onDismiss) { Text(stringResource(Res.string.msg_close)) } }) else null,
+    )
+}
+
+/** M2c: a scanned point's QR (a `geo:` link): add it to «Mis puntos» or see it on the map. */
+@Composable
+private fun ScannedPointDialog(p: org.offark.app.messages.SharedPoint, onDismiss: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    var added by remember { mutableStateOf(false) }
+    val unnamed = stringResource(Res.string.pt_qr_unnamed)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(painterResource(Res.drawable.ic_pin), null, Modifier.size(32.dp)) },
+        title = { Text(p.name.ifBlank { unnamed }) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(Coords.toDecimal(p.lat, p.lon), style = MaterialTheme.typography.titleMedium, fontFamily = FontFamily.Monospace)
+                if (added) Text(stringResource(Res.string.pt_added), color = MaterialTheme.colorScheme.primary)
+            }
+        },
+        confirmButton = {
+            Button(enabled = !added, onClick = { scope.launch { addSharedPoint(p.copy(name = p.name.ifBlank { unnamed })); added = true } }) { Text(stringResource(Res.string.pt_add)) }
+        },
+        dismissButton = {
+            Row {
+                TextButton(onClick = { onDismiss(); openMapAt(p.lat, p.lon) }) { Text(stringResource(Res.string.pt_on_map)) }
+                TextButton(onClick = onDismiss) { Text(stringResource(Res.string.msg_close)) }
+            }
+        },
     )
 }
 

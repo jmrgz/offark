@@ -202,6 +202,36 @@ object PointShare {
         }
     }
 
+    /**
+     * A point from a scanned `geo:` link (any app's, or the QR of «Compartir → QR», M2c): "geo:lat,lon" with an optional
+     * "?q=lat,lon(name)" and ";u=…" parameters. Null if it is not one or the numbers are out of range.
+     */
+    fun parseGeo(text: String): org.offark.app.messages.SharedPoint? {
+        val t = text.trim()
+        if (!t.startsWith("geo:", ignoreCase = true)) return null
+        val body = t.substring(4)
+        val coords = body.substringBefore('?').substringBefore(';').split(',')
+        val lat = coords.getOrNull(0)?.trim()?.toDoubleOrNull() ?: return null
+        val lon = coords.getOrNull(1)?.trim()?.toDoubleOrNull() ?: return null
+        if (lat !in -90.0..90.0 || lon !in -180.0..180.0) return null
+        if (lat == 0.0 && lon == 0.0 && "q=" !in body) return null // "geo:0,0?q=address": a search, not a place
+        val name = body.substringAfter("(", "").substringBeforeLast(")", "").let { decode(it) }.trim().take(80)
+        return org.offark.app.messages.SharedPoint(name = name, type = "other", lat = lat, lon = lon)
+    }
+
+    private fun decode(s: String): String {
+        val out = ArrayList<Byte>()
+        var i = 0
+        while (i < s.length) {
+            val c = s[i]
+            if (c == '%' && i + 2 < s.length && s.substring(i + 1, i + 3).toIntOrNull(16) != null) {
+                out += s.substring(i + 1, i + 3).toInt(16).toByte(); i += 3
+            } else if (c == '+') { out += ' '.code.toByte(); i++ }
+            else { out.addAll(c.toString().encodeToByteArray().toList()); i++ }
+        }
+        return out.toByteArray().decodeToString()
+    }
+
     fun text(p: MyPoint, typeLabel: String, stockLine: String?, confirmedLine: String?): String = buildString {
         appendLine("${p.kind.emoji} ${p.name} ($typeLabel)")
         appendLine(Coords.toDecimal(p.lat, p.lon))
