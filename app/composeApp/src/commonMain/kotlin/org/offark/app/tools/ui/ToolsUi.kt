@@ -84,6 +84,7 @@ enum class ToolId(
     MAP("mapa", setOf("map", "mapas", "maps", "zonas"), Res.string.tool_map, Res.string.tool_map_sub, Res.drawable.ic_map),
     TIMERS("temporizador", setOf("timer", "timers", "temporizadores", "hervir", "lejia"), Res.string.tool_timers, Res.string.tool_timers_sub, Res.drawable.tool_timer),
     SHIFTS("turnos", setOf("turnos-de-guardia", "guardias", "shifts", "watch-shifts", "rota", "cuadrante", "relevo", "gardes", "turnos-de-guarda"), Res.string.tool_shifts, Res.string.tool_shifts_sub, Res.drawable.tool_timer),
+    FALL("caidas", setOf("detector-de-caidas", "caida", "fall", "falls", "chute", "chutes", "queda", "quedas", "inmovilidad", "mayores", "persona-sola"), Res.string.tool_fall, Res.string.tool_fall_sub, Res.drawable.tool_sos),
     CHECK_IN("si-no-vuelvo", setOf("aviso-si-no-vuelvo", "hombre-muerto", "dead-man", "check-in", "checkin", "salida", "volver", "estar-bien"), Res.string.tool_checkin, Res.string.tool_checkin_sub, Res.drawable.tool_steps),
     TOURNIQUET("torniquete", setOf("tourniquet"), Res.string.tool_tourniquet, Res.string.tool_tourniquet_sub, Res.drawable.tool_tourniquet),
     MEDS("medicacion", setOf("medication", "medicamentos", "meds"), Res.string.tool_meds, Res.string.tool_meds_sub, Res.drawable.tool_meds),
@@ -159,7 +160,7 @@ object ToolLink {
 
 /** Sections of the Tools tab, in order. Every [ToolId] is in exactly one (checked by ToolGroupsTest). */
 enum class ToolGroup(val title: StringResource, val tools: List<ToolId>) {
-    EMERGENCY(Res.string.tools_group_emergency, listOf(ToolId.CPR, ToolId.SIGNALS, ToolId.FLASHLIGHT, ToolId.WHISTLE, ToolId.TOURNIQUET, ToolId.CHECK_IN)),
+    EMERGENCY(Res.string.tools_group_emergency, listOf(ToolId.CPR, ToolId.SIGNALS, ToolId.FLASHLIGHT, ToolId.WHISTLE, ToolId.TOURNIQUET, ToolId.CHECK_IN, ToolId.FALL)),
     ORIENTATION(Res.string.tools_group_orient, listOf(ToolId.COMPASS, ToolId.GPS, ToolId.MAP, ToolId.BAROMETER, ToolId.SUN_MOON, ToolId.STARS)),
     MEASURE(Res.string.tools_group_measure, listOf(ToolId.LEVEL, ToolId.PEDOMETER, ToolId.LIGHT_ALARM, ToolId.CALCULATORS)),
     ORGANISE(Res.string.tools_group_org, listOf(ToolId.BOARDS, ToolId.SHIFTS, ToolId.TIMERS, ToolId.MEDS, ToolId.PANTRY, ToolId.DIARY, ToolId.DOCS)),
@@ -288,6 +289,7 @@ fun ToolScreen(id: ToolId, params: Map<String, String>, onLink: (String) -> Unit
         ToolId.BOARD -> org.offark.app.messages.ui.BoardTool(params)
         ToolId.BOARDS -> org.offark.app.community.ui.BoardsTool()
         ToolId.SHIFTS -> org.offark.app.shifts.ui.ShiftsTool()
+        ToolId.FALL -> org.offark.app.fall.ui.FallTool(onOpenMessages = { onTool(ToolId.MESSAGES) })
         ToolId.CHECK_IN -> org.offark.app.checkin.ui.CheckInTool(onOpenMessages = { onTool(ToolId.MESSAGES) })
         ToolId.RADIO -> RadioTool(onLink)
         ToolId.BAROMETER -> BarometerTool()

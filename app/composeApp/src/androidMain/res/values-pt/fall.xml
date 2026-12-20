@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F48 Detector de caídas -->
+<resources>
+    <string name="fall_channel_watch">Detector de quedas ativo</string>
+    <string name="fall_channel_alarm">Alarme de queda</string>
+    <string name="fall_notif_title">Detector de quedas ativo</string>
+    <string name="fall_notif_text">Se você cair ou não se mexer, toca e avisa seus contatos.</string>
+    <string name="fall_notif_stop">Desligar</string>
+    <string name="fall_alarm_title">Você está bem?</string>
+    <string name="fall_alarm_text">Parece uma queda. Se não responder em %1$d s, seus contatos serão avisados.</string>
+    <string name="fall_alarm_still">Você está há muito tempo sem se mexer. Se não responder em %1$d s, seus contatos serão avisados.</string>
+    <string name="fall_fine">Estou bem</string>
+    <string name="fall_sent_title">Aviso enviado</string>
+    <string name="fall_sent_text">Ninguém respondeu: SOS enviado a %1$d contatos pela rede entre celulares.</string>
+    <string name="fall_msg_fall">🆘 Aviso automático do OffArk: o celular detectou uma queda e ninguém respondeu.</string>
+    <string name="fall_msg_still">🆘 Aviso automático do OffArk: o celular está há %1$d minutos sem se mexer e ninguém respondeu.</string>
+    <string name="fall_msg_position">Vai minha última posição conhecida (das %1$s).</string>
+</resources>

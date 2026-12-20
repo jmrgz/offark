@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F48 Detector de caídas -->
+<resources>
+    <string name="tool_fall">Detector de quedas</string>
+    <string name="tool_fall_sub">Se você cair ou parar de se mexer, toca e avisa seus contatos</string>
+    <string name="fd_intro">Para quem está sozinho, ferido ou é idoso: leve o celular junto (bolso, cinto). Se detectar uma queda, ou que você não se mexe por um tempo, toca alto e pergunta «Você está bem?». Se ninguém responder, manda um SOS com sua posição aos seus contatos.</string>
+    <string name="fd_no_sensor">Este celular não tem acelerômetro, ou é a versão web.</string>
+    <string name="fd_are_you_ok">Você está bem?</string>
+    <string name="fd_why_fall">Parece que você caiu.</string>
+    <string name="fd_why_still">Você está há muito tempo sem se mexer.</string>
+    <string name="fd_why_test">É um teste: nada será enviado.</string>
+    <string name="fd_left">Seus contatos serão avisados em %1$d s</string>
+    <string name="fd_test_left">O teste termina em %1$d s</string>
+    <string name="fd_fine">Estou bem</string>
+    <string name="fd_was_sent">Ninguém respondeu e o SOS foi enviado a %1$d contatos. Se está bem, avise em Mensagens.</string>
+    <string name="fd_understood">Entendido, continuar vigiando</string>
+    <string name="fd_falls">Detectar quedas</string>
+    <string name="fd_still">Avisar se eu não me mexer por</string>
+    <string name="fd_still_off">Não</string>
+    <string name="fd_countdown">Tempo para responder antes de avisar</string>
+    <string name="fd_who">Quem avisar</string>
+    <string name="fd_no_one">Sem contatos escolhidos só toca o alarme (útil se houver gente perto).</string>
+    <string name="fd_on">✓ Vigiando. Pode apagar a tela e guardar o celular.</string>
+    <string name="fd_turn_on">Ativar</string>
+    <string name="fd_turn_off">Desligar o detector</string>
+    <string name="fd_test">Testar o alarme (não envia nada)</string>
+    <string name="fd_note">Orientativo: não detecta todas as quedas e às vezes dispara sem queda (se o celular cair sozinho, responda «Estou bem»). Gasta um pouco mais de bateria enquanto ativo.</string>
+</resources>

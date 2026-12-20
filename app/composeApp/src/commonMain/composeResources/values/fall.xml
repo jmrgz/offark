@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F48 Detector de caídas -->
+<resources>
+    <string name="tool_fall">Fall detector</string>
+    <string name="tool_fall_sub">If you fall or stop moving, it rings and alerts your contacts</string>
+    <string name="fd_intro">For someone alone, hurt or elderly: carry the phone (pocket, belt). If it detects a fall, or no movement for a while, it rings loudly and asks «Are you OK?». If nobody answers, it sends an SOS with your position to your contacts.</string>
+    <string name="fd_no_sensor">This phone has no accelerometer, or this is the web version.</string>
+    <string name="fd_are_you_ok">Are you OK?</string>
+    <string name="fd_why_fall">It looks like you fell.</string>
+    <string name="fd_why_still">You have not moved for a long time.</string>
+    <string name="fd_why_test">This is a test: nothing will be sent.</string>
+    <string name="fd_left">Your contacts will be alerted in %1$d s</string>
+    <string name="fd_test_left">The test ends in %1$d s</string>
+    <string name="fd_fine">I am OK</string>
+    <string name="fd_was_sent">Nobody answered and the SOS went to %1$d contacts. If you are fine, tell them in Messages.</string>
+    <string name="fd_understood">Understood, keep watching</string>
+    <string name="fd_falls">Detect falls</string>
+    <string name="fd_still">Alert if I do not move for</string>
+    <string name="fd_still_off">No</string>
+    <string name="fd_countdown">Time to answer before alerting</string>
+    <string name="fd_who">Who to alert</string>
+    <string name="fd_no_one">With no contacts chosen it only rings (useful if people are nearby).</string>
+    <string name="fd_on">✓ Watching. You can turn the screen off and put the phone away.</string>
+    <string name="fd_turn_on">Turn on</string>
+    <string name="fd_turn_off">Turn the detector off</string>
+    <string name="fd_test">Test the alarm (sends nothing)</string>
+    <string name="fd_note">Approximate: it does not detect every fall and may go off without one (if the phone falls on its own, answer «I am OK»). Uses a bit more battery while on.</string>
+</resources>

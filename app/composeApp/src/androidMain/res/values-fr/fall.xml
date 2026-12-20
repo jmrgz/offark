@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F48 Detector de caídas -->
+<resources>
+    <string name="fall_channel_watch">Détecteur de chutes actif</string>
+    <string name="fall_channel_alarm">Alarme de chute</string>
+    <string name="fall_notif_title">Détecteur de chutes actif</string>
+    <string name="fall_notif_text">En cas de chute ou d’immobilité, il sonne et prévient vos contacts.</string>
+    <string name="fall_notif_stop">Éteindre</string>
+    <string name="fall_alarm_title">Ça va ?</string>
+    <string name="fall_alarm_text">On dirait une chute. Sans réponse dans %1$d s, vos contacts seront prévenus.</string>
+    <string name="fall_alarm_still">Vous n’avez pas bougé depuis longtemps. Sans réponse dans %1$d s, vos contacts seront prévenus.</string>
+    <string name="fall_fine">Ça va</string>
+    <string name="fall_sent_title">Alerte envoyée</string>
+    <string name="fall_sent_text">Personne n’a répondu : SOS envoyé à %1$d contacts par le réseau entre téléphones.</string>
+    <string name="fall_msg_fall">🆘 Alerte automatique d’OffArk : le téléphone a détecté une chute et personne n’a répondu.</string>
+    <string name="fall_msg_still">🆘 Alerte automatique d’OffArk : le téléphone n’a pas bougé depuis %1$d minutes et personne n’a répondu.</string>
+    <string name="fall_msg_position">Voici ma dernière position connue (de %1$s).</string>
+</resources>

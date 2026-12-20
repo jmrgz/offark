@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F48 Detector de caídas -->
+<resources>
+    <string name="tool_fall">Détecteur de chutes</string>
+    <string name="tool_fall_sub">En cas de chute ou d’immobilité, il sonne et prévient vos contacts</string>
+    <string name="fd_intro">Pour une personne seule, blessée ou âgée : gardez le téléphone sur vous (poche, ceinture). S’il détecte une chute, ou aucune activité pendant un moment, il sonne fort et demande « Ça va ? ». Sans réponse, il envoie un SOS avec votre position à vos contacts.</string>
+    <string name="fd_no_sensor">Ce téléphone n’a pas d’accéléromètre, ou c’est la version web.</string>
+    <string name="fd_are_you_ok">Ça va ?</string>
+    <string name="fd_why_fall">On dirait que vous êtes tombé.</string>
+    <string name="fd_why_still">Vous n’avez pas bougé depuis longtemps.</string>
+    <string name="fd_why_test">C’est un test : rien ne sera envoyé.</string>
+    <string name="fd_left">Vos contacts seront prévenus dans %1$d s</string>
+    <string name="fd_test_left">Le test se termine dans %1$d s</string>
+    <string name="fd_fine">Ça va</string>
+    <string name="fd_was_sent">Personne n’a répondu et le SOS est parti vers %1$d contacts. Si tout va bien, dites-le-leur dans Messages.</string>
+    <string name="fd_understood">Compris, continuer</string>
+    <string name="fd_falls">Détecter les chutes</string>
+    <string name="fd_still">Alerter si je ne bouge pas pendant</string>
+    <string name="fd_still_off">Non</string>
+    <string name="fd_countdown">Délai pour répondre avant d’alerter</string>
+    <string name="fd_who">Qui prévenir</string>
+    <string name="fd_no_one">Sans contacts choisis, il sonne seulement (utile si quelqu’un est près).</string>
+    <string name="fd_on">✓ Surveillance active. Vous pouvez éteindre l’écran et ranger le téléphone.</string>
+    <string name="fd_turn_on">Activer</string>
+    <string name="fd_turn_off">Éteindre le détecteur</string>
+    <string name="fd_test">Tester l’alarme (n’envoie rien)</string>
+    <string name="fd_note">Indicatif : il ne détecte pas toutes les chutes et peut se déclencher sans chute (si le téléphone tombe seul, répondez « Ça va »). Consomme un peu plus de batterie.</string>
+</resources>

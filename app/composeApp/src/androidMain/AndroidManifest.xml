@@ -115,6 +115,10 @@
          (64x48) compared in memory and dropped; nothing is saved or sent (SentinelCamera.android.kt) -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <!-- Detector de caídas (F48): the accelerometer with the screen off. FOREGROUND_SERVICE_HEALTH needs one of
+         ACTIVITY_RECOGNITION / BODY_SENSORS / HIGH_SAMPLING_RATE_SENSORS; the last is install-time, no dialog. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH" />
+    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
@@ -235,6 +239,11 @@
             android:name=".sentinel.SentinelService"
             android:exported="false"
             android:foregroundServiceType="microphone|camera|connectedDevice" />
+        <!-- Detector de caídas (F48): only while the user has it on (org.offark.app.fall.FallService) -->
+        <service
+            android:name=".fall.FallService"
+            android:exported="false"
+            android:foregroundServiceType="health" />
         <!-- Turnos de guardia (F49): the notice before this phone holder's turn (org.offark.app.shifts) -->
         <service
             android:name=".shifts.ShiftsJobService"

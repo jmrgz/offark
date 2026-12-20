@@ -100,21 +100,13 @@ object CheckInStore {
     suspend fun sendNow(lang: String, texts: Texts): Int {
         val c = load() ?: return 0
         if (c.sent) return 0
-        if (!Messages.available) return 0
-        if (!Messages.loaded) Messages.load()
-        if (Messages.identity == null) return 0
         val fix = if (c.withPosition) ToolsData.lastFix else null
         val text = buildString {
             append(texts.notBack(formatTime(c.deadline, lang)))
             if (c.note.isNotBlank()) append(' ').append(texts.wentTo(c.note))
             if (fix != null) append(' ').append(texts.lastSeen(formatTime(fix.timeMillis, lang)))
         }
-        val loc = fix?.let { Messages.Location(it.lat, it.lon, it.accuracyM, it.altitudeM, it.timeMillis) }
-        var n = 0
-        for (addr in c.contacts) {
-            val to = Messages.contacts.firstOrNull { it.address == addr } ?: continue
-            if (runCatching { Messages.compose(to, MsgKind.SOS, text, loc) }.isSuccess) n++
-        }
+        val n = SosSender.send(c.contacts, text, fix) ?: return 0
         save(c.copy(sent = true))
         return n
     }
@@ -124,6 +116,23 @@ object CheckInStore {
         fun notBack(time: String): String
         fun wentTo(note: String): String
         fun lastSeen(time: String): String
+    }
+}
+
+/** An SOS with an optional position to some contacts by the phone-to-phone network (F47, F48). */
+object SosSender {
+    /** How many messages were queued; null when messaging is not ready (no identity yet). */
+    suspend fun send(contacts: List<String>, text: String, fix: org.offark.app.tools.GeoFix?): Int? {
+        if (!Messages.available) return null
+        if (!Messages.loaded) Messages.load()
+        if (Messages.identity == null) return null
+        val loc = fix?.let { Messages.Location(it.lat, it.lon, it.accuracyM, it.altitudeM, it.timeMillis) }
+        var n = 0
+        for (addr in contacts) {
+            val to = Messages.contacts.firstOrNull { it.address == addr } ?: continue
+            if (runCatching { Messages.compose(to, MsgKind.SOS, text, loc) }.isSuccess) n++
+        }
+        return n
     }
 }
 

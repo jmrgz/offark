@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F48 Detector de caídas -->
+<resources>
+    <string name="tool_fall">Detector de caídas</string>
+    <string name="tool_fall_sub">Si te caes o no te mueves, suena y avisa a tus contactos</string>
+    <string name="fd_intro">Para quien está solo, herido o es mayor: lleva el móvil encima (bolsillo, cinturón). Si detecta una caída, o que no te mueves en un tiempo, suena fuerte y pregunta «¿Estás bien?». Si nadie responde, manda un SOS con tu posición a tus contactos.</string>
+    <string name="fd_no_sensor">Este móvil no tiene acelerómetro, o es la versión web.</string>
+    <string name="fd_are_you_ok">¿Estás bien?</string>
+    <string name="fd_why_fall">Parece que te has caído.</string>
+    <string name="fd_why_still">Llevas mucho rato sin moverte.</string>
+    <string name="fd_why_test">Es una prueba: no se enviará nada.</string>
+    <string name="fd_left">Se avisará a tus contactos en %1$d s</string>
+    <string name="fd_test_left">La prueba termina en %1$d s</string>
+    <string name="fd_fine">Estoy bien</string>
+    <string name="fd_was_sent">Nadie respondió y se envió el SOS a %1$d contactos. Si estás bien, díselo en Mensajes.</string>
+    <string name="fd_understood">Entendido, seguir vigilando</string>
+    <string name="fd_falls">Detectar caídas</string>
+    <string name="fd_still">Avisar si no me muevo en</string>
+    <string name="fd_still_off">No</string>
+    <string name="fd_countdown">Tiempo para responder antes de avisar</string>
+    <string name="fd_who">A quién avisar</string>
+    <string name="fd_no_one">Sin contactos elegidos solo sonará la alarma (útil si hay gente cerca).</string>
+    <string name="fd_on">✓ Vigilando. Puedes apagar la pantalla y guardar el móvil.</string>
+    <string name="fd_turn_on">Activar</string>
+    <string name="fd_turn_off">Apagar el detector</string>
+    <string name="fd_test">Probar la alarma (no envía nada)</string>
+    <string name="fd_note">Orientativo: no detecta todas las caídas y a veces salta sin caída (si el móvil cae solo, responde «Estoy bien»). Gasta algo más de batería mientras está activo.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F48 Detector de caídas -->
+<resources>
+    <string name="fall_channel_watch">Fall detector on</string>
+    <string name="fall_channel_alarm">Fall alarm</string>
+    <string name="fall_notif_title">Fall detector on</string>
+    <string name="fall_notif_text">If you fall or do not move, it rings and alerts your contacts.</string>
+    <string name="fall_notif_stop">Turn off</string>
+    <string name="fall_alarm_title">Are you OK?</string>
+    <string name="fall_alarm_text">It looks like a fall. If you do not answer in %1$d s, your contacts will be alerted.</string>
+    <string name="fall_alarm_still">You have not moved for a long time. If you do not answer in %1$d s, your contacts will be alerted.</string>
+    <string name="fall_fine">I am OK</string>
+    <string name="fall_sent_title">Alert sent</string>
+    <string name="fall_sent_text">Nobody answered: an SOS went to %1$d contacts over the phone-to-phone network.</string>
+    <string name="fall_msg_fall">🆘 Automatic OffArk alert: the phone detected a fall and nobody answered.</string>
+    <string name="fall_msg_still">🆘 Automatic OffArk alert: the phone has not moved for %1$d minutes and nobody answered.</string>
+    <string name="fall_msg_position">My last known position is attached (from %1$s).</string>
+</resources>
