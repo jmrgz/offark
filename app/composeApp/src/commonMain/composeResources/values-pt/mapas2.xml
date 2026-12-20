@@ -55,7 +55,7 @@
     <string name="my_navigate">Ir até lá</string>
     <string name="my_edit">Editar</string>
     <string name="my_move">Mover</string>
-    <string name="my_move_hint">Mova o mapa até a cruz ficar no novo lugar.</string>
+    <string name="my_move_hint">Mova o mapa até a cruz ficar no novo lugar. (Ou, sem tocar em «Mover», segure o dedo sobre o ponto e arraste-o.)</string>
     <string name="my_move_here">Colocar aqui</string>
     <string name="my_delete_point_title">Apagar o ponto?</string>
     <string name="my_delete_point_text">“%1$s” será apagado deste celular. Não é possível desfazer.</string>

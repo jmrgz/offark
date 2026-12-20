@@ -38,6 +38,7 @@ actual fun MapCanvas(
     onTap: (kind: String?, id: String?) -> Unit,
     onPoiTap: (org.offark.app.maps.poi.PoiHit) -> Unit,
     modifier: Modifier,
+    onPointDrag: (id: String, lat: Double, lon: Double, phase: Int) -> Boolean,
 ) {
     Box(modifier)
 }

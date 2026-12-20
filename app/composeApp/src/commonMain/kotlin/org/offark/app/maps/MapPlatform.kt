@@ -107,6 +107,8 @@ data class ReliefZoneFile(val url: String, val stamp: Long, val bbox: List<Doubl
  * (started), so GPS can stop when the app goes to the background. [onTap]: a tap on one of my points
  * ("point", id), on a route ("route", id) or on empty map (null, null); a tap on a cluster zooms in.
  * [onPoiTap]: a tap on a useful place of the basemap (maps M3); my points win over places, places over routes.
+ * [onPointDrag] (M2d): a long press on one of my points starts dragging it; phase [DRAG_START] (return false
+ * to refuse: the long press then works as usual), [DRAG_MOVE], [DRAG_END] (save) or [DRAG_CANCEL].
  */
 @Composable
 expect fun MapCanvas(
@@ -124,7 +126,13 @@ expect fun MapCanvas(
     onTap: (kind: String?, id: String?) -> Unit,
     onPoiTap: (org.offark.app.maps.poi.PoiHit) -> Unit,
     modifier: Modifier = Modifier,
+    onPointDrag: (id: String, lat: Double, lon: Double, phase: Int) -> Boolean = { _, _, _, _ -> false },
 )
+
+const val DRAG_START = 0
+const val DRAG_MOVE = 1
+const val DRAG_END = 2
+const val DRAG_CANCEL = 3
 
 /** Returns a function that opens the system file picker for a .pmtiles file; [onPicked] gets (token, name, size). */
 @Composable

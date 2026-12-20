@@ -315,8 +315,12 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
             if (n.lat == null || n.lon == null) null else MyMapGeo.BoardMark(n.idHex, n.category.key, n.lat, n.lon, n.text.take(40))
         }
     }
-    val pointsGeo = remember(MyMap.version, MyMap.points, MyMap.planPoints, MyMap.showPoints, MyMap.showPlan, MyMap.hiddenTypes, boardMarks) {
-        MyMapGeo.points(if (MyMap.showPoints) MyMap.points else emptyList(), if (MyMap.showPlan) MyMap.planPoints else emptyList(), MyMap.hiddenTypes, boardMarks)
+    // Maps M2d: the point being dragged, drawn where the finger is until it is dropped
+    var dragged by remember { mutableStateOf<Triple<String, Double, Double>?>(null) }
+    val pointsGeo = remember(MyMap.version, MyMap.points, MyMap.planPoints, MyMap.showPoints, MyMap.showPlan, MyMap.hiddenTypes, boardMarks, dragged) {
+        val d = dragged
+        val mine = if (!MyMap.showPoints) emptyList() else if (d == null) MyMap.points else MyMap.points.map { if (it.id == d.first) it.copy(lat = d.second, lon = d.third) else it }
+        MyMapGeo.points(mine, if (MyMap.showPlan) MyMap.planPoints else emptyList(), MyMap.hiddenTypes, boardMarks)
     }
     val dirLeg = Directions.shown
     val dirName = Directions.target?.let { stringResource(Res.string.dir_route_name, it.name) } ?: ""
@@ -397,6 +401,19 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
             onCameraIdle = { MapZones.saveCamera(it.lat, it.lon, it.zoom) },
             onLongPress = { lat, lon -> if (Directions.pickingStart) { Directions.start(dirScope, lat, lon); dirOpen = true } else if (moving == null && !pick) { press = lat to lon; selected = null; selectedRoute = null; selPoi = null; nearOpen = false } },
             onUserGesture = { follow = false },
+            onPointDrag = { id, lat, lon, phase ->
+                when (phase) {
+                    org.offark.app.maps.DRAG_START -> if (MyMap.point(id) == null || moving != null || pick || Directions.pickingStart) false else {
+                        dragged = Triple(id, lat, lon); press = null; selected = null; true
+                    }
+                    org.offark.app.maps.DRAG_MOVE -> { dragged = Triple(id, lat, lon); true }
+                    org.offark.app.maps.DRAG_END -> {
+                        MyMap.point(id)?.let { MyMap.upsertPoint(it.copy(lat = lat, lon = lon)) }
+                        dragged = null; selected = id; true
+                    }
+                    else -> { dragged = null; true }
+                }
+            },
             onVisible = { visible = it },
             onTap = { kind, id ->
                 if (moving == null && !pick) when (kind) {

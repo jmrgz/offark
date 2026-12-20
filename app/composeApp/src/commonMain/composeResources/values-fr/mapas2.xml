@@ -55,7 +55,7 @@
     <string name="my_navigate">Y aller</string>
     <string name="my_edit">Modifier</string>
     <string name="my_move">Déplacer</string>
-    <string name="my_move_hint">Déplacez la carte jusqu’à ce que la croix soit au nouvel endroit.</string>
+    <string name="my_move_hint">Déplacez la carte jusqu’à ce que la croix soit au nouvel endroit. (Ou, sans appuyer sur « Déplacer », gardez le doigt sur le point et faites-le glisser.)</string>
     <string name="my_move_here">Le mettre ici</string>
     <string name="my_delete_point_title">Supprimer le point ?</string>
     <string name="my_delete_point_text">« %1$s » sera supprimé de ce téléphone. Cette action est irréversible.</string>

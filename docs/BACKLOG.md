@@ -259,7 +259,7 @@ Contactos porque es más útil en una emergencia y se detecta igual de bien.
 | M2a | ✅ **Hecho** (17 nov 2026, mapas M3): "Elegir en el mapa" (cruz de mira) y "Ver en el mapa" en los campos de ubicación de Mi plan. Pendiente menor: al volver del mapa el formulario se reconstruye y vuelve arriba (no recuerda el desplazamiento) |
 | M2b | ✅ **Hecho** (17 nov 2026, mapas M3): la última posición GPS y la última cámara del mapa van cifradas en `SecurePlanStore` (`loc.last`), migradas una vez desde las preferencias. Siguen en claro y podrían cifrarse también: el "punto de regreso" (`tools.mark`) y el lugar manual de la brújula (`tools.place`) |
 | M2c | ✅ **Hecho** (rama `feat/tablon`, nov 2026): un punto (también de provisiones, con estado y "comprobado el") se envía cifrado a un contacto por la mesh (`org.offark.point`, `FIELD_CUSTOM_DATA`; el texto repite lo esencial para Sideband) o se publica en el tablón; quien lo recibe pulsa "Añadir a mis puntos". QR de un punto sin mensaje ✅ hecho (20 dic, `feat/0.1.6`): «Compartir → Mostrar QR» (enlace geo:, lo lee cualquier cámara) y el lector de Mensajes lo reconoce y ofrece «Añadir a mis puntos» |
-| M2d | Mover un punto arrastrándolo (hoy con cruz de mira) |
+| M2d | Mover un punto arrastrándolo. ✅ **Hecho y probado en el móvil** (20 dic, `feat/0.1.7`): mantener el dedo sobre uno de mis puntos lo levanta (vibra), el mapa deja de moverse, el punto sigue al dedo y al soltar se guarda. La cruz de «Mover» sigue como alternativa |
 
 ## Seguimiento de las guías de ayuda (18 nov 2026)
 

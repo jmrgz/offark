@@ -370,6 +370,7 @@ actual fun MapCanvas(
     onTap: (kind: String?, id: String?) -> Unit,
     onPoiTap: (org.offark.app.maps.poi.PoiHit) -> Unit,
     modifier: Modifier,
+    onPointDrag: (id: String, lat: Double, lon: Double, phase: Int) -> Boolean,
 ) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -380,6 +381,8 @@ actual fun MapCanvas(
     val cbVisible = rememberUpdatedState(onVisible)
     val cbTap = rememberUpdatedState(onTap)
     val cbPoi = rememberUpdatedState(onPoiTap)
+    val cbDrag = rememberUpdatedState(onPointDrag)
+    val drag = remember { PointDrag() }
     val reliefNow = rememberUpdatedState(my.relief)
 
     val mapView = remember {
@@ -434,7 +437,8 @@ actual fun MapCanvas(
             m.addOnCameraMoveStartedListener { reason ->
                 if (reason == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) cbGesture.value()
             }
-            m.addOnMapLongClickListener { p -> cbLong.value(p.latitude, p.longitude); true }
+            m.addOnMapLongClickListener { p -> if (!drag.swallowLongClick()) cbLong.value(p.latitude, p.longitude); true }
+            drag.attach(mapView, m, context) { id, lat, lon, phase -> cbDrag.value(id, lat, lon, phase) }
             m.addOnMapClickListener { p ->
                 val sp = m.projection.toScreenLocation(p)
                 val r = 16f * context.resources.displayMetrics.density
@@ -661,5 +665,105 @@ private object PoiIcons {
         android.graphics.Canvas(out).drawBitmap(bmp, 0f, 0f, android.graphics.Paint().apply { colorFilter = android.graphics.ColorMatrixColorFilter(red) })
         bmp.recycle()
         return out
+    }
+}
+
+/**
+ * Dragging one of my points (maps M2d): a long press on a point (shorter than the map's own long press, which is
+ * then swallowed) lifts it; the map stops panning, the point follows the finger keeping the distance it had to it,
+ * and lifting the finger drops it. A small vibration says it is lifted.
+ */
+private class PointDrag {
+    private var downX = 0f
+    private var downY = 0f
+    private var offX = 0f
+    private var offY = 0f
+    private var candidate: String? = null
+    private var dragging: String? = null
+    private var swallowUntil = 0L
+    private var lastMove = 0L
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+    private var pending: Runnable? = null
+
+    fun swallowLongClick(): Boolean = dragging != null || android.os.SystemClock.uptimeMillis() < swallowUntil
+
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    fun attach(view: MapView, m: MapLibreMap, ctx: android.content.Context, cb: (String, Double, Double, Int) -> Boolean) {
+        val slop = android.view.ViewConfiguration.get(ctx).scaledTouchSlop
+        val r = 18f * ctx.resources.displayMetrics.density
+        fun at(x: Float, y: Float): LatLng = m.projection.fromScreenLocation(android.graphics.PointF(x + offX, y + offY))
+        fun cancelPending() { pending?.let { handler.removeCallbacks(it) }; pending = null; candidate = null }
+        view.setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> {
+                    cancelPending()
+                    downX = e.x; downY = e.y
+                    val box = android.graphics.RectF(e.x - r, e.y - r, e.x + r, e.y + r)
+                    val hit = runCatching { m.queryRenderedFeatures(box, MapStyle.LAYER_POINT) }.getOrNull().orEmpty()
+                        .filter { it.geometry() is org.maplibre.geojson.Point && it.hasProperty("id") && !it.hasProperty("point_count") }
+                        .minByOrNull { f ->
+                            val g = f.geometry() as org.maplibre.geojson.Point
+                            val q = m.projection.toScreenLocation(LatLng(g.latitude(), g.longitude()))
+                            (q.x - e.x) * (q.x - e.x) + (q.y - e.y) * (q.y - e.y)
+                        }
+                    if (hit != null) {
+                        val g = hit.geometry() as org.maplibre.geojson.Point
+                        val q = m.projection.toScreenLocation(LatLng(g.latitude(), g.longitude()))
+                        offX = q.x - e.x; offY = q.y - e.y
+                        val id = runCatching { hit.getStringProperty("id") }.getOrNull()
+                        candidate = id
+                        if (id != null) {
+                            val run = Runnable {
+                                pending = null
+                                if (candidate == id && cb(id, g.latitude(), g.longitude(), DRAG_START)) {
+                                    dragging = id
+                                    m.uiSettings.isScrollGesturesEnabled = false
+                                    v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+                                    // The map must forget this touch, or it pans or opens "new point here" too
+                                    val c = android.view.MotionEvent.obtain(e.downTime, android.os.SystemClock.uptimeMillis(), android.view.MotionEvent.ACTION_CANCEL, downX, downY, 0)
+                                    view.onTouchEvent(c); c.recycle()
+                                }
+                            }
+                            pending = run
+                            handler.postDelayed(run, (android.view.ViewConfiguration.getLongPressTimeout() * 0.8).toLong())
+                        }
+                    }
+                    false
+                }
+                android.view.MotionEvent.ACTION_MOVE -> {
+                    val id = dragging
+                    if (id != null) {
+                        val now = android.os.SystemClock.uptimeMillis()
+                        if (now - lastMove >= 33) { lastMove = now; val p = at(e.x, e.y); cb(id, p.latitude, p.longitude, DRAG_MOVE) }
+                        true
+                    } else {
+                        if (pending != null && (kotlin.math.abs(e.x - downX) > slop || kotlin.math.abs(e.y - downY) > slop)) cancelPending()
+                        false
+                    }
+                }
+                android.view.MotionEvent.ACTION_POINTER_DOWN -> {
+                    cancelPending()
+                    dragging?.let { id -> val p = at(e.x, e.y); cb(id, p.latitude, p.longitude, DRAG_CANCEL); end(m) }
+                    false
+                }
+                android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
+                    cancelPending()
+                    val id = dragging
+                    if (id != null) {
+                        val p = at(e.x, e.y)
+                        cb(id, p.latitude, p.longitude, if (e.actionMasked == android.view.MotionEvent.ACTION_UP) DRAG_END else DRAG_CANCEL)
+                        end(m)
+                        true
+                    } else false
+                }
+                else -> dragging != null
+            }
+        }
+    }
+
+    private fun end(m: MapLibreMap) {
+        dragging = null
+        swallowUntil = android.os.SystemClock.uptimeMillis() + 300
+        m.uiSettings.isScrollGesturesEnabled = true
     }
 }

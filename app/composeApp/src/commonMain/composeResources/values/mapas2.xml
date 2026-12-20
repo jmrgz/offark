@@ -55,7 +55,7 @@
     <string name="my_navigate">Head there</string>
     <string name="my_edit">Edit</string>
     <string name="my_move">Move</string>
-    <string name="my_move_hint">Move the map until the cross is on the new spot.</string>
+    <string name="my_move_hint">Move the map until the cross is on the new spot. (Or, without tapping “Move”, hold your finger on the point and drag it.)</string>
     <string name="my_move_here">Put it here</string>
     <string name="my_delete_point_title">Delete this point?</string>
     <string name="my_delete_point_text">"%1$s" will be deleted from this phone. It cannot be undone.</string>
