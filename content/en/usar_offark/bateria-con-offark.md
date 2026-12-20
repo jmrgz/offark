@@ -32,7 +32,7 @@ what's specific to OffArk.
 | **GPS** | Only with the Map open and "My position" on, or while recording a route | Turn it off when you arrive; pause recording on long stops |
 | **Flashlight** | While it's on | Use a battery torch if you have one |
 | **Screen kept on** | SOS, CPR metronome, whiteboard sign, phrases | Close them when done |
-| **Phone-to-phone network** | Bluetooth now and then, in the background | **Saver** mode, or turn it off if you don't need it. See [Phone-to-phone network and notice board](red-mesh.md) |
+| **Phone-to-phone network** | Bluetooth now and then, in the background | **Saver** mode, or turn it off if you don't need it. See [Phone-to-phone network and nearby notices](red-mesh.md) |
 
 Guides, the medical card and My plan **use almost nothing**: just the screen. <!-- picto: none -->
 

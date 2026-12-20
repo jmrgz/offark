@@ -32,7 +32,7 @@ lo propio de OffArk.
 | **GPS** | Solo con el Mapa abierto y "Mi posición" activa, o grabando una ruta | Apágalo al llegar; pausa la grabación si te paras mucho rato |
 | **Linterna** | Mientras está encendida | Usa una de pilas si tienes |
 | **Pantalla siempre encendida** | SOS, metrónomo de RCP, cartel de la pizarra, frases | Ciérralos al terminar |
-| **Red entre móviles** | Bluetooth a ratos, en segundo plano | Modo **Ahorro**, o apagarla si no la necesitas. Ver [Red entre móviles y tablón](red-mesh.md) |
+| **Red entre móviles** | Bluetooth a ratos, en segundo plano | Modo **Ahorro**, o apagarla si no la necesitas. Ver [Red entre móviles y avisos cercanos](red-mesh.md) |
 
 Las guías, la ficha médica y Mi plan **casi no gastan**: solo la pantalla. <!-- picto: none -->
 

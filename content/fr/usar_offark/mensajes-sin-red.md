@@ -59,8 +59,8 @@ que quelqu'un croise son destinataire.
 3. Suivez-le dans **Envoyés** : 🤝 quelqu'un le porte · 🔁 dans environ N téléphones · <!-- picto: phone -->
    ✅ remis.
 
-Comment l'activer, empêcher le téléphone de la fermer, la batterie et le tableau d'annonces : <!-- picto: none -->
-[Réseau entre téléphones et tableau d'annonces](red-mesh.md).
+Comment l'activer, empêcher le téléphone de la fermer, la batterie et les annonces proches : <!-- picto: none -->
+[Réseau entre téléphones et annonces proches](red-mesh.md).
 
 **Confidentialité :** la personne qui porte votre message **ne peut pas le lire** ni savoir qui <!-- picto: none -->
 l'envoie. Un appareil proche peut seulement remarquer qu'« il y a un OffArk à proximité ». Le

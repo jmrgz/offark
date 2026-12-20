@@ -32,7 +32,7 @@ ce qui est propre à OffArk.
 | **GPS** | Seulement avec la Carte ouverte et « Ma position » activée, ou pendant l'enregistrement d'un itinéraire | Éteignez-le en arrivant ; mettez l'enregistrement en pause si vous vous arrêtez longtemps |
 | **Lampe torche** | Tant qu'elle est allumée | Utilisez une lampe à piles si vous en avez une |
 | **Écran toujours allumé** | SOS, métronome de RCP, affiche du tableau blanc, phrases | Fermez-les quand vous avez fini |
-| **Réseau entre téléphones** | Bluetooth par moments, en arrière-plan | Mode **Économie**, ou éteignez-le si vous n'en avez pas besoin. Voir [Réseau entre téléphones et tableau d'annonces](red-mesh.md) |
+| **Réseau entre téléphones** | Bluetooth par moments, en arrière-plan | Mode **Économie**, ou éteignez-le si vous n'en avez pas besoin. Voir [Réseau entre téléphones et annonces proches](red-mesh.md) |
 
 Les guides, la fiche médicale et Mon plan **consomment presque rien** : seulement l'écran. <!-- picto: none -->
 

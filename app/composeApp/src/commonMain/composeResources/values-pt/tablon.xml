@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tablón (avisos locales por la mesh, F11), responder y remitentes desconocidos (F6e), compartir puntos (F5b / M2c). -->
 <resources>
-    <string name="tool_tablon">Mural de avisos</string>
+    <string name="tool_tablon">Avisos próximos</string>
     <string name="tool_tablon_sub">Avisos públicos por perto, de celular em celular</string>
-    <string name="tb_title">Mural de avisos</string>
+    <string name="tb_title">Avisos próximos</string>
     <string name="tb_intro">Avisos públicos que pulam de celular em celular com OffArk: pessoas, abrigos, água, perigos… Duram semanas ou meses; o autor pode renovar ou apagar.</string>
     <string name="tb_public_note">Qualquer pessoa com OffArk por perto pode lê-los. Cada um vai assinado com a sua identidade de mensagens: seus contatos saberão que é você.</string>
     <string name="tb_new">Novo aviso</string>
@@ -64,15 +64,15 @@
     <string name="tb_public_warning">Público: qualquer pessoa com OffArk verá, assinado por você.</string>
     <string name="tb_cache_warning">Cuidado! É um esconderijo / uma casa. TODO MUNDO POR PERTO VERÁ ONDE FICA. Compartilhe só com a sua família (“Enviar a um contato”).</string>
     <string name="tb_published">Aviso publicado. Será espalhado quando você cruzar com outros celulares com OffArk.</string>
-    <string name="tb_open">Abrir no mural de avisos</string>
-    <string name="tb_layer">Avisos do mural (%1$d)</string>
+    <string name="tb_open">Abrir em Avisos próximos</string>
+    <string name="tb_layer">Avisos próximos (%1$d)</string>
     <string name="tb_about_title">Como funciona</string>
     <string name="tb_about">Os avisos vão assinados, mas não criptografados. Cada celular verifica a assinatura e uma pequena prova de trabalho antes de levar um, aceita no máximo 5 por pessoa e por dia, guarda por até 7 dias e reserva 1 MB próprio para eles. O local é arredondado para ~100 m, a menos que você escolha “Exato”.</string>
     <!-- Compartir puntos (F5b / M2c) -->
     <string name="pt_share_title">Compartilhar este ponto</string>
     <string name="pt_share_text">Como texto (outros apps)</string>
     <string name="pt_share_contact">Enviar a um contato (criptografado)</string>
-    <string name="pt_share_board">Publicar no mural de avisos (público)</string>
+    <string name="pt_share_board">Publicar em Avisos próximos (público)</string>
     <string name="pt_kind">Ponto compartilhado</string>
     <string name="pt_add">Adicionar aos meus pontos</string>
     <string name="pt_added">Adicionado aos meus pontos.</string>
@@ -92,26 +92,26 @@
     <string name="tb_ok_public">Estou bem</string>
     <string name="tb_looking_for_button">Procuro…</string>
     <string name="tb_looking_for_text">Procuro </string>
-    <string name="tb_search">Buscar no mural (um nome, água…)</string>
+    <string name="tb_search">Buscar nos avisos (um nome, água…)</string>
     <string name="tb_renew">Continua valendo</string>
     <string name="tb_renewed">Publicado de novo: dura mais e sobe.</string>
     <string name="tb_ok_word">Estou bem</string>
     <string name="tb_ok_title">Estou bem</string>
-    <string name="tb_ok_intro">Publicado no mural para que sua família encontre você buscando seu nome em qualquer celular com OffArk, mesmo sem ser contato. Dura 6 meses.</string>
+    <string name="tb_ok_intro">Publicado em Avisos próximos para que sua família encontre você buscando seu nome em qualquer celular com OffArk, mesmo sem ser contato. Dura 6 meses.</string>
     <string name="tb_ok_name">Seu nome completo</string>
     <string name="tb_ok_note">Algo mais (opcional): onde está, com quem, do que precisa</string>
-    <string name="msg_board_title">Mural · avisos das pessoas</string>
-    <string name="msg_board_all">Ver o mural inteiro</string>
+    <string name="msg_board_title">Avisos próximos · das pessoas</string>
+    <string name="msg_board_all">Ver todos os avisos</string>
     <string name="msg_board_empty">Ainda não há avisos. Publique o primeiro: água, perigos, pessoas…</string>
     <string name="msg_private">Mensagens privadas (para seus contatos)</string>
-    <string name="mesh_tile_board">%1$d avisos no mural</string>
+    <string name="mesh_tile_board">%1$d avisos próximos</string>
     <string name="mesh_tile_danger">%1$d perigos</string>
     <string name="tb_urgent">🔔 Tocar ao receber</string>
     <string name="tb_urgent_sub">Para o urgente. Senão chega em silêncio (um celular tocando pode denunciar quem se esconde).</string>
     <string name="tb_urgent_label">🔔 Urgente</string>
     <string name="tb_watch_add">🔔 Avisar se aparecer “%1$s”</string>
     <string name="tb_watch_title">Avisar se aparecer:</string>
-    <string name="tb_notify_title">Avisos do mural neste celular</string>
+    <string name="tb_notify_title">Avisos próximos neste celular</string>
     <string name="tb_notify_all">Tudo (os normais sem som)</string>
     <string name="tb_notify_urgent">Só urgentes e quem procuro</string>
     <string name="tb_notify_none">Nada (modo escondido)</string>

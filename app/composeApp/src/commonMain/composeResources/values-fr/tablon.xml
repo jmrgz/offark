@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tablón (avisos locales por la mesh, F11), responder y remitentes desconocidos (F6e), compartir puntos (F5b / M2c). -->
 <resources>
-    <string name="tool_tablon">Tableau d’annonces</string>
+    <string name="tool_tablon">Annonces proches</string>
     <string name="tool_tablon_sub">Annonces publiques à proximité, de téléphone en téléphone</string>
-    <string name="tb_title">Tableau d’annonces</string>
+    <string name="tb_title">Annonces proches</string>
     <string name="tb_intro">Annonces publiques qui sautent de téléphone en téléphone avec OffArk : personnes, abris, eau, dangers… Elles durent des semaines ou des mois ; l’auteur peut les renouveler ou les supprimer.</string>
     <string name="tb_public_note">N’importe qui avec OffArk à proximité peut les lire. Chacune est signée avec votre identité de messagerie : vos contacts sauront que c’est vous.</string>
     <string name="tb_new">Nouvelle annonce</string>
@@ -64,15 +64,15 @@
     <string name="tb_public_warning">Public : visible par tous ceux qui ont OffArk, signé par vous.</string>
     <string name="tb_cache_warning">Attention ! C’est une cache / une maison. TOUT LE MONDE À PROXIMITÉ VERRA OÙ C’EST. Partagez-le uniquement avec votre famille (« Envoyer à un contact »).</string>
     <string name="tb_published">Annonce publiée. Elle sera diffusée quand vous croiserez d’autres téléphones avec OffArk.</string>
-    <string name="tb_open">Ouvrir dans le tableau d’annonces</string>
-    <string name="tb_layer">Annonces du tableau (%1$d)</string>
+    <string name="tb_open">Ouvrir dans Annonces proches</string>
+    <string name="tb_layer">Annonces proches (%1$d)</string>
     <string name="tb_about_title">Comment ça marche</string>
     <string name="tb_about">Les annonces sont signées mais pas chiffrées. Chaque téléphone vérifie la signature et une petite preuve de travail avant d’en porter une, en accepte au maximum 5 par personne et par jour, les conserve jusqu’à 7 jours et leur réserve 1 Mo à part. Le lieu est arrondi à ~100 m sauf si vous choisissez « Exact ».</string>
     <!-- Compartir puntos (F5b / M2c) -->
     <string name="pt_share_title">Partager ce point</string>
     <string name="pt_share_text">Sous forme de texte (autres applis)</string>
     <string name="pt_share_contact">Envoyer à un contact (chiffré)</string>
-    <string name="pt_share_board">Publier dans le tableau d’annonces (public)</string>
+    <string name="pt_share_board">Publier dans Annonces proches (public)</string>
     <string name="pt_kind">Point partagé</string>
     <string name="pt_add">Ajouter à mes points</string>
     <string name="pt_added">Ajouté à mes points.</string>
@@ -92,26 +92,26 @@
     <string name="tb_ok_public">Je vais bien</string>
     <string name="tb_looking_for_button">Je cherche…</string>
     <string name="tb_looking_for_text">Je cherche </string>
-    <string name="tb_search">Chercher sur le tableau (un nom, eau…)</string>
+    <string name="tb_search">Chercher dans les annonces (un nom, eau…)</string>
     <string name="tb_renew">Toujours valable</string>
     <string name="tb_renewed">Republié : dure plus longtemps et remonte.</string>
     <string name="tb_ok_word">Je vais bien</string>
     <string name="tb_ok_title">Je vais bien</string>
-    <string name="tb_ok_intro">Publié sur le tableau pour que votre famille vous trouve en cherchant votre nom sur n’importe quel téléphone avec OffArk, même sans être contact. Dure 6 mois.</string>
+    <string name="tb_ok_intro">Publié dans Annonces proches pour que votre famille vous trouve en cherchant votre nom sur n’importe quel téléphone avec OffArk, même sans être contact. Dure 6 mois.</string>
     <string name="tb_ok_name">Vos nom et prénom</string>
     <string name="tb_ok_note">Autre chose (facultatif) : où vous êtes, avec qui, ce dont vous avez besoin</string>
-    <string name="msg_board_title">Tableau · annonces des gens</string>
-    <string name="msg_board_all">Voir tout le tableau</string>
+    <string name="msg_board_title">Annonces proches · des gens</string>
+    <string name="msg_board_all">Voir toutes les annonces</string>
     <string name="msg_board_empty">Pas encore d’annonces. Publiez la première : eau, dangers, personnes…</string>
     <string name="msg_private">Messages privés (à vos contacts)</string>
-    <string name="mesh_tile_board">%1$d annonces sur le tableau</string>
+    <string name="mesh_tile_board">%1$d annonces proches</string>
     <string name="mesh_tile_danger">%1$d dangers</string>
     <string name="tb_urgent">🔔 Sonner à la réception</string>
     <string name="tb_urgent_sub">Pour l’urgent. Sinon elle arrive en silence (un téléphone qui sonne peut trahir quelqu’un qui se cache).</string>
     <string name="tb_urgent_label">🔔 Urgent</string>
     <string name="tb_watch_add">🔔 Me prévenir si « %1$s » apparaît</string>
     <string name="tb_watch_title">Me prévenir si apparaît :</string>
-    <string name="tb_notify_title">Annonces du tableau sur ce téléphone</string>
+    <string name="tb_notify_title">Annonces proches sur ce téléphone</string>
     <string name="tb_notify_all">Tout (les normales sans son)</string>
     <string name="tb_notify_urgent">Seulement l’urgent et ceux que je cherche</string>
     <string name="tb_notify_none">Rien (mode caché)</string>

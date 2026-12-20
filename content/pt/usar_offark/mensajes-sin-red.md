@@ -59,8 +59,8 @@ que alguém cruze com o destinatário.
 3. Acompanhe em **Enviadas**: 🤝 alguém está levando · 🔁 em uns N celulares · <!-- picto: phone -->
    ✅ entregue.
 
-Como ativar, evitar que o celular a feche, a bateria e o mural de avisos: <!-- picto: none -->
-[Rede entre celulares e mural de avisos](red-mesh.md).
+Como ativar, evitar que o celular a feche, a bateria e os avisos próximos: <!-- picto: none -->
+[Rede entre celulares e avisos próximos](red-mesh.md).
 
 **Privacidade:** quem leva sua mensagem **não consegue lê-la** nem saber quem a <!-- picto: none -->
 envia. Um aparelho próximo só pode perceber que "há um OffArk por perto". O

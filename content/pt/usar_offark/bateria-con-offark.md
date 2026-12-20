@@ -32,7 +32,7 @@ o que é próprio do OffArk.
 | **GPS** | Só com o Mapa aberto e "Minha posição" ativa, ou gravando uma rota | Desligue ao chegar; pause a gravação se for ficar parado muito tempo |
 | **Lanterna** | Enquanto estiver acesa | Use uma de pilhas, se tiver |
 | **Tela sempre acesa** | SOS, metrônomo de RCP, cartaz do quadro branco, frases | Feche ao terminar |
-| **Rede entre celulares** | Bluetooth de vez em quando, em segundo plano | Modo **Economia**, ou desligue se não precisar. Veja [Rede entre celulares e mural de avisos](red-mesh.md) |
+| **Rede entre celulares** | Bluetooth de vez em quando, em segundo plano | Modo **Economia**, ou desligue se não precisar. Veja [Rede entre celulares e avisos próximos](red-mesh.md) |
 
 Os guias, a ficha médica e o Meu plano **quase não gastam**: só a tela. <!-- picto: none -->
 

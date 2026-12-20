@@ -21,7 +21,7 @@ SENTINEL MODE (BETA)
 • Navigation and weather: compass with true north, GPS with "back to point", barometer and altimeter, sun and moon, star map.
 • Measure and calculate: level and inclinometer, pedometer, light meter, calculators for bleach, rations, batteries and units.
 • Organise: timers, medication, pantry with expiry dates, diary, encrypted important documents.
-• Communicate: messages; texts and photos by sound, also over a walkie-talkie; files by QR; notice board; emergency radio for 34 countries and short-wave text; phrases in 12 languages, translator, 99 pictograms, whiteboard.
+• Communicate: messages; texts and photos by sound, also over a walkie-talkie; files by QR; nearby notices; emergency radio for 34 countries and short-wave text; phrases in 12 languages, translator, 99 pictograms, whiteboard.
 
 OFFLINE MAPS
 • World map included. Download your area, a country or a continent: streets, house numbers, pharmacies and water points.

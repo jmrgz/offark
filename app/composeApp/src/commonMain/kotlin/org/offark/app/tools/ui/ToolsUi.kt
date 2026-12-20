@@ -94,7 +94,7 @@ enum class ToolId(
     SOUND_MSG("mensajes-sonido", setOf("sound-messages", "sonido", "sound", "walkie", "modem", "tonos", "tones", "sstv", "robot36", "fotos-sonido", "photos-sound", "dtmf", "tonos-teclado", "keypad-tones"), Res.string.tool_sound, Res.string.tool_sound_sub, Res.drawable.tool_sound),
     QR_FILES("archivos-qr", setOf("qr-files", "qr-animado", "animated-qr", "fichiers-qr", "arquivos-qr", "pasar-archivo"), Res.string.tool_qrfiles, Res.string.tool_qrfiles_sub, Res.drawable.ic_qr),
     BOARDS("tableros", setOf("boards", "kanban", "comunidad", "community", "organizar", "grupo", "huerto", "proyecto", "necesidades", "ofertas", "tableaux", "quadros"), Res.string.tool_boards, Res.string.tool_boards_sub, Res.drawable.ic_users),
-    BOARD("tablon", setOf("board", "noticeboard", "avisos", "tablón", "anuncios"), Res.string.tool_tablon, Res.string.tool_tablon_sub, Res.drawable.tool_tablon),
+    BOARD("tablon", setOf("board", "noticeboard", "avisos", "tablón", "anuncios", "avisos-cercanos", "nearby-notices", "annonces-proches", "avisos-proximos"), Res.string.tool_tablon, Res.string.tool_tablon_sub, Res.drawable.tool_tablon),
     // Tools pack (F30-F34)
     BAROMETER("barometro", setOf("barometer", "altimetro", "altimeter", "presion", "pressure", "tiempo", "weather"), Res.string.tool_baro, Res.string.tool_baro_sub, Res.drawable.tool_barometer),
     SUN_MOON("sol-luna", setOf("sol", "luna", "sun", "moon", "sun-moon", "amanecer", "atardecer", "sunrise", "sunset"), Res.string.tool_sunmoon, Res.string.tool_sunmoon_sub, Res.drawable.tool_sunmoon),

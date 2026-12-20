@@ -4,20 +4,20 @@ category: usar_offark
 type: guide
 priority: P1
 read_time: 4
-title: Réseau entre téléphones et tableau d'annonces (OffArk)
-tags: [OffArk, aide, réseau mesh, mesh, Bluetooth, messages, relais, tableau d'annonces, annonces, arrière-plan, notification, batterie, mode économie, utiliser l'app, réseau entre téléphones]
+title: Réseau entre téléphones et annonces proches (OffArk)
+tags: [OffArk, aide, réseau mesh, mesh, Bluetooth, messages, relais, annonces proches, tableau d'annonces, annonces, arrière-plan, notification, batterie, mode économie, utiliser l'app, réseau entre téléphones]
 review: sourced
 sources:
   - "Bluetooth SIG — Understanding Bluetooth Range (consulté en 2026) : la portée réelle dépend de l'environnement et de l'appareil"
-  - "OffArk — écrans Réseau entre téléphones et Tableau d'annonces : textes de l'app elle-même (2026)"
+  - "OffArk — écrans Réseau entre téléphones et Annonces proches : textes de l'app elle-même (2026)"
 card:
   - "**Messages → Activer le réseau entre téléphones** : les messages voyagent tout seuls par Bluetooth"
   - "Laissez la **notification fixe** : sans elle, Android arrête le réseau entre téléphones"
   - "Retirez la **restriction de batterie** pour OffArk (une seule fois)"
-  - "**Tableau d'annonces** : annonces publiques à proximité ; rien sur votre maison ni vos caches"
+  - "**Annonces proches** : annonces publiques à proximité ; rien sur votre maison ni vos caches"
 ---
 
-# 📶 Réseau entre téléphones et tableau d'annonces
+# 📶 Réseau entre téléphones et annonces proches
 
 Avec le **réseau entre téléphones** activé, votre téléphone passe des messages à d'autres téléphones avec
 OffArk qui sont proches (environ **10–30 m**), par **Bluetooth**, sans internet ni
@@ -67,12 +67,12 @@ téléphone avec OffArk s'approche. Suivez-le dans **Envoyés** :
 La personne qui porte votre message **ne peut pas le lire** ni savoir qui l'envoie. Les <!-- picto: phone -->
 **accusés de réception** et le **compteur de copies** peuvent être désactivés dans **Réglages du réseau entre téléphones**. Il faut d'abord être contacts : [Messages sans réseau](mensajes-sin-red.md).
 
-## 4. Tableau d'annonces
+## 4. Annonces proches
 
-**Outils → Tableau d'annonces** : annonces **publiques** et courtes qui sautent de téléphone
+**Outils → Annonces proches** : annonces **publiques** et courtes qui sautent de téléphone
 en téléphone (eau, nourriture, danger, recherche, besoin d'aide, j'offre…).
 
-🧰 [Ouvrir le Tableau d'annonces](tool:tablon)
+🧰 [Ouvrir Annonces proches](tool:tablon)
 
 - **Nouvelle annonce** : jusqu'à 280 caractères. Elle dure quelques jours (2 par défaut, 7 au
   maximum). Le lieu est **approximatif (~100 m)**, exact ou absent.
@@ -83,7 +83,7 @@ en téléphone (eau, nourriture, danger, recherche, besoin d'aide, j'offre…).
 
 ## ⚠️ À ne pas faire
 
-- Ne publiez pas sur le tableau d'annonces **votre maison ni vos caches** : il est public.
+- Ne publiez pas dans les annonces proches **votre maison ni vos caches** : il est public.
 - Ne comptez pas sur une arrivée rapide : cela peut prendre des heures ou des jours. Convenez
   aussi d'un [point de rendez-vous](../mi_plan/puntos-encuentro.md).
 - Ne retirez pas la notification fixe ni l'autorisation Bluetooth si vous voulez

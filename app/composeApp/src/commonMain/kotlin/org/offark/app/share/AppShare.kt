@@ -202,7 +202,7 @@ object SharePage {
     fun html(app: ShareItem?, version: String, content: List<ShareItem>, libraries: Int = 0, community: Boolean = false): String {
         val version = esc(version)
         val communityBlock = if (!community) "" else
-            "<a class=\"b\" href=\"/c/\">🤝 Comunidad: tablón y tableros<br><small lang=\"en\">Community: noticeboard and boards</small></a>\n" +
+            "<a class=\"b\" href=\"/c/\">🗂️ Tableros: avisos y kanban<br><small lang=\"en\">Boards: notices and kanban</small></a>\n" +
                 "<p><small>Lee y escribe avisos, necesidades y tareas del grupo. / Read and write the group's notices, needs and tasks.</small></p>\n"
         val libraryBlock = if (libraries <= 0) "" else
             "<a class=\"b\" href=\"/l/\">📚 Leer las bibliotecas ($libraries)<br><small lang=\"en\">Read the libraries</small></a>\n" +

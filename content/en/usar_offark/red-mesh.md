@@ -4,20 +4,20 @@ category: usar_offark
 type: guide
 priority: P1
 read_time: 4
-title: Phone-to-phone network and notice board (OffArk)
-tags: [OffArk, help, mesh network, mesh, Bluetooth, messages, mule, notice board, notices, background, notification, battery, saver mode, using the app, phone-to-phone network]
+title: Phone-to-phone network and nearby notices (OffArk)
+tags: [OffArk, help, mesh network, mesh, Bluetooth, messages, mule, nearby notices, notice board, notices, background, notification, battery, saver mode, using the app, phone-to-phone network]
 review: sourced
 sources:
   - "Bluetooth SIG — Understanding Bluetooth Range (accessed 2026): real range depends on the setting and the device"
-  - "OffArk — Phone-to-phone network and Notice board screens: the app's own texts (2026)"
+  - "OffArk — Phone-to-phone network and Nearby notices screens: the app's own texts (2026)"
 card:
   - "**Messages → Turn on the phone-to-phone network**: messages travel by themselves over Bluetooth"
   - "Keep the **fixed notification**: without it Android stops the phone-to-phone network"
   - "Remove OffArk's **battery restriction** (once)"
-  - "**Notice board**: public notices nearby; never your home or your caches"
+  - "**Nearby notices**: public notices nearby; never your home or your caches"
 ---
 
-# 📶 Phone-to-phone network and notice board
+# 📶 Phone-to-phone network and nearby notices
 
 With the **phone-to-phone network** on, your phone passes messages to other phones with
 OffArk nearby (about **10–30 m**), over **Bluetooth**, with no internet or
@@ -68,12 +68,12 @@ Whoever carries your message **can't read it** or tell who sent it. <!-- picto: 
 **Delivery receipts** and **Count copies** can be switched off in **Phone-to-phone network settings**. You must be contacts first:
 [Messages with no network](mensajes-sin-red.md).
 
-## 4. Notice board
+## 4. Nearby notices
 
-**Tools → Notice board**: short **public** notices that hop from phone to
+**Tools → Nearby notices**: short **public** notices that hop from phone to
 phone (water, food, danger, missing, help needed, offer…).
 
-🧰 [Open the Notice board](tool:tablon)
+🧰 [Open Nearby notices](tool:tablon)
 
 - **New notice**: up to 280 characters. It lasts a few days (2 by default,
   7 at most). The place is **approximate (~100 m)**, exact or none.
@@ -84,7 +84,7 @@ phone (water, food, danger, missing, help needed, offer…).
 
 ## ⚠️ Don't
 
-- Don't post **your home or your caches** on the board: it is public.
+- Don't post **your home or your caches** in Nearby notices: they are public.
 - Don't count on it arriving fast: it can take hours or days. Also agree on
   a [meeting point](../mi_plan/puntos-encuentro.md).
 - Don't remove the fixed notification or the Bluetooth permission if you

@@ -4,20 +4,20 @@ category: usar_offark
 type: guide
 priority: P1
 read_time: 4
-title: Rede entre celulares e mural de avisos (OffArk)
-tags: [OffArk, ajuda, rede mesh, mesh, Bluetooth, mensagens, mula, mural de avisos, avisos, segundo plano, notificação, bateria, modo economia, usar o app, rede entre celulares]
+title: Rede entre celulares e avisos próximos (OffArk)
+tags: [OffArk, ajuda, rede mesh, mesh, Bluetooth, mensagens, mula, avisos próximos, mural de avisos, avisos, segundo plano, notificação, bateria, modo economia, usar o app, rede entre celulares]
 review: sourced
 sources:
   - "Bluetooth SIG — Understanding Bluetooth Range (consultado em 2026): o alcance real depende do ambiente e do aparelho"
-  - "OffArk — telas Rede entre celulares e Mural de avisos: textos do próprio app (2026)"
+  - "OffArk — telas Rede entre celulares e Avisos próximos: textos do próprio app (2026)"
 card:
   - "**Mensagens → Ativar a rede entre celulares**: as mensagens viajam sozinhas por Bluetooth"
   - "Deixe a **notificação fixa**: sem ela o Android para a rede entre celulares"
   - "Tire a **restrição de bateria** do OffArk (uma vez)"
-  - "**Mural de avisos**: avisos públicos por perto; nada da sua casa nem dos seus esconderijos"
+  - "**Avisos próximos**: avisos públicos por perto; nada da sua casa nem dos seus esconderijos"
 ---
 
-# 📶 Rede entre celulares e mural de avisos
+# 📶 Rede entre celulares e avisos próximos
 
 Com a **rede entre celulares** ativada, seu celular passa mensagens para outros celulares com
 OffArk que estejam por perto (uns **10–30 m**), por **Bluetooth**, sem internet nem
@@ -67,12 +67,12 @@ celular com OffArk. Acompanhe em **Enviadas**:
 Quem leva sua mensagem **não consegue lê-la** nem saber quem a envia. As <!-- picto: phone -->
 **confirmações** e o **contador de cópias** podem ser desligados em **Ajustes da rede entre celulares**. Primeiro é preciso ser contatos: [Mensagens sem rede](mensajes-sin-red.md).
 
-## 4. Mural de avisos
+## 4. Avisos próximos
 
-**Ferramentas → Mural de avisos**: avisos **públicos** e curtos que passam de celular
+**Ferramentas → Avisos próximos**: avisos **públicos** e curtos que passam de celular
 em celular (água, comida, perigo, procura-se, preciso de ajuda, ofereço…).
 
-🧰 [Abrir o Mural de avisos](tool:tablon)
+🧰 [Abrir Avisos próximos](tool:tablon)
 
 - **Novo aviso**: até 280 caracteres. Dura uns dias (2 por padrão, no
   máximo 7). O lugar é **aproximado (~100 m)**, exato ou sem lugar.
@@ -83,7 +83,7 @@ em celular (água, comida, perigo, procura-se, preciso de ajuda, ofereço…).
 
 ## ⚠️ Não faça
 
-- Não publique no mural de avisos **sua casa nem seus esconderijos**: ele é público.
+- Não publique nos avisos próximos **sua casa nem seus esconderijos**: ele é público.
 - Não conte com que chegue rápido: pode levar horas ou dias. Combinem
   também um [ponto de encontro](../mi_plan/puntos-encuentro.md).
 - Não tire a notificação fixa nem a permissão de Bluetooth se quiser

@@ -4,20 +4,20 @@ category: usar_offark
 type: guide
 priority: P1
 read_time: 4
-title: Red entre móviles y tablón (OffArk)
-tags: [OffArk, ayuda, red mesh, mesh, Bluetooth, mensajes, mula, tablón, avisos, segundo plano, notificación, batería, modo ahorro, usar la app, red entre móviles]
+title: Red entre móviles y avisos cercanos (OffArk)
+tags: [OffArk, ayuda, red mesh, mesh, Bluetooth, mensajes, mula, avisos cercanos, tablón, avisos, segundo plano, notificación, batería, modo ahorro, usar la app, red entre móviles]
 review: sourced
 sources:
   - "Bluetooth SIG — Understanding Bluetooth Range (consultado 2026): el alcance real depende del entorno y del aparato"
-  - "OffArk — pantallas Red entre móviles y Tablón: textos de la propia app (2026)"
+  - "OffArk — pantallas Red entre móviles y Avisos cercanos: textos de la propia app (2026)"
 card:
   - "**Mensajes → Activar la red entre móviles**: los mensajes viajan solos por Bluetooth"
   - "Deja la **notificación fija**: sin ella Android para la red entre móviles"
   - "Quita la **restricción de batería** a OffArk (una vez)"
-  - "**Tablón**: avisos públicos cerca; nada de tu casa ni tus alijos"
+  - "**Avisos cercanos**: avisos públicos cerca; nada de tu casa ni tus alijos"
 ---
 
-# 📶 Red entre móviles y tablón
+# 📶 Red entre móviles y avisos cercanos
 
 Con la **red entre móviles** activada, tu móvil pasa mensajes a otros móviles con
 OffArk que estén cerca (unos **10–30 m**), por **Bluetooth**, sin internet ni
@@ -67,12 +67,12 @@ móvil con OffArk. Síguelo en **Enviados**:
 Quien lleva tu mensaje **no puede leerlo** ni saber quién lo envía. Los <!-- picto: phone -->
 **acuses** y el **contador de copias** se pueden apagar en **Ajustes de la red entre móviles**. Primero hay que ser contactos: [Mensajes sin red](mensajes-sin-red.md).
 
-## 4. Tablón de avisos
+## 4. Avisos cercanos
 
-**Herramientas → Tablón**: avisos **públicos** y cortos que saltan de móvil
+**Herramientas → Avisos cercanos**: avisos **públicos** y cortos que saltan de móvil
 en móvil (agua, comida, peligro, se busca, se necesita ayuda, ofrezco…).
 
-🧰 [Abrir el Tablón](tool:tablon)
+🧰 [Abrir Avisos cercanos](tool:tablon)
 
 - **Nuevo aviso**: hasta 280 caracteres. Dura unos días (2 por defecto, como
   mucho 7). El sitio va **aproximado (~100 m)**, exacto o sin sitio.
@@ -83,7 +83,7 @@ en móvil (agua, comida, peligro, se busca, se necesita ayuda, ofrezco…).
 
 ## ⚠️ No
 
-- No publiques en el tablón **tu casa ni tus alijos**: es público.
+- No publiques en los avisos cercanos **tu casa ni tus alijos**: es público.
 - No cuentes con que llegue rápido: puede tardar horas o días. Pactad
   también un [punto de encuentro](../mi_plan/puntos-encuentro.md).
 - No quites la notificación fija ni el permiso de Bluetooth si quieres

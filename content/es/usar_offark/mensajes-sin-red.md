@@ -59,8 +59,8 @@ que alguien se cruza con su destinatario.
 3. Síguelo en **Enviados**: 🤝 lo lleva alguien · 🔁 en unos N móviles · <!-- picto: phone -->
    ✅ entregado.
 
-Cómo activarla, que el móvil no la cierre, la batería y el tablón de avisos: <!-- picto: none -->
-[Red entre móviles y tablón](red-mesh.md).
+Cómo activarla, que el móvil no la cierre, la batería y los avisos cercanos: <!-- picto: none -->
+[Red entre móviles y avisos cercanos](red-mesh.md).
 
 **Privacidad:** quien lleva tu mensaje **no puede leerlo** ni saber quién lo <!-- picto: none -->
 envía. Un aparato cercano solo puede notar que "hay un OffArk cerca". El

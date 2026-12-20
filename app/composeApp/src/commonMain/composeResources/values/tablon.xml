@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tablón (local notice board over the mesh, F11), replies and unknown senders (F6e), sharing points (F5b / M2c). Spanish in values-es/tablon.xml. -->
 <resources>
-    <string name="tool_tablon">Notice board</string>
+    <string name="tool_tablon">Nearby notices</string>
     <string name="tool_tablon_sub">Public notices nearby, from phone to phone</string>
-    <string name="tb_title">Notice board</string>
+    <string name="tb_title">Nearby notices</string>
     <string name="tb_intro">Public notices that hop from phone to phone with OffArk: people, shelters, water, dangers… They last weeks or months; the author can renew or delete them.</string>
     <string name="tb_public_note">Anyone with OffArk nearby can read them. Each one is signed with your messages identity, so your contacts will know it is you.</string>
     <string name="tb_new">New notice</string>
@@ -64,15 +64,15 @@
     <string name="tb_public_warning">Public: anyone with OffArk will see it, signed by you.</string>
     <string name="tb_cache_warning">Careful! This is a stash / home. EVERYONE NEARBY WILL SEE WHERE IT IS. Share it only with your family (“Send to a contact”).</string>
     <string name="tb_published">Notice published. It will spread when you cross other phones with OffArk.</string>
-    <string name="tb_open">Open in the notice board</string>
-    <string name="tb_layer">Notice board (%1$d)</string>
+    <string name="tb_open">Open in Nearby notices</string>
+    <string name="tb_layer">Nearby notices (%1$d)</string>
     <string name="tb_about_title">How it works</string>
     <string name="tb_about">Notices are signed but not encrypted. Every phone checks the signature and a small proof of work before carrying one, accepts at most 5 per person a day, keeps them up to 7 days and gives them 1 MB of its own space. The place is rounded to ~100 m unless you choose “Exact”.</string>
     <!-- Sharing points (F5b / M2c) -->
     <string name="pt_share_title">Share this point</string>
     <string name="pt_share_text">As text (other apps)</string>
     <string name="pt_share_contact">Send to a contact (encrypted)</string>
-    <string name="pt_share_board">Post on the notice board (public)</string>
+    <string name="pt_share_board">Post in Nearby notices (public)</string>
     <string name="pt_kind">Shared point</string>
     <string name="pt_add">Add to my points</string>
     <string name="pt_added">Added to my points.</string>
@@ -92,26 +92,26 @@
     <string name="tb_ok_public">I’m OK</string>
     <string name="tb_looking_for_button">Looking for…</string>
     <string name="tb_looking_for_text">Looking for </string>
-    <string name="tb_search">Search the board (a name, water…)</string>
+    <string name="tb_search">Search the notices (a name, water…)</string>
     <string name="tb_renew">Still valid</string>
     <string name="tb_renewed">Published again: lasts longer and moves up.</string>
     <string name="tb_ok_word">I’m OK</string>
     <string name="tb_ok_title">I’m OK</string>
-    <string name="tb_ok_intro">Posted on the board so your family can find you by searching your name on any phone with OffArk, even if you are not their contact. Lasts 6 months.</string>
+    <string name="tb_ok_intro">Posted in Nearby notices so your family can find you by searching your name on any phone with OffArk, even if you are not their contact. Lasts 6 months.</string>
     <string name="tb_ok_name">Your full name</string>
     <string name="tb_ok_note">Anything else (optional): where you are, who with, what you need</string>
-    <string name="msg_board_title">Board · notices from people</string>
-    <string name="msg_board_all">See the whole board</string>
+    <string name="msg_board_title">Nearby notices · from people</string>
+    <string name="msg_board_all">See all notices</string>
     <string name="msg_board_empty">No notices yet. Post the first one: water, dangers, people…</string>
     <string name="msg_private">Private messages (to your contacts)</string>
-    <string name="mesh_tile_board">%1$d notices on the board</string>
+    <string name="mesh_tile_board">%1$d nearby notices</string>
     <string name="mesh_tile_danger">%1$d dangers</string>
     <string name="tb_urgent">🔔 Ring when received</string>
     <string name="tb_urgent_sub">For urgent things. Otherwise it arrives silently (a ringing phone can give away someone who is hiding).</string>
     <string name="tb_urgent_label">🔔 Urgent</string>
     <string name="tb_watch_add">🔔 Tell me if “%1$s” shows up</string>
     <string name="tb_watch_title">Tell me if this shows up:</string>
-    <string name="tb_notify_title">Board notices on this phone</string>
+    <string name="tb_notify_title">Nearby notices on this phone</string>
     <string name="tb_notify_all">Everything (normal ones silent)</string>
     <string name="tb_notify_urgent">Only urgent and people I look for</string>
     <string name="tb_notify_none">Nothing (hiding mode)</string>

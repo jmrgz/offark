@@ -21,7 +21,7 @@ MODO SENTINELA (BETA)
 • Orientação e clima: bússola com norte verdadeiro, GPS com "voltar ao ponto", barômetro e altímetro, sol e lua, mapa de estrelas.
 • Medir e calcular: nível e inclinômetro, pedômetro, luxímetro, calculadoras de água sanitária, rações, baterias e unidades.
 • Organizar: temporizadores, medicação, despensa com validades, diário, documentos importantes criptografados.
-• Comunicar: mensagens; textos e fotos por som, também por walkie-talkie; arquivos por QR; mural; rádio de emergência de 34 países e texto de ondas curtas; frases em 12 idiomas, tradutor, 99 pictogramas, quadro branco.
+• Comunicar: mensagens; textos e fotos por som, também por walkie-talkie; arquivos por QR; avisos próximos; rádio de emergência de 34 países e texto de ondas curtas; frases em 12 idiomas, tradutor, 99 pictogramas, quadro branco.
 
 MAPAS SEM CONEXÃO
 • Mapa do mundo incluído. Baixe sua região, um país ou um continente: ruas, números, farmácias e pontos de água.
@@ -30,7 +30,7 @@ MAPAS SEM CONEXÃO
 
 MENSAGENS SEM SINAL
 • Rede entre celulares por Bluetooth: as mensagens pulam de bolso em bolso até chegar, criptografadas para que só o destinatário as leia.
-• "Estou bem" e "SOS com localização", mensagens em QR de papel e mural de avisos próximos.
+• "Estou bem" e "SOS com localização", mensagens em QR de papel e avisos próximos.
 
 PACOTES OPCIONAIS: O CONHECIMENTO DO MUNDO, OFFLINE
 No celular, num cartão SD ou num pen drive:

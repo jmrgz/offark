@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tablón (avisos locales por la mesh, F11), responder y remitentes desconocidos (F6e), compartir puntos (F5b / M2c). -->
 <resources>
-    <string name="tool_tablon">Tablón</string>
+    <string name="tool_tablon">Avisos cercanos</string>
     <string name="tool_tablon_sub">Avisos públicos cerca, de móvil en móvil</string>
-    <string name="tb_title">Tablón</string>
+    <string name="tb_title">Avisos cercanos</string>
     <string name="tb_intro">Avisos públicos que saltan de móvil en móvil con OffArk: personas, refugios, agua, peligros… Duran semanas o meses; el autor puede renovarlos o borrarlos.</string>
     <string name="tb_public_note">Los puede leer cualquiera con OffArk cerca. Cada uno va firmado con tu identidad de mensajes: tus contactos sabrán que eres tú.</string>
     <string name="tb_new">Nuevo aviso</string>
@@ -64,15 +64,15 @@
     <string name="tb_public_warning">Público: lo verá cualquiera con OffArk, firmado por ti.</string>
     <string name="tb_cache_warning">¡Cuidado! Es un alijo / una casa. TODO EL MUNDO CERCA VERÁ DÓNDE ESTÁ. Compártelo solo con tu familia («Enviar a un contacto»).</string>
     <string name="tb_published">Aviso publicado. Se difundirá cuando te cruces con otros móviles con OffArk.</string>
-    <string name="tb_open">Abrir en el tablón</string>
-    <string name="tb_layer">Avisos del tablón (%1$d)</string>
+    <string name="tb_open">Abrir en Avisos cercanos</string>
+    <string name="tb_layer">Avisos cercanos (%1$d)</string>
     <string name="tb_about_title">Cómo funciona</string>
     <string name="tb_about">Los avisos van firmados pero no cifrados. Cada móvil comprueba la firma y una pequeña prueba de trabajo antes de llevar uno, acepta como mucho 5 por persona y día, los guarda hasta 7 días y les reserva 1 MB propio. El lugar se redondea a ~100 m salvo que elijas «Exacto».</string>
     <!-- Compartir puntos (F5b / M2c) -->
     <string name="pt_share_title">Compartir este punto</string>
     <string name="pt_share_text">Como texto (otras apps)</string>
     <string name="pt_share_contact">Enviar a un contacto (cifrado)</string>
-    <string name="pt_share_board">Publicar en el tablón (público)</string>
+    <string name="pt_share_board">Publicar en Avisos cercanos (público)</string>
     <string name="pt_kind">Punto compartido</string>
     <string name="pt_add">Añadir a mis puntos</string>
     <string name="pt_added">Añadido a mis puntos.</string>
@@ -92,26 +92,26 @@
     <string name="tb_ok_public">Estoy bien</string>
     <string name="tb_looking_for_button">Busco a…</string>
     <string name="tb_looking_for_text">Busco a </string>
-    <string name="tb_search">Buscar en el tablón (un nombre, agua…)</string>
+    <string name="tb_search">Buscar en los avisos (un nombre, agua…)</string>
     <string name="tb_renew">Sigue vigente</string>
     <string name="tb_renewed">Publicado de nuevo: dura más y sale arriba.</string>
     <string name="tb_ok_word">Estoy bien</string>
     <string name="tb_ok_title">Estoy bien</string>
-    <string name="tb_ok_intro">Se publica en el tablón para que tu familia te encuentre buscando tu nombre en cualquier móvil con OffArk, aunque no te tenga de contacto. Dura 6 meses.</string>
+    <string name="tb_ok_intro">Se publica en Avisos cercanos para que tu familia te encuentre buscando tu nombre en cualquier móvil con OffArk, aunque no te tenga de contacto. Dura 6 meses.</string>
     <string name="tb_ok_name">Tu nombre y apellidos</string>
     <string name="tb_ok_note">Algo más (opcional): dónde estás, con quién, qué necesitas</string>
-    <string name="msg_board_title">Tablón · avisos de la gente</string>
-    <string name="msg_board_all">Ver todo el tablón</string>
+    <string name="msg_board_title">Avisos cercanos · de la gente</string>
+    <string name="msg_board_all">Ver todos los avisos</string>
     <string name="msg_board_empty">Aún no hay avisos. Publica el primero: agua, peligros, personas…</string>
     <string name="msg_private">Mensajes privados (a tus contactos)</string>
-    <string name="mesh_tile_board">%1$d avisos en el tablón</string>
+    <string name="mesh_tile_board">%1$d avisos cercanos</string>
     <string name="mesh_tile_danger">%1$d peligros</string>
     <string name="tb_urgent">🔔 Que suene al recibirlo</string>
     <string name="tb_urgent_sub">Para lo urgente. Si no, llega en silencio (un móvil que suena puede delatar a quien se esconde).</string>
     <string name="tb_urgent_label">🔔 Urgente</string>
     <string name="tb_watch_add">🔔 Avisarme si aparece «%1$s»</string>
     <string name="tb_watch_title">Avisarme si aparece:</string>
-    <string name="tb_notify_title">Avisos del tablón en este móvil</string>
+    <string name="tb_notify_title">Avisos cercanos en este móvil</string>
     <string name="tb_notify_all">Todo (lo normal, sin sonido)</string>
     <string name="tb_notify_urgent">Solo urgentes y a quien busco</string>
     <string name="tb_notify_none">Nada (modo escondido)</string>

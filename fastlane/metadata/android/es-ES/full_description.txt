@@ -21,7 +21,7 @@ MODO CENTINELA (BETA)
 • Orientación y tiempo: brújula con norte verdadero, GPS con «volver al punto», barómetro y altímetro, sol y luna, mapa de estrellas.
 • Medir y calcular: nivel e inclinómetro, podómetro, luxómetro, calculadoras de lejía, raciones, baterías y unidades.
 • Organizarse: temporizadores, medicación, despensa con caducidades, diario, documentos importantes cifrados.
-• Comunicar: mensajes; textos y fotos por sonido, también por walkie; archivos por QR; tablón; radio de emergencia de 34 países y texto de onda corta; frases en 12 idiomas, traductor, 99 pictogramas, pizarra.
+• Comunicar: mensajes; textos y fotos por sonido, también por walkie; archivos por QR; avisos cercanos; radio de emergencia de 34 países y texto de onda corta; frases en 12 idiomas, traductor, 99 pictogramas, pizarra.
 
 MAPAS SIN CONEXIÓN
 • Mapa del mundo incluido. Descarga tu zona, un país o un continente: calles, portales, farmacias y fuentes.
@@ -30,7 +30,7 @@ MAPAS SIN CONEXIÓN
 
 MENSAJES SIN COBERTURA
 • Red entre móviles por Bluetooth: los mensajes saltan de bolsillo en bolsillo hasta llegar, cifrados para que solo los lea el destinatario.
-• «Estoy bien» y «SOS con posición», mensajes en QR de papel y tablón de avisos cercanos.
+• «Estoy bien» y «SOS con posición», mensajes en QR de papel y avisos cercanos.
 
 PACKS OPCIONALES: EL CONOCIMIENTO DEL MUNDO, OFFLINE
 En el móvil, en una tarjeta SD o en un pendrive:

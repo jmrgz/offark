@@ -58,8 +58,8 @@ message goes from pocket to pocket until someone meets its recipient.
 3. Follow it in **Sent**: 🤝 someone is carrying it · 🔁 on about N phones · <!-- picto: phone -->
    ✅ delivered.
 
-How to turn it on, keep the phone from closing it, battery and the notice <!-- picto: none -->
-board: [Phone-to-phone network and notice board](red-mesh.md).
+How to turn it on, keep the phone from closing it, battery and nearby notices <!-- picto: none -->
+[Phone-to-phone network and nearby notices](red-mesh.md).
 
 **Privacy:** whoever carries your message **can't read it** or tell who sent <!-- picto: none -->
 it. A nearby device can only notice that "there's an OffArk around". The 🔁
