@@ -14,7 +14,7 @@
     <string name="fd_fine">Estou bem</string>
     <string name="fd_was_sent">Ninguém respondeu e o SOS foi enviado a %1$d contatos. Se está bem, avise em Mensagens.</string>
     <string name="fd_understood">Entendido, continuar vigiando</string>
-    <string name="fd_falls">Detectar quedas</string>
+    <string name="fd_falls">Avisar se eu cair</string>
     <string name="fd_still">Avisar se eu não me mexer por</string>
     <string name="fd_still_off">Não</string>
     <string name="fd_countdown">Tempo para responder antes de avisar</string>

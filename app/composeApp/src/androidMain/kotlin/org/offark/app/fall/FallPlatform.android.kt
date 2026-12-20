@@ -71,6 +71,8 @@ actual object FallPlatform {
 /** The alarm's sound (the phone's alarm tone, on the alarm stream so it rings in silent mode) and vibration. */
 internal object FallSound {
     private var ringtone: Ringtone? = null
+    /** Since Android 12, cancel() only stops what this same Vibrator instance started (each Context has its own). */
+    private var vibrator: Vibrator? = null
     fun start(ctx: Context) {
         stop()
         runCatching {
@@ -81,11 +83,15 @@ internal object FallSound {
                 play()
             }
         }
-        runCatching { ctx.getSystemService(Vibrator::class.java)?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 800, 400), 0)) }
+        runCatching {
+            vibrator = ctx.applicationContext.getSystemService(Vibrator::class.java)?.apply {
+                vibrate(VibrationEffect.createWaveform(longArrayOf(0, 800, 400), 0))
+            }
+        }
     }
     fun stop() {
         runCatching { ringtone?.stop() }; ringtone = null
-        runCatching { AndroidPlatform.appContext.getSystemService(Vibrator::class.java)?.cancel() }
+        runCatching { vibrator?.cancel() }; vibrator = null
     }
 }
 

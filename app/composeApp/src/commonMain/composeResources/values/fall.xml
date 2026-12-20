@@ -14,7 +14,7 @@
     <string name="fd_fine">I am OK</string>
     <string name="fd_was_sent">Nobody answered and the SOS went to %1$d contacts. If you are fine, tell them in Messages.</string>
     <string name="fd_understood">Understood, keep watching</string>
-    <string name="fd_falls">Detect falls</string>
+    <string name="fd_falls">Alert if I fall</string>
     <string name="fd_still">Alert if I do not move for</string>
     <string name="fd_still_off">No</string>
     <string name="fd_countdown">Time to answer before alerting</string>

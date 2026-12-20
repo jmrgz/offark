@@ -85,7 +85,7 @@ enum class ToolId(
     TIMERS("temporizador", setOf("timer", "timers", "temporizadores", "hervir", "lejia"), Res.string.tool_timers, Res.string.tool_timers_sub, Res.drawable.tool_timer),
     SHIFTS("turnos", setOf("turnos-de-guardia", "guardias", "shifts", "watch-shifts", "rota", "cuadrante", "relevo", "gardes", "turnos-de-guarda"), Res.string.tool_shifts, Res.string.tool_shifts_sub, Res.drawable.tool_timer),
     QUAKE("sismografo", setOf("temblores", "terremoto", "seismograph", "earthquake", "sismographe", "seismografo", "golpe-de-presion", "onda-expansiva", "blast"), Res.string.tool_quake, Res.string.tool_quake_sub, Res.drawable.tool_level),
-    FALL("caidas", setOf("detector-de-caidas", "caida", "fall", "falls", "chute", "chutes", "queda", "quedas", "inmovilidad", "mayores", "persona-sola"), Res.string.tool_fall, Res.string.tool_fall_sub, Res.drawable.tool_sos),
+    FALL("caidas", setOf("detector-de-caidas", "caida", "fall", "falls", "chute", "chutes", "queda", "quedas", "inmovilidad", "mayores", "persona-sola"), Res.string.tool_fall, Res.string.tool_fall_sub, Res.drawable.tool_fall),
     CHECK_IN("si-no-vuelvo", setOf("aviso-si-no-vuelvo", "hombre-muerto", "dead-man", "check-in", "checkin", "salida", "volver", "estar-bien"), Res.string.tool_checkin, Res.string.tool_checkin_sub, Res.drawable.tool_steps),
     TOURNIQUET("torniquete", setOf("tourniquet"), Res.string.tool_tourniquet, Res.string.tool_tourniquet_sub, Res.drawable.tool_tourniquet),
     MEDS("medicacion", setOf("medication", "medicamentos", "meds"), Res.string.tool_meds, Res.string.tool_meds_sub, Res.drawable.tool_meds),
