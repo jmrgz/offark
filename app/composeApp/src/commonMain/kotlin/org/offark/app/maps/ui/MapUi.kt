@@ -329,7 +329,13 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
     val recGeo = remember(TrackRecorder.state) { MyMapGeo.recording(TrackRecorder.state?.segments) }
     // Until the GPS answers again, a fix of the last 2 minutes is good enough to point the way.
     val navFrom = fix ?: ToolsData.lastFix?.takeIf { MapZones.gpsOn && nowMillis() - it.timeMillis < 120_000 }
-    val navGeo = remember(navFrom, MyMap.navTarget) { MyMapGeo.nav(navFrom?.lat, navFrom?.lon, MyMap.navTarget) }
+    val dirTarget = Directions.target
+    val navGeo = remember(navFrom, MyMap.navTarget, dirTarget) {
+        MyMap.navTarget?.let { MyMapGeo.nav(navFrom?.lat, navFrom?.lon, it) }
+            // «Cómo llegar»: only the destination flag (the route itself is the line).
+            ?: dirTarget?.let { MyMapGeo.nav(null, null, org.offark.app.maps.mine.NavTarget(it.name, it.lat, it.lon)) }
+            ?: MyMapGeo.EMPTY
+    }
     // «Cómo llegar» (F81)
     var dirOpen by remember { mutableStateOf(Directions.target != null && Directions.state !is Directions.State.Done) }
     val dirFollowing = org.offark.app.maps.mine.RouteFollow.state?.routeId == Directions.ROUTE_ID
@@ -343,7 +349,8 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
             follow = false
             // The card covers the lower half: frame the route in the upper half.
             val south = dirLeg.lats.min(); val north = dirLeg.lats.max()
-            controller.fit(listOf(dirLeg.lons.min(), south - (north - south) * 1.2 - 0.002, dirLeg.lons.max(), north))
+            val west = dirLeg.lons.min(); val east = dirLeg.lons.max(); val pad = (east - west) * 0.12 + 0.0005
+            controller.fit(listOf(west - pad, south - (north - south) * 1.2 - 0.002, east + pad * 2.5, north + (north - south) * 0.2 + 0.0005))
         }
     }
     val dirPending = followPending?.id == Directions.ROUTE_ID

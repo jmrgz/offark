@@ -30,6 +30,8 @@ object Directions {
     const val ROUTE_ID = "directions"
     /** Blocks kept in memory between searches (~50 B per node). */
     private const val KEEP_NODES = 1_200_000
+    /** Free-flow car times times this: junctions, traffic lights, finding a spot. */
+    private const val CAR_DELAY = 1.3
 
     val supported: Boolean get() = RouteStore.supported && PoiFiles.supported
 
@@ -198,7 +200,9 @@ object Directions {
         val lons = doubleArrayOf(fromLon) + p.lons + t.lon
         // Off the network one walks (to the car, to the bike, across a square).
         val walk = (a + b) / (4.8 / 3.6)
-        return Leg(mode, lats, lons, p.metres + a + b, p.seconds + walk)
+        // The car table is free-flow: junctions, lights and parking add about a third in town.
+        val drive = if (mode == TravelMode.CAR) p.seconds * CAR_DELAY else p.seconds
+        return Leg(mode, lats, lons, p.metres + a + b, drive + walk)
     }
 
     /** Blocks from the disk cache, or built from the zone that covers them best (and then cached). */
