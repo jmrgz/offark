@@ -112,6 +112,8 @@ data class RouteMeta(
 }
 
 object RouteMath {
+    fun metres(a: TrackPt, b: TrackPt): Double = Coords.distance(a.lat, a.lon, b.lat, b.lon)
+
     fun length(segments: List<List<TrackPt>>): Double = segments.sumOf { seg ->
         var d = 0.0
         for (i in 1 until seg.size) d += Coords.distance(seg[i - 1].lat, seg[i - 1].lon, seg[i].lat, seg[i].lon)

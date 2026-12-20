@@ -72,10 +72,9 @@ class TrackService : Service() {
 
     private val listener = object : LocationListener {
         override fun onLocationChanged(l: Location) {
-            TrackRecorder.onFix(
-                l.latitude, l.longitude, if (l.hasAccuracy()) l.accuracy.toDouble() else null,
-                if (l.hasAltitude()) l.altitude else null, l.time,
-            )
+            val acc = if (l.hasAccuracy()) l.accuracy.toDouble() else null
+            TrackRecorder.onFix(l.latitude, l.longitude, acc, if (l.hasAltitude()) l.altitude else null, l.time)
+            RouteFollow.onFix(l.latitude, l.longitude, acc)
         }
         override fun onProviderEnabled(provider: String) {}
         override fun onProviderDisabled(provider: String) {}
@@ -89,17 +88,20 @@ class TrackService : Service() {
         when (intent?.action) {
             ACTION_PAUSE -> TrackRecorder.pause()
             ACTION_RESUME -> TrackRecorder.resume()
+            ACTION_UNFOLLOW -> RouteFollow.stop()
         }
         if (!started) {
             started = true
             ensureChannel(this)
             val type = if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0
             val ok = runCatching { ServiceCompat.startForeground(this, NOTIFICATION_ID, build(), type) }.isSuccess
-            if (!ok) { TrackRecorder.pause(); stopSelf(); return START_NOT_STICKY }
+            if (!ok) { TrackRecorder.pause(); RouteFollow.stop(); stopSelf(); return START_NOT_STICKY }
             scope.launch {
-                snapshotFlow { Triple(TrackRecorder.state?.paused, TrackRecorder.pointCount, TrackRecorder.state == null) }.collectLatest { (paused, _, gone) ->
-                    if (gone) { stopListening(); stopSelf(); return@collectLatest }
-                    if (paused == true) stopListening() else startListening()
+                snapshotFlow { listOf(TrackRecorder.state?.paused, TrackRecorder.pointCount, TrackRecorder.state == null, RouteFollow.state) }.collectLatest { _ ->
+                    val rec = TrackRecorder.state
+                    val fol = RouteFollow.state
+                    if (rec == null && fol == null) { stopListening(); stopSelf(); return@collectLatest }
+                    if ((rec == null || rec.paused) && fol == null) stopListening() else startListening()
                     getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, build())
                     kotlinx.coroutines.delay(2000) // at most one update every 2 s
                 }
@@ -145,7 +147,26 @@ class TrackService : Service() {
             this, req, Intent(this, TrackService::class.java).setAction(a), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val paused = TrackRecorder.state?.paused == true
-        val text = Coords.formatDistance(TrackRecorder.lengthM) + " · " + getString(R.string.track_notif_points, TrackRecorder.pointCount)
+        val fol = RouteFollow.state
+        if (TrackRecorder.state == null && fol != null) {
+            val text = when {
+                fol.distanceM == null -> getString(R.string.rf_notif_waiting)
+                fol.off -> getString(R.string.rf_notif_off, Coords.formatDistance(fol.distanceM))
+                else -> getString(R.string.rf_notif_on, Coords.formatDistance(fol.leftM ?: 0.0))
+            }
+            return NotificationCompat.Builder(this, CHANNEL)
+                .setSmallIcon(android.R.drawable.ic_menu_directions)
+                .setContentTitle(getString(R.string.rf_notif_title, fol.name))
+                .setContentText(text)
+                .setOngoing(true).setOnlyAlertOnce(true).setSilent(true)
+                .setCategory(NotificationCompat.CATEGORY_SERVICE)
+                .setContentIntent(open)
+                .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+                .addAction(0, getString(R.string.rf_notif_stop), action(ACTION_UNFOLLOW, 2))
+                .build()
+        }
+        val text = Coords.formatDistance(TrackRecorder.lengthM) + " · " + getString(R.string.track_notif_points, TrackRecorder.pointCount) +
+            (fol?.let { " · " + getString(if (it.off) R.string.rf_short_off else R.string.rf_short_on) } ?: "")
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_menu_mylocation)
             .setContentTitle(getString(if (paused) R.string.track_notif_paused else R.string.track_notif_title))
@@ -164,6 +185,7 @@ class TrackService : Service() {
         private const val CHANNEL = "track"
         private const val NOTIFICATION_ID = org.offark.app.platform.NotificationIds.TRACK
         private const val ACTION_PAUSE = "org.offark.app.track.PAUSE"
+        private const val ACTION_UNFOLLOW = "org.offark.app.track.UNFOLLOW"
         private const val ACTION_RESUME = "org.offark.app.track.RESUME"
 
         private fun ensureChannel(ctx: Context) {

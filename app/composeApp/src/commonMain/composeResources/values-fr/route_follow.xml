@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F3 Seguir una ruta y perfil de altura -->
+<resources>
+    <string name="rf_follow">Suivre cet itinéraire</string>
+    <string name="rf_follow_note">Vibre et prévient si vous vous éloignez de plus de 50 m du chemin, même écran éteint. Utilise le GPS : consomme de la batterie.</string>
+    <string name="rf_stop">Arrêter le suivi</string>
+    <string name="rf_waiting">Suivi : en attente du GPS…</string>
+    <string name="rf_off">⚠️ Hors itinéraire : vous êtes à %1$s</string>
+    <string name="rf_on">✓ Sur l’itinéraire · reste %1$s</string>
+    <string name="rf_profile">Altitude %1$d–%2$d m · montée %3$d m · descente %4$d m</string>
+</resources>

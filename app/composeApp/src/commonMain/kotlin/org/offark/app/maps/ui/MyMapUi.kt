@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -339,8 +340,12 @@ private fun DeletePointDialog(p: MyPoint, onDone: (Boolean) -> Unit) {
 // ---------------------------------------------------------------------------
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun RouteCard(m: RouteMeta, modifier: Modifier, onClose: () -> Unit, onFit: () -> Unit) {
+internal fun RouteCard(m: RouteMeta, modifier: Modifier, onClose: () -> Unit, onFit: () -> Unit, onFollow: () -> Unit = {}) {
     val export = rememberRouteExport()
+    val profile by androidx.compose.runtime.produceState<org.offark.app.maps.mine.ElevationProfile?>(null, m.id) {
+        value = MyMap.route(m.id)?.let { org.offark.app.maps.mine.ElevationProfile.of(it.segments) }
+    }
+    val following = org.offark.app.maps.mine.RouteFollow.state?.takeIf { it.routeId == m.id }
     Card(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -361,6 +366,23 @@ internal fun RouteCard(m: RouteMeta, modifier: Modifier, onClose: () -> Unit, on
             }
             if (m.planRoute) Text(stringResource(Res.string.my_route_plan_badge), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.tertiary)
             if (m.note.isNotBlank()) Text(m.note, style = MaterialTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            profile?.let { ElevationChart(it) }
+            if (following != null) {
+                val line = when {
+                    following.distanceM == null -> stringResource(Res.string.rf_waiting)
+                    following.off -> stringResource(Res.string.rf_off, localNum(Coords.formatDistance(following.distanceM)))
+                    else -> stringResource(Res.string.rf_on, localNum(Coords.formatDistance(following.leftM ?: 0.0)))
+                }
+                Text(line, style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                    color = if (following.off) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+            }
+            if (org.offark.app.maps.mine.TrackPlatform.supported) {
+                if (following != null) OutlinedButton(onClick = { org.offark.app.maps.mine.RouteFollow.stop() }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(Res.string.rf_stop)) }
+                else Button(onClick = onFollow, modifier = Modifier.fillMaxWidth()) {
+                    Icon(painterResource(Res.drawable.ic_route), null, modifier = Modifier.size(18.dp)); Text("  " + stringResource(Res.string.rf_follow))
+                }
+                if (following == null) Text(stringResource(Res.string.rf_follow_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = onFit) {
                     Icon(painterResource(Res.drawable.ic_eye), null, modifier = Modifier.size(18.dp)); Text("  " + stringResource(Res.string.my_route_whole))
@@ -371,6 +393,36 @@ internal fun RouteCard(m: RouteMeta, modifier: Modifier, onClose: () -> Unit, on
                 TextButton(onClick = { MapNav.open("tool:mapa?v=mios&tab=rutas") }) { Text(stringResource(Res.string.my_edit)) }
             }
         }
+    }
+}
+
+/** F3: altitude along the route, with lowest/highest and total up/down. */
+@Composable
+private fun ElevationChart(p: org.offark.app.maps.mine.ElevationProfile) {
+    val line = MaterialTheme.colorScheme.primary
+    val fill = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+    val grid = MaterialTheme.colorScheme.outlineVariant
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(72.dp)) {
+            val total = p.distancesM.last().coerceAtLeast(1.0)
+            val lo = p.minM; val hi = p.maxM.coerceAtLeast(lo + 10)
+            fun x(d: Double) = (d / total * size.width).toFloat()
+            fun y(e: Double) = (size.height - (e - lo) / (hi - lo) * (size.height - 4)).toFloat()
+            drawLine(grid, androidx.compose.ui.geometry.Offset(0f, size.height - 1), androidx.compose.ui.geometry.Offset(size.width, size.height - 1), 1f)
+            val path = androidx.compose.ui.graphics.Path()
+            val area = androidx.compose.ui.graphics.Path()
+            area.moveTo(0f, size.height)
+            for (i in p.distancesM.indices) {
+                val px = x(p.distancesM[i]); val py = y(p.elevationsM[i])
+                if (i == 0) path.moveTo(px, py) else path.lineTo(px, py)
+                area.lineTo(px, py)
+            }
+            area.lineTo(size.width, size.height); area.close()
+            drawPath(area, fill)
+            drawPath(path, line, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx()))
+        }
+        Text(stringResource(Res.string.rf_profile, p.minM.toInt(), p.maxM.toInt(), p.ascentM.toInt(), p.descentM.toInt()),
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

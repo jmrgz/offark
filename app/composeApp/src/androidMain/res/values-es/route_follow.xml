@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F3 Seguir una ruta -->
+<resources>
+    <string name="rf_channel">Fuera de la ruta</string>
+    <string name="rf_off_title">Te has salido de la ruta</string>
+    <string name="rf_off_text">Estás a %1$s de «%2$s». Vuelve al camino.</string>
+    <string name="rf_notif_title">Siguiendo «%1$s»</string>
+    <string name="rf_notif_waiting">Esperando al GPS…</string>
+    <string name="rf_notif_off">⚠️ Fuera de la ruta: a %1$s</string>
+    <string name="rf_notif_on">En la ruta · quedan %1$s</string>
+    <string name="rf_notif_stop">Dejar de seguir</string>
+    <string name="rf_short_off">⚠️ fuera de la ruta</string>
+    <string name="rf_short_on">en la ruta</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F3 Seguir una ruta y perfil de altura -->
+<resources>
+    <string name="rf_follow">Seguir esta rota</string>
+    <string name="rf_follow_note">Vibra e avisa se você se afastar mais de 50 m do caminho, também com a tela apagada. Usa o GPS: gasta bateria.</string>
+    <string name="rf_stop">Parar de seguir</string>
+    <string name="rf_waiting">Seguindo: esperando o GPS…</string>
+    <string name="rf_off">⚠️ Fora da rota: você está a %1$s</string>
+    <string name="rf_on">✓ Na rota · faltam %1$s</string>
+    <string name="rf_profile">Altitude %1$d–%2$d m · sobe %3$d m · desce %4$d m</string>
+</resources>

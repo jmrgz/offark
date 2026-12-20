@@ -83,7 +83,7 @@ object TrackRecorder {
     /** Saves it as a route named [name]; returns its id (null when nothing was recorded). */
     fun finish(name: String, planRoute: Boolean = false): String? {
         val s = state ?: return null
-        TrackPlatform.stop()
+        if (!RouteFollow.active) TrackPlatform.stop() // the service stays for «Seguir esta ruta»
         state = null
         interrupted = false
         val segs = s.segments.map(TrackFilter::clean).filter { it.size >= 2 }
@@ -95,7 +95,7 @@ object TrackRecorder {
     }
 
     fun discard() {
-        TrackPlatform.stop()
+        if (!RouteFollow.active) TrackPlatform.stop() // the service stays for «Seguir esta ruta»
         state = null
         interrupted = false
         MyMap.scope.launch { MyMap.saveRecording(null) }
@@ -110,7 +110,7 @@ object TrackRecorder {
     }
 
     internal fun forget() {
-        TrackPlatform.stop()
+        if (!RouteFollow.active) TrackPlatform.stop() // the service stays for «Seguir esta ruta»
         state = null; interrupted = false; lastAccuracy = null
     }
 

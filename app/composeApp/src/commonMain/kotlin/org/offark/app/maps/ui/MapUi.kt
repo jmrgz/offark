@@ -291,8 +291,18 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
     var addOpen by remember { mutableStateOf(false) }
     var finishOpen by remember { mutableStateOf(false) }
     var recAsk by remember { mutableStateOf(false) }
+    var followPending by remember { mutableStateOf<org.offark.app.maps.mine.MyRoute?>(null) }
     val notifNeeded = org.offark.app.kit.KitEngine.notificationPermissionNeeded() != null
     val askNotif = org.offark.app.kit.rememberNotificationPermissionRequest { TrackRecorder.start() }
+    val askNotifFollow = org.offark.app.kit.rememberNotificationPermissionRequest { followPending?.let { org.offark.app.maps.mine.RouteFollow.follow(it) }; followPending = null }
+    val startFollowing: (String) -> Unit = { id ->
+        MyMap.scope.launch {
+            val r = MyMap.route(id) ?: return@launch
+            followPending = r
+            val go = { MapZones.setGps(true); if (notifNeeded) askNotifFollow() else { org.offark.app.maps.mine.RouteFollow.follow(r); followPending = null } }
+            if (perm == LocationPermission.NONE) { afterPermission = go; request() } else go()
+        }
+    }
     val startRecording: () -> Unit = {
         val go = { MapZones.setGps(true); if (notifNeeded) askNotif() else TrackRecorder.start() }
         if (perm == LocationPermission.NONE) { afterPermission = go; request() } else go()
@@ -481,7 +491,7 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
             BoardMapCard(e, fix ?: ToolsData.lastFix, cardMod, onClose = { selected = null },
                 onOpen = { selected = null; MapNav.open("tool:tablon?id=${e.notice.idHex}") })
         }
-        selRoute?.let { r -> RouteCard(r, cardMod, onClose = { selectedRoute = null }, onFit = { if (r.bbox.size == 4) controller.fit(r.bbox) }) }
+        selRoute?.let { r -> RouteCard(r, cardMod, onClose = { selectedRoute = null }, onFit = { if (r.bbox.size == 4) controller.fit(r.bbox) }, onFollow = { startFollowing(r.id) }) }
         moving?.let { id -> MoveOverlay(Modifier.align(Alignment.Center), cardMod, onCancel = { moving = null }) {
             MyMap.point(id)?.let { MyMap.upsertPoint(it.copy(lat = camera.lat, lon = camera.lon)) }
             moving = null; selected = id
