@@ -141,6 +141,15 @@ object ToolsData {
     var qnh by mutableStateOf(KeyValueStore.get("tools.qnh")?.toDoubleOrNull() ?: Pressure.STANDARD_HPA)
         private set
 
+    /** Altitude (m) of the place where the barometer was last calibrated: gives sea-level pressure for the forecast. */
+    var baroAlt by mutableStateOf(KeyValueStore.get("tools.baroAlt")?.toDoubleOrNull())
+        private set
+
+    fun updateBaroAlt(v: Double?) {
+        baroAlt = v
+        KeyValueStore.put("tools.baroAlt", v?.toString())
+    }
+
     fun updateQnh(v: Double) {
         qnh = v
         KeyValueStore.put("tools.qnh", if (v == Pressure.STANDARD_HPA) null else v.toString())
@@ -169,7 +178,7 @@ object ToolsData {
         for (k in KeyValueStore.keys("tools.")) KeyValueStore.put(k, null)
         trueNorth = true // the GPS fix, return point and manual place: SecureLocation.forget()
         timers.clear(); tourniquets.clear(); medications.clear()
-        pressureLog = emptyList(); qnh = Pressure.STANDARD_HPA
+        pressureLog = emptyList(); qnh = Pressure.STANDARD_HPA; baroAlt = null
         stepLength = 0.71; manualSteps = 0; stepBaseline = null
         Whiteboard.reset() // its files live in SecurePlanStore, already wiped by PlanStore.deleteAll()
         cleanSharedPngs(all = true) // temporary images left from "share" (Android cache/pizarra/)

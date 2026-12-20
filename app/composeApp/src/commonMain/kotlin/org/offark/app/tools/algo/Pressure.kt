@@ -90,6 +90,39 @@ object Pressure {
         return classify(change, span)
     }
 
+    /**
+     * Zambretti forecaster (Negretti & Zambra, 1915), the simplified form used by most weather-station
+     * firmware: sea-level pressure [seaHPa] and the 3 h [direction] give a number 1–32, folded here into
+     * a few plain outlooks. Good for the next ~12 h in temperate latitudes; a hint, not a forecast.
+     * Northern-hemisphere seasonal tweak (Beteljuice): rising in summer counts as a little better,
+     * falling in winter as a little worse; [month] 1–12, [south] flips the seasons.
+     */
+    enum class Outlook { SETTLED, FINE_WORSENING, FAIR_SHOWERS, SHOWERY, IMPROVING, UNSETTLED, VERY_UNSETTLED, STORMY }
+
+    fun zambrettiNumber(seaHPa: Double, direction: Direction, month: Int = 0, south: Boolean = false): Int {
+        val m = if (south && month in 1..12) (month + 5) % 12 + 1 else month
+        val summer = m in 4..9
+        val winter = m == 12 || m in 1..2
+        return when (direction) {
+            Direction.FALLING -> (127 - 0.12 * seaHPa + (if (winter) 1 else 0)).roundTo().coerceIn(1, 9)
+            Direction.STEADY -> (144 - 0.13 * seaHPa).roundTo().coerceIn(10, 19)
+            Direction.RISING -> (185 - 0.16 * seaHPa - (if (summer) 1 else 0)).roundTo().coerceIn(20, 32)
+        }
+    }
+
+    fun outlook(z: Int): Outlook = when (z) {
+        1, 2, 10, 11, 20, 21 -> Outlook.SETTLED
+        3, 4 -> Outlook.FINE_WORSENING
+        12, 13, 24 -> Outlook.FAIR_SHOWERS
+        5, 6, 7, 14, 15 -> Outlook.SHOWERY
+        22, 23, 25, 26, 27, 28 -> Outlook.IMPROVING
+        8, 16, 17, 29 -> Outlook.UNSETTLED
+        9, 18, 30 -> Outlook.VERY_UNSETTLED
+        else -> Outlook.STORMY
+    }
+
+    private fun Double.roundTo(): Int = kotlin.math.round(this).toInt()
+
     /** Minimum time between stored readings. */
     const val LOG_INTERVAL_MS = 10 * 60_000L
     /** Readings older than this are dropped. */

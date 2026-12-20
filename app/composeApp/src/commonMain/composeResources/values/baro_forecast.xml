@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="baro_fc_title">Weather in the next hours</string>
+    <string name="baro_fc_need_alt">To see the forecast, give the altitude of where you are below (a known altitude or the GPS). It works only at that place.</string>
+    <string name="baro_fc_settled">Settled, fine weather</string>
+    <string name="baro_fc_fine_worsening">Fine for now, getting worse later</string>
+    <string name="baro_fc_fair_showers">Fairly fine, showers possible</string>
+    <string name="baro_fc_showery">Showers, changeable</string>
+    <string name="baro_fc_improving">Improving</string>
+    <string name="baro_fc_unsettled">Unsettled, rain at times</string>
+    <string name="baro_fc_very_unsettled">Very unsettled, rain</string>
+    <string name="baro_fc_stormy">Stormy, heavy rain</string>
+    <string name="baro_fc_note">Zambretti method (old barometer rule), about 12 h ahead. Sea-level pressure %1$s hPa at %2$s m. It is a guide, not a forecast: look at the sky too.</string>
+</resources>

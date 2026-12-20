@@ -148,6 +148,7 @@ private fun TrendCard() {
             Pressure.Hint.BETTER -> Res.string.baro_hint_better
         }
         NoteCard(stringResource(hint), warning = trend.hint == Pressure.Hint.STORM || trend.hint == Pressure.Hint.WORSE)
+        ForecastCard(log.last().hPa, trend.direction)
     }
     if (log.size >= 2) PressureChart(log)
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -158,6 +159,40 @@ private fun TrendCard() {
         if (log.isNotEmpty()) TextButton(onClick = { ToolsData.clearPressureLog() }) { Text(stringResource(Res.string.baro_log_clear)) }
     }
     Text(stringResource(Res.string.baro_hint_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+/**
+ * Zambretti outlook for the next hours. Needs sea-level pressure, so only after the user has given the
+ * altitude of where they are (calibrate with a known altitude or the GPS below); it is right only there.
+ */
+@Composable
+private fun ForecastCard(hPa: Double, direction: Pressure.Direction) {
+    SectionTitle(stringResource(Res.string.baro_fc_title))
+    val alt = ToolsData.baroAlt
+    if (alt == null) {
+        NoteCard(stringResource(Res.string.baro_fc_need_alt))
+        return
+    }
+    val now = nowMillis()
+    val month = Days.ymd((now + utcOffsetMillis(now)) / 86_400_000L).m
+    val south = (ToolsData.lastFix?.lat ?: 1.0) < 0
+    val sea = Pressure.qnhFor(hPa, alt)
+    val o = Pressure.outlook(Pressure.zambrettiNumber(sea, direction, month, south))
+    val text = when (o) {
+        Pressure.Outlook.SETTLED -> Res.string.baro_fc_settled
+        Pressure.Outlook.FINE_WORSENING -> Res.string.baro_fc_fine_worsening
+        Pressure.Outlook.FAIR_SHOWERS -> Res.string.baro_fc_fair_showers
+        Pressure.Outlook.SHOWERY -> Res.string.baro_fc_showery
+        Pressure.Outlook.IMPROVING -> Res.string.baro_fc_improving
+        Pressure.Outlook.UNSETTLED -> Res.string.baro_fc_unsettled
+        Pressure.Outlook.VERY_UNSETTLED -> Res.string.baro_fc_very_unsettled
+        Pressure.Outlook.STORMY -> Res.string.baro_fc_stormy
+    }
+    Text(stringResource(text), style = MaterialTheme.typography.headlineSmall)
+    Text(
+        stringResource(Res.string.baro_fc_note, num(sea, 0), num(alt)),
+        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 /** Line of the stored readings (last 48 h), scaled to their own range (at least 4 hPa). */
@@ -195,12 +230,12 @@ private fun QnhCard(hPa: Double?) {
                 val alt = parseNum(known); val p = hPa
                 if (alt != null && p != null) {
                     val q = Pressure.qnhFor(p, alt)
-                    ToolsData.updateQnh(q); qnhText = num(q, 2)
+                    ToolsData.updateQnh(q); qnhText = num(q, 2); ToolsData.updateBaroAlt(alt)
                 }
             },
             enabled = hPa != null && parseNum(known) != null,
         ) { Text(stringResource(Res.string.baro_calibrate)) }
-        TextButton(onClick = { ToolsData.updateQnh(Pressure.STANDARD_HPA); qnhText = num(Pressure.STANDARD_HPA, 2) }) {
+        TextButton(onClick = { ToolsData.updateQnh(Pressure.STANDARD_HPA); qnhText = num(Pressure.STANDARD_HPA, 2); ToolsData.updateBaroAlt(null) }) {
             Text(stringResource(Res.string.baro_qnh_reset))
         }
     }
@@ -244,7 +279,7 @@ private fun GpsAltitudeCard(hPa: Double?) {
                 acc?.let { stringResource(Res.string.baro_gps_alt, num(a), num(it)) } ?: stringResource(Res.string.baro_gps_alt_noacc, num(a)),
                 style = MaterialTheme.typography.titleLarge,
             )
-            if (hPa != null) OutlinedButton(onClick = { ToolsData.updateQnh(Pressure.qnhFor(hPa, a)) }) {
+            if (hPa != null) OutlinedButton(onClick = { ToolsData.updateQnh(Pressure.qnhFor(hPa, a)); ToolsData.updateBaroAlt(a) }) {
                 Text(stringResource(Res.string.baro_gps_use))
             }
         }

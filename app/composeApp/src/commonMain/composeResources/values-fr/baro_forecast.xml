@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="baro_fc_title">Temps des prochaines heures</string>
+    <string name="baro_fc_need_alt">Pour voir la prévision, indiquez plus bas l’altitude de l’endroit où vous êtes (altitude connue ou GPS). Elle ne vaut qu’à cet endroit.</string>
+    <string name="baro_fc_settled">Beau temps stable</string>
+    <string name="baro_fc_fine_worsening">Beau pour l’instant, se dégrade plus tard</string>
+    <string name="baro_fc_fair_showers">Assez beau, averses possibles</string>
+    <string name="baro_fc_showery">Averses, variable</string>
+    <string name="baro_fc_improving">Amélioration</string>
+    <string name="baro_fc_unsettled">Instable, pluie par moments</string>
+    <string name="baro_fc_very_unsettled">Très instable, pluie</string>
+    <string name="baro_fc_stormy">Tempête, fortes pluies</string>
+    <string name="baro_fc_note">Méthode Zambretti (règle des anciens baromètres), environ 12 h à l’avance. Pression au niveau de la mer %1$s hPa à %2$s m. C’est une indication, pas une prévision : regardez aussi le ciel.</string>
+</resources>
