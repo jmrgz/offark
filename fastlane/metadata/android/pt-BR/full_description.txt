@@ -26,7 +26,7 @@ MODO SENTINELA (BETA)
 MAPAS SEM CONEXÃO
 • Mapa do mundo incluído. Baixe sua região, um país ou um continente: ruas, números, farmácias e pontos de água.
 • Relevo e curvas de nível, busca sem internet, hospital, água ou abrigo mais próximos.
-• Grave e siga rotas (avisa se você sair), perfil de altitude, pontos de encontro, esconderijos e perigos, GPX.
+• Como chegar a pé por ruas e trilhas. Grave e siga rotas (avisa se você sair), pontos de encontro, GPX.
 
 MENSAGENS SEM SINAL
 • Rede entre celulares por Bluetooth: as mensagens pulam de bolso em bolso até chegar, criptografadas para que só o destinatário as leia.

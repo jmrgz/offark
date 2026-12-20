@@ -26,7 +26,7 @@ SENTINEL MODE (BETA)
 OFFLINE MAPS
 • World map included. Download your area, a country or a continent: streets, house numbers, pharmacies and water points.
 • Terrain and contour lines, offline search, nearest hospital, water or shelter.
-• Record and follow routes (alerts if you stray), elevation profile, meeting points, caches and hazards, GPX.
+• Walking directions on streets and paths. Record and follow routes (alerts if you stray), meeting points, GPX.
 
 MESSAGES WITHOUT SIGNAL
 • Phone-to-phone network over Bluetooth: messages hop from pocket to pocket until they arrive, encrypted so only the recipient can read them.

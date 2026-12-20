@@ -2,7 +2,7 @@
 • Aviso si no vuelvo, detector de caídas y turnos de guardia.
 • Centinela con cámara en directo, historial y vigilabebés.
 • Textos y fotos por sonido o walkie, archivos por QR y cartel wifi.
-• Seguir una ruta con aviso al salirte y perfil de altura.
+• Cómo llegar a pie sin internet, y seguir rutas con aviso.
 • Recordatorios de tomas, temporizadores y caducidades.
 • Aviso de tormenta, sismógrafo y documentos cifrados.
 • Guías de plantas y setas peligrosas por regiones.

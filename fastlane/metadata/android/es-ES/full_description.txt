@@ -26,7 +26,7 @@ MODO CENTINELA (BETA)
 MAPAS SIN CONEXIÓN
 • Mapa del mundo incluido. Descarga tu zona, un país o un continente: calles, portales, farmacias y fuentes.
 • Relieve y curvas de nivel, búsqueda sin internet, hospital, agua o refugio más cercanos.
-• Graba y sigue rutas (avisa si te sales), perfil de altura, puntos de encuentro, alijos y peligros, GPX.
+• Cómo llegar a pie por calles y caminos. Graba y sigue rutas (avisa si te sales), puntos de encuentro, GPX.
 
 MENSAJES SIN COBERTURA
 • Red entre móviles por Bluetooth: los mensajes saltan de bolsillo en bolsillo hasta llegar, cifrados para que solo los lea el destinatario.

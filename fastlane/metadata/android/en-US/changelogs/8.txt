@@ -2,7 +2,7 @@
 • Alert if I don't return, fall detector and watch shifts.
 • Sentinel with live camera, history and baby monitor.
 • Texts and photos by sound or walkie, files by QR and Wi-Fi sign.
-• Follow a route with off-route alert and elevation profile.
+• Walking directions offline, and follow routes with alerts.
 • Reminders for doses, timers and expiry dates.
 • Storm warning, seismograph and encrypted documents.
 • Guides to dangerous plants and mushrooms by region.

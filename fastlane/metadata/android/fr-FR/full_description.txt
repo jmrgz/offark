@@ -26,7 +26,7 @@ MODE SENTINELLE (BÊTA)
 CARTES HORS LIGNE
 • Carte du monde incluse. Téléchargez votre zone, un pays ou un continent : rues, numéros, pharmacies et points d’eau.
 • Relief et courbes de niveau, recherche hors ligne, hôpital, eau ou abri le plus proche.
-• Enregistrez et suivez des itinéraires (alerte hors trajet), profil d’altitude, rendez-vous, caches et dangers, GPX.
+• Itinéraires à pied. Enregistrez et suivez des trajets (alerte si vous déviez), rendez-vous, caches, GPX.
 
 MESSAGES SANS RÉSEAU
 • Réseau entre téléphones par Bluetooth : les messages passent de poche en poche jusqu’à destination, chiffrés pour que seul le destinataire les lise.
