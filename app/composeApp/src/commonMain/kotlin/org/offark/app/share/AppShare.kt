@@ -103,6 +103,9 @@ expect object LocalShare {
     /** Stops the page and the hotspot. Called when leaving the screen. */
     fun stop()
 
+    /** Leaving «Compartir OffArk»: stops sharing, but leaves the server up if the boards (F80) are open. */
+    fun leaveShare()
+
     /** Lists what this phone could offer (map zones, Mi kit folder) into [LocalShareModel]; nothing gets chosen. */
     fun loadContent()
 

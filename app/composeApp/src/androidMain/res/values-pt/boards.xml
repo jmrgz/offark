@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F80 Tableros: notification of BoardsService. -->
+<resources>
+    <string name="bd_notif_channel">Quadros abertos</string>
+    <string name="bd_notif_title">Quadros abertos</string>
+    <string name="bd_notif_text">Entrem em %1$s</string>
+    <string name="bd_notif_more">Continuam abertos com a tela desligada. O que é escrito fica neste celular.</string>
+    <string name="bd_notif_close">Fechar</string>
+</resources>

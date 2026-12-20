@@ -59,6 +59,8 @@
   BLUETOOTH_CONNECT = the "Nearby devices" dialog on Android 12+; on Android 8-11 the old install-time
   BLUETOOTH/BLUETOOTH_ADMIN plus ACCESS_FINE_LOCATION (already declared, needed there to scan).
   POST_NOTIFICATIONS (same dialog flow) for "OffArk mesh activa" and new-message notices.
+  Tableros (F80): BoardsService, type connectedDevice too, only while the user has the boards open (other
+  devices on this Wi-Fi read and write them in a browser); same install-time permissions, plus WAKE_LOCK.
   Install-time: FOREGROUND_SERVICE_CONNECTED_DEVICE (MeshService, type connectedDevice, only while the
   mesh is on), RECEIVE_BOOT_COMPLETED (MeshBootReceiver restarts it after a reboot/update only if the
   user had it on; also ZimTextBootReceiver and the persisted ZimTextJobService job, F44 above), REQUEST_IGNORE_BATTERY_OPTIMIZATIONS (the battery guide offers the system dialog;
@@ -233,6 +235,11 @@
             android:name=".sentinel.SentinelService"
             android:exported="false"
             android:foregroundServiceType="microphone|camera|connectedDevice" />
+        <!-- Tableros (F80): runs only while the user has the boards open (org.offark.app.community.BoardsService) -->
+        <service
+            android:name=".community.BoardsService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
         <!-- Mesh: runs only while the user has the mesh switched on (org.offark.app.mesh.MeshService) -->
         <service
             android:name=".mesh.MeshService"

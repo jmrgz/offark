@@ -156,7 +156,7 @@ private fun WifiWay() {
     val askPermission = LocalShare.rememberHotspotPermission { granted -> if (granted) LocalShare.startHotspot() }
     DisposableEffect(Unit) {
         LocalShare.loadContent()
-        onDispose { LocalShare.stop() }
+        onDispose { LocalShare.leaveShare() }
     }
     Way(Res.drawable.ic_wifi, stringResource(Res.string.share_wifi_title), stringResource(Res.string.share_wifi_text2)) {
         ContentChooser(st)

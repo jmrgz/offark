@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F80 Tableros: notification of BoardsService. -->
+<resources>
+    <string name="bd_notif_channel">Tableros abiertos</string>
+    <string name="bd_notif_title">Tableros abiertos</string>
+    <string name="bd_notif_text">Entrad en %1$s</string>
+    <string name="bd_notif_more">Siguen abiertos aunque apagues la pantalla. Lo escrito se queda en este móvil.</string>
+    <string name="bd_notif_close">Cerrar</string>
+</resources>

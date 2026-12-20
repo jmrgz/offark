@@ -24,6 +24,7 @@ actual object LocalShare {
     actual fun shareLibraries(labels: org.offark.app.zim.ZimWebLabels?) {}
     actual fun shareCommunity(on: Boolean, hostLang: String) {}
     actual fun newCommunityKey() {}
+    actual fun leaveShare() {}
     @androidx.compose.runtime.Composable
     actual fun rememberCommunityExport(onDone: (Boolean) -> Unit): () -> Unit = {}
     @androidx.compose.runtime.Composable

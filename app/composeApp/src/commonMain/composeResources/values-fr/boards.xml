@@ -15,7 +15,7 @@
     <string name="bd_step_open">%1$d. Ouvrez les tableaux</string>
     <string name="bd_scan">Scannez ce QR avec l’appareil photo, ou tapez l’adresse dans le navigateur :</string>
     <string name="bd_open_here">Les ouvrir aussi sur ce téléphone</string>
-    <string name="bd_keep_open">Ouverts tant que cet écran reste ouvert. En le quittant ils se ferment, mais rien n’est effacé.</string>
+    <string name="bd_keep_open">Ils restent ouverts si vous quittez cet écran ou éteignez l’écran (une notification s’affiche). Fermez-les ici ou depuis la notification ; rien n’est effacé.</string>
     <string name="bd_close">Fermer</string>
     <string name="bd_admin_title">Pour qui organise</string>
     <string name="bd_admin_key">Clé : %1$s</string>

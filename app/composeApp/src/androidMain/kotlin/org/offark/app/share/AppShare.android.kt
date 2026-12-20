@@ -118,7 +118,11 @@ actual object LocalShare {
     @Volatile private var libraryLabels: ZimWebLabels? = null
 
     private fun update(f: (LocalShareStatus) -> LocalShareStatus) {
-        main.post { LocalShareModel.status = f(LocalShareModel.status) }
+        main.post {
+            LocalShareModel.status = f(LocalShareModel.status)
+            // F80: the boards stay open with the screen off while they are open (foreground service).
+            org.offark.app.community.BoardsService.sync(LocalShareModel.status)
+        }
     }
 
     private fun urls(port: Int) = LocalShareServer.localAddresses().map { "http://$it:$port/" }
@@ -339,6 +343,14 @@ actual object LocalShare {
         }.start()
     }
 
+    actual fun leaveShare() {
+        if (communityLang == null) { stop(); return }
+        // The boards stay open; what this screen offered does not (privacy first, as in stop()).
+        appOn = true; chosen = emptySet(); available = emptyList(); mine = emptyList(); files = emptyList()
+        libraryLabels = null; books = emptyList()
+        update { it.copy(appOn = true, chosen = emptySet(), mine = emptyList(), files = emptyList(), librariesOn = false) }
+    }
+
     actual fun stop() {
         server?.stop(); server = null
         hotspot?.stop(); hotspot = null
@@ -346,6 +358,7 @@ actual object LocalShare {
         appOn = true; chosen = emptySet(); available = emptyList(); mine = emptyList(); files = emptyList()
         libraryLabels = null; books = emptyList(); communityLang = null
         LocalShareModel.status = LocalShareStatus()
+        org.offark.app.community.BoardsService.sync(LocalShareModel.status)
     }
 
     private fun hotspotPermission(): String =

@@ -182,3 +182,11 @@ class LocalShareServerPostTest {
         kotlin.test.assertTrue(none.toString().startsWith("HTTP/1.1 411"))
     }
 }
+
+class LocalAddressesTest {
+    @Test
+    fun mobileDataAndVpnInterfacesAreNotOffered() {
+        listOf("wlan0", "wlan1", "ap0", "swlan0", "eth0", "rndis0", "usb0").forEach { kotlin.test.assertTrue(LocalShareServer.servesNeighbours(it), it) }
+        listOf("rmnet_data0", "rmnet1", "ccmni0", "v4-rmnet_data0", "clat4", "tun0", "ppp0", "dummy0", null).forEach { kotlin.test.assertFalse(LocalShareServer.servesNeighbours(it), "$it") }
+    }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F80 Tableros: notification of BoardsService. -->
+<resources>
+    <string name="bd_notif_channel">Open boards</string>
+    <string name="bd_notif_title">Boards open</string>
+    <string name="bd_notif_text">Join at %1$s</string>
+    <string name="bd_notif_more">They stay open with the screen off. What is written stays on this phone.</string>
+    <string name="bd_notif_close">Close</string>
+</resources>

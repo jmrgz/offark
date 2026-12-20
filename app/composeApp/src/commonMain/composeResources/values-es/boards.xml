@@ -15,7 +15,7 @@
     <string name="bd_step_open">%1$d. Abrid los tableros</string>
     <string name="bd_scan">Escanead este QR con la cámara, o escribid la dirección en el navegador:</string>
     <string name="bd_open_here">Abrirlos también en este móvil</string>
-    <string name="bd_keep_open">Abiertos mientras esta pantalla siga abierta. Al salir se cierran, pero no se borra nada.</string>
+    <string name="bd_keep_open">Siguen abiertos aunque salgas de esta pantalla o apagues el móvil (verás una notificación). Ciérralos aquí o desde la notificación; no se borra nada.</string>
     <string name="bd_close">Cerrar</string>
     <string name="bd_admin_title">Para quien organiza</string>
     <string name="bd_admin_key">Clave: %1$s</string>

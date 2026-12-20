@@ -20,7 +20,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,7 +39,6 @@ import org.offark.app.share.LocalShare
 import org.offark.app.share.LocalShareModel
 import org.offark.app.share.ShareProblem
 import org.offark.app.share.wifiQr
-import org.offark.app.tools.KeepScreenOn
 import org.offark.app.tools.ui.NoteCard
 import org.offark.app.tools.ui.OnlyAndroidCard
 import org.offark.app.tools.ui.ToolColumn
@@ -62,7 +60,11 @@ fun BoardsTool() {
         val askPermission = LocalShare.rememberHotspotPermission { granted ->
             if (granted) { LocalShare.shareCommunity(true, lang); LocalShare.startHotspot() }
         }
-        DisposableEffect(Unit) { onDispose { LocalShare.stop() } }
+        // They stay open when leaving this screen (a foreground service keeps them): closed with «Cerrar».
+        // Opened from «Compartir OffArk» without the boards: switch them on here.
+        androidx.compose.runtime.LaunchedEffect(st.serving, st.communityOn) {
+            if (st.serving && !st.communityOn) LocalShare.shareCommunity(true, lang)
+        }
         val open = st.serving || st.hotspot != null || st.hotspotStarting
         if (!open) {
             Button(
@@ -82,7 +84,6 @@ fun BoardsTool() {
         if (st.hotspotStarting) Text(stringResource(Res.string.bd_starting), style = MaterialTheme.typography.bodyMedium)
         st.problem?.let { problemText(it) }?.let { NoteCard(stringResource(it), warning = true) }
         if (st.serving || st.hotspot != null) {
-            KeepScreenOn()
             st.hotspot?.let { h ->
                 Text(stringResource(Res.string.bd_step_join, 1), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 SelectionContainer {

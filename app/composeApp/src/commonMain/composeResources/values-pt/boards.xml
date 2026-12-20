@@ -15,7 +15,7 @@
     <string name="bd_step_open">%1$d. Abram os quadros</string>
     <string name="bd_scan">Leiam este QR com a câmera, ou digitem o endereço no navegador:</string>
     <string name="bd_open_here">Abrir também neste celular</string>
-    <string name="bd_keep_open">Abertos enquanto esta tela estiver aberta. Ao sair eles fecham, mas nada é apagado.</string>
+    <string name="bd_keep_open">Continuam abertos se você sair desta tela ou desligar a tela (aparece uma notificação). Feche aqui ou pela notificação; nada é apagado.</string>
     <string name="bd_close">Fechar</string>
     <string name="bd_admin_title">Para quem organiza</string>
     <string name="bd_admin_key">Chave: %1$s</string>

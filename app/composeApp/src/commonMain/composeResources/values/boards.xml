@@ -15,7 +15,7 @@
     <string name="bd_step_open">%1$d. Open the boards</string>
     <string name="bd_scan">Scan this QR code with the camera, or type the address in the browser:</string>
     <string name="bd_open_here">Open them on this phone too</string>
-    <string name="bd_keep_open">Open while this screen stays open. Leaving closes them, but nothing is deleted.</string>
+    <string name="bd_keep_open">They stay open when you leave this screen or turn the screen off (you will see a notification). Close them here or from the notification; nothing is deleted.</string>
     <string name="bd_close">Close</string>
     <string name="bd_admin_title">For the organiser</string>
     <string name="bd_admin_key">Key: %1$s</string>

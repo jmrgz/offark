@@ -277,9 +277,18 @@ class LocalShareServer(
          * This phone's own IPv4 addresses on local networks (hotspot or Wi-Fi), hotspot-like interfaces
          * first. Read from the interfaces; nothing is sent.
          */
+        /**
+         * Interfaces other devices can reach us on: Wi-Fi, the hotspot, Ethernet, USB tethering. Not the mobile
+         * data ones (rmnet, ccmni…: carrier addresses nobody nearby can open), nor VPNs or IPv6 translation.
+         */
+        fun servesNeighbours(name: String?): Boolean {
+            val n = name?.lowercase() ?: return false
+            return listOf("rmnet", "ccmni", "pdp", "v4-", "clat", "tun", "ppp", "dummy", "ims", "seth", "rev_rmnet").none { n.startsWith(it) }
+        }
+
         fun localAddresses(): List<String> = runCatching {
             NetworkInterface.getNetworkInterfaces().toList()
-                .filter { it.isUp && !it.isLoopback }
+                .filter { it.isUp && !it.isLoopback && servesNeighbours(it.name) }
                 .flatMap { nif -> nif.inetAddresses.toList().filterIsInstance<Inet4Address>().filter { it.isSiteLocalAddress }.map { nif.name to it.hostAddress } }
                 .sortedBy { (name, _) -> when { name.startsWith("ap") || name.startsWith("swlan") || name.startsWith("softap") -> 0; name.startsWith("wlan") -> 1; else -> 2 } }
                 .mapNotNull { it.second }
