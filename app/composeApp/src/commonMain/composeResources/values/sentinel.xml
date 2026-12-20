@@ -4,7 +4,7 @@
     <string name="tool_sentinel">Sentinel</string>
     <string name="tool_sentinel_sub">One phone watches and alerts another</string>
     <string name="sen_web">Sentinel mode works in the Android app.</string>
-    <string name="sen_intro">One phone stays on watch (noise, knocks and movement with the camera) and alerts another over Wi-Fi, the guard\'s hotspot or OffArk\'s offline network.</string>
+    <string name="sen_intro">One phone stays on watch (noise, knocks and movement with the camera) and alerts another over Wi-Fi, the guard's hotspot or OffArk's offline network.</string>
     <string name="sen_role_watch">This phone watches</string>
     <string name="sen_role_watch_sub">Leave it plugged in next to whatever you want to watch: a door, the cot, the tent…</string>
     <string name="sen_role_guard">This phone gets the alerts</string>

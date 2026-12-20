@@ -19,7 +19,7 @@
     <string name="bd_close">Close</string>
     <string name="bd_admin_title">For the organiser</string>
     <string name="bd_admin_key">Key: %1$s</string>
-    <string name="bd_admin_note">In the browser, open «Administrar» (Admin) and type this key to create boards and channels, change columns, pin and delete. Don\'t share it with everyone.</string>
+    <string name="bd_admin_note">In the browser, open «Administrar» (Admin) and type this key to create boards and channels, change columns, pin and delete. Don't share it with everyone.</string>
     <string name="bd_new_key">Change the key</string>
     <string name="bd_copies_title">Copies</string>
     <string name="bd_save">Save a copy</string>

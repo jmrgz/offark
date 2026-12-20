@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- F47 Aviso si no vuelvo -->
 <resources>
-    <string name="tool_checkin">Alert if I don\'t return</string>
-    <string name="tool_checkin_sub">If you don\'t confirm you\'re back, it alerts your contacts with your position</string>
+    <string name="tool_checkin">Alert if I don't return</string>
+    <string name="tool_checkin_sub">If you don't confirm you're back, it alerts your contacts with your position</string>
     <string name="ci_intro">Before going out (for water, to explore, on watch) say when you will be back. Ten minutes before, the phone asks «Are you back?». If you do not confirm, it sends an SOS with your last position to the contacts you choose.</string>
     <string name="ci_only_android">Works in the Android app.</string>
     <string name="ci_note">Where you are going or what for</string>

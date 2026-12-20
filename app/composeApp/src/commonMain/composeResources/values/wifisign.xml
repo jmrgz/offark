@@ -8,7 +8,7 @@
     <string name="ws_start">Show the sign</string>
     <string name="ws_stop">Take the sign down</string>
     <string name="ws_on">The sign is on the air. Leave this screen open (the screen may turn off).</string>
-    <string name="ws_wifi_off">It did not work: turn on the phone\'s Wi-Fi and try again.</string>
+    <string name="ws_wifi_off">It did not work: turn on the phone's Wi-Fi and try again.</string>
     <string name="ws_busy">Wi-Fi is busy (sharing OffArk or the sentinel?). Try again in a few seconds.</string>
     <string name="ws_perm">The nearby devices permission is needed to create the network.</string>
     <string name="ws_failed">This phone does not allow creating the sign.</string>
