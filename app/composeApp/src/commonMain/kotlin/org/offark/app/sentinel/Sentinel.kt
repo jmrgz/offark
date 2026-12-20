@@ -272,6 +272,31 @@ object SentinelGuard {
         scope.launch { ch.sendOn(l, type, body) }
     }
 
+    /** F46 D: seeing the sentinel's camera live: the last picture (JPEG) and whether it refused. */
+    var watching by mutableStateOf(false); private set
+    var videoFrame by mutableStateOf<ByteArray?>(null); private set
+    var videoAt by mutableStateOf(0L); private set
+    var videoRefused by mutableStateOf(false); private set
+    private var watchJob: Job? = null
+    private val frameParts = PhotoChunks.Assembler(maxOpen = 2)
+
+    /** Asks the sentinel for its camera and keeps asking every 20 s (it stops by itself 45 s after the last ask). */
+    fun watch(on: Boolean) {
+        watchJob?.cancel(); watchJob = null
+        watching = on && link != null
+        if (!watching) { videoFrame = null; send("VIDEO", "off"); return }
+        videoRefused = false
+        watchJob = scope.launch { while (isActive) { send("VIDEO", "on"); delay(20_000) } }
+    }
+
+    private fun takeFrame(body: String) {
+        if (!watching) return
+        val (id, sealed) = frameParts.add(body) ?: return
+        val jpeg = PhotoChunks.unseal(key(), id, sealed) ?: return
+        videoFrame = jpeg
+        videoAt = nowMillis()
+    }
+
     /** F46 C: hearing the sentinel live, now; its loudness 0..1 for the meter; refused = it does not allow it. */
     var listening by mutableStateOf(false); private set
     var listenLevel by mutableStateOf(0.0); private set
@@ -360,6 +385,8 @@ object SentinelGuard {
                 }
                 "AUDIO" -> { peer = p.copy(connected = true, lastHeard = nowMillis()); takeAudio(f.body) }
                 "LISTENING" -> if (f.body == "refused" && listening) { listen(false); listenRefused = true }
+                "FRAME" -> { peer = p.copy(connected = true, lastHeard = nowMillis()); takeFrame(f.body) }
+                "VIDEOING" -> if (f.body == "refused" && watching) { watch(false); videoRefused = true }
                 // Its schedule (F64): "on" before arming itself, "off" before disarming (expected, no alarm)
                 "SCHED" -> {
                     peer = p.copy(connected = true, lastHeard = nowMillis())
@@ -376,6 +403,7 @@ object SentinelGuard {
         pinger.cancel()
         if (link === l) {
             if (listening) listen(false)
+            if (watching) watch(false)
             link = null; channel = null
             peer?.let { if (WatchState.isOn(it.state)) record(it.name, "link_lost"); peer = it.copy(connected = false) }
         }
@@ -440,6 +468,10 @@ object SentinelWatch {
     private const val K_PHOTO = "sentinel.watch.photo"
     private const val K_CRY = "sentinel.watch.cry"
     private const val K_LISTEN = "sentinel.watch.listen"
+    private const val K_VIDEO = "sentinel.watch.video"
+    /** Live pictures: this long side (px) and at most this often. */
+    private const val VIDEO_SIDE = 480
+    private const val VIDEO_EVERY_MS = 400L
     /** The guard asks again every 20 s while it listens; without it, the sound stops after this. */
     private const val LISTEN_MS = 45_000L
     /** At most one photo every 20 s: a person walking about trips the alarm again and again. */
@@ -472,6 +504,12 @@ object SentinelWatch {
     var cryOn by mutableStateOf(KeyValueStore.get(K_CRY) == "1"); private set
     /** F46 C: the guard may listen live (off by default: it is the microphone, sent). */
     var listenAllowed by mutableStateOf(KeyValueStore.get(K_LISTEN) == "1"); private set
+    /** F46 D: the guard may see the camera live (off by default: it shows the place; needs the camera on). */
+    var videoAllowed by mutableStateOf(KeyValueStore.get(K_VIDEO) == "1"); private set
+    /** The guard is watching now: shown big on this screen. */
+    var watched by mutableStateOf(false); private set
+    private var videoUntil = 0L
+
     /** The last piece sounded like crying (the screen's test meter). */
     var crying by mutableStateOf(false); private set
     /** The guard is listening now: shown big on this screen. */
@@ -538,6 +576,12 @@ object SentinelWatch {
     fun updateCamera(on: Boolean) { cameraOn = on; KeyValueStore.put(K_CAMERA, if (on) "1" else "0"); restartCamera() }
     fun updatePhoto(on: Boolean) { photoOn = on; KeyValueStore.put(K_PHOTO, if (on) "1" else "0"); restartCamera() }
     fun updateCry(on: Boolean) { cryOn = on; KeyValueStore.put(K_CRY, if (on) "1" else "0"); restartMic() }
+    fun updateVideo(on: Boolean) {
+        videoAllowed = on; KeyValueStore.put(K_VIDEO, if (on) "1" else "0")
+        if (!on) { videoUntil = 0; watched = false; sendNow("VIDEOING", "refused") }
+        restartCamera()
+    }
+
     fun updateListen(on: Boolean) {
         listenAllowed = on; KeyValueStore.put(K_LISTEN, if (on) "1" else "0")
         if (!on) { listenUntil = 0; listened = false; sendNow("LISTENING", "refused") }
@@ -654,7 +698,7 @@ object SentinelWatch {
             var wait = 5_000L
             while (isActive) {
                 var got = false
-                SentinelPlatform.cameraFrames(photos = photoOn).collect { px ->
+                SentinelPlatform.cameraFrames(photos = photoOn || videoAllowed).collect { px ->
                     got = true
                     val m = sight.feed(px, nowMillis())
                     motion = sight.last
@@ -677,6 +721,7 @@ object SentinelWatch {
         jobs.forEach { it.cancel() }; jobs = emptyList()
         micJob?.cancel(); micJob = null
         camJob?.cancel(); camJob = null; motion = null
+        videoJob?.cancel(); videoJob = null; watched = false; videoUntil = 0
         disarm()
         conn?.close(); conn = null; channel = null
         link = Link.NONE
@@ -716,6 +761,31 @@ object SentinelWatch {
         }
         // The guard out of reach: also by the mesh, if the guard's address is known
         if (link != Link.CONNECTED || nowMillis() - guardHeard > MESH_AFTER_MS) scope.launch { runCatching { meshAlarm(e) } }
+    }
+
+    private var videoJob: Job? = null
+
+    /** F46 D: small pictures to the guard while it watches (a few a second), sealed like the photos. */
+    private fun ensureVideo() {
+        if (videoJob?.isActive == true) return
+        videoJob = scope.launch {
+            record("watched")
+            while (isActive && running && nowMillis() < videoUntil && videoAllowed && camJob != null) {
+                watched = true
+                val started = nowMillis()
+                val jpeg = SentinelPlatform.snapshot(VIDEO_SIDE)
+                val key = pairing?.key
+                val c = conn
+                val ch = channel
+                if (jpeg != null && key != null && c != null && ch != null) {
+                    val id = PhotoChunks.newId()
+                    val sealed = PhotoChunks.seal(key, id, jpeg)
+                    if (sealed.size <= PhotoChunks.MAX_BYTES) for (piece in PhotoChunks.split(id, sealed)) if (!ch.sendOn(c, "FRAME", piece)) break
+                }
+                delay((VIDEO_EVERY_MS - (nowMillis() - started)).coerceAtLeast(50))
+            }
+            watched = false
+        }
     }
 
     /** F46 C: live sound in 200 ms lines, sealed with the pairing key (as the photos). */
@@ -797,12 +867,18 @@ object SentinelWatch {
                         listenAllowed && micJob != null -> listenUntil = nowMillis() + LISTEN_MS
                         else -> ch.sendOn(c, "LISTENING", "refused")
                     }
+                    "VIDEO" -> when {
+                        f.body != "on" -> videoUntil = 0
+                        videoAllowed && camJob != null -> { videoUntil = nowMillis() + LISTEN_MS; ensureVideo() }
+                        else -> ch.sendOn(c, "VIDEOING", "refused")
+                    }
                     "PING" -> ch.sendOn(c, "PONG", f.body)
                     "MESH" -> if (f.body.matches(MeshAddress.FULL)) { KeyValueStore.put(K_GUARD_MESH, f.body); meshReady = true }
                 }
             }
             beat.cancel()
             listenUntil = 0
+            videoUntil = 0
             if (conn === c) { conn = null; channel = null }
             if (running && state == WatchState.ARMED && !lostWhileArmed) { record("link_lost"); lostWhileArmed = true }
             if (running) { link = Link.FAILED; delay(2_000) }

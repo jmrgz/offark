@@ -230,6 +230,7 @@ private fun kindText(kind: String) = when (kind) {
     "photo" -> stringResource(Res.string.sen_kind_photo)
     "cry" -> stringResource(Res.string.sen_kind_cry)
     "listened" -> stringResource(Res.string.sen_kind_listened)
+    "watched" -> stringResource(Res.string.sen_kind_watched)
     "photo_sent" -> stringResource(Res.string.sen_kind_photo_sent)
     else -> kind
 }
@@ -331,7 +332,7 @@ private fun AlarmPhoto(img: ImageBitmap) {
 }
 
 private fun iconOf(kind: String) = when (kind) {
-    "noise" -> "🔊"; "knock" -> "💥"; "motion" -> "👁️"; "cry" -> "👶"; "listened" -> "🎧"
+    "noise" -> "🔊"; "knock" -> "💥"; "motion" -> "👁️"; "cry" -> "👶"; "listened" -> "🎧"; "watched" -> "📹"
     "armed", "sched_on" -> "🔒"; "disarmed", "sched_off" -> "🔓"
     "off_restart", "off_local" -> "⚠️"; "silent" -> "🔇"
     "link_lost" -> "📵"; "link_back" -> "📶"; "mesh", "mesh_sent" -> "📨"; "photo", "photo_sent" -> "📷"
@@ -439,6 +440,25 @@ private fun GuardScreen(onStop: () -> Unit) {
                 style = MaterialTheme.typography.titleMedium,
             )
             if (SentinelGuard.listenRefused) Text(stringResource(Res.string.sen_g_listen_refused), color = MaterialTheme.colorScheme.error)
+            // F46 D: see the sentinel's camera live (if it allows it)
+            OutlinedButton(onClick = { SentinelGuard.watch(!SentinelGuard.watching) }, enabled = peer.connected || SentinelGuard.watching,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                Text(stringResource(if (SentinelGuard.watching) Res.string.sen_g_video_stop else Res.string.sen_g_video), style = MaterialTheme.typography.titleMedium)
+            }
+            if (SentinelGuard.watching) {
+                val frame = SentinelGuard.videoFrame
+                val img = remember(frame) { frame?.let { runCatching { it.decodeToImageBitmap() }.getOrNull() } }
+                if (img != null) {
+                    AlarmPhoto(img)
+                    val age = (now - SentinelGuard.videoAt) / 1000
+                    Text(
+                        if (age >= 3) stringResource(Res.string.sen_g_video_late, age.toInt()) else stringResource(Res.string.sen_g_video_live, peer.name),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (age >= 3) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else Text(stringResource(Res.string.sen_g_video_waiting), style = MaterialTheme.typography.bodyMedium)
+            }
+            if (SentinelGuard.videoRefused) Text(stringResource(Res.string.sen_g_video_refused), color = MaterialTheme.colorScheme.error)
         } else {
             SectionTitle(stringResource(Res.string.sen_g_waiting))
         }
@@ -537,6 +557,9 @@ private fun WatchScreen(onStop: () -> Unit) {
         } else {
             stateLine(Modifier)
             armButton(Modifier.fillMaxWidth().height(80.dp))
+        }
+        if (SentinelWatch.watched) Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer), modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(Res.string.sen_w_watched), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.padding(16.dp))
         }
         if (SentinelWatch.listened) Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer), modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(Res.string.sen_w_listened), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.padding(16.dp))
@@ -650,6 +673,11 @@ private fun WatchScreen(onStop: () -> Unit) {
                         Switch(SentinelWatch.photoOn, { SentinelWatch.updatePhoto(it) })
                     }
                     Text(stringResource(Res.string.sen_w_photo_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(Res.string.sen_w_video), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                        Switch(SentinelWatch.videoAllowed, { SentinelWatch.updateVideo(it) })
+                    }
+                    if (SentinelWatch.videoAllowed) Text(stringResource(Res.string.sen_w_video_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

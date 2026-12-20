@@ -153,4 +153,14 @@
     <string name="sen_g_listen_refused">El centinela no permite escuchar: activa «Permitir escuchar en directo desde el guardia» en su pantalla.</string>
     <string name="sen_kind_cry">llanto</string>
     <string name="sen_kind_listened">el guardia escuchó en directo</string>
+    <string name="sen_kind_watched">el guardia miró la cámara en directo</string>
+    <string name="sen_g_video">📹 Ver la cámara en directo</string>
+    <string name="sen_g_video_stop">Dejar de mirar</string>
+    <string name="sen_g_video_live">En directo desde %1$s</string>
+    <string name="sen_g_video_late">Imagen de hace %1$d s (la conexión va lenta)</string>
+    <string name="sen_g_video_waiting">Esperando la imagen…</string>
+    <string name="sen_g_video_refused">El centinela no deja ver la cámara: activa «Permitir ver la cámara en directo» en su pantalla (con «Movimiento» encendido).</string>
+    <string name="sen_w_video">Permitir ver la cámara en directo desde el guardia</string>
+    <string name="sen_w_video_note">El guardia podrá ver lo que ve esta cámara (unas imágenes por segundo), cifrado con este emparejamiento. Mientras mira, esta pantalla lo dice en grande.</string>
+    <string name="sen_w_watched">📹 El guardia está mirando la cámara</string>
 </resources>

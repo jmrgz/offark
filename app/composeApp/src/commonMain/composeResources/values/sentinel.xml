@@ -153,4 +153,14 @@
     <string name="sen_g_listen_refused">The sentinel does not allow listening: turn on «Allow the guard to listen live» on its screen.</string>
     <string name="sen_kind_cry">crying</string>
     <string name="sen_kind_listened">the guard listened live</string>
+    <string name="sen_kind_watched">the guard watched the camera live</string>
+    <string name="sen_g_video">📹 Watch the camera live</string>
+    <string name="sen_g_video_stop">Stop watching</string>
+    <string name="sen_g_video_live">Live from %1$s</string>
+    <string name="sen_g_video_late">Picture from %1$d s ago (slow connection)</string>
+    <string name="sen_g_video_waiting">Waiting for the picture…</string>
+    <string name="sen_g_video_refused">The sentinel does not allow watching: turn on «Allow watching the camera live» on its screen (with «Movement» on).</string>
+    <string name="sen_w_video">Allow watching the camera live from the guard</string>
+    <string name="sen_w_video_note">The guard will see what this camera sees (a few pictures a second), encrypted with this pairing. While it watches, this screen says so in big letters.</string>
+    <string name="sen_w_watched">📹 The guard is watching the camera</string>
 </resources>

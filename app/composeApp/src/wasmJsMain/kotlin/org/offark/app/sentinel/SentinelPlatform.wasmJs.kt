@@ -30,7 +30,7 @@ actual object SentinelPlatform {
     actual fun openNotificationSettings() {}
     actual fun cameraPermission(): Boolean = false
     actual fun cameraFrames(photos: Boolean): Flow<ByteArray> = kotlinx.coroutines.flow.emptyFlow()
-    actual suspend fun snapshot(): ByteArray? = null
+    actual suspend fun snapshot(side: Int): ByteArray? = null
     actual fun fastCameraFrames(w: Int, h: Int): Flow<ByteArray> = kotlinx.coroutines.flow.emptyFlow()
     actual fun alarmVibrate(ms: Long) {}
 }

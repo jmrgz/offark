@@ -153,4 +153,14 @@
     <string name="sen_g_listen_refused">O sentinela não permite ouvir: ative «Permitir que o guarda ouça ao vivo» na tela dele.</string>
     <string name="sen_kind_cry">choro</string>
     <string name="sen_kind_listened">o guarda ouviu ao vivo</string>
+    <string name="sen_kind_watched">o guarda viu a câmera ao vivo</string>
+    <string name="sen_g_video">📹 Ver a câmera ao vivo</string>
+    <string name="sen_g_video_stop">Parar de ver</string>
+    <string name="sen_g_video_live">Ao vivo de %1$s</string>
+    <string name="sen_g_video_late">Imagem de %1$d s atrás (conexão lenta)</string>
+    <string name="sen_g_video_waiting">Esperando a imagem…</string>
+    <string name="sen_g_video_refused">O sentinela não permite ver: ative «Permitir ver a câmera ao vivo» na tela dele (com «Movimento» ligado).</string>
+    <string name="sen_w_video">Permitir ver a câmera ao vivo pelo guarda</string>
+    <string name="sen_w_video_note">O guarda verá o que esta câmera vê (algumas imagens por segundo), cifrado com este pareamento. Enquanto ele olha, esta tela mostra em grande.</string>
+    <string name="sen_w_watched">📹 O guarda está vendo a câmera</string>
 </resources>

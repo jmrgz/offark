@@ -153,4 +153,14 @@
     <string name="sen_g_listen_refused">La sentinelle ne permet pas l’écoute : activez « Permettre au gardien d’écouter en direct » sur son écran.</string>
     <string name="sen_kind_cry">pleurs</string>
     <string name="sen_kind_listened">le gardien a écouté en direct</string>
+    <string name="sen_kind_watched">le gardien a regardé la caméra en direct</string>
+    <string name="sen_g_video">📹 Voir la caméra en direct</string>
+    <string name="sen_g_video_stop">Arrêter de regarder</string>
+    <string name="sen_g_video_live">En direct depuis %1$s</string>
+    <string name="sen_g_video_late">Image d’il y a %1$d s (connexion lente)</string>
+    <string name="sen_g_video_waiting">En attente de l’image…</string>
+    <string name="sen_g_video_refused">Le sentinelle ne permet pas de regarder : activez « Permettre de voir la caméra en direct » sur son écran (avec « Mouvement » allumé).</string>
+    <string name="sen_w_video">Permettre de voir la caméra en direct depuis le gardien</string>
+    <string name="sen_w_video_note">Le gardien verra ce que voit cette caméra (quelques images par seconde), chiffré avec cet appairage. Pendant qu’il regarde, cet écran l’affiche en grand.</string>
+    <string name="sen_w_watched">📹 Le gardien regarde la caméra</string>
 </resources>
