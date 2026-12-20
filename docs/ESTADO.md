@@ -22,8 +22,10 @@
 - **Pendiente de probar en el móvil (mañana, con el dueño)**: todo lo anterior, títulos largos en inglés (R5), archivos
   por QR con la cámara real y DTMF. Con dos móviles (después de publicar): vídeo en directo del centinela, «si no vuelvo» y
   caídas con SOS real, baliza, sonido, vigilabebés.
-- **Prueba intermitente** `MuleAndSimulatorTest.chainABCWithReceiptBack`: 300/300 bien en aislamiento; el fallo solo salió
-  una vez con la suite entera (estado compartido con otra prueba, probablemente). Sin arreglar.
+- **Prueba intermitente** `MuleAndSimulatorTest.chainABCWithReceiptBack`: explicada y arreglada (20 dic). El filtro de
+  inventario GCS (P = 10) tiene ~0,1 % de falsos positivos **por diseño**, con sal nueva en cada sesión, y lo oculto pasa
+  en el siguiente encuentro; la prueba suponía cero. Ahora permite hasta 3 encuentros por entrega. No es un fallo de la app.
+- **Barómetro**: previsión Zambretti de las próximas horas (F69), necesita la altitud del sitio (se guarda al calibrar).
 - **Ramas**: `main` sigue en 0.1.4; fusionar `feat/0.1.6` en `main` cuando el dueño suba la versión.
 
 ## ▶ Retomar aquí (18 dic, tarde): 0.1.3 publicada; empieza la 0.1.4

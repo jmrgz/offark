@@ -136,18 +136,20 @@ class MuleAndSimulatorTest {
         sim.encounter(a, b) // A gives it to B
         assertEquals(1, b.box.heldMessages.size)
         assertEquals(1, a.box.message(out.envelope.id)!!.handed, "🤝 handed to 1")
-        sim.now += 3_600_000
-        sim.encounter(b, c) // B meets C: delivered
+        // The inventory filter (GCS, P = 10) has ~0.1 % false positives by design, with a fresh salt per
+        // session: an item it hides passes in the next encounter. So each hand-over may take a second meeting.
+        fun meet(x: MeshSim.Phone, y: MeshSim.Phone, done: () -> Boolean) {
+            repeat(3) { if (!done()) { sim.now += 3_600_000; sim.encounter(x, y) } }
+        }
+        meet(b, c) { c.inbox.isNotEmpty() } // B meets C: delivered
         assertEquals(1, c.inbox.size)
         assertEquals("Estoy bien. Vamos al refugio del norte.", c.inbox[0].content)
         assertEquals(true, c.inbox[0].signatureValid)
         assertTrue(c.box.hasTombstone(out.envelope.id))
         // C's receipt goes back to B in that same encounter? No: C emitted it after B sent; next time.
-        sim.now += 3_600_000
-        sim.encounter(c, b)
+        meet(c, b) { b.box.message(out.envelope.id) == null }
         assertNull(b.box.message(out.envelope.id), "B purged its copy")
-        sim.now += 3_600_000
-        sim.encounter(b, a)
+        meet(b, a) { a.delivered(tid) }
         assertTrue(a.delivered(tid), "✅ at the sender")
         assertEquals(0, sim.copies(tid))
         // and nothing bounces back
