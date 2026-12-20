@@ -25,4 +25,11 @@
     <string name="dir_too_big">The route is too long to work out on the phone.</string>
     <string name="dir_error">The route could not be worked out.</string>
     <string name="dir_following">Walking route</string>
+    <string name="dir_from_last">From my last position (%1$s ago)</string>
+    <string name="dir_pick_start">Pick the start on the map</string>
+    <string name="dir_picking">Long-press the starting point on the map.</string>
+    <string name="dir_no_zone_target">The destination is outside your downloaded maps. Download its area to work out the route.</string>
+    <string name="dir_age_min">%1$d min</string>
+    <string name="dir_age_h">%1$d h</string>
+    <string name="dir_age_d">%1$d days</string>
 </resources>

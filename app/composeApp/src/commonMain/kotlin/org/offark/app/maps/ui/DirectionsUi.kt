@@ -49,7 +49,10 @@ private fun duration(seconds: Double): String {
 /** «Cómo llegar» (F81): the walking route to the target, bike and car estimates, the warning, and «Ir». */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun DirectionsCard(modifier: Modifier, onGo: () -> Unit, onRetry: () -> Unit, onClose: () -> Unit) {
+internal fun DirectionsCard(
+    modifier: Modifier, onGo: () -> Unit, onRetry: () -> Unit, onClose: () -> Unit,
+    onFrom: (Double, Double) -> Unit = { _, _ -> },
+) {
     val t = Directions.target ?: return
     val st = Directions.state
     val cs = MaterialTheme.colorScheme
@@ -70,9 +73,25 @@ internal fun DirectionsCard(modifier: Modifier, onGo: () -> Unit, onRetry: () ->
                 )
             }
             when (st) {
-                null, Directions.State.WaitingGps -> {
+                null, Directions.State.WaitingGps -> if (Directions.pickingStart) {
+                    Text(stringResource(Res.string.dir_picking), style = MaterialTheme.typography.bodyMedium, color = cs.primary)
+                    TextButton(onClick = { Directions.pickingStart = false }) { Text(stringResource(Res.string.cancel)) }
+                } else {
                     LinearProgressIndicator(Modifier.fillMaxWidth())
                     Text(stringResource(Res.string.dir_waiting_gps), style = MaterialTheme.typography.bodyMedium)
+                    // Indoors the GPS may never answer: the last position known, or a start picked on the map.
+                    val last = listOfNotNull(runCatching { org.offark.app.tools.Device.lastKnownFix() }.getOrNull(), org.offark.app.tools.ToolsData.lastFix)
+                        .maxByOrNull { it.timeMillis }
+                    if (last != null) {
+                        val mins = ((org.offark.app.platform.nowMillis() - last.timeMillis) / 60_000).coerceAtLeast(1)
+                        val age = when {
+                            mins < 60 -> stringResource(Res.string.dir_age_min, mins.toInt())
+                            mins < 48 * 60 -> stringResource(Res.string.dir_age_h, (mins / 60).toInt())
+                            else -> stringResource(Res.string.dir_age_d, (mins / 1440).toInt())
+                        }
+                        OutlinedButton(onClick = { onFrom(last.lat, last.lon) }) { Text(stringResource(Res.string.dir_from_last, age)) }
+                    }
+                    TextButton(onClick = { Directions.pickingStart = true }) { Text(stringResource(Res.string.dir_pick_start)) }
                 }
                 is Directions.State.Working -> {
                     LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -96,7 +115,7 @@ internal fun DirectionsCard(modifier: Modifier, onGo: () -> Unit, onRetry: () ->
                 }
                 is Directions.State.Failed -> {
                     Text(stringResource(problemText(st.problem)), style = MaterialTheme.typography.bodyMedium, color = cs.error)
-                    if (st.problem != Directions.Problem.NO_ZONE && st.problem != Directions.Problem.NO_DETAIL) {
+                    if (st.problem != Directions.Problem.NO_ZONE && st.problem != Directions.Problem.NO_ZONE_TARGET && st.problem != Directions.Problem.NO_DETAIL) {
                         OutlinedButton(onClick = onRetry) { Text(stringResource(Res.string.dir_retry)) }
                     }
                 }
@@ -108,6 +127,7 @@ internal fun DirectionsCard(modifier: Modifier, onGo: () -> Unit, onRetry: () ->
 
 private fun problemText(p: Directions.Problem) = when (p) {
     Directions.Problem.NO_ZONE -> Res.string.dir_no_zone
+    Directions.Problem.NO_ZONE_TARGET -> Res.string.dir_no_zone_target
     Directions.Problem.NO_DETAIL -> Res.string.dir_no_detail
     Directions.Problem.NO_ROAD -> Res.string.dir_no_road
     Directions.Problem.NOT_FOUND -> Res.string.dir_not_found

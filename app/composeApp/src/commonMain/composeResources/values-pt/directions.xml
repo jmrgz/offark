@@ -25,4 +25,11 @@
     <string name="dir_too_big">A rota é demasiado longa para ser calculada no telemóvel.</string>
     <string name="dir_error">Não foi possível calcular a rota.</string>
     <string name="dir_following">Rota a pé</string>
+    <string name="dir_from_last">Desde a minha última posição (há %1$s)</string>
+    <string name="dir_pick_start">Escolher a partida no mapa</string>
+    <string name="dir_picking">Mantém premido no mapa o ponto de partida.</string>
+    <string name="dir_no_zone_target">O destino está fora dos mapas descarregados. Descarrega a sua zona para calcular a rota.</string>
+    <string name="dir_age_min">%1$d min</string>
+    <string name="dir_age_h">%1$d h</string>
+    <string name="dir_age_d">%1$d dias</string>
 </resources>

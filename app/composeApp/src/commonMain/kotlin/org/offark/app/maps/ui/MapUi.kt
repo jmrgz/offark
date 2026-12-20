@@ -341,7 +341,9 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
     LaunchedEffect(dirLeg) {
         if (dirLeg != null && dirOpen) {
             follow = false
-            controller.fit(listOf(dirLeg.lons.min(), dirLeg.lats.min(), dirLeg.lons.max(), dirLeg.lats.max()))
+            // The card covers the lower half: frame the route in the upper half.
+            val south = dirLeg.lats.min(); val north = dirLeg.lats.max()
+            controller.fit(listOf(dirLeg.lons.min(), south - (north - south) * 1.2 - 0.002, dirLeg.lons.max(), north))
         }
     }
     val dirPending = followPending?.id == Directions.ROUTE_ID
@@ -386,7 +388,7 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
             meGeoJson = meGeo, pinsGeoJson = pinsGeo, my = myGeo,
             onCamera = { camera = it },
             onCameraIdle = { MapZones.saveCamera(it.lat, it.lon, it.zoom) },
-            onLongPress = { lat, lon -> if (moving == null && !pick) { press = lat to lon; selected = null; selectedRoute = null; selPoi = null; nearOpen = false } },
+            onLongPress = { lat, lon -> if (Directions.pickingStart) { Directions.start(dirScope, lat, lon); dirOpen = true } else if (moving == null && !pick) { press = lat to lon; selected = null; selectedRoute = null; selPoi = null; nearOpen = false } },
             onUserGesture = { follow = false },
             onVisible = { visible = it },
             onTap = { kind, id ->
@@ -518,6 +520,7 @@ private fun MapScreen(pick: Boolean = false, at: Pair<Double, Double>? = null) {
             onGo = { Directions.followable(dirName)?.let(followRoute); dirOpen = false },
             onRetry = { Directions.retry() },
             onClose = { dirOpen = false },
+            onFrom = { lat, lon -> Directions.start(dirScope, lat, lon) },
         )
         if (moving == null) selPoint?.let { p ->
             MyPointCard(

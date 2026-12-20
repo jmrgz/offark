@@ -25,4 +25,11 @@
     <string name="dir_too_big">La ruta es demasiado larga para calcularla en el teléfono.</string>
     <string name="dir_error">No se ha podido calcular la ruta.</string>
     <string name="dir_following">Ruta a pie</string>
+    <string name="dir_from_last">Desde mi última posición (hace %1$s)</string>
+    <string name="dir_pick_start">Elegir la salida en el mapa</string>
+    <string name="dir_picking">Mantén pulsado en el mapa el punto de salida.</string>
+    <string name="dir_no_zone_target">El destino está fuera de los mapas descargados. Descarga su zona para calcular la ruta.</string>
+    <string name="dir_age_min">%1$d min</string>
+    <string name="dir_age_h">%1$d h</string>
+    <string name="dir_age_d">%1$d días</string>
 </resources>

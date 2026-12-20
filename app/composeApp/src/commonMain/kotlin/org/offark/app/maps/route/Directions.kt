@@ -39,7 +39,7 @@ object Directions {
         fun points(): List<TrackPt> = lats.indices.map { TrackPt(lats[it], lons[it]) }
     }
 
-    enum class Problem { NO_ZONE, NO_DETAIL, NO_ROAD, NOT_FOUND, TOO_BIG, ERROR }
+    enum class Problem { NO_ZONE, NO_ZONE_TARGET, NO_DETAIL, NO_ROAD, NOT_FOUND, TOO_BIG, ERROR }
 
     sealed interface State {
         data object WaitingGps : State
@@ -60,15 +60,28 @@ object Directions {
     /** After [recalc]: the new walking route replaces the one being followed. */
     private var refollow: String? = null
 
-    fun open(t: Target) { target = t; state = State.WaitingGps; refollow = null }
+    /** Waiting for a long press on the map that gives the start (no GPS indoors, or planning from elsewhere). */
+    var pickingStart by mutableStateOf(false)
 
-    fun close() { job?.cancel(); job = null; target = null; state = null; refollow = null }
+    /** Opens the card: at once «outside the maps» if no downloaded map covers the destination, else waits for a start. */
+    fun open(t: Target) {
+        job?.cancel(); job = null
+        target = t; refollow = null; pickingStart = false
+        val inMaps = MapZones.zones.any { z ->
+            z.kind == MapZone.KIND_MAP && !z.world && z.bbox.size == 4 &&
+                t.lon >= z.bbox[0] && t.lon <= z.bbox[2] && t.lat >= z.bbox[1] && t.lat <= z.bbox[3]
+        }
+        state = if (inMaps) State.WaitingGps else State.Failed(Problem.NO_ZONE_TARGET)
+    }
+
+    fun close() { job?.cancel(); job = null; target = null; state = null; refollow = null; pickingStart = false }
 
     private var job: Job? = null
 
     /** Starts working out the routes from ([lat], [lon]) if they are waiting for a position; runs in [scope]. */
     fun start(scope: CoroutineScope, lat: Double, lon: Double) {
         if (state != State.WaitingGps || target == null) return
+        pickingStart = false
         state = State.Working(0)
         job = scope.launch { plan(lat, lon) }
     }

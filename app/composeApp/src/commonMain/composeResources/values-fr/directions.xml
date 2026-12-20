@@ -25,4 +25,11 @@
     <string name="dir_too_big">L’itinéraire est trop long pour être calculé sur le téléphone.</string>
     <string name="dir_error">Impossible de calculer l’itinéraire.</string>
     <string name="dir_following">Itinéraire à pied</string>
+    <string name="dir_from_last">Depuis ma dernière position (il y a %1$s)</string>
+    <string name="dir_pick_start">Choisir le départ sur la carte</string>
+    <string name="dir_picking">Appuyez longuement sur le point de départ sur la carte.</string>
+    <string name="dir_no_zone_target">La destination est hors des cartes téléchargées. Téléchargez sa zone pour calculer l’itinéraire.</string>
+    <string name="dir_age_min">%1$d min</string>
+    <string name="dir_age_h">%1$d h</string>
+    <string name="dir_age_d">%1$d jours</string>
 </resources>
