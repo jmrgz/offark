@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F49 Turnos de guardia -->
+<resources>
+    <string name="tool_shifts">Tours de garde</string>
+    <string name="tool_shifts_sub">Planning tournant, relève en un geste et rappel avant votre tour</string>
+    <string name="sh_intro">Pour un groupe qui monte la garde (abri, maison, camp) : écrivez les noms et la durée de chaque tour ; le téléphone sait à qui c’est le tour.</string>
+    <string name="sh_now">De garde maintenant</string>
+    <string name="sh_first">Premier tour</string>
+    <string name="sh_until">De %1$s à %2$s</string>
+    <string name="sh_hand_over">Relève : %1$s commence</string>
+    <string name="sh_next">Tours suivants</string>
+    <string name="sh_my_next">Votre prochain tour : %1$s</string>
+    <string name="sh_share_title">Tours de garde</string>
+    <string name="sh_share">Partager le planning</string>
+    <string name="sh_edit">Modifier</string>
+    <string name="sh_share_note">Chacun peut avoir le même planning : mêmes noms, même ordre, et commencez ensemble, ou envoyez-le comme message.</string>
+    <string name="sh_names">Noms, un par ligne, dans l’ordre</string>
+    <string name="sh_names_hint">Ana\nLuis\nMarta</string>
+    <string name="sh_length">Chaque tour dure</string>
+    <string name="sh_who_am_i">Qui a ce téléphone ?</string>
+    <string name="sh_nobody">Personne en particulier</string>
+    <string name="sh_remind">Me prévenir 10 min avant mon tour</string>
+    <string name="sh_start">Commencer maintenant</string>
+    <string name="sh_start_note">Le premier de la liste commence maintenant.</string>
+    <string name="sh_cancel">Annuler</string>
+</resources>

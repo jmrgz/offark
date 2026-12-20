@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F49 Turnos de guardia -->
+<resources>
+    <string name="tool_shifts">Turnos de guardia</string>
+    <string name="tool_shifts_sub">Cuadrante rotativo, relevo con un toque y aviso antes de tu turno</string>
+    <string name="sh_intro">Para un grupo que hace guardias (refugio, casa, campamento): escribe los nombres y cuánto dura cada turno; el móvil lleva la cuenta de a quién le toca.</string>
+    <string name="sh_now">De guardia ahora</string>
+    <string name="sh_first">Primer turno</string>
+    <string name="sh_until">De %1$s a %2$s</string>
+    <string name="sh_hand_over">Relevo: entra %1$s ya</string>
+    <string name="sh_next">Siguientes turnos</string>
+    <string name="sh_my_next">Tu próximo turno: %1$s</string>
+    <string name="sh_share_title">Turnos de guardia</string>
+    <string name="sh_share">Compartir cuadrante</string>
+    <string name="sh_edit">Cambiar</string>
+    <string name="sh_share_note">Cada uno puede tener el mismo cuadrante en su móvil: escribid los mismos nombres en el mismo orden y empezad a la vez, o mándalo como mensaje.</string>
+    <string name="sh_names">Nombres, uno por línea, en orden</string>
+    <string name="sh_names_hint">Ana\nLuis\nMarta</string>
+    <string name="sh_length">Cada turno dura</string>
+    <string name="sh_who_am_i">¿Quién lleva este móvil?</string>
+    <string name="sh_nobody">Nadie en concreto</string>
+    <string name="sh_remind">Avisarme 10 min antes de mi turno</string>
+    <string name="sh_start">Empezar ahora</string>
+    <string name="sh_start_note">El primero de la lista empieza ahora.</string>
+    <string name="sh_cancel">Cancelar</string>
+</resources>

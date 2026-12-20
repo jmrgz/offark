@@ -18,10 +18,11 @@ object NotificationIds {
     const val STORM = 4720
     const val BOARDS = 4721
     const val CHECKIN = 4722
+    const val SHIFTS = 4723
 
     /** Mesh message notices: MESH_NEWS + 0..255, + 300.., + 600.. (MeshService.notifyNews). */
     const val MESH_NEWS = 5000
     val MESH_NEWS_RANGE = MESH_NEWS..(MESH_NEWS + 600 + 255)
 
-    val singles = listOf(KIT, MESH_STATUS, TRACK, RECEIVE, RECEIVE_END, ZIM_TEXT, SENTINEL, SENTINEL_ALARM, BOARDS, CHECKIN)
+    val singles = listOf(KIT, MESH_STATUS, TRACK, RECEIVE, RECEIVE_END, ZIM_TEXT, SENTINEL, SENTINEL_ALARM, BOARDS, CHECKIN, SHIFTS)
 }

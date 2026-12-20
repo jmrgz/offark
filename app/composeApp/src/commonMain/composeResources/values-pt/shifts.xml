@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F49 Turnos de guardia -->
+<resources>
+    <string name="tool_shifts">Turnos de guarda</string>
+    <string name="tool_shifts_sub">Escala rotativa, troca com um toque e aviso antes do seu turno</string>
+    <string name="sh_intro">Para um grupo que faz guarda (abrigo, casa, acampamento): escreva os nomes e quanto dura cada turno; o celular controla de quem é a vez.</string>
+    <string name="sh_now">De guarda agora</string>
+    <string name="sh_first">Primeiro turno</string>
+    <string name="sh_until">Das %1$s às %2$s</string>
+    <string name="sh_hand_over">Troca: %1$s entra já</string>
+    <string name="sh_next">Próximos turnos</string>
+    <string name="sh_my_next">Seu próximo turno: %1$s</string>
+    <string name="sh_share_title">Turnos de guarda</string>
+    <string name="sh_share">Compartilhar escala</string>
+    <string name="sh_edit">Alterar</string>
+    <string name="sh_share_note">Cada um pode ter a mesma escala no celular: mesmos nomes na mesma ordem e comecem juntos, ou mande como mensagem.</string>
+    <string name="sh_names">Nomes, um por linha, em ordem</string>
+    <string name="sh_names_hint">Ana\nLuis\nMarta</string>
+    <string name="sh_length">Cada turno dura</string>
+    <string name="sh_who_am_i">Quem leva este celular?</string>
+    <string name="sh_nobody">Ninguém em especial</string>
+    <string name="sh_remind">Avisar-me 10 min antes do meu turno</string>
+    <string name="sh_start">Começar agora</string>
+    <string name="sh_start_note">O primeiro da lista começa agora.</string>
+    <string name="sh_cancel">Cancelar</string>
+</resources>

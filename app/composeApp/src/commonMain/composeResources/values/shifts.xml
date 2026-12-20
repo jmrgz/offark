@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F49 Turnos de guardia -->
+<resources>
+    <string name="tool_shifts">Watch shifts</string>
+    <string name="tool_shifts_sub">Rotating rota, one-tap hand-over and a notice before your turn</string>
+    <string name="sh_intro">For a group keeping watch (shelter, house, camp): write the names and how long each turn lasts; the phone keeps track of whose turn it is.</string>
+    <string name="sh_now">On watch now</string>
+    <string name="sh_first">First turn</string>
+    <string name="sh_until">From %1$s to %2$s</string>
+    <string name="sh_hand_over">Hand over: %1$s starts now</string>
+    <string name="sh_next">Next turns</string>
+    <string name="sh_my_next">Your next turn: %1$s</string>
+    <string name="sh_share_title">Watch shifts</string>
+    <string name="sh_share">Share the rota</string>
+    <string name="sh_edit">Change</string>
+    <string name="sh_share_note">Everyone can have the same rota on their phone: write the same names in the same order and start together, or send it as a message.</string>
+    <string name="sh_names">Names, one per line, in order</string>
+    <string name="sh_names_hint">Ana\nLuis\nMarta</string>
+    <string name="sh_length">Each turn lasts</string>
+    <string name="sh_who_am_i">Who carries this phone?</string>
+    <string name="sh_nobody">No one in particular</string>
+    <string name="sh_remind">Notify me 10 min before my turn</string>
+    <string name="sh_start">Start now</string>
+    <string name="sh_start_note">The first on the list starts now.</string>
+    <string name="sh_cancel">Cancel</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F49 Turnos de guardia -->
+<resources>
+    <string name="sh_channel">Tours de garde</string>
+    <string name="sh_notice_title">C’est votre tour de garde</string>
+    <string name="sh_notice">Votre tour commence à %1$s.</string>
+</resources>

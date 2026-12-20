@@ -62,6 +62,10 @@ enum class CTemplate(val key: String, val columns: List<String>) {
     NEEDS("needs", listOf("col_need", "col_offer", "col_doing", "col_done")),
     GARDEN("garden", listOf("col_todo", "col_sown", "col_growing", "col_harvested")),
     PROJECT("project", listOf("col_todo", "col_doing", "col_done")),
+    SKILLS("skills", listOf("col_can", "col_wanted", "col_matched")),
+    MISSING("missing", listOf("col_searched", "col_seen", "col_found")),
+    SHIFTS("shifts", listOf("col_uncovered", "col_covered", "col_done")),
+    STOCK("stock", listOf("col_have", "col_low", "col_out")),
     BLANK("blank", listOf("col_todo", "col_done"));
 
     companion object { fun of(key: String?) = entries.firstOrNull { it.key == key } ?: BLANK }

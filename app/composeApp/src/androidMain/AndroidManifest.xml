@@ -235,6 +235,11 @@
             android:name=".sentinel.SentinelService"
             android:exported="false"
             android:foregroundServiceType="microphone|camera|connectedDevice" />
+        <!-- Turnos de guardia (F49): the notice before this phone holder's turn (org.offark.app.shifts) -->
+        <service
+            android:name=".shifts.ShiftsJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
         <!-- «Aviso si no vuelvo» (F47): the question and the SOS when the time is up (org.offark.app.checkin) -->
         <service
             android:name=".checkin.CheckInJobService"
