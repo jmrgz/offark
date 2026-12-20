@@ -1,0 +1,161 @@
+package org.offark.app.maps.route
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import org.offark.app.maps.MapZone
+import org.offark.app.maps.MapZones
+import org.offark.app.maps.mine.MyRoute
+import org.offark.app.maps.mine.TrackPt
+import org.offark.app.maps.poi.PoiFiles
+import org.offark.app.maps.poi.PoiTiles
+import org.offark.app.tools.algo.Coords
+import kotlin.coroutines.coroutineContext
+
+/**
+ * F81 «Cómo llegar»: a walking route over the ways of the downloaded maps (z15 detail), plus rough bike and car
+ * times (their own routes, one-way streets respected, but no turn bans or signs: the card says so). The walking
+ * route can be followed with «Seguir esta ruta» (RouteFollow) and recalculated from where one is.
+ */
+object Directions {
+    const val ROUTE_ID = "directions"
+    /** Blocks kept in memory between searches (~50 B per node). */
+    private const val KEEP_NODES = 1_200_000
+
+    val supported: Boolean get() = RouteStore.supported && PoiFiles.supported
+
+    data class Target(val name: String, val lat: Double, val lon: Double)
+
+    class Leg(val mode: TravelMode, val lats: DoubleArray, val lons: DoubleArray, val metres: Double, val seconds: Double) {
+        fun points(): List<TrackPt> = lats.indices.map { TrackPt(lats[it], lons[it]) }
+    }
+
+    enum class Problem { NO_ZONE, NO_DETAIL, NO_ROAD, NOT_FOUND, TOO_BIG, ERROR }
+
+    sealed interface State {
+        data object WaitingGps : State
+        data class Working(val built: Int) : State
+        class Done(val foot: Leg, val bike: Leg?, val car: Leg?) : State
+        data class Failed(val problem: Problem) : State
+    }
+
+    var target by mutableStateOf<Target?>(null); private set
+    var state by mutableStateOf<State?>(null); private set
+    /** The walking route on the map (kept while it is being followed, after the card is closed). */
+    val shown: Leg? get() = (state as? State.Done)?.foot
+
+    private val lock = Mutex()
+    private var net: RoadNet? = null
+    private var netKey = ""
+
+    fun open(t: Target) { target = t; state = State.WaitingGps }
+
+    fun close() { target = null; state = null }
+
+    /** The walking route as a temporary route for «Seguir esta ruta» (never saved). */
+    fun followable(name: String): MyRoute? = shown?.let { MyRoute(ROUTE_ID, name, listOf(it.points()), origin = "nav") }
+
+    /** Works out the routes from ([fromLat], [fromLon]) to the [target]; updates [state] as it goes. */
+    suspend fun plan(fromLat: Double, fromLon: Double): State {
+        val t = target ?: return State.Failed(Problem.ERROR)
+        state = State.Working(0)
+        val result = runCatching { compute(fromLat, fromLon, t) }.getOrElse { e ->
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            State.Failed(Problem.ERROR)
+        }
+        if (target == t) state = result
+        return result
+    }
+
+    private suspend fun compute(fromLat: Double, fromLon: Double, t: Target): State = withContext(Dispatchers.Default) {
+        lock.withLock {
+            val ctx = coroutineContext
+            val maps = MapZones.zones.filter { it.kind == MapZone.KIND_MAP && !it.world }
+            val detailed = maps.mapNotNull { z -> PoiFiles.open(z)?.takeIf { it.maxZoom >= RoadBlock.TILE_Z }?.let { z to it } }
+            // Caches of zones no longer installed.
+            val keep = detailed.map { safeName(it.first.id) }.toSet()
+            RouteStore.zones().filter { it !in keep }.forEach { RouteStore.delete(it) }
+
+            fun inside(z: MapZone, lat: Double, lon: Double) = z.bbox.size == 4 && lon >= z.bbox[0] && lon <= z.bbox[2] && lat >= z.bbox[1] && lat <= z.bbox[3]
+            for ((la, lo) in listOf(fromLat to fromLon, t.lat to t.lon)) {
+                if (detailed.none { inside(it.first, la, lo) }) {
+                    return@withContext State.Failed(if (maps.any { inside(it, la, lo) }) Problem.NO_DETAIL else Problem.NO_ZONE)
+                }
+            }
+            val key = detailed.joinToString("|") { "${it.first.id}:${it.first.installed}" }
+            var built = 0
+            val source = ZoneBlocks(detailed) { built++; state = State.Working(built) }
+            val n = net?.takeIf { netKey == key && it.loadedNodes < KEEP_NODES } ?: RoadNet(source).also { net = it; netKey = key }
+            val check = { ctx.ensureActive() }
+            source.checkCancel = check
+
+            fun leg(mode: TravelMode): Pair<Leg?, Problem?> {
+                val a = n.snap(fromLat, fromLon, mode) ?: return null to Problem.NO_ROAD
+                val b = n.snap(t.lat, t.lon, mode) ?: return null to Problem.NO_ROAD
+                return when (val r = n.route(a, b, mode, check)) {
+                    is RouteOutcome.Found -> withEnds(mode, fromLat, fromLon, r.path, t) to null
+                    RouteOutcome.NotFound -> null to Problem.NOT_FOUND
+                    RouteOutcome.NoRoad -> null to Problem.NO_ROAD
+                    RouteOutcome.TooBig -> null to Problem.TOO_BIG
+                }
+            }
+            val (foot, problem) = leg(TravelMode.FOOT)
+            if (foot == null) {
+                if (problem == Problem.TOO_BIG) net = null
+                return@withContext State.Failed(problem ?: Problem.ERROR)
+            }
+            val bike = leg(TravelMode.BIKE).first
+            val car = leg(TravelMode.CAR).first
+            if (n.loadedNodes > KEEP_NODES) net = null
+            State.Done(foot, bike, car)
+        }
+    }
+
+    /** Adds the straight bits from the real start to the first node and from the last node to the target. */
+    private fun withEnds(mode: TravelMode, fromLat: Double, fromLon: Double, p: RoadPath, t: Target): Leg {
+        val a = Coords.distance(fromLat, fromLon, p.lats.first(), p.lons.first())
+        val b = Coords.distance(p.lats.last(), p.lons.last(), t.lat, t.lon)
+        val lats = doubleArrayOf(fromLat) + p.lats + t.lat
+        val lons = doubleArrayOf(fromLon) + p.lons + t.lon
+        // Off the network one walks (to the car, to the bike, across a square).
+        val walk = (a + b) / (4.8 / 3.6)
+        return Leg(mode, lats, lons, p.metres + a + b, p.seconds + walk)
+    }
+
+    /** Blocks from the disk cache, or built from the zone that covers them best (and then cached). */
+    private class ZoneBlocks(private val zones: List<Pair<MapZone, PoiTiles>>, private val onBuild: () -> Unit) : BlockSource {
+        var checkCancel: () -> Unit = {}
+        private val metaOk = HashSet<String>()
+
+        override fun block(bx: Int, by: Int): RoadBlock? {
+            val w = RoadBlock.xToLon(bx * RoadBlock.SPAN.toDouble()); val e = RoadBlock.xToLon((bx + 1) * RoadBlock.SPAN.toDouble())
+            val n = RoadBlock.yToLat(by * RoadBlock.SPAN.toDouble()); val s = RoadBlock.yToLat((by + 1) * RoadBlock.SPAN.toDouble())
+            val cLat = (n + s) / 2; val cLon = (w + e) / 2
+            fun overlaps(b: List<Double>) = b.size == 4 && b[0] <= e && b[2] >= w && b[1] <= n && b[3] >= s
+            fun contains(b: List<Double>) = b.size == 4 && cLon >= b[0] && cLon <= b[2] && cLat >= b[1] && cLat <= b[3]
+            fun area(b: List<Double>) = (b[2] - b[0]) * (b[3] - b[1])
+            val pick = zones.filter { overlaps(it.first.bbox) }
+                .sortedWith(compareBy<Pair<MapZone, PoiTiles>> { if (contains(it.first.bbox)) 0 else 1 }.thenBy { area(it.first.bbox) })
+                .firstOrNull() ?: return null
+            val (zone, tiles) = pick
+            val dir = zone.id
+            if (dir !in metaOk) {
+                val meta = "route:1:${zone.id}:${zone.installed}:${zone.size}"
+                if (RouteStore.meta(dir) != meta) { RouteStore.delete(dir); RouteStore.setMeta(dir, meta) }
+                metaOk += dir
+            }
+            val name = "${bx}_$by"
+            RouteStore.read(dir, name)?.let { RoadBlock.decode(it) }?.takeIf { it.bx == bx && it.by == by }?.let { return it }
+            onBuild()
+            val b = RoadBlockBuilder.build(bx, by, { tx, ty -> tiles.tile(RoadBlock.TILE_Z, tx, ty) }, checkCancel)
+            RouteStore.write(dir, name, b.encode())
+            return b
+        }
+    }
+
+}
