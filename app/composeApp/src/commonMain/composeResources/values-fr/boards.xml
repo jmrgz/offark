@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F80 Tableros: avisos y kanban del grupo por wifi local. -->
+<resources>
+    <string name="tool_boards">Tableaux</string>
+    <string name="tool_boards_sub">Annonces et kanban pour votre groupe, par wifi, sans internet</string>
+    <string name="bd_intro">Des tableaux kanban et des canaux d’annonces pour organiser ce que vous voulez : besoins et offres du quartier, le potager, un projet, un voyage… Ce téléphone les sert et les autres entrent avec le navigateur de leur téléphone ou ordinateur, sans rien installer.</string>
+    <string name="bd_only_android">Ne fonctionne que dans l’app Android.</string>
+    <string name="bd_open_same">Ouvrir sur ce wifi</string>
+    <string name="bd_open_same_note">Si tout le monde est sur le même wifi (maison, local…).</string>
+    <string name="bd_open_hotspot">Créer un wifi depuis ce téléphone</string>
+    <string name="bd_open_hotspot_note">S’il n’y a pas de wifi : ce téléphone crée un réseau (sans internet) et les autres s’y connectent en scannant un QR. Android demandera l’autorisation.</string>
+    <string name="bd_saved_note">Tout ce qui est écrit est gardé sur ce téléphone et sera encore là la prochaine fois.</string>
+    <string name="bd_starting">Création du wifi…</string>
+    <string name="bd_step_join">%1$d. Connectez-vous à ce wifi</string>
+    <string name="bd_step_open">%1$d. Ouvrez les tableaux</string>
+    <string name="bd_scan">Scannez ce QR avec l’appareil photo, ou tapez l’adresse dans le navigateur :</string>
+    <string name="bd_open_here">Les ouvrir aussi sur ce téléphone</string>
+    <string name="bd_keep_open">Ouverts tant que cet écran reste ouvert. En le quittant ils se ferment, mais rien n’est effacé.</string>
+    <string name="bd_close">Fermer</string>
+    <string name="bd_admin_title">Pour qui organise</string>
+    <string name="bd_admin_key">Clé : %1$s</string>
+    <string name="bd_admin_note">Dans le navigateur, ouvrez « Administrer » et tapez cette clé pour créer tableaux et canaux, changer les colonnes, épingler et supprimer. Ne la donnez pas à tout le monde.</string>
+    <string name="bd_new_key">Changer la clé</string>
+    <string name="bd_copies_title">Copies</string>
+    <string name="bd_save">Enregistrer une copie</string>
+    <string name="bd_restore">Restaurer une copie</string>
+    <string name="bd_copy_note">Enregistrez-la sur la carte SD ou une clé USB : un autre téléphone peut prendre le relais, ou tout récupérer si celui-ci casse.</string>
+    <string name="bd_saved">Copie enregistrée.</string>
+    <string name="bd_restored">Copie restaurée.</string>
+    <string name="bd_copy_failed">Ce fichier n’a pas pu être utilisé.</string>
+    <string name="bd_restore_text">Le contenu actuel des tableaux est remplacé par la copie choisie (l’actuel reste en réserve sur ce téléphone).</string>
+    <string name="bd_cancel">Annuler</string>
+    <plurals name="bd_channels">
+        <item quantity="one">%1$d canal d’annonces</item>
+        <item quantity="other">%1$d canaux d’annonces</item>
+    </plurals>
+    <plurals name="bd_boards">
+        <item quantity="one">%1$d tableau</item>
+        <item quantity="other">%1$d tableaux</item>
+    </plurals>
+    <string name="bd_open_title">Ouvrez les tableaux</string>
+</resources>

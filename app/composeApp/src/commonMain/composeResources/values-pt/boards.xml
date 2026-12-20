@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F80 Tableros: avisos y kanban del grupo por wifi local. -->
+<resources>
+    <string name="tool_boards">Quadros</string>
+    <string name="tool_boards_sub">Avisos e kanban para o seu grupo, por wi-fi e sem internet</string>
+    <string name="bd_intro">Quadros kanban e canais de avisos para organizar o que quiserem: necessidades e ofertas do bairro, a horta, um projeto, uma viagem… Este celular os serve e os outros entram pelo navegador do celular ou computador, sem instalar nada.</string>
+    <string name="bd_only_android">Só funciona no app de Android.</string>
+    <string name="bd_open_same">Abrir neste wi-fi</string>
+    <string name="bd_open_same_note">Se todos estão no mesmo wi-fi (de casa, do local…).</string>
+    <string name="bd_open_hotspot">Criar um wi-fi a partir deste celular</string>
+    <string name="bd_open_hotspot_note">Se não há wi-fi: este celular cria uma rede (sem internet) e os outros se conectam lendo um QR. O Android vai pedir permissão.</string>
+    <string name="bd_saved_note">Tudo o que for escrito fica salvo neste celular e continua lá na próxima vez.</string>
+    <string name="bd_starting">Criando o wi-fi…</string>
+    <string name="bd_step_join">%1$d. Conectem-se a este wi-fi</string>
+    <string name="bd_step_open">%1$d. Abram os quadros</string>
+    <string name="bd_scan">Leiam este QR com a câmera, ou digitem o endereço no navegador:</string>
+    <string name="bd_open_here">Abrir também neste celular</string>
+    <string name="bd_keep_open">Abertos enquanto esta tela estiver aberta. Ao sair eles fecham, mas nada é apagado.</string>
+    <string name="bd_close">Fechar</string>
+    <string name="bd_admin_title">Para quem organiza</string>
+    <string name="bd_admin_key">Chave: %1$s</string>
+    <string name="bd_admin_note">No navegador, abra «Administrar» e digite esta chave para criar quadros e canais, mudar colunas, fixar e apagar. Não compartilhe com todos.</string>
+    <string name="bd_new_key">Trocar a chave</string>
+    <string name="bd_copies_title">Cópias</string>
+    <string name="bd_save">Salvar cópia</string>
+    <string name="bd_restore">Recuperar cópia</string>
+    <string name="bd_copy_note">Salve no cartão SD ou num pendrive: outro celular pode assumir, ou você recupera tudo se este quebrar.</string>
+    <string name="bd_saved">Cópia salva.</string>
+    <string name="bd_restored">Cópia recuperada.</string>
+    <string name="bd_copy_failed">Não foi possível usar esse arquivo.</string>
+    <string name="bd_restore_text">O que há agora nos quadros é substituído pela cópia que você escolher (o atual fica de reserva neste celular).</string>
+    <string name="bd_cancel">Cancelar</string>
+    <plurals name="bd_channels">
+        <item quantity="one">%1$d canal de avisos</item>
+        <item quantity="other">%1$d canais de avisos</item>
+    </plurals>
+    <plurals name="bd_boards">
+        <item quantity="one">%1$d quadro</item>
+        <item quantity="other">%1$d quadros</item>
+    </plurals>
+    <string name="bd_open_title">Abram os quadros</string>
+</resources>

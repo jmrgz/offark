@@ -195,16 +195,6 @@ private fun WifiWay() {
                 if (st.librariesOn) SelectionContainer {
                     Text(stringResource(Res.string.share_libraries_url, url + "l/"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                 }
-                if (st.communityOn) {
-                    SelectionContainer {
-                        Text(stringResource(Res.string.share_community_url, url + "c/"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
-                    }
-                    // The sharing phone takes part too, in its own browser.
-                    val uri = androidx.compose.ui.platform.LocalUriHandler.current
-                    OutlinedButton(onClick = { runCatching { uri.openUri(url + "c/") } }, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text(stringResource(Res.string.share_community_open))
-                    }
-                }
                 Text(stringResource(Res.string.share_wifi_offark_tip), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(stringResource(Res.string.share_wifi_downloads, st.downloads), style = MaterialTheme.typography.bodyMedium)
                 Text(stringResource(Res.string.share_wifi_keep_open), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -301,18 +291,9 @@ private fun ContentChooser(st: LocalShareStatus) {
             LocalShare.shareLibraries(if (it) labels else null)
         }
     }
-    // F80: the community board and boards, read and written from any browser on this Wi-Fi.
-    CheckItem(stringResource(Res.string.share_community), stringResource(Res.string.share_community_sub), st.communityOn) {
-        LocalShare.shareCommunity(it, lang)
-    }
-    if (st.communityOn) {
-        Text(stringResource(Res.string.share_community_key, st.communityKey), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-        Text(stringResource(Res.string.share_community_key_note, st.communityChannels, st.communityBoards), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        TextButton(onClick = { LocalShare.newCommunityKey() }) { Text(stringResource(Res.string.share_community_new_key)) }
-        CommunityCopies()
-    }
+    NoteCard(stringResource(Res.string.share_boards_moved))
     val offered = SharePolicy.offered(st.app, st.appOn, st.content, st.chosen, st.mine + st.files)
-    if (offered.isEmpty() && !st.librariesOn && !st.communityOn) NoteCard(stringResource(Res.string.share_what_nothing), warning = true)
+    if (offered.isEmpty() && !st.librariesOn) NoteCard(stringResource(Res.string.share_what_nothing), warning = true)
     else Text(stringResource(Res.string.share_what_total, formatBytes(offered.sumOf { it.size }, lang)), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
 }
 
@@ -427,29 +408,4 @@ fun ShareAppEntry(onClick: () -> Unit) {
             Icon(painterResource(Res.drawable.ic_chevron), null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
         }
     }
-}
-
-/** F80: save the community to a file, or restore one (replaces what there is, after asking). */
-@Composable
-private fun CommunityCopies() {
-    var message by remember { mutableStateOf<String?>(null) }
-    var confirm by remember { mutableStateOf(false) }
-    val saved = stringResource(Res.string.share_community_saved)
-    val restored = stringResource(Res.string.share_community_restored)
-    val failed = stringResource(Res.string.share_community_copy_failed)
-    val export = LocalShare.rememberCommunityExport { ok -> message = if (ok) saved else failed }
-    val import = LocalShare.rememberCommunityImport { ok -> message = if (ok) restored else failed }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = { message = null; export() }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.share_community_save)) }
-        OutlinedButton(onClick = { message = null; confirm = true }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.share_community_restore)) }
-    }
-    Text(stringResource(Res.string.share_community_copy_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    message?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-    if (confirm) androidx.compose.material3.AlertDialog(
-        onDismissRequest = { confirm = false },
-        title = { Text(stringResource(Res.string.share_community_restore)) },
-        text = { Text(stringResource(Res.string.share_community_restore_text)) },
-        confirmButton = { TextButton(onClick = { confirm = false; import() }) { Text(stringResource(Res.string.share_community_restore)) } },
-        dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(Res.string.share_community_cancel)) } },
-    )
 }

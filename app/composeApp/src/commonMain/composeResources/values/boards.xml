@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F80 Tableros: avisos y kanban del grupo por wifi local. -->
+<resources>
+    <string name="tool_boards">Boards</string>
+    <string name="tool_boards_sub">Notices and kanban for your group, over Wi-Fi, no internet</string>
+    <string name="bd_intro">Kanban boards and notice channels to organise whatever you need: neighbourhood needs and offers, the garden, a project, a trip… This phone serves them and others join with the browser on their phone or computer, nothing to install.</string>
+    <string name="bd_only_android">Only works in the Android app.</string>
+    <string name="bd_open_same">Open on this Wi-Fi</string>
+    <string name="bd_open_same_note">If everyone is on the same Wi-Fi (home, the venue…).</string>
+    <string name="bd_open_hotspot">Create a Wi-Fi from this phone</string>
+    <string name="bd_open_hotspot_note">If there is no Wi-Fi: this phone creates a network (no internet) and others join by scanning a QR code. Android will ask for permission.</string>
+    <string name="bd_saved_note">Everything written is saved on this phone and is still there next time you open the boards.</string>
+    <string name="bd_starting">Creating the Wi-Fi…</string>
+    <string name="bd_step_join">%1$d. Join this Wi-Fi</string>
+    <string name="bd_step_open">%1$d. Open the boards</string>
+    <string name="bd_scan">Scan this QR code with the camera, or type the address in the browser:</string>
+    <string name="bd_open_here">Open them on this phone too</string>
+    <string name="bd_keep_open">Open while this screen stays open. Leaving closes them, but nothing is deleted.</string>
+    <string name="bd_close">Close</string>
+    <string name="bd_admin_title">For the organiser</string>
+    <string name="bd_admin_key">Key: %1$s</string>
+    <string name="bd_admin_note">In the browser, open «Administrar» (Admin) and type this key to create boards and channels, change columns, pin and delete. Don\'t share it with everyone.</string>
+    <string name="bd_new_key">Change the key</string>
+    <string name="bd_copies_title">Copies</string>
+    <string name="bd_save">Save a copy</string>
+    <string name="bd_restore">Restore a copy</string>
+    <string name="bd_copy_note">Save it on the SD card or a USB drive: another phone can take over, or you recover everything if this one breaks.</string>
+    <string name="bd_saved">Copy saved.</string>
+    <string name="bd_restored">Copy restored.</string>
+    <string name="bd_copy_failed">That file could not be used.</string>
+    <string name="bd_restore_text">What is in the boards now is replaced by the copy you choose (the current one is kept as a spare on this phone).</string>
+    <string name="bd_cancel">Cancel</string>
+    <plurals name="bd_channels">
+        <item quantity="one">%1$d notice channel</item>
+        <item quantity="other">%1$d notice channels</item>
+    </plurals>
+    <plurals name="bd_boards">
+        <item quantity="one">%1$d board</item>
+        <item quantity="other">%1$d boards</item>
+    </plurals>
+    <string name="bd_open_title">Open the boards</string>
+</resources>

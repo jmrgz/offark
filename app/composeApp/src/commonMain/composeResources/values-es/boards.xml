@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F80 Tableros: avisos y kanban del grupo por wifi local. -->
+<resources>
+    <string name="tool_boards">Tableros</string>
+    <string name="tool_boards_sub">Avisos y kanban para tu grupo, por wifi y sin internet</string>
+    <string name="bd_intro">Tableros kanban y canales de avisos para organizar lo que queráis: necesidades y ofertas del barrio, el huerto, un proyecto, un viaje… Este móvil los sirve y los demás entran con el navegador de su móvil u ordenador, sin instalar nada.</string>
+    <string name="bd_only_android">Solo funciona en la app de Android.</string>
+    <string name="bd_open_same">Abrir en esta wifi</string>
+    <string name="bd_open_same_note">Si todos estáis conectados a la misma wifi (la de casa, la del local…).</string>
+    <string name="bd_open_hotspot">Crear una wifi desde este móvil</string>
+    <string name="bd_open_hotspot_note">Si no hay wifi: este móvil crea una red (sin internet) y los demás se conectan escaneando un QR. Android pedirá permiso.</string>
+    <string name="bd_saved_note">Todo lo escrito se guarda en este móvil y sigue ahí la próxima vez que abras los tableros.</string>
+    <string name="bd_starting">Creando la wifi…</string>
+    <string name="bd_step_join">%1$d. Conectaos a esta wifi</string>
+    <string name="bd_step_open">%1$d. Abrid los tableros</string>
+    <string name="bd_scan">Escanead este QR con la cámara, o escribid la dirección en el navegador:</string>
+    <string name="bd_open_here">Abrirlos también en este móvil</string>
+    <string name="bd_keep_open">Abiertos mientras esta pantalla siga abierta. Al salir se cierran, pero no se borra nada.</string>
+    <string name="bd_close">Cerrar</string>
+    <string name="bd_admin_title">Para quien organiza</string>
+    <string name="bd_admin_key">Clave: %1$s</string>
+    <string name="bd_admin_note">En el navegador, abre «Administrar» y escribe esta clave para crear tableros y canales, cambiar columnas, fijar y borrar. No la compartas con todos.</string>
+    <string name="bd_new_key">Cambiar la clave</string>
+    <string name="bd_copies_title">Copias</string>
+    <string name="bd_save">Guardar copia</string>
+    <string name="bd_restore">Recuperar copia</string>
+    <string name="bd_copy_note">Guárdala en la SD o en un pendrive: sirve para que otro móvil tome el relevo o para recuperarlo todo si este se rompe.</string>
+    <string name="bd_saved">Copia guardada.</string>
+    <string name="bd_restored">Copia recuperada.</string>
+    <string name="bd_copy_failed">No se ha podido usar ese archivo.</string>
+    <string name="bd_restore_text">Lo que hay ahora en los tableros se sustituye por la copia que elijas (lo actual queda de repuesto en este móvil).</string>
+    <string name="bd_cancel">Cancelar</string>
+    <plurals name="bd_channels">
+        <item quantity="one">%1$d canal de avisos</item>
+        <item quantity="other">%1$d canales de avisos</item>
+    </plurals>
+    <plurals name="bd_boards">
+        <item quantity="one">%1$d tablero</item>
+        <item quantity="other">%1$d tableros</item>
+    </plurals>
+    <string name="bd_open_title">Abrid los tableros</string>
+</resources>

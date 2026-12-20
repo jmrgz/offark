@@ -93,6 +93,7 @@ enum class ToolId(
     RADIO("radio", setOf("radio-emergencia", "emergency-radio", "emisora", "emisoras", "frecuencias", "frequencies", "fm", "am", "rtty", "psk31", "onda-corta", "shortwave"), Res.string.tool_radio, Res.string.tool_radio_sub, Res.drawable.tool_radio),
     SOUND_MSG("mensajes-sonido", setOf("sound-messages", "sonido", "sound", "walkie", "modem", "tonos", "tones", "sstv", "robot36", "fotos-sonido", "photos-sound", "dtmf", "tonos-teclado", "keypad-tones"), Res.string.tool_sound, Res.string.tool_sound_sub, Res.drawable.tool_sound),
     QR_FILES("archivos-qr", setOf("qr-files", "qr-animado", "animated-qr", "fichiers-qr", "arquivos-qr", "pasar-archivo"), Res.string.tool_qrfiles, Res.string.tool_qrfiles_sub, Res.drawable.ic_qr),
+    BOARDS("tableros", setOf("boards", "kanban", "comunidad", "community", "organizar", "grupo", "huerto", "proyecto", "necesidades", "ofertas", "tableaux", "quadros"), Res.string.tool_boards, Res.string.tool_boards_sub, Res.drawable.ic_users),
     BOARD("tablon", setOf("board", "noticeboard", "avisos", "tablón", "anuncios"), Res.string.tool_tablon, Res.string.tool_tablon_sub, Res.drawable.tool_tablon),
     // Tools pack (F30-F34)
     BAROMETER("barometro", setOf("barometer", "altimetro", "altimeter", "presion", "pressure", "tiempo", "weather"), Res.string.tool_baro, Res.string.tool_baro_sub, Res.drawable.tool_barometer),
@@ -159,7 +160,7 @@ enum class ToolGroup(val title: StringResource, val tools: List<ToolId>) {
     EMERGENCY(Res.string.tools_group_emergency, listOf(ToolId.CPR, ToolId.SIGNALS, ToolId.FLASHLIGHT, ToolId.WHISTLE, ToolId.TOURNIQUET)),
     ORIENTATION(Res.string.tools_group_orient, listOf(ToolId.COMPASS, ToolId.GPS, ToolId.MAP, ToolId.BAROMETER, ToolId.SUN_MOON, ToolId.STARS)),
     MEASURE(Res.string.tools_group_measure, listOf(ToolId.LEVEL, ToolId.PEDOMETER, ToolId.LIGHT_ALARM, ToolId.CALCULATORS)),
-    ORGANISE(Res.string.tools_group_org, listOf(ToolId.TIMERS, ToolId.MEDS, ToolId.PANTRY, ToolId.DIARY, ToolId.DOCS)),
+    ORGANISE(Res.string.tools_group_org, listOf(ToolId.BOARDS, ToolId.TIMERS, ToolId.MEDS, ToolId.PANTRY, ToolId.DIARY, ToolId.DOCS)),
     COMMUNICATE(Res.string.tools_group_comm, listOf(ToolId.MESSAGES, ToolId.SOUND_MSG, ToolId.QR_FILES, ToolId.BOARD, ToolId.RADIO, ToolId.PHRASES, ToolId.TRANSLATE, ToolId.PICTOS, ToolId.WHITEBOARD)),
     LEISURE(Res.string.tools_group_leisure, listOf(ToolId.GAMES)),
 }
@@ -283,6 +284,7 @@ fun ToolScreen(id: ToolId, params: Map<String, String>, onLink: (String) -> Unit
         ToolId.WHITEBOARD -> WhiteboardTool(params["cartel"] ?: params["texto"] ?: params["text"], params["abrir"] ?: params["open"])
         ToolId.MESSAGES -> org.offark.app.messages.ui.MessagesTool(params)
         ToolId.BOARD -> org.offark.app.messages.ui.BoardTool(params)
+        ToolId.BOARDS -> org.offark.app.community.ui.BoardsTool()
         ToolId.RADIO -> RadioTool(onLink)
         ToolId.BAROMETER -> BarometerTool()
         ToolId.SUN_MOON -> SunMoonTool(onTool)

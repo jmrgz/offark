@@ -162,19 +162,5 @@
     <string name="web_libs_no_results">No hay títulos que empiecen así.</string>
     <string name="web_libs_back">Todas las bibliotecas</string>
     <string name="web_libs_pdf_open">Abrir el PDF</string>
-    <string name="share_community">Tablón y tableros de la comunidad</string>
-    <string name="share_community_sub">Cualquiera en esta wifi puede leer y escribir: avisos, necesidades y ofertas, tareas. Se guarda solo en este móvil.</string>
-    <string name="share_community_key">Clave para administrar: %1$s</string>
-    <string name="share_community_key_note">Escríbela en el navegador (Administrar) para crear tableros y canales, configurarlos y borrar. %1$d canales, %2$d tableros.</string>
-    <string name="share_community_new_key">Nueva clave</string>
-    <string name="share_community_url">Comunidad: %1$s</string>
-    <string name="share_community_open">Abrirla aquí</string>
-    <string name="share_community_save">Guardar copia</string>
-    <string name="share_community_restore">Recuperar copia</string>
-    <string name="share_community_copy_note">Guárdala en la SD o en un pendrive: sirve para que otro móvil tome el relevo o para recuperarla si este se rompe.</string>
-    <string name="share_community_saved">Copia guardada.</string>
-    <string name="share_community_restored">Copia recuperada.</string>
-    <string name="share_community_copy_failed">No se ha podido usar ese archivo.</string>
-    <string name="share_community_restore_text">Lo que hay ahora en la comunidad se sustituye por la copia que elijas (la actual queda de repuesto en este móvil).</string>
-    <string name="share_community_cancel">Cancelar</string>
+    <string name="share_boards_moved">¿Buscas los tableros y avisos para tu grupo? Están en Herramientas → Tableros.</string>
 </resources>

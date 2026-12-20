@@ -162,19 +162,5 @@
     <string name="web_libs_no_results">Nenhum título começa assim.</string>
     <string name="web_libs_back">Todas as bibliotecas</string>
     <string name="web_libs_pdf_open">Abrir o PDF</string>
-    <string name="share_community">Mural e quadros da comunidade</string>
-    <string name="share_community_sub">Qualquer pessoa neste Wi-Fi pode ler e escrever: avisos, necessidades e ofertas, tarefas. Fica só neste celular.</string>
-    <string name="share_community_key">Chave para administrar: %1$s</string>
-    <string name="share_community_key_note">Digite no navegador (Administrar) para criar quadros e canais, configurá-los e apagar. %1$d canais, %2$d quadros.</string>
-    <string name="share_community_new_key">Nova chave</string>
-    <string name="share_community_url">Comunidade: %1$s</string>
-    <string name="share_community_open">Abrir aqui</string>
-    <string name="share_community_save">Salvar cópia</string>
-    <string name="share_community_restore">Recuperar cópia</string>
-    <string name="share_community_copy_note">Salve no cartão SD ou num pendrive: serve para outro celular assumir ou para recuperar se este quebrar.</string>
-    <string name="share_community_saved">Cópia salva.</string>
-    <string name="share_community_restored">Cópia recuperada.</string>
-    <string name="share_community_copy_failed">Não foi possível usar esse arquivo.</string>
-    <string name="share_community_restore_text">O que há agora na comunidade é substituído pela cópia que você escolher (a atual fica de reserva neste celular).</string>
-    <string name="share_community_cancel">Cancelar</string>
+    <string name="share_boards_moved">Procurando os quadros e avisos para o seu grupo? Estão em Ferramentas → Quadros.</string>
 </resources>

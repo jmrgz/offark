@@ -16,12 +16,12 @@ object CommunityText {
     fun t(lang: String, key: String): String = (T[key] ?: return key).let { it[languages.indexOf(lang).coerceAtLeast(0)] }
 
     private val T: Map<String, List<String>> = mapOf(
-        "title" to listOf("Comunidad", "Community", "Communauté", "Comunidade"),
+        "title" to listOf("Tableros", "Boards", "Tableaux", "Quadros"),
         "intro" to listOf(
-            "Tablón y tableros de este grupo. Todo se guarda solo en el móvil que comparte; nada sale a internet.",
-            "This group's noticeboard and boards. Everything is kept only on the phone that shares it; nothing goes to the internet.",
-            "Le tableau d’affichage et les tableaux de ce groupe. Tout est gardé uniquement sur le téléphone qui partage ; rien ne part sur internet.",
-            "Mural e quadros deste grupo. Tudo fica só no celular que compartilha; nada vai para a internet.",
+            "Avisos y tableros kanban de este grupo. Todo se guarda solo en el móvil que comparte; nada sale a internet.",
+            "This group's notices and kanban boards. Everything is kept only on the phone that shares it; nothing goes to the internet.",
+            "Les annonces et tableaux kanban de ce groupe. Tout est gardé uniquement sur le téléphone qui partage ; rien ne part sur internet.",
+            "Avisos e quadros kanban deste grupo. Tudo fica só no celular que compartilha; nada vai para a internet.",
         ),
         "your_name" to listOf("Tu nombre", "Your name", "Votre nom", "Seu nome"),
         "save" to listOf("Guardar", "Save", "Enregistrer", "Salvar"),
@@ -32,8 +32,8 @@ object CommunityText {
             "Aparece no que você escrever. Fica salvo neste navegador.",
         ),
         "anon" to listOf("Sin nombre", "No name", "Sans nom", "Sem nome"),
-        "channels" to listOf("Tablón", "Noticeboard", "Tableau d’affichage", "Mural"),
-        "boards" to listOf("Tableros", "Boards", "Tableaux", "Quadros"),
+        "channels" to listOf("Avisos", "Notices", "Annonces", "Avisos"),
+        "boards" to listOf("Kanban", "Kanban", "Kanban", "Kanban"),
         "none_yet" to listOf(
             "Todavía no hay ninguno. Quien administra puede crearlos.",
             "None yet. Whoever administers can create them.",
@@ -44,7 +44,7 @@ object CommunityText {
         "cards_n" to listOf("%d tarjetas", "%d cards", "%d cartes", "%d cartões"),
         "posts_1" to listOf("1 mensaje", "1 message", "1 message", "1 mensagem"),
         "cards_1" to listOf("1 tarjeta", "1 card", "1 carte", "1 cartão"),
-        "new_channel" to listOf("Nuevo canal del tablón", "New noticeboard channel", "Nouveau canal du tableau", "Novo canal do mural"),
+        "new_channel" to listOf("Nuevo canal de avisos", "New notices channel", "Nouveau canal d’annonces", "Novo canal de avisos"),
         "new_board" to listOf("Nuevo tablero", "New board", "Nouveau tableau", "Novo quadro"),
         "name_field" to listOf("Nombre", "Name", "Nom", "Nome"),
         "template" to listOf("Empezar con", "Start with", "Commencer avec", "Começar com"),
