@@ -332,7 +332,9 @@ private fun ResultCard(o: TranslateOutcome.Done, to: PhraseLanguage, onShow: () 
                 Text(stringResource(if (speaking) Res.string.tr_stop else Res.string.tr_speak))
             }
             Spacer(Modifier.weight(1f))
-            Text(stringResource(Res.string.tr_time, ((o.millis + 50) / 100 / 10.0).toString()), style = MaterialTheme.typography.labelSmall,
+            // Tenths of a second; nothing for a repeat answer (comes from memory, "0.0 s" looked broken).
+            val tenths = (o.millis + 50) / 100
+            if (tenths > 0) Text(stringResource(Res.string.tr_time, (tenths / 10).toString(), (tenths % 10).toString()), style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer)
         }
         BigButton(stringResource(Res.string.tr_show), onClick = onShow, icon = Res.drawable.ic_maximize, modifier = Modifier.fillMaxWidth())

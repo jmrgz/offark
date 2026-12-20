@@ -139,6 +139,10 @@ comprobados por SHA-256. Funcionan ES→EN, EN→ES, AR→EN (modelo *base* 2.2)
 
 Errores vistos: "Tenemos que irme" (concordancia) y la falta de "¿" inicial. Por eso el aviso fijo y el enlace a Frases.
 
+### Probado en el móvil (20 dic 2026, Xiaomi arm64)
+
+Modelos leídos de la tarjeta SD (Mi kit). ES→EN: buena traducción, al momento; ES→FR por inglés: 0,4 s con el aviso «pasando por inglés», la primera vez copia el par al móvil (< 3 s). «Enseñar a la otra persona» en grande y girable. RAM de la app traduciendo: ~210 MB (PSS). «Leer en voz alta» solo sale si el móvil tiene voz de ese idioma (en inglés sí, en francés no en este móvil). Cambios: el tiempo ya no sale como «0.0 s» en una repetición y usa coma decimal en es/fr/pt. Sigue pendiente: móvil barato, Android 8 / 32 bits.
+
 ### Falta (en un móvil real, arm64, Android 9+)
 
 1. Mi kit con el perfil *esencial* (o "Avanzado" → Traductor sin internet) descarga los 6 ficheros de ES↔EN.

@@ -363,7 +363,9 @@ fun NoteCard(text: String, warning: Boolean = false, title: String? = null, icon
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (title != null) Text(title, style = MaterialTheme.typography.titleSmall, color = fg)
             Text(text, style = MaterialTheme.typography.bodyMedium, color = fg)
-            content()
+            // Text buttons take the accent colour: light teal on the yellow warning card was hard to read.
+            if (warning) MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(primary = fg), typography = MaterialTheme.typography, shapes = MaterialTheme.shapes) { content() }
+            else content()
         }
     }
 }

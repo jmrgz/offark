@@ -145,6 +145,19 @@ class LlmTest {
         for ((lang, q) in allowed) assertNull(LlmPromptBuilder.block(q, lang), "$lang: $q")
     }
 
+    @Test
+    fun waterTreatmentAndWildFoodAreBlockedToo() {
+        val blocked = listOf(
+            "es" to "Cuantas gotas de lejia por litro para beber", "es" to "¿Cómo potabilizo el agua con cloro?", "es" to "¿Esta seta se puede comer?", "es" to "plantas comestibles del monte",
+            "en" to "How much bleach per gallon of water?", "en" to "how many drops of iodine", "en" to "Is this mushroom edible?",
+            "fr" to "Combien de gouttes d'eau de Javel ?", "fr" to "Ce champignon est-il bon ?",
+            "pt" to "Quanta água sanitária por litro?", "pt" to "Posso comer este cogumelo?",
+        )
+        for ((lang, q) in blocked) assertEquals(LlmBlock.MEDICAL, LlmPromptBuilder.block(q, lang), "$lang: $q")
+        val allowed = listOf("es" to "Tengo una gotera en el techo", "es" to "¿Qué hago con la nevera sin luz?", "en" to "Where is the dropdown menu?", "fr" to "Comment trouver le nord ?")
+        for ((lang, q) in allowed) assertNull(LlmPromptBuilder.block(q, lang), "$lang: $q")
+    }
+
     // ------------------------------------------------------------------ checks after generating
 
     @Test

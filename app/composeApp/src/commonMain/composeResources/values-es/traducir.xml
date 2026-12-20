@@ -39,7 +39,7 @@
     <string name="tr_unsupported">Este móvil no puede usar el traductor (necesita Android 9 o más nuevo en un móvil ARM de 64 bits, como casi todos los fabricados desde 2018). Las Frases de emergencia y los Pictogramas funcionan en todos.</string>
     <string name="tr_web_note">El traductor solo funciona en el móvil.</string>
     <string name="tr_failed">La traducción ha fallado.</string>
-    <string name="tr_time">%1$s s</string>
+    <string name="tr_time">%1$s,%2$s s</string>
     <string name="tr_pair">%1$s ↔ %2$s</string>
     <string name="phr_to_translate">Traducir un texto tuyo</string>
     <string name="tr_first_copy">Primera vez con este idioma: copiándolo de tus packs al móvil… %1$s</string>

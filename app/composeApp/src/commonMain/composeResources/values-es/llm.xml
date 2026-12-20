@@ -27,7 +27,7 @@
     <string name="llm_chat_hint">Escribe un mensaje</string>
     <string name="llm_chat_send">Enviar</string>
     <string name="llm_chat_new">Nueva conversación</string>
-    <string name="llm_chat_medical">La IA no responde sobre salud ni primeros auxilios: un error ahí puede ser grave. Búscalo en las guías.</string>
+    <string name="llm_chat_medical">La IA no responde sobre salud, primeros auxilios, cómo potabilizar el agua ni setas o plantas para comer: un error ahí puede ser grave. Búscalo en las guías.</string>
     <string name="llm_chat_go_guides">Buscar en las guías</string>
     <string name="llm_text_button">Preguntar o resumir con IA</string>
     <string name="llm_text_fab">Preguntar a la IA</string>

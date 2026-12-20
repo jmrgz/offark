@@ -253,13 +253,19 @@ object LlmHealthWords {
         "desmai", "inconscien", "respir", "infart", "avc", "convuls", "alergi", "picad", "mordid", "venen",
         "intoxic", "gravid", "parto", "bebe", "hipoterm", "desidrat", "soro", "torniquet", "curativ", "engasg",
         "afog", "saude", "doen", "sintom", "primeiros socorros",
+        // Doses that are not medicine but where a wrong number poisons: water treatment (bleach, chlorine, iodine,
+        // drops per litre) and wild food (mushrooms, edible plants). A 1.5B model mixed these up on the test phone.
+        "lejia", "clor", "hipoclorit", "yodo", "potabiliz", "gota", "seta", "hongo", "comestibl",
+        "bleach", "chlorin", "iodin", "hypochlor", "purif", "drop", "mushroom", "toadstool", "edible",
+        "javel", "chlore", "iode", "potabilis", "goutte", "champignon",
+        "lixivia", "agua sanitaria", "iodo", "cogumel", "comestiv",
     ).distinct()
 
     /**
      * Short words that must match whole (a prefix would catch too much: "dor" in "dormir", "bebe" in "beber",
-     * "bite" in "bitumen", "pill" in "pillow").
+     * "bite" in "bitumen", "pill" in "pillow", "drop" in "dropdown", "gota" in "gotas" is fine but not "gotera").
      */
-    private val whole = setOf("dor", "avc", "rcp", "cpr", "pill", "pain", "sick", "hurt", "bite", "soro", "dose", "parto", "labor", "bebe")
+    private val whole = setOf("dor", "avc", "rcp", "cpr", "pill", "pain", "sick", "hurt", "bite", "soro", "dose", "parto", "labor", "bebe", "drop", "gota", "iode", "iodo", "yodo", "seta")
 
     fun mentions(question: String, lang: String): Boolean {
         val words = QaText.words(question).map { it.first }

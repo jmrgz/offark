@@ -39,7 +39,7 @@
     <string name="tr_unsupported">This phone cannot run the translator (it needs Android 9 or newer on a 64-bit ARM phone, like almost all phones made since 2018). Emergency phrases and Pictograms work everywhere.</string>
     <string name="tr_web_note">The translator runs on the phone only.</string>
     <string name="tr_failed">The translation failed.</string>
-    <string name="tr_time">%1$s s</string>
+    <string name="tr_time">%1$s.%2$s s</string>
     <string name="tr_pair">%1$s ↔ %2$s</string>
     <string name="phr_to_translate">Translate your own text</string>
     <string name="tr_first_copy">First time with this language: copying it from your packs to the phone… %1$s</string>
