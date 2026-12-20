@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F51 sensores Bluetooth + F52 presencia por radio -->
+<resources>
+    <string name="tool_radar">Bluetooth radar</string>
+    <string name="tool_radar_sub">CO₂ and temperature sensors, and devices nearby</string>
+    <string name="rd_tab_sensors">Sensors</string>
+    <string name="rd_tab_presence">Presence</string>
+    <string name="rd_intro_sensors">Reads cheap Bluetooth sensors that broadcast their data: thermometers and hygrometers (Xiaomi with pvvx or ATC firmware, Govee, BTHome, RuuviTag) and CO₂ meters (Aranet4 with “Smart Home integration” turned on in its app). No pairing, no internet. Useful to watch the air in a closed room or a shelter.</string>
+    <string name="rd_intro_presence">Counts the Bluetooth devices nearby (phones, watches, earbuds…) and warns if a new one appears very close. Numbers only: no identifier is saved or shown, and everything is forgotten when you leave. The first 2 minutes it learns what is already there.</string>
+    <string name="rd_start">Start listening</string>
+    <string name="rd_stop">Stop</string>
+    <string name="rd_listening">Listening…</string>
+    <string name="rd_unsupported">Only works on Android with Bluetooth.</string>
+    <string name="rd_bt_off">Bluetooth is off. Turn it on in quick settings and tap again.</string>
+    <string name="rd_perm">Without the “Nearby devices” permission Bluetooth cannot be heard.</string>
+    <string name="rd_failed">The phone stopped listening to Bluetooth (was it turned off?). Tap Stop, then Start.</string>
+    <string name="rd_no_sensors">No compatible sensor heard yet. Get closer: some only broadcast every few seconds.</string>
+    <string name="rd_encrypted">Encrypted BTHome sensor: its data needs its key.</string>
+    <string name="rd_hum">humidity</string>
+    <string name="rd_battery">battery %1$s %</string>
+    <string name="rd_ago">%1$s s ago</string>
+    <string name="rd_dec_sep">.</string>
+    <string name="rd_co2_good">Air is fine</string>
+    <string name="rd_co2_vent">Ventilate soon</string>
+    <string name="rd_co2_bad">Ventilate now</string>
+    <string name="rd_co2_danger">Very high CO₂: go outside</string>
+    <string name="rd_alarm">High CO₂ alarm</string>
+    <string name="rd_alarm_at">Warn from</string>
+    <string name="rd_alarm_now">⚠️ High CO₂: %1$s ppm. Ventilate or go outside.</string>
+    <string name="rd_co2_note">Outdoor air: about 420 ppm. Under 1000 is fine; above 1400, ventilate; over 5000 is the workplace exposure limit. A stove, brazier or generator also gives off carbon monoxide, which these sensors do NOT measure.</string>
+    <string name="rd_learning">Learning what is already here… %1$s s</string>
+    <string name="rd_now">Now</string>
+    <string name="rd_near">Very close</string>
+    <string name="rd_new">New (5 min)</string>
+    <string name="rd_total">Different in total</string>
+    <string name="rd_new_near">⚠️ Something new appeared very close</string>
+    <string name="rd_history">Devices per minute (last hour)</string>
+    <string name="rd_alarm_presence">Beep if something new appears very close</string>
+    <string name="rd_rotation_note">A rough guide: phones change their Bluetooth address every few minutes, so a “new” one may have been there already, and a device with Bluetooth off is not seen. “Very close” means a few metres or behind a wall.</string>
+    <string name="rd_keep_open">The screen stays on while listening; if you leave this screen, it stops listening.</string>
+</resources>

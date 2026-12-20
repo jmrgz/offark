@@ -107,6 +107,7 @@ enum class ToolId(
     PEDOMETER("podometro", setOf("pedometer", "pasos", "steps", "distancia"), Res.string.tool_steps, Res.string.tool_steps_sub, Res.drawable.tool_steps),
     SENTINEL("centinela", setOf("sentinel", "sentinelle", "sentinela", "vigilancia", "guardia", "guard", "alarma-puerta", "intruso"), Res.string.tool_sentinel, Res.string.tool_sentinel_sub, Res.drawable.tool_sentinel),
     LIGHT_ALARM("luz-alarma", setOf("luxometro", "lux", "light-meter", "alarma-fuerte", "loud-alarm"), Res.string.tool_lightalarm, Res.string.tool_lightalarm_sub, Res.drawable.tool_lightalarm),
+    RADAR("radar-bluetooth", setOf("radar", "bluetooth-radar", "sensores", "sensors", "capteurs", "co2", "dioxido-de-carbono", "aire", "air", "ventilar", "termometro", "thermometer", "higrometro", "presencia", "presence", "presenca", "aparatos-cerca", "intrusos"), Res.string.tool_radar, Res.string.tool_radar_sub, Res.drawable.tool_radar),
     CALCULATORS("calculadoras", setOf("calculadora", "calculators", "calculator", "calc", "unidades", "units", "raciones", "rations", "bateria", "battery"), Res.string.tool_calcs, Res.string.tool_calcs_sub, Res.drawable.ic_calculator),
     PANTRY("despensa", setOf("pantry", "inventario", "inventory", "caducidades", "expiry"), Res.string.tool_pantry, Res.string.tool_pantry_sub, Res.drawable.tool_pantry),
     DIARY("diario", setOf("diary", "journal", "log", "incidencias", "sintomas", "symptoms"), Res.string.tool_diary, Res.string.tool_diary_sub, Res.drawable.tool_diary),
@@ -163,7 +164,7 @@ object ToolLink {
 enum class ToolGroup(val title: StringResource, val tools: List<ToolId>) {
     EMERGENCY(Res.string.tools_group_emergency, listOf(ToolId.CPR, ToolId.SIGNALS, ToolId.FLASHLIGHT, ToolId.WHISTLE, ToolId.TOURNIQUET, ToolId.CHECK_IN, ToolId.FALL)),
     ORIENTATION(Res.string.tools_group_orient, listOf(ToolId.COMPASS, ToolId.GPS, ToolId.MAP, ToolId.BAROMETER, ToolId.SUN_MOON, ToolId.STARS)),
-    MEASURE(Res.string.tools_group_measure, listOf(ToolId.LEVEL, ToolId.PEDOMETER, ToolId.LIGHT_ALARM, ToolId.QUAKE, ToolId.CALCULATORS)),
+    MEASURE(Res.string.tools_group_measure, listOf(ToolId.LEVEL, ToolId.PEDOMETER, ToolId.LIGHT_ALARM, ToolId.QUAKE, ToolId.RADAR, ToolId.CALCULATORS)),
     ORGANISE(Res.string.tools_group_org, listOf(ToolId.BOARDS, ToolId.SHIFTS, ToolId.TIMERS, ToolId.MEDS, ToolId.PANTRY, ToolId.DIARY, ToolId.DOCS)),
     COMMUNICATE(Res.string.tools_group_comm, listOf(ToolId.MESSAGES, ToolId.SOUND_MSG, ToolId.QR_FILES, ToolId.BOARD, ToolId.RADIO, ToolId.PHRASES, ToolId.TRANSLATE, ToolId.PICTOS, ToolId.WHITEBOARD)),
     LEISURE(Res.string.tools_group_leisure, listOf(ToolId.GAMES)),
@@ -291,6 +292,7 @@ fun ToolScreen(id: ToolId, params: Map<String, String>, onLink: (String) -> Unit
         ToolId.BOARDS -> org.offark.app.community.ui.BoardsTool()
         ToolId.SHIFTS -> org.offark.app.shifts.ui.ShiftsTool()
         ToolId.QUAKE -> org.offark.app.quake.ui.QuakeTool()
+        ToolId.RADAR -> RadarTool()
         ToolId.FALL -> org.offark.app.fall.ui.FallTool(onOpenMessages = { onTool(ToolId.MESSAGES) })
         ToolId.CHECK_IN -> org.offark.app.checkin.ui.CheckInTool(onOpenMessages = { onTool(ToolId.MESSAGES) })
         ToolId.RADIO -> RadioTool(onLink)

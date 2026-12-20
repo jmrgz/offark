@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F51 sensores Bluetooth + F52 presencia por radio -->
+<resources>
+    <string name="tool_radar">Radar Bluetooth</string>
+    <string name="tool_radar_sub">Capteurs de CO₂ et de température, appareils proches</string>
+    <string name="rd_tab_sensors">Capteurs</string>
+    <string name="rd_tab_presence">Présence</string>
+    <string name="rd_intro_sensors">Lit les capteurs Bluetooth bon marché qui diffusent leurs données : thermomètres et hygromètres (Xiaomi avec firmware pvvx ou ATC, Govee, BTHome, RuuviTag) et détecteurs de CO₂ (Aranet4 avec « Smart Home integration » activé dans son appli). Sans appairage ni internet. Utile pour surveiller l’air d’une pièce fermée ou d’un abri.</string>
+    <string name="rd_intro_presence">Compte les appareils Bluetooth proches (téléphones, montres, écouteurs…) et prévient si un nouveau apparaît tout près. Seulement des nombres : aucun identifiant n’est enregistré ni affiché, et tout est oublié en sortant. Les 2 premières minutes, il apprend ce qui est déjà là.</string>
+    <string name="rd_start">Commencer l’écoute</string>
+    <string name="rd_stop">Arrêter</string>
+    <string name="rd_listening">Écoute…</string>
+    <string name="rd_unsupported">Fonctionne uniquement sur Android avec Bluetooth.</string>
+    <string name="rd_bt_off">Le Bluetooth est désactivé. Activez-le dans les réglages rapides et appuyez de nouveau.</string>
+    <string name="rd_perm">Sans l’autorisation « Appareils à proximité », le Bluetooth ne peut pas être écouté.</string>
+    <string name="rd_failed">Le téléphone a cessé d’écouter le Bluetooth (désactivé ?). Appuyez sur Arrêter puis sur Commencer.</string>
+    <string name="rd_no_sensors">Aucun capteur compatible entendu pour l’instant. Approchez-vous : certains n’émettent que toutes les quelques secondes.</string>
+    <string name="rd_encrypted">Capteur BTHome chiffré : ses données demandent sa clé.</string>
+    <string name="rd_hum">humidité</string>
+    <string name="rd_battery">batterie %1$s %</string>
+    <string name="rd_ago">il y a %1$s s</string>
+    <string name="rd_dec_sep">,</string>
+    <string name="rd_co2_good">Air correct</string>
+    <string name="rd_co2_vent">Aérez bientôt</string>
+    <string name="rd_co2_bad">Aérez maintenant</string>
+    <string name="rd_co2_danger">CO₂ très élevé : sortez à l’air libre</string>
+    <string name="rd_alarm">Alarme CO₂ élevé</string>
+    <string name="rd_alarm_at">Prévenir à partir de</string>
+    <string name="rd_alarm_now">⚠️ CO₂ élevé : %1$s ppm. Aérez ou sortez.</string>
+    <string name="rd_co2_note">Air extérieur : environ 420 ppm. Sous 1000, c’est bien ; au-dessus de 1400, aérez ; plus de 5000 est la limite d’exposition au travail. Un poêle, un brasero ou un groupe électrogène produisent aussi du monoxyde de carbone, que ces capteurs NE mesurent PAS.</string>
+    <string name="rd_learning">Apprentissage de ce qui est déjà là… %1$s s</string>
+    <string name="rd_now">Maintenant</string>
+    <string name="rd_near">Tout près</string>
+    <string name="rd_new">Nouveaux (5 min)</string>
+    <string name="rd_total">Différents au total</string>
+    <string name="rd_new_near">⚠️ Quelque chose de nouveau est apparu tout près</string>
+    <string name="rd_history">Appareils par minute (dernière heure)</string>
+    <string name="rd_alarm_presence">Biper si quelque chose de nouveau apparaît tout près</string>
+    <string name="rd_rotation_note">Indicatif : les téléphones changent d’adresse Bluetooth toutes les quelques minutes, donc un « nouveau » peut être un appareil déjà là, et un appareil Bluetooth éteint n’est pas vu. « Tout près » veut dire à quelques mètres ou derrière un mur.</string>
+    <string name="rd_keep_open">L’écran reste allumé pendant l’écoute ; si vous quittez cet écran, l’écoute s’arrête.</string>
+</resources>

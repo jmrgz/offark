@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F51 sensores Bluetooth + F52 presencia por radio -->
+<resources>
+    <string name="tool_radar">Radar Bluetooth</string>
+    <string name="tool_radar_sub">Sensores de CO₂ y temperatura, y aparatos cerca</string>
+    <string name="rd_tab_sensors">Sensores</string>
+    <string name="rd_tab_presence">Presencia</string>
+    <string name="rd_intro_sensors">Lee los sensores Bluetooth baratos que emiten sus datos: termómetros e higrómetros (Xiaomi con firmware pvvx o ATC, Govee, BTHome, RuuviTag) y medidores de CO₂ (Aranet4 con «Smart Home integration» activado en su app). Sin emparejar y sin internet. Útil para vigilar el aire de un cuarto cerrado o un refugio.</string>
+    <string name="rd_intro_presence">Cuenta los aparatos Bluetooth que hay cerca (móviles, relojes, auriculares…) y avisa si aparece alguno nuevo muy cerca. Solo números: no se guarda ni se muestra ningún identificador, y todo se olvida al salir. Los 2 primeros minutos aprende lo que ya está.</string>
+    <string name="rd_start">Empezar a escuchar</string>
+    <string name="rd_stop">Parar</string>
+    <string name="rd_listening">Escuchando…</string>
+    <string name="rd_unsupported">Solo funciona en Android con Bluetooth.</string>
+    <string name="rd_bt_off">El Bluetooth está apagado. Enciéndelo en los ajustes rápidos y vuelve a pulsar.</string>
+    <string name="rd_perm">Sin el permiso de «Dispositivos cercanos» no se puede escuchar el Bluetooth.</string>
+    <string name="rd_failed">El móvil ha dejado de escuchar el Bluetooth (¿se ha apagado?). Pulsa Parar y luego Empezar.</string>
+    <string name="rd_no_sensors">Aún no se oye ningún sensor compatible. Acércate a él: algunos solo emiten cada pocos segundos.</string>
+    <string name="rd_encrypted">Sensor BTHome cifrado: sus datos necesitan su clave.</string>
+    <string name="rd_hum">humedad</string>
+    <string name="rd_battery">batería %1$s %</string>
+    <string name="rd_ago">hace %1$s s</string>
+    <string name="rd_dec_sep">,</string>
+    <string name="rd_co2_good">Aire bien</string>
+    <string name="rd_co2_vent">Conviene ventilar</string>
+    <string name="rd_co2_bad">Ventila ya</string>
+    <string name="rd_co2_danger">CO₂ muy alto: sal al aire libre</string>
+    <string name="rd_alarm">Alarma de CO₂ alto</string>
+    <string name="rd_alarm_at">Avisar a partir de</string>
+    <string name="rd_alarm_now">⚠️ CO₂ alto: %1$s ppm. Ventila o sal al aire libre.</string>
+    <string name="rd_co2_note">Aire de fuera: unos 420 ppm. Por debajo de 1000 está bien; por encima de 1400, ventila; más de 5000 es el límite de exposición en el trabajo. Una estufa, un brasero o un generador también producen monóxido de carbono, que estos sensores NO miden.</string>
+    <string name="rd_learning">Aprendiendo lo que ya está… %1$s s</string>
+    <string name="rd_now">Ahora</string>
+    <string name="rd_near">Muy cerca</string>
+    <string name="rd_new">Nuevos (5 min)</string>
+    <string name="rd_total">Distintos en total</string>
+    <string name="rd_new_near">⚠️ Ha aparecido algo nuevo muy cerca</string>
+    <string name="rd_history">Aparatos por minuto (última hora)</string>
+    <string name="rd_alarm_presence">Pitar si aparece algo nuevo muy cerca</string>
+    <string name="rd_rotation_note">Orientativo: los móviles cambian su dirección Bluetooth cada pocos minutos, así que un «nuevo» puede ser uno que ya estaba, y un aparato con el Bluetooth apagado no se ve. «Muy cerca» es a pocos metros o tras una pared.</string>
+    <string name="rd_keep_open">La pantalla se queda encendida mientras escucha; si sales de esta pantalla, deja de escuchar.</string>
+</resources>
