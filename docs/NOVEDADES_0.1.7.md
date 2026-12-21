@@ -16,7 +16,7 @@ estas líneas son el nuevo NEXT. Revisar antes de subir.
 - Centinela: dos avisos nuevos, puerta abierta (con un imán o el móvil pegado a la puerta) y luz en la oscuridad.
 - Mapa: mueve tus puntos arrastrándolos con el dedo.
 - IA más prudente: no resume ni responde sobre salud, agua, comida ni setas; para eso, las guías.
-- Avisos más fiables con el móvil dormido: «Aviso si no vuelvo», turnos, temporizadores y tomas suenan a su hora si permites «Alarmas y recordatorios»; el detector de caídas sigue vigilando tras un aviso y vuelve solo al reiniciar el móvil.
+- Avisos más fiables con el móvil dormido: «Aviso si no vuelvo», turnos, temporizadores y tomas suenan a su hora si permites «Alarmas y recordatorios»; el detector de caídas sigue vigilando tras un aviso y vuelve solo al reiniciar el móvil o al abrir OffArk (en Xiaomi, Huawei y Oppo, la app te dice cómo activar «Inicio automático»).
 
 ## en
 - Bluetooth radar: reads nearby CO₂, temperature and humidity sensors (Aranet, Xiaomi, Govee, Ruuvi, BTHome) with a high-CO₂ alarm, and counts the devices around.
@@ -31,7 +31,7 @@ estas líneas son el nuevo NEXT. Revisar antes de subir.
 - Sentinel: two new triggers, door opened (with a magnet or the phone stuck to the door) and light in the dark.
 - Map: move your points by dragging them with your finger.
 - More careful AI: no summaries or answers about health, water, food or mushrooms; the guides cover those.
-- More reliable notices with the phone asleep: “Alert if I don’t return”, guard shifts, timers and doses ring on time if you allow “Alarms & reminders”; the fall detector keeps watching after an alert and comes back by itself when the phone restarts.
+- More reliable notices with the phone asleep: “Alert if I don’t return”, guard shifts, timers and doses ring on time if you allow “Alarms & reminders”; the fall detector keeps watching after an alert and comes back by itself when the phone restarts or when you open OffArk (on Xiaomi, Huawei and Oppo the app shows how to turn on “Autostart”).
 
 ## fr
 - Radar Bluetooth : lit les capteurs proches de CO₂, température et humidité (Aranet, Xiaomi, Govee, Ruuvi, BTHome) avec alarme de CO₂ élevé, et compte les appareils autour.
@@ -46,7 +46,7 @@ estas líneas son el nuevo NEXT. Revisar antes de subir.
 - Sentinelle : deux nouveaux déclencheurs, porte ouverte (avec un aimant ou le téléphone collé à la porte) et lumière dans le noir.
 - Carte : déplacez vos points en les faisant glisser du doigt.
 - IA plus prudente : ni résumé ni réponse sur la santé, l’eau, la nourriture ou les champignons ; les guides s’en chargent.
-- Alertes plus fiables quand le téléphone dort : « Alerte si je ne reviens pas », tours de garde, minuteurs et médicaments sonnent à l’heure si vous autorisez « Alarmes et rappels » ; le détecteur de chutes continue de veiller après une alerte et revient seul au redémarrage.
+- Alertes plus fiables quand le téléphone dort : « Alerte si je ne reviens pas », tours de garde, minuteurs et médicaments sonnent à l’heure si vous autorisez « Alarmes et rappels » ; le détecteur de chutes continue de veiller après une alerte et revient seul au redémarrage ou à l’ouverture d’OffArk (sur Xiaomi, Huawei et Oppo, l’appli indique comment activer « Démarrage automatique »).
 
 ## pt
 - Radar Bluetooth: lê sensores próximos de CO₂, temperatura e umidade (Aranet, Xiaomi, Govee, Ruuvi, BTHome) com alarme de CO₂ alto, e conta os aparelhos ao redor.
@@ -61,4 +61,4 @@ estas líneas son el nuevo NEXT. Revisar antes de subir.
 - Sentinela: dois avisos novos, porta aberta (com um ímã ou o celular preso à porta) e luz no escuro.
 - Mapa: mova seus pontos arrastando-os com o dedo.
 - IA mais prudente: não resume nem responde sobre saúde, água, comida ou cogumelos; para isso, os guias.
-- Avisos mais confiáveis com o celular dormindo: «Aviso se eu não voltar», turnos, temporizadores e remédios tocam na hora se você permitir «Alarmes e lembretes»; o detector de quedas continua vigiando depois de um aviso e volta sozinho ao reiniciar o celular.
+- Avisos mais confiáveis com o celular dormindo: «Aviso se eu não voltar», turnos, temporizadores e remédios tocam na hora se você permitir «Alarmes e lembretes»; o detector de quedas continua vigiando depois de um aviso e volta sozinho ao reiniciar o celular ou ao abrir o OffArk (em Xiaomi, Huawei e Oppo, o app mostra como ativar «Início automático»).
