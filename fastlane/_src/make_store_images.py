@@ -83,7 +83,7 @@ FEATURE = {
 # Posición en Play de cada captura. "2_cortes" y "6_brujula" quedan fuera: no caben y las cubren guías y herramientas.
 PLAY_ORDER = [(1, "1_home"), (5, "3_guia"), (6, "4_mapa"), (7, "5_herramientas"), (8, "7_traducir")]
 
-TOOLS_COUNT = "26"  # herramientas de la pestaña Herramientas sin contar Juegos; cambia con --tools N
+TOOLS_COUNT = "40"  # herramientas de la pestaña Herramientas sin contar Juegos; cambia con --tools N
 
 
 def gradient(w, h, top=BG_TOP, bottom=BG_BOTTOM):
