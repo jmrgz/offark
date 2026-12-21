@@ -14,13 +14,13 @@ MODO SENTINELA (BETA)
 • Abrigo, evacuação, acidente nuclear, nuvem tóxica, epidemias.
 • Agricultura e criação: horta, cereais, pragas, galinhas, criação, abelhas e animais doentes.
 • Longo prazo: sementes, conservas, consertos, solda, sabão, escambo, organizar os vizinhos.
-• Leitura fácil com pictogramas e leitura em voz alta.
+• Leitura fácil com pictogramas e em voz alta.
 
-34 FERRAMENTAS SEM REDE
-• Emergência: RCP, SOS e Morse (também lido pela câmera), aviso por wifi, baliza Bluetooth, lanterna, apito, torniquete, detector de quedas e "aviso se eu não voltar".
-• Orientação e clima: bússola, GPS com "voltar ao ponto", barômetro com aviso de tempestade, sol e lua, mapa de estrelas.
-• Medir: nível, pedômetro, luxímetro, sismógrafo e calculadoras.
-• Organizar: Quadros de avisos e kanban para o seu grupo por wifi, turnos de guarda, temporizadores e medicação com lembretes, despensa com validades, diário, documentos criptografados.
+40 FERRAMENTAS SEM REDE
+• Emergência: RCP, SOS e Morse (lido pela câmera), aviso por wifi, baliza Bluetooth, lanterna, apito, torniquete, detector de quedas e "aviso se eu não voltar".
+• Orientação e clima: bússola, GPS com "voltar ao ponto", barômetro com aviso de tempestade, sol e lua, estrelas, onde estou sem GPS, distância do raio, painel solar.
+• Medir: nível, régua, pedômetro, luxímetro, sismógrafo, detector de metais, radar Bluetooth (CO₂, aparelhos próximos) e calculadoras.
+• Organizar: Quadros para o seu grupo por wifi, turnos de guarda, temporizadores, lembretes de remédios, despensa com validades, diário, documentos criptografados.
 • Comunicar: mensagens; textos e fotos por som, também por walkie-talkie; arquivos por QR; avisos próximos; rádio de emergência de 34 países e ondas curtas; frases em 12 idiomas, tradutor, pictogramas, quadro branco.
 
 MAPAS SEM CONEXÃO
@@ -30,11 +30,10 @@ MAPAS SEM CONEXÃO
 
 MENSAGENS SEM SINAL
 • Rede entre celulares por Bluetooth: as mensagens pulam de bolso em bolso até chegar, criptografadas para que só o destinatário as leia.
-• "Estou bem" e "SOS com localização", mensagens em QR de papel e avisos próximos.
+• "Estou bem" e "SOS com localização" e mensagens em QR de papel.
 
 PACOTES OPCIONAIS: O CONHECIMENTO DO MUNDO, OFFLINE
 No celular, num cartão SD ou num pen drive:
-• Escolha um ou mais idiomas: português, inglês, espanhol e francês.
 • Wikipédia inteira e Wikipédia de medicina, MDWiki, Wikilivros, Vikidia.
 • Manuais de sobrevivência e de campo (FEMA, Exército dos EUA), plantas e cogumelos perigosos, iFixit, Appropedia, conservas (USDA) e Projeto Gutenberg.
 • Tradutores sem internet: espanhol, francês, português, ucraniano e árabe ↔ inglês.
@@ -51,6 +50,6 @@ PRIVACIDADE E SEGURANÇA
 
 E 28 jogos, sozinho ou entre vários celulares: xadrez, cartas, sudoku…
 
-Em português, espanhol, inglês e francês.
+Em português, espanhol, inglês e francês (o app e os packs).
 
 Os guias não substituem a ajuda profissional: se houver serviços de emergência disponíveis, avise-os.

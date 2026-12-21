@@ -19,7 +19,7 @@
 - **AAB firmado**: `..\entrega-0.1.6\offark-0.1.6.aab` (+ `.apk`), versionCode 8, 0.1.6, misma firma que la 0.1.4
   (SHA-256 2119b7e8…). En Play solo está la 0.1.3 (5): los códigos 6 y 7 no se subieron, no pasa nada.
 - **Lo que hace el dueño en Play Console**: subir el AAB; novedades = `fastlane/metadata/android/*/changelogs/8.txt`;
-  descripción = `full_description.txt` (34 herramientas); **declaraciones de servicios en primer plano**: además de las que
+  descripción = `full_description.txt` (34 herramientas en 0.1.6; 40 en la rama `feat/0.1.7`, ≤ 4000 caracteres); **declaraciones de servicios en primer plano**: además de las que
   ya había, `connectedDevice` también lo usan los Tableros y hay un tipo nuevo **`health`** (Detector de caídas; permisos
   nuevos `FOREGROUND_SERVICE_HEALTH` y `HIGH_SAMPLING_RATE_SENSORS`, este de instalación, sin diálogo); cámara/micrófono del
   centinela (ahora también vídeo en directo) y la sección de seguridad de los datos. Política de privacidad publicada el 20 dic.

@@ -14,13 +14,13 @@ MODE SENTINELLE (BÊTA)
 • Abri, évacuation, accident nucléaire, nuage toxique, épidémies.
 • Agriculture : potager, céréales, poules, moutons, chèvres.
 • Long terme : semences, conserves, réparations, soudure, savon, troc, organiser le voisinage.
-• Lecture facile avec pictogrammes et lecture à voix haute.
+• Lecture facile avec pictogrammes et à voix haute.
 
-34 OUTILS SANS RÉSEAU
-• Urgence : RCP, SOS et Morse (lu aussi par la caméra), panneau wifi, balise Bluetooth, lampe, sifflet, garrot, détecteur de chutes et « alerte si je ne reviens pas ».
-• Orientation et météo : boussole, GPS avec « retour au point », baromètre avec alerte tempête, soleil, lune, étoiles.
-• Mesurer : niveau, podomètre, luxmètre, sismographe et calculatrices.
-• S’organiser : Tableaux d’annonces et kanban du groupe par wifi, tours de garde, minuteurs et médicaments avec rappels, garde-manger avec péremptions, journal, documents chiffrés.
+40 OUTILS SANS RÉSEAU
+• Urgence : RCP, SOS et Morse (lu par la caméra), panneau wifi, balise Bluetooth, lampe, sifflet, garrot, détecteur de chutes et « alerte si je ne reviens pas ».
+• Orientation et météo : boussole, GPS avec « retour au point », baromètre avec alerte tempête, soleil, lune, étoiles, où suis-je sans GPS, distance de la foudre, panneau solaire.
+• Mesurer : niveau, règle, podomètre, luxmètre, sismographe, détecteur de métaux, radar Bluetooth (CO₂, appareils proches) et calculatrices.
+• S’organiser : Tableaux du groupe par wifi, tours de garde, minuteurs, rappels de médicaments, garde-manger avec péremptions, journal, documents chiffrés.
 • Communiquer : messages ; textes et photos par le son, aussi par talkie ; fichiers par QR ; annonces proches ; radio d’urgence de 34 pays et ondes courtes ; phrases en 12 langues, traducteur, pictogrammes, tableau blanc.
 
 CARTES HORS LIGNE
@@ -30,12 +30,11 @@ CARTES HORS LIGNE
 
 MESSAGES SANS RÉSEAU
 • Réseau entre téléphones par Bluetooth : les messages passent de poche en poche jusqu’à destination, chiffrés pour que seul le destinataire les lise.
-• « Je vais bien » et « SOS avec position », messages QR sur papier et annonces de proximité.
+• « Je vais bien », « SOS avec position » et messages QR sur papier.
 
 PACKS OPTIONNELS : LE SAVOIR DU MONDE, HORS LIGNE
 Sur le téléphone, une carte SD ou une clé USB :
-• Une ou plusieurs langues : français, anglais, espagnol, portugais.
-• Wikipédia complète et Wikipédia médecine, MDWiki, Wikilivres, Vikidia.
+• Wikipédia complète et médicale, MDWiki, Wikilivres, Vikidia.
 • Manuels de survie (FEMA, armée américaine), plantes et champignons dangereux, iFixit, Appropedia, conserves (USDA) et Projet Gutenberg.
 • Traducteurs hors ligne : espagnol, français, portugais, ukrainien et arabe ↔ anglais.
 • IA dans le téléphone, en trois niveaux : discutez, résumez ou interrogez un guide ou un article. Rien ne quitte le téléphone.
@@ -51,6 +50,6 @@ CONFIDENTIALITÉ ET SÉCURITÉ
 
 Et 28 jeux, seul ou entre plusieurs téléphones : échecs, cartes, sudoku…
 
-En français, espagnol, anglais et portugais.
+En français, espagnol, anglais et portugais (l’app et les packs).
 
 Les guides ne remplacent pas l’aide professionnelle : si les secours sont disponibles, prévenez-les.

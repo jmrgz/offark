@@ -16,11 +16,11 @@ SENTINEL MODE (BETA)
 • Long term: seeds, canning, repairs, welding, soap, barter, organising your neighbours.
 • Easy reading with pictograms and read aloud.
 
-34 TOOLS THAT NEED NO NETWORK
+40 TOOLS THAT NEED NO NETWORK
 • Emergency: CPR, SOS and Morse (also read with the camera), Wi-Fi sign, Bluetooth beacon, flashlight, whistle, tourniquet, fall detector and "alert if I don't return".
-• Navigation and weather: compass, GPS with "back to point", barometer with storm warning, sun and moon, star map.
-• Measure: level, pedometer, light meter, seismograph and calculators.
-• Organise: Boards of notices and kanban for your group over Wi-Fi, watch shifts, timers and medication with reminders, pantry with expiry dates, diary, encrypted documents.
+• Navigation and weather: compass, GPS with "back to point", barometer with storm warning, sun and moon, stars, where am I without GPS, lightning distance, solar panel.
+• Measure: level, ruler, pedometer, light meter, seismograph, metal detector, Bluetooth radar (CO₂, devices nearby) and calculators.
+• Organise: Boards for your group over Wi-Fi, watch shifts, timers, medication reminders, pantry with expiry dates, diary, encrypted documents.
 • Communicate: messages; texts and photos by sound, also over a walkie-talkie; files by QR; nearby notices; emergency radio for 34 countries and short wave; phrases in 12 languages, translator, pictograms, whiteboard.
 
 OFFLINE MAPS
@@ -30,11 +30,10 @@ OFFLINE MAPS
 
 MESSAGES WITHOUT SIGNAL
 • Phone-to-phone network over Bluetooth: messages hop from pocket to pocket until they arrive, encrypted so only the recipient can read them.
-• "I'm OK" and "SOS with location", paper QR messages and a board for nearby notices.
+• "I'm OK" and "SOS with location" and paper QR messages.
 
 OPTIONAL PACKS: THE WORLD'S KNOWLEDGE, OFFLINE
 On your phone, an SD card or a USB drive:
-• Choose one or more languages: English, Spanish, French and Portuguese.
 • Full Wikipedia and Wikipedia medicine, MDWiki, Simple English Wikipedia, Vikidia.
 • Survival and farm manuals (FEMA, US Army), dangerous plants and mushrooms, iFixit repair manuals, Appropedia, home canning (USDA) and Project Gutenberg books.
 • Offline translators: Spanish, French, Portuguese, Ukrainian and Arabic ↔ English.
@@ -51,6 +50,6 @@ PRIVACY AND SECURITY
 
 And 28 games, alone or across several phones: chess, cards, dominoes, sudoku…
 
-In English, Spanish, French and Portuguese.
+In English, Spanish, French and Portuguese (app and packs).
 
 The guides are not a substitute for professional help: if emergency services are available, call them.
