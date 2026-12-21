@@ -31,6 +31,8 @@ Al publicarse la 0.1.6: merge a `main`, 0.1.6 a `RELEASES` en `tools/build-site.
 
 ## ▶ Retomar aquí (20 dic, tarde): 0.1.6 probada en el móvil y lista para subir
 
+**22 dic, madrugada: 0.1.7 (versionCode 9) enviada a revisión en Google Play**, 100 %, publicación gestionada desactivada (sale sola si la aprueban). Van con ella: descripción con 40 herramientas y captura 7 («40 herramientas») en los 4 idiomas; declaración IA de recursos: «Don't label assets». AAB en `..\entrega-0.1.7\offark-0.1.7.aab`. 0.1.6 publicada el 21 dic: `main` = 0.1.6, web con 0.1.6 en versiones y 0.1.7 en preparación (publicada). Cuando salga la 0.1.7: merge de `feat/0.1.7` a `main`, pasar 0.1.7 a `RELEASES` en `tools/build-site.py` y republicar la web.
+
 **20 dic, 18:30: 0.1.6 (versionCode 8) enviada a revisión en Google Play**, 100 %, publicación gestionada desactivada (sale sola si la aprueban). Servicios en primer plano: `health` declarado («Other») con vídeo oculto https://youtu.be/FREnPZ46ylI; cámara y micrófono con descripción nueva acorde a la política. Cuando se publique: merge de `feat/0.1.6` a `main`, pasar 0.1.6 a `RELEASES` en `tools/build-site.py` (vaciar `NEXT`) y republicar la web.
 
 - **Tarde del 20 dic, pruebas en el móvil con el dueño** (AAB rehecho a las 17:51 con todo): caídas ✅ (arreglado: la
