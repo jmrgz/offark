@@ -1,0 +1,9 @@
+• Bluetooth radar: CO₂ sensors and devices nearby.
+• Metal detector, lightning distance and ruler.
+• Solar panel and where am I without GPS.
+• When to turn back before dark.
+• Sentinel: door opened and light in the dark.
+• Map: drag your points to move them.
+• GPS: warns if the phone clock is wrong.
+• Feels-like temperature in Calculators.
+• More careful AI with health, water and food.
