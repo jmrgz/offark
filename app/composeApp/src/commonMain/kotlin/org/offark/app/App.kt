@@ -227,6 +227,8 @@ private fun AppRoot(lang: String) {
     var showDisclaimer by remember { mutableStateOf(!AppSettings.disclaimerAccepted) }
     val library by produceState<Library?>(null, lang) { value = ContentRepository.library(lang) }
     LaunchedEffect(Unit) { EmergencyNumbers.load() }
+    // Alarms, check-in, shifts and the fall detector come back even if the phone did not let the app start by itself
+    LaunchedEffect(Unit) { org.offark.app.reminders.Watchers.restore() }
     // Last GPS fix and map camera (encrypted; also moves the old plain copies once, maps M2b).
     LaunchedEffect(Unit) { org.offark.app.tools.SecureLocation.ensureLoaded() }
     // Mi kit status for Home and the tab badge (reads only the catalogue of the chosen folder).

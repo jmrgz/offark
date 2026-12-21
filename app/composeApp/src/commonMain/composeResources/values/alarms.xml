@@ -4,4 +4,7 @@
     <string name="al_notif_btn">Allow notifications</string>
     <string name="al_exact">For the notice to come on time even with the phone asleep, allow «Alarms &amp; reminders» for OffArk. Without it, it may come some minutes late.</string>
     <string name="al_exact_btn">Allow on-time alarms</string>
+    <string name="al_autostart">On this phone, turn on “Autostart” for OffArk: without it, after a restart or an app update the fall detector and the phone network do not come back on their own until you open OffArk.</string>
+    <string name="al_autostart_btn">Open autostart</string>
+    <string name="al_autostart_done">Done</string>
 </resources>

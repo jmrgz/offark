@@ -4,4 +4,7 @@
     <string name="al_notif_btn">Permitir notificaciones</string>
     <string name="al_exact">Para que el aviso llegue a su hora aunque el móvil esté dormido, permite «Alarmas y recordatorios» para OffArk. Sin eso puede llegar unos minutos tarde.</string>
     <string name="al_exact_btn">Permitir alarmas a su hora</string>
+    <string name="al_autostart">En este móvil, activa «Inicio automático» para OffArk: sin él, tras reiniciar o actualizar, el detector de caídas y la red entre móviles no vuelven solos hasta que abras OffArk.</string>
+    <string name="al_autostart_btn">Abrir inicio automático</string>
+    <string name="al_autostart_done">Hecho</string>
 </resources>

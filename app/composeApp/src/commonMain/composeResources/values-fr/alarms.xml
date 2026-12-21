@@ -4,4 +4,7 @@
     <string name="al_notif_btn">Autoriser les notifications</string>
     <string name="al_exact">Pour que l’alerte arrive à l’heure même quand le téléphone dort, autorisez « Alarmes et rappels » pour OffArk. Sinon elle peut arriver quelques minutes en retard.</string>
     <string name="al_exact_btn">Autoriser les alarmes à l’heure</string>
+    <string name="al_autostart">Sur ce téléphone, activez « Démarrage automatique » pour OffArk : sans cela, après un redémarrage ou une mise à jour, le détecteur de chutes et le réseau entre téléphones ne reviennent pas seuls avant que vous ouvriez OffArk.</string>
+    <string name="al_autostart_btn">Ouvrir le démarrage automatique</string>
+    <string name="al_autostart_done">C’est fait</string>
 </resources>

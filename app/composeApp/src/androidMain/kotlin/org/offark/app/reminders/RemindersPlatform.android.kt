@@ -74,6 +74,6 @@ class RemindersReceiver : BroadcastReceiver() {
 class RemindersBoot : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         AndroidPlatform.appContext = context.applicationContext
-        runCatching { Reminders.sync() }
+        Watchers.restore()
     }
 }

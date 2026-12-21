@@ -4,4 +4,7 @@
     <string name="al_notif_btn">Permitir notificações</string>
     <string name="al_exact">Para o aviso chegar na hora mesmo com o celular dormindo, permita «Alarmes e lembretes» para o OffArk. Sem isso ele pode chegar alguns minutos atrasado.</string>
     <string name="al_exact_btn">Permitir alarmes na hora</string>
+    <string name="al_autostart">Neste celular, ative “Início automático” para o OffArk: sem isso, depois de reiniciar ou atualizar, o detector de quedas e a rede entre celulares não voltam sozinhos até você abrir o OffArk.</string>
+    <string name="al_autostart_btn">Abrir início automático</string>
+    <string name="al_autostart_done">Feito</string>
 </resources>

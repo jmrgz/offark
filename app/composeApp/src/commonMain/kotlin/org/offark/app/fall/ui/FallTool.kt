@@ -46,6 +46,7 @@ fun FallTool(onOpenMessages: () -> Unit) {
             if (Messages.available && !Messages.loaded) runCatching { Messages.load() }
             if (FallStore.on) FallPlatform.start() // after a reboot the service is not running
         }
+        if (FallStore.on) org.offark.app.tools.ui.AlarmsNote()
         val alarm = FallStore.alarm
         if (alarm != null) {
             val now = rememberNow(500)
