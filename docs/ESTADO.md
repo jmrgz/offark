@@ -18,6 +18,7 @@ subir a 9 / 0.1.7 al preparar la subida (las novedades de Play ya están en `cha
 | La guía vuelve a donde se dejó al volver del mapa (M2a) | ✅ código |
 | Ficha de Play y web: 40 herramientas, ≤ 4000 caracteres | ✅ en la rama; se publica con la subida |
 | Revisión de código R17 (lo nuevo de 0.1.7) y R18 (seguridad de 0.1.5/0.1.6: caídas, Si no vuelvo, turnos, recordatorios, mensajes) | ✅ 921 pruebas; **falta en el móvil**: permitir «Alarmas y recordatorios», caídas tras reiniciar, Si no vuelvo en reposo |
+| Revisión R19: centinela (enlace, alarmas que no se pierden, Detener con desbloqueo) y Tableros (cookie de admin) | ✅ hecho lo que no cambia el protocolo; ACK de alarmas y hora del evento **pendientes**, a probar con dos móviles |
 | APRS (oculto): más robusto, sigue oculto hasta probar con un walkie | ✅ pruebas |
 | F50 radiación con la cámara | 📄 investigado, recomendación de no hacerlo sin fuente calibrada: decide el dueño |
 | Biblioteca del campo, próxima edición (F55) | 🟡 38 candidatos en `docs/campo/F55_CANDIDATOS.md`, 8 decisiones del dueño |
