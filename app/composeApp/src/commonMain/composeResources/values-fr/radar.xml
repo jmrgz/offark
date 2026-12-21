@@ -38,4 +38,5 @@
     <string name="rd_alarm_presence">Biper si quelque chose de nouveau apparaît tout près</string>
     <string name="rd_rotation_note">Indicatif : les téléphones changent d’adresse Bluetooth toutes les quelques minutes, donc un « nouveau » peut être un appareil déjà là, et un appareil Bluetooth éteint n’est pas vu. « Tout près » veut dire à quelques mètres ou derrière un mur.</string>
     <string name="rd_keep_open">L’écran reste allumé pendant l’écoute ; si vous quittez cet écran, l’écoute s’arrête.</string>
+    <string name="rd_location_off">Ce téléphone peut ne rien entendre si sa localisation est désactivée (Android 11 et antérieurs). Si les listes restent vides, activez la localisation dans les réglages rapides : le radar ne l’utilise pas.</string>
 </resources>

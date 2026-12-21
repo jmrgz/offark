@@ -43,7 +43,14 @@ fun SolarTool(onTool: (ToolId) -> Unit) = ToolColumn {
     // At night the "now" aim does not exist: open on the fixed one
     var follow by remember { mutableStateOf(SolarPanel.now(now, place.lat, place.lon) != null) }
     ChoiceChips(listOf(true to stringResource(Res.string.sol_now), false to stringResource(Res.string.sol_day)), follow, { follow = it })
-    val day = remember(now / 1_800_000, place.lat, place.lon) { SolarPanel.bestFixed(now - 43_200_000, now + 43_200_000, place.lat, place.lon) }
+    // "All day" = today's local day while the sun is still to come today; after today's sunset, tomorrow's
+    val day = remember(now / 1_800_000, place.lat, place.lon) {
+        val today = org.offark.app.platform.todayEpochDay()
+        val set = org.offark.app.tools.algo.SunMoon.sunDay(today, place.lat, place.lon).sun.set
+        val d = if (set != null && now > set) today + 1 else today
+        val start = d * 86_400_000L - org.offark.app.platform.utcOffsetMillis(d * 86_400_000L)
+        SolarPanel.bestFixed(start, start + 86_400_000L, place.lat, place.lon)
+    }
     val target: SolarPanel.Aim? = if (follow) SolarPanel.now(now, place.lat, place.lon) else day?.aim
     if (target == null) {
         Text(stringResource(if (follow) Res.string.sol_night else Res.string.sol_polar_night), style = MaterialTheme.typography.titleMedium)

@@ -85,4 +85,10 @@ class DtmfTest {
             }
         }
     }
+
+    @Test fun repeatedKeysOverARadiosHiss() {
+        // a walkie's hiss as loud as the tones keeps sounding in the pauses: "00" is still two keys
+        val s = Dtmf.sequence("00#", ms = 160, gapMs = 150).map { (it * 0.5).toInt().toShort() }.toShortArray()
+        assertEquals("00#", read(noisy(s, 0.25, seed = 4)))
+    }
 }

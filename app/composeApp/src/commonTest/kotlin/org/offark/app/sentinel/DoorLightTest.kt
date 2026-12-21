@@ -68,4 +68,13 @@ class DoorLightTest {
         assertNull(l.feed(0.0, 0))
         assertNull(l.feed(50.0, 500), "warming up")
     }
+
+    @Test
+    fun armingInASteadyDarkRoomStillSeesTheTorch() {
+        // The light sensor reports only changes: after arming, the next reading may be the intruder's torch itself
+        val l = LightDetector(Sensitivity.MEDIUM)
+        assertNull(l.feed(0.5, 0))
+        l.relearn(3_600_000L)
+        assertNotNull(l.feed(40.0, 3_600_000L + 30_000L), "torch 30 s after arming")
+    }
 }

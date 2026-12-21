@@ -38,4 +38,5 @@
     <string name="rd_alarm_presence">Apitar se aparecer algo novo muito perto</string>
     <string name="rd_rotation_note">Orientativo: os celulares mudam o endereço Bluetooth a cada poucos minutos, então um “novo” pode ser um que já estava, e um aparelho com o Bluetooth desligado não aparece. “Muito perto” é a poucos metros ou atrás de uma parede.</string>
     <string name="rd_keep_open">A tela fica ligada enquanto escuta; se sair desta tela, para de escutar.</string>
+    <string name="rd_location_off">Este celular pode não ouvir nada com a localização desligada (Android 11 e anteriores). Se as listas ficarem vazias, ligue a localização nas configurações rápidas: o radar não a usa.</string>
 </resources>

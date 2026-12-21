@@ -366,7 +366,7 @@ fun SunMoonTool(onTool: (ToolId) -> Unit) {
         if (offset == 0L) {
             val dusk = sun.civil.set
             val sunset = sun.sun.set
-            if (sunset != null && dusk != null && now < dusk) TurnBackCard(now, sunset, dusk, lang)
+            if (sunset != null && dusk != null && now < dusk) TurnBackCard(now, sun.civil.rise ?: sun.sun.rise ?: (now - 12 * 3_600_000L), sunset, dusk, lang)
         }
 
         HorizontalDivider()
@@ -397,10 +397,11 @@ fun SunMoonTool(onTool: (ToolId) -> Unit) {
 
 /** "When to turn back" (to be home before dark): halfway between leaving and the deadline, less a margin. */
 @Composable
-private fun TurnBackCard(now: Long, sunset: Long, dusk: Long, lang: String) {
-    // Kept across visits on the same outing (a start older than 18 h is forgotten)
+private fun TurnBackCard(now: Long, dawn: Long, sunset: Long, dusk: Long, lang: String) {
+    // Kept across visits on the same outing: saved the first time, forgotten if it was before today's first light
     var start by remember {
-        mutableLongStateOf(KeyValueStore.get("tools.turnStart")?.toLongOrNull()?.takeIf { now - it in 0..18 * 3_600_000L } ?: now)
+        val kept = KeyValueStore.get("tools.turnStart")?.toLongOrNull()?.takeIf { it in dawn..now }
+        mutableLongStateOf(kept ?: now.also { KeyValueStore.put("tools.turnStart", it.toString()) })
     }
     var byDusk by remember { mutableStateOf(KeyValueStore.get("tools.turnDusk") == "1") }
     var margin by remember { mutableStateOf(KeyValueStore.get("tools.turnMargin")?.toIntOrNull() ?: 30) }

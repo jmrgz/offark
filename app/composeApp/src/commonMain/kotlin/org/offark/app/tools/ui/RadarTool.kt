@@ -78,6 +78,8 @@ fun RadarTool() = ToolColumn {
         return@ToolColumn
     }
     KeepScreenOn()
+    // Not a stop: some phones hear anyway; others stay silent with no error, so say why
+    if (remember { BleScanner.locationOffBlocksScan() }) NoteCard(stringResource(Res.string.rd_location_off), warning = true)
     // One scan feeds both tabs, so switching keeps what was learnt.
     val sensors = remember { mutableStateMapOf<String, Pair<BleSensors.Reading, Long>>() }
     val names = remember { mutableStateMapOf<String, String>() }
@@ -105,9 +107,16 @@ fun RadarTool() = ToolColumn {
         }
         ended = true
     }
-    LaunchedEffect(Unit) { while (true) { delay(1_000); tick = Device.elapsedMillis() } }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(1_000); tick = Device.elapsedMillis()
+            // A sensor not heard for 30 min (taken away, battery dead) leaves the list
+            sensors.entries.filter { tick - it.value.second > 30 * 60_000L }.forEach { sensors.remove(it.key) }
+        }
+    }
     // CO₂ alarm: any sensor over the limit, at most every 20 s
-    val worstCo2 = sensors.values.mapNotNull { it.first.co2 }.maxOrNull()
+    // Only readings of the last 5 minutes can sound the alarm: an old high one must not beep for ever
+    val worstCo2 = sensors.values.filter { tick == 0L || tick - it.second < 5 * 60_000L }.mapNotNull { it.first.co2 }.maxOrNull()
     val co2Alert = co2Alarm && worstCo2 != null && worstCo2 >= co2Limit
     if (co2Alert) LaunchedEffect(worstCo2 != null && worstCo2 >= co2Limit) {
         while (true) { repeat(3) { Sound.beep(2200, 200); delay(300) }; Device.vibrate(600); delay(20_000) }

@@ -264,7 +264,17 @@ class LightDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
         return lux
     }
 
-    fun relearn() { background = null; last = null; litSince = 0L }
+    /**
+     * Learns the dark again from now (on arming). The sensor only reports changes: in a steady dark room nothing new may
+     * come for hours, so the last reading is the background at once; otherwise the first new one (the intruder's
+     * torch) would be learnt as "dark".
+     */
+    fun relearn(nowMs: Long) {
+        litSince = 0L
+        val l = last
+        if (l == null) { background = null; return }
+        background = l; startedAt = nowMs; lastAt = nowMs
+    }
 
     companion object {
         const val WARMUP_MS = 2_000L

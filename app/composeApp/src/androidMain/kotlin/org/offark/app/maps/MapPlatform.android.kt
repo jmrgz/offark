@@ -422,6 +422,7 @@ actual fun MapCanvas(
             lifecycle.removeObserver(observer)
             sync(Lifecycle.State.CREATED)
             cbVisible.value(false)
+            drag.detach()
             mapView.onDestroy()
         }
     }
@@ -687,6 +688,9 @@ private class PointDrag {
 
     fun swallowLongClick(): Boolean = dragging != null || android.os.SystemClock.uptimeMillis() < swallowUntil
 
+    /** The map is going away: no delayed start may run on it. */
+    fun detach() { pending?.let { handler.removeCallbacks(it) }; pending = null; candidate = null; dragging = null }
+
     @android.annotation.SuppressLint("ClickableViewAccessibility")
     fun attach(view: MapView, m: MapLibreMap, ctx: android.content.Context, cb: (String, Double, Double, Int) -> Boolean) {
         val slop = android.view.ViewConfiguration.get(ctx).scaledTouchSlop
@@ -707,6 +711,8 @@ private class PointDrag {
                             (q.x - e.x) * (q.x - e.x) + (q.y - e.y) * (q.y - e.y)
                         }
                     if (hit != null) {
+                        // The event is recycled once handled: keep what the delayed start needs
+                        val downTime = e.downTime
                         val g = hit.geometry() as org.maplibre.geojson.Point
                         val q = m.projection.toScreenLocation(LatLng(g.latitude(), g.longitude()))
                         offX = q.x - e.x; offY = q.y - e.y
@@ -720,7 +726,7 @@ private class PointDrag {
                                     m.uiSettings.isScrollGesturesEnabled = false
                                     v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
                                     // The map must forget this touch, or it pans or opens "new point here" too
-                                    val c = android.view.MotionEvent.obtain(e.downTime, android.os.SystemClock.uptimeMillis(), android.view.MotionEvent.ACTION_CANCEL, downX, downY, 0)
+                                    val c = android.view.MotionEvent.obtain(downTime, android.os.SystemClock.uptimeMillis(), android.view.MotionEvent.ACTION_CANCEL, downX, downY, 0)
                                     view.onTouchEvent(c); c.recycle()
                                 }
                             }

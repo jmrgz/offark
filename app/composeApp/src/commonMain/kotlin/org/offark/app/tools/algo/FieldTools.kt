@@ -16,6 +16,9 @@ class MetalDetector3D(var manualThresholdUt: Double = 8.0, var auto: Boolean = t
     private var base: Vec3? = null
     private var smooth: Vec3? = null
     private var noiseVar = 0.0
+    // Auto-retune: a "metal" reading that stays put for STEADY_SAMPLES becomes the new zero
+    private var anchor: Vec3? = null
+    private var steady = 0
     val learning: Boolean get() = base == null
 
     /** Noise of this phone's sensor (µT, RMS), once learnt. */
@@ -41,9 +44,24 @@ class MetalDetector3D(var manualThresholdUt: Double = 8.0, var auto: Boolean = t
         // Slow follow of sensor drift, only while the change is well below the threshold. The noise level is learnt
         // once, while standing still: re-learning it live let a slowly approaching piece of iron raise the threshold
         // in front of it, so after a few passes it never beeped (seen on a real phone, 21 Dec).
-        if (d < thresholdUt * FOLLOW_BELOW) {
-            base = Vec3(b.x + (sm.x - b.x) * FOLLOW, b.y + (sm.y - b.y) * FOLLOW, b.z + (sm.z - b.z) * FOLLOW)
+        // Under 40 % of the threshold the base follows drift; up to the threshold it still does, 5x slower. Over it, it
+        // holds (see the auto-tune below).
+        val k = when {
+            d < thresholdUt * FOLLOW_BELOW -> FOLLOW
+            d < thresholdUt -> FOLLOW * FOLLOW_NEAR
+            else -> 0.0
         }
+        if (k > 0) {
+            base = Vec3(b.x + (sm.x - b.x) * k, b.y + (sm.y - b.y) * k, b.z + (sm.z - b.z) * k)
+        }
+        // Over the threshold and not moving for ~20 s: a jump of the sensor (heading reset, recalibration) or iron the
+        // phone rests on. Like a conventional detector's auto-tune, that becomes the new zero. Sweeping never holds still.
+        if (d >= thresholdUt) {
+            val a = anchor
+            if (a != null && sqrt(d2(sm, a)) < thresholdUt) {
+                if (++steady >= STEADY_SAMPLES) { base = sm; anchor = null; steady = 0 }
+            } else { anchor = sm; steady = 0 }
+        } else { anchor = null; steady = 0 }
         return d
     }
 
@@ -64,6 +82,8 @@ class MetalDetector3D(var manualThresholdUt: Double = 8.0, var auto: Boolean = t
         const val NOISE_FACTOR = 5.0
         const val FOLLOW = 0.001
         const val FOLLOW_BELOW = 0.4
+        const val FOLLOW_NEAR = 0.2
+        const val STEADY_SAMPLES = 1000
     }
 }
 

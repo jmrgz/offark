@@ -38,4 +38,5 @@
     <string name="rd_alarm_presence">Beep if something new appears very close</string>
     <string name="rd_rotation_note">A rough guide: phones change their Bluetooth address every few minutes, so a “new” one may have been there already, and a device with Bluetooth off is not seen. “Very close” means a few metres or behind a wall.</string>
     <string name="rd_keep_open">The screen stays on while listening; if you leave this screen, it stops listening.</string>
+    <string name="rd_location_off">This phone may hear nothing while its location is off (Android 11 and older). If the lists stay empty, turn location on in quick settings: the radar does not use it.</string>
 </resources>

@@ -52,6 +52,7 @@ object Dtmf {
         private var held = 0
         private var reported: Char? = null
         private var quiet = 0
+        private var unheard = 0
         private var peak = 0.0
         private var lastEnded: Char? = null
         private var lastPeak = 0.0
@@ -83,12 +84,16 @@ object Dtmf {
                 // three silent blocks (about 38 ms, the shortest pause the DTMF standard allows) end the key: the
                 // same key can then come again. Fewer, and a dip of the sound in the middle of a key read it twice
                 // While the sound stays loud it is the same key blurred by the room, not a pause
+                // (but ~100 ms without the key also ends it: a radio's hiss can stay loud in the pause)
                 val silent = reported == null || energy < peak * 0.25
-                if (silent && ++quiet >= 3 && reported != null) { lastEnded = reported; lastPeak = peak; sinceEnd = 0; reported = null }
+                if (silent) quiet++
+                if (++unheard >= 8 || quiet >= 3) {
+                    if (reported != null) { lastEnded = reported; lastPeak = peak; sinceEnd = 0; reported = null }
+                }
                 candidate = null; held = 0
                 return null
             }
-            quiet = 0
+            quiet = 0; unheard = 0
             if (key == candidate) held++ else { candidate = key; held = 1 }
             if (key == reported) { if (energy > peak) peak = energy; return null }
             if (held < 2) return null

@@ -23,6 +23,12 @@ actual object BleScanner {
 
     actual fun enabled(): Boolean = runCatching { adapter?.isEnabled == true }.getOrDefault(false)
 
+    actual fun locationOffBlocksScan(): Boolean = android.os.Build.VERSION.SDK_INT <= 30 && runCatching {
+        val lm = ctx.getSystemService(android.location.LocationManager::class.java) ?: return@runCatching false
+        if (android.os.Build.VERSION.SDK_INT >= 28) !lm.isLocationEnabled
+        else !lm.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER) && !lm.isProviderEnabled(android.location.LocationManager.NETWORK_PROVIDER)
+    }.getOrDefault(false)
+
     @SuppressLint("MissingPermission") // checked just below; the screen asks first
     actual fun scan(): Flow<BleAdvert> = callbackFlow {
         val scanner = adapter?.takeIf { it.isEnabled && BleTransport.hasPermissions(ctx) }?.bluetoothLeScanner

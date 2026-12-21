@@ -22,4 +22,6 @@ expect object BleScanner {
     fun scan(): Flow<BleAdvert>
     /** Whether Bluetooth is on (false where unknown). */
     fun enabled(): Boolean
+    /** Android 11 and older hear nothing (and say nothing) while the phone's location is off. */
+    fun locationOffBlocksScan(): Boolean
 }

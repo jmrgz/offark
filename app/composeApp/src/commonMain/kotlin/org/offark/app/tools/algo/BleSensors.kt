@@ -49,16 +49,24 @@ object BleSensors {
     // ------------------------------------------------------------------ BTHome v2
 
     /** Data bytes after each object id; ids not listed stop the parsing (the spec says a reader must stop). */
+    /** Bytes after each object id (bthome.io/format, checked 21 dec 2026). An unknown id ends the reading. */
     private val bthomeLen: Map<Int, Int> = buildMap {
         // measurements
         put(0x00, 1); put(0x01, 1); put(0x02, 2); put(0x03, 2); put(0x04, 3); put(0x05, 3); put(0x06, 2); put(0x07, 2)
         put(0x08, 2); put(0x09, 1); put(0x0A, 3); put(0x0B, 3); put(0x0C, 2); put(0x0D, 2); put(0x0E, 2)
         put(0x12, 2); put(0x13, 2); put(0x14, 2); put(0x2E, 1); put(0x2F, 1)
-        put(0x3D, 2); put(0x3E, 4); put(0x45, 2); put(0x4A, 2); put(0x50, 4)
-        put(0x57, 1); put(0x58, 1); put(0x59, 1); put(0x5A, 2); put(0x5B, 4)
+        put(0x3D, 2); put(0x3E, 4); put(0x3F, 2); put(0x40, 2); put(0x41, 2); put(0x42, 3); put(0x43, 2); put(0x44, 2)
+        put(0x45, 2); put(0x46, 1); put(0x47, 2); put(0x48, 2); put(0x49, 2); put(0x4A, 2); put(0x4B, 3); put(0x4C, 4)
+        put(0x4D, 4); put(0x4E, 4); put(0x4F, 4); put(0x50, 4); put(0x51, 2); put(0x52, 2); put(0x55, 4); put(0x56, 2)
+        put(0x57, 1); put(0x58, 1); put(0x59, 1); put(0x5A, 2); put(0x5B, 4); put(0x5C, 4); put(0x5D, 2); put(0x5E, 2)
+        put(0x5F, 2); put(0x60, 1); put(0x61, 2); put(0x62, 4); put(0x63, 4); put(0x64, 1); put(0x65, 1); put(0x66, 2); put(0x67, 1)
         // binary sensors: one byte each
         put(0x0F, 1); put(0x10, 1); put(0x11, 1)
         for (id in 0x15..0x2D) put(id, 1)
+        // events: button (e.g. Shelly BLU), dimmer
+        put(0x3A, 1); put(0x3C, 2)
+        // device information
+        put(0xF0, 2); put(0xF1, 4); put(0xF2, 3)
     }
 
     fun bthome(b: ByteArray): Reading? {
@@ -72,6 +80,8 @@ object BleSensors {
             val id = b[i].toInt() and 0xFF
             val len = when (id) {
                 0x53, 0x54 -> if (i + 1 < b.size) 1 + (b[i + 1].toInt() and 0xFF) else break
+                // command: length of the arguments in the low 5 bits of the next byte, then the opcode and the arguments
+                0x3B -> if (i + 1 < b.size) 2 + (b[i + 1].toInt() and 0x1F) else break
                 else -> bthomeLen[id] ?: break
             }
             val at = i + 1

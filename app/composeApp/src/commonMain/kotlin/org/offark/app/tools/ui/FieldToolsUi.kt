@@ -113,12 +113,14 @@ fun MetalTool() = ToolColumn {
     val limit = modern.thresholdUt
     val d = delta
     val hit = d != null && d >= limit
+    // Runs while "metal" is shown (it leaves with it); a reading under the threshold for a moment only skips a beep
     if (hit && sound) LaunchedEffect(Unit) {
         while (true) {
-            val now = delta ?: break
-            if (now < modern.thresholdUt) break
-            Sound.beep(1200, 60); Device.vibrate(40)
-            delay(modern.beepEveryMs(now))
+            val now = delta
+            if (now != null && now >= modern.thresholdUt) {
+                Sound.beep(1200, 60); Device.vibrate(40)
+                delay(modern.beepEveryMs(now))
+            } else delay(50)
         }
     }
     if (d == null) Text(stringResource(Res.string.md_learning), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)

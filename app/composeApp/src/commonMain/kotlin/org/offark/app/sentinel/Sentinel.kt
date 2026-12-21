@@ -609,7 +609,7 @@ object SentinelWatch {
     private fun restartLight() {
         lightJob?.cancel(); lightJob = null; lux = null; luxBackground = null
         if (!running || !lightOn || !SentinelPlatform.hasLightSensor()) return
-        bright.relearn()
+        bright.relearn(nowMillis())
         lightJob = scope.launch {
             SentinelPlatform.light().collect { l ->
                 val hit = bright.feed(l, nowMillis())
@@ -782,7 +782,7 @@ object SentinelWatch {
         armJob = scope.launch {
             for (left in exitDelay downTo 1) { changeState(WatchState.arming(left)); delay(1_000) }
             // The phone has just been put in place: learn its field and the dark from here
-            door.relearn(); bright.relearn()
+            door.relearn(); bright.relearn(nowMillis())
             changeState(WatchState.ARMED)
             record("armed", armBy)
         }

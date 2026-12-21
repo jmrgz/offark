@@ -33,8 +33,17 @@ class BleSensorsTest {
     }
 
     @Test
+    fun shellyBluHtWithItsButtonEvent() {
+        // Shelly BLU H&T: packet id, battery, humidity, button event, temperature 0.1 °C (the temperature comes last)
+        val r = assertNotNull(BleSensors.bthome(hex("44 0001 0164 2E30 3A00 45E600")))
+        assertEquals(100, r.battery); near(r.humidity, 48.0); near(r.tempC, 23.0)
+        // a command (variable length) and device information are skipped, not the end
+        near(BleSensors.bthome(hex("40 3B010305 F00100 F2000102 02C409"))?.tempC, 25.0)
+    }
+
+    @Test
     fun bthomeStopsAtUnknownIdsAndFlagsEncryption() {
-        val r = assertNotNull(BleSensors.bthome(hex("40 02C409 F1 0102 03BF13")))
+        val r = assertNotNull(BleSensors.bthome(hex("40 02C409 7F 0102 03BF13")))
         near(r.tempC, 25.0); assertNull(r.humidity)
         assertTrue(assertNotNull(BleSensors.bthome(hex("41 AABBCCDD"))).encrypted)
         assertNull(BleSensors.bthome(hex("20 02C409"))) // version 1

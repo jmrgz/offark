@@ -46,6 +46,23 @@ class FieldToolsTest {
     }
 
     @Test
+    fun vectorDetectorRetunesAfterASensorJump() {
+        // the rotation sensor resets its heading: the field jumps 4 µT and stays. "Metal" at first, quiet within ~25 s
+        val m = MetalDetector3D()
+        val rnd = kotlin.random.Random(3)
+        fun noisy(x: Double) = Vec3(x + rnd.nextDouble(-0.4, 0.4), 20.0 + rnd.nextDouble(-0.4, 0.4), -40.0 + rnd.nextDouble(-0.4, 0.4))
+        repeat(MetalDetector3D.LEARN_SAMPLES) { m.add(noisy(0.0)) }
+        var d: Double? = null
+        repeat(50) { d = m.add(noisy(4.0)) }
+        assertTrue(m.detected(d), "jump seen $d")
+        repeat(50 * 25) { d = m.add(noisy(4.0)) }
+        assertFalse(m.detected(d), "still metal $d")
+        // and it still finds iron afterwards
+        repeat(30) { d = m.add(noisy(8.0)) }
+        assertTrue(m.detected(d), "after retune $d")
+    }
+
+    @Test
     fun lightningThreeSecondsPerKilometre() {
         near(Lightning.distanceKm(3.0), 1.03, 0.01)
         near(Lightning.distanceKm(30.0), 10.3, 0.05)

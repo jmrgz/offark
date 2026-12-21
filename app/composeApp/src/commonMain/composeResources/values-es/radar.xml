@@ -38,4 +38,5 @@
     <string name="rd_alarm_presence">Pitar si aparece algo nuevo muy cerca</string>
     <string name="rd_rotation_note">Orientativo: los móviles cambian su dirección Bluetooth cada pocos minutos, así que un «nuevo» puede ser uno que ya estaba, y un aparato con el Bluetooth apagado no se ve. «Muy cerca» es a pocos metros o tras una pared.</string>
     <string name="rd_keep_open">La pantalla se queda encendida mientras escucha; si sales de esta pantalla, deja de escuchar.</string>
+    <string name="rd_location_off">Este móvil puede no oír nada con la ubicación apagada (Android 11 y anteriores). Si las listas siguen vacías, enciende la ubicación en los ajustes rápidos: el radar no la usa.</string>
 </resources>
