@@ -5,7 +5,7 @@
 
 ## ▶ Retomar aquí (21 dic, madrugada): 0.1.7 en marcha en `feat/0.1.7`
 
-Rama `feat/0.1.7` (sale de `feat/0.1.6`), 917 pruebas, 0 fallos (tras la revisión de código R17, 03:30). Todavía con versionCode 8 / 0.1.6 en el código:
+Rama `feat/0.1.7` (sale de `feat/0.1.6`), 921 pruebas, 0 fallos (tras las revisiones R17 y R18). Todavía con versionCode 8 / 0.1.6 en el código:
 subir a 9 / 0.1.7 al preparar la subida (las novedades de Play ya están en `changelogs/9.txt`, 4 idiomas).
 
 | Qué | Estado |
@@ -17,7 +17,12 @@ subir a 9 / 0.1.7 al preparar la subida (las novedades de Play ya están en `cha
 | DTMF más robusto (tono ±1,2 %, desvío 12 dB, eco) | ✅ pruebas; **falta repetir en el móvil** (con altavoz, no cascos) |
 | La guía vuelve a donde se dejó al volver del mapa (M2a) | ✅ código |
 | Ficha de Play y web: 40 herramientas, ≤ 4000 caracteres | ✅ en la rama; se publica con la subida |
+| Revisión de código R17 (lo nuevo de 0.1.7) y R18 (seguridad de 0.1.5/0.1.6: caídas, Si no vuelvo, turnos, recordatorios, mensajes) | ✅ 921 pruebas; **falta en el móvil**: permitir «Alarmas y recordatorios», caídas tras reiniciar, Si no vuelvo en reposo |
+| APRS (oculto): más robusto, sigue oculto hasta probar con un walkie | ✅ pruebas |
+| F50 radiación con la cámara | 📄 investigado, recomendación de no hacerlo sin fuente calibrada: decide el dueño |
 | Biblioteca del campo, próxima edición (F55) | 🟡 38 candidatos en `docs/campo/F55_CANDIDATOS.md`, 8 decisiones del dueño |
+
+**Para la subida de la 0.1.7**: permiso nuevo `SCHEDULE_EXACT_ALARM` (acceso especial que concede el usuario; Play no pide declaración, solo `USE_EXACT_ALARM` la pide y no lo usamos). Política de privacidad actualizada en `site/` (publicar con la subida). versionCode 9 / 0.1.7.
 
 Al publicarse la 0.1.6: merge a `main`, 0.1.6 a `RELEASES` en `tools/build-site.py` y NEXT desde
 `docs/NOVEDADES_0.1.7.md`, publicar la web.
