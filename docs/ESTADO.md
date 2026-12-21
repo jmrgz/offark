@@ -1,7 +1,26 @@
 # Estado de OffArk — para retomar
 
-Última actualización: 20 dic 2026, 18:00. Rama `feat/0.1.6` (sale de `feat/0.1.5`, que sale de `main` = 0.1.4).
+Última actualización: 21 dic 2026, 04:00 (ver 0.1.7 abajo). Antes: 20 dic 2026, 18:00. Rama `feat/0.1.6` (sale de `feat/0.1.5`, que sale de `main` = 0.1.4).
 879 pruebas automáticas, 0 fallos. **Una sola subida a Play con todo** (decisión del dueño, 20 dic): 0.1.4 + 0.1.5 + 0.1.6.
+
+## ▶ Retomar aquí (21 dic, madrugada): 0.1.7 en marcha en `feat/0.1.7`
+
+Rama `feat/0.1.7` (sale de `feat/0.1.6`), 911 pruebas, 0 fallos. Todavía con versionCode 8 / 0.1.6 en el código:
+subir a 9 / 0.1.7 al preparar la subida (las novedades de Play ya están en `changelogs/9.txt`, 4 idiomas).
+
+| Qué | Estado |
+|---|---|
+| Radar Bluetooth (sensores CO₂ y presencia), detector de metales (solo modo vector, sensibilidad automática), rayo, sensación térmica, panel solar, sin GPS, arrastrar puntos | ✅ probado en el móvil (20–21 dic) |
+| Centinela: «Puerta abierta» y «Luz en la oscuridad» | ✅ medidores en el móvil; **falta armarlo de verdad** con el guardia |
+| Regla (calibrable con tarjeta), reloj del móvil según el GPS | ✅ probado en el móvil |
+| «¿Cuándo dar la vuelta?» (Sol y luna) | ✅ código y prueba; **falta verlo de día** |
+| DTMF más robusto (tono ±1,2 %, desvío 12 dB, eco) | ✅ pruebas; **falta repetir en el móvil** (con altavoz, no cascos) |
+| La guía vuelve a donde se dejó al volver del mapa (M2a) | ✅ código |
+| Ficha de Play y web: 40 herramientas, ≤ 4000 caracteres | ✅ en la rama; se publica con la subida |
+| Biblioteca del campo, próxima edición (F55) | 🟡 38 candidatos en `docs/campo/F55_CANDIDATOS.md`, 8 decisiones del dueño |
+
+Al publicarse la 0.1.6: merge a `main`, 0.1.6 a `RELEASES` en `tools/build-site.py` y NEXT desde
+`docs/NOVEDADES_0.1.7.md`, publicar la web.
 
 ## ▶ Retomar aquí (20 dic, tarde): 0.1.6 probada en el móvil y lista para subir
 
