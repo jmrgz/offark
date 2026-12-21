@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tb_title">When to turn back</string>
+    <string name="tb_text">To be back before dark: the way back usually takes as long as the way out.</string>
+    <string name="tb_start">Left at %1$s</string>
+    <string name="tb_now">I am leaving now</string>
+    <string name="tb_by">Back before</string>
+    <string name="tb_margin">Margin</string>
+    <string name="tb_at">Turn back at %1$s</string>
+    <string name="tb_in">in %1$s</string>
+    <string name="tb_late">It is time to head back: if you go on, you will arrive in the dark.</string>
+    <string name="tb_alarm">Remind me</string>
+    <string name="tb_alarm_set">Reminder set in Timers</string>
+    <string name="tb_timer_label">Turn back</string>
+    <string name="tb_note">If the way back is uphill or you are tired, add more margin.</string>
+</resources>

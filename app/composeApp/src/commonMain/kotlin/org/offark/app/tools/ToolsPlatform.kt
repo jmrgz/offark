@@ -56,6 +56,9 @@ expect object Device {
     /** False in the browser preview. */
     val isAndroid: Boolean
 
+    /** Physical pixels per inch along the screen's height, as the system reports it (may be off: the ruler can be calibrated); null if unknown. */
+    fun screenYdpi(): Double?
+
     /** Monotonic clock in ms (not wall time), for timing outputs. */
     fun elapsedMillis(): Long
 

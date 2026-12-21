@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_ruler">Régua</string>
+    <string name="tool_ruler_sub">Centímetros e polegadas na tela</string>
+    <string name="ruler_intro">Apoie o objeto na borda esquerda, começando na linha de cima.</string>
+    <string name="ruler_calibrate">Calibrar com um cartão</string>
+    <string name="ruler_calibrated">Calibrada com um cartão.</string>
+    <string name="ruler_cal_text">Coloque um cartão bancário (ou qualquer cartão desse tamanho: identidade, carteira de motorista) sobre a tela com o lado comprido junto à régua e a borda na linha de cima, e mova a barra até o quadro terminar onde termina o cartão.</string>
+    <string name="ruler_cal_done">Pronto</string>
+    <string name="ruler_cal_reset">Tirar a calibração</string>
+    <string name="ruler_note">Precisão de cerca de 1 mm se estiver calibrada. Só mede o que cabe na tela.</string>
+</resources>

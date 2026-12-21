@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tb_title">¿Cuándo dar la vuelta?</string>
+    <string name="tb_text">Para volver antes de que anochezca: la vuelta suele llevar lo mismo que la ida.</string>
+    <string name="tb_start">Salida: %1$s</string>
+    <string name="tb_now">Salgo ahora</string>
+    <string name="tb_by">Volver antes de</string>
+    <string name="tb_margin">Margen</string>
+    <string name="tb_at">Da la vuelta a las %1$s</string>
+    <string name="tb_in">dentro de %1$s</string>
+    <string name="tb_late">Ya es hora de volver: si sigues, llegarás de noche.</string>
+    <string name="tb_alarm">Avísame</string>
+    <string name="tb_alarm_set">Aviso puesto en Temporizadores</string>
+    <string name="tb_timer_label">Dar la vuelta</string>
+    <string name="tb_note">Si la vuelta es cuesta arriba o vais cansados, pon más margen.</string>
+</resources>

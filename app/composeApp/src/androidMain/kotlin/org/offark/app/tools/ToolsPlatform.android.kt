@@ -57,6 +57,8 @@ private val ctx: Context get() = AndroidPlatform.appContext
 actual object Device {
     actual val isAndroid: Boolean = true
 
+    actual fun screenYdpi(): Double? = ctx.resources.displayMetrics.ydpi.toDouble().takeIf { it > 50 }
+
     actual fun elapsedMillis(): Long = SystemClock.elapsedRealtime()
 
     private val sensors: SensorManager? get() = ctx.getSystemService(Context.SENSOR_SERVICE) as? SensorManager

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_ruler">Regla</string>
+    <string name="tool_ruler_sub">Centímetros y pulgadas en la pantalla</string>
+    <string name="ruler_intro">Apoya el objeto contra el borde izquierdo, empezando en la línea de arriba.</string>
+    <string name="ruler_calibrate">Calibrar con una tarjeta</string>
+    <string name="ruler_calibrated">Calibrada con una tarjeta.</string>
+    <string name="ruler_cal_text">Pon una tarjeta bancaria (o cualquier tarjeta de ese tamaño: DNI, carné de conducir) sobre la pantalla con el lado largo junto a la regla y su borde en la línea de arriba, y mueve la barra hasta que el recuadro acabe donde acaba la tarjeta.</string>
+    <string name="ruler_cal_done">Hecho</string>
+    <string name="ruler_cal_reset">Quitar la calibración</string>
+    <string name="ruler_note">Precisión de 1 mm más o menos si está calibrada. Solo mide lo que cabe en la pantalla.</string>
+</resources>

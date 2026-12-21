@@ -92,6 +92,7 @@ actual object Device {
     actual fun hasBarometer(): Boolean = false
     actual fun pressure(): Flow<Double> = emptyFlow()
     actual fun hasLightSensor(): Boolean = false
+    actual fun screenYdpi(): Double? = null
     actual fun light(): Flow<Double> = emptyFlow()
     actual fun hasAccelerometer(): Boolean = false
     actual fun gravity(): Flow<Vec3> = emptyFlow()

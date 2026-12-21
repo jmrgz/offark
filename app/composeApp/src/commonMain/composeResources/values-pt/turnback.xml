@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tb_title">Quando dar meia-volta?</string>
+    <string name="tb_text">Para voltar antes de escurecer: a volta costuma levar o mesmo que a ida.</string>
+    <string name="tb_start">Saída: %1$s</string>
+    <string name="tb_now">Estou saindo agora</string>
+    <string name="tb_by">Voltar antes de</string>
+    <string name="tb_margin">Margem</string>
+    <string name="tb_at">Dê meia-volta às %1$s</string>
+    <string name="tb_in">daqui a %1$s</string>
+    <string name="tb_late">Já é hora de voltar: se continuar, chegará de noite.</string>
+    <string name="tb_alarm">Avisar-me</string>
+    <string name="tb_alarm_set">Aviso criado em Temporizadores</string>
+    <string name="tb_timer_label">Dar meia-volta</string>
+    <string name="tb_note">Se a volta for subida ou estiverem cansados, ponha mais margem.</string>
+</resources>

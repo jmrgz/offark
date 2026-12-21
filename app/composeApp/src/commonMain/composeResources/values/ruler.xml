@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_ruler">Ruler</string>
+    <string name="tool_ruler_sub">Centimetres and inches on the screen</string>
+    <string name="ruler_intro">Lay the object against the left edge, starting at the line at the top.</string>
+    <string name="ruler_calibrate">Calibrate with a card</string>
+    <string name="ruler_calibrated">Calibrated with a card.</string>
+    <string name="ruler_cal_text">Put a bank card (or any ID-1 card: ID, driving licence) on the screen with its long side along the ruler, its top on the top line, and move the slider until the box ends where the card ends.</string>
+    <string name="ruler_cal_done">Done</string>
+    <string name="ruler_cal_reset">Undo calibration</string>
+    <string name="ruler_note">Accurate to about 1 mm if calibrated. Only up to the length of the screen.</string>
+</resources>

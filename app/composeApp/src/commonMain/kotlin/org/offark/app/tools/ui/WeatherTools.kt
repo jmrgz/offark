@@ -50,6 +50,9 @@ import org.offark.app.tools.ToolsData
 import org.offark.app.tools.algo.Pressure
 import org.offark.app.tools.algo.PressureSample
 import org.offark.app.tools.algo.SunMoon
+import androidx.compose.ui.text.font.FontWeight
+import org.offark.app.platform.KeyValueStore
+import org.offark.app.tools.algo.TurnBack
 import org.offark.app.tools.rememberLocationPermissionRequest
 import kotlin.math.PI
 import kotlin.math.cos
@@ -360,6 +363,11 @@ fun SunMoonTool(onTool: (ToolId) -> Unit) {
         InfoRow(stringResource(Res.string.sun_set), t(sun.sun.set), strong = true)
         InfoRow(stringResource(Res.string.sun_dusk), t(sun.civil.set))
         InfoRow(stringResource(Res.string.sun_length), clockHm(sun.dayLengthMs))
+        if (offset == 0L) {
+            val dusk = sun.civil.set
+            val sunset = sun.sun.set
+            if (sunset != null && dusk != null && now < dusk) TurnBackCard(now, sunset, dusk, lang)
+        }
 
         HorizontalDivider()
         SectionTitle(stringResource(Res.string.moon_title))
@@ -385,6 +393,47 @@ fun SunMoonTool(onTool: (ToolId) -> Unit) {
         NoteCard(stringResource(Res.string.sun_moon_note))
         Text(stringResource(Res.string.sun_clock_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
+}
+
+/** "When to turn back" (to be home before dark): halfway between leaving and the deadline, less a margin. */
+@Composable
+private fun TurnBackCard(now: Long, sunset: Long, dusk: Long, lang: String) {
+    // Kept across visits on the same outing (a start older than 18 h is forgotten)
+    var start by remember {
+        mutableLongStateOf(KeyValueStore.get("tools.turnStart")?.toLongOrNull()?.takeIf { now - it in 0..18 * 3_600_000L } ?: now)
+    }
+    var byDusk by remember { mutableStateOf(KeyValueStore.get("tools.turnDusk") == "1") }
+    var margin by remember { mutableStateOf(KeyValueStore.get("tools.turnMargin")?.toIntOrNull() ?: 30) }
+    var alarmSet by remember { mutableStateOf(false) }
+    fun setStart(v: Long) { start = minOf(v, now); KeyValueStore.put("tools.turnStart", start.toString()); alarmSet = false }
+    HorizontalDivider()
+    SectionTitle(stringResource(Res.string.tb_title))
+    Text(stringResource(Res.string.tb_text), style = MaterialTheme.typography.bodyLarge)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(Res.string.tb_start, formatTime(start, lang)), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        OutlinedButton(onClick = { setStart(start - 15 * 60_000L) }) { Text("−15 min") }
+        OutlinedButton(onClick = { setStart(start + 15 * 60_000L) }, enabled = start + 15 * 60_000L <= now) { Text("+15 min") }
+    }
+    TextButton(onClick = { setStart(now) }) { Text(stringResource(Res.string.tb_now)) }
+    Text(stringResource(Res.string.tb_by), style = MaterialTheme.typography.labelLarge)
+    ChoiceChips(listOf(false to stringResource(Res.string.sun_set) + " " + formatTime(sunset, lang), true to stringResource(Res.string.sun_dusk) + " " + formatTime(dusk, lang)), byDusk, {
+        byDusk = it; KeyValueStore.put("tools.turnDusk", if (it) "1" else "0"); alarmSet = false
+    })
+    Text(stringResource(Res.string.tb_margin), style = MaterialTheme.typography.labelLarge)
+    ChoiceChips(listOf(0, 30, 60, 90).map { it to "$it min" }, margin, {
+        margin = it; KeyValueStore.put("tools.turnMargin", it.toString()); alarmSet = false
+    })
+    val turn = TurnBack.at(start, if (byDusk) dusk else sunset, margin * 60_000L)
+    if (turn == null || turn <= now) {
+        NoteCard(stringResource(Res.string.tb_late), warning = true)
+    } else {
+        Text(stringResource(Res.string.tb_at, formatTime(turn, lang)), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text(stringResource(Res.string.tb_in, ago(turn - now)), style = MaterialTheme.typography.bodyLarge)
+        val label = stringResource(Res.string.tb_timer_label)
+        if (alarmSet) Text(stringResource(Res.string.tb_alarm_set), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodyMedium)
+        else OutlinedButton(onClick = { ToolsData.startTimer(label, (turn - nowMillis()) / 60_000.0); alarmSet = true }) { Text(stringResource(Res.string.tb_alarm)) }
+    }
+    Text(stringResource(Res.string.tb_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 internal fun phaseName(p: SunMoon.Phase) = when (p) {

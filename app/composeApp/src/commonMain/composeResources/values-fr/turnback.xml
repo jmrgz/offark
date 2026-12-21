@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tb_title">Quand faire demi-tour ?</string>
+    <string name="tb_text">Pour rentrer avant la nuit : le retour prend en général autant que l’aller.</string>
+    <string name="tb_start">Départ : %1$s</string>
+    <string name="tb_now">Je pars maintenant</string>
+    <string name="tb_by">Rentrer avant</string>
+    <string name="tb_margin">Marge</string>
+    <string name="tb_at">Faites demi-tour à %1$s</string>
+    <string name="tb_in">dans %1$s</string>
+    <string name="tb_late">Il est temps de rentrer : si vous continuez, vous arriverez de nuit.</string>
+    <string name="tb_alarm">Me prévenir</string>
+    <string name="tb_alarm_set">Rappel ajouté aux Minuteurs</string>
+    <string name="tb_timer_label">Faire demi-tour</string>
+    <string name="tb_note">Si le retour monte ou si vous êtes fatigués, prenez plus de marge.</string>
+</resources>

@@ -101,8 +101,9 @@ enum class ToolId(
     BOARD("tablon", setOf("board", "noticeboard", "avisos", "tablón", "anuncios", "avisos-cercanos", "nearby-notices", "annonces-proches", "avisos-proximos"), Res.string.tool_tablon, Res.string.tool_tablon_sub, Res.drawable.tool_tablon),
     // Tools pack (F30-F34)
     BAROMETER("barometro", setOf("barometer", "altimetro", "altimeter", "presion", "pressure", "tiempo", "weather"), Res.string.tool_baro, Res.string.tool_baro_sub, Res.drawable.tool_barometer),
-    SUN_MOON("sol-luna", setOf("sol", "luna", "sun", "moon", "sun-moon", "amanecer", "atardecer", "sunrise", "sunset"), Res.string.tool_sunmoon, Res.string.tool_sunmoon_sub, Res.drawable.tool_sunmoon),
+    SUN_MOON("sol-luna", setOf("sol", "luna", "sun", "moon", "sun-moon", "amanecer", "atardecer", "sunrise", "sunset", "dar-la-vuelta", "hora-de-volver", "turn-back", "demi-tour", "meia-volta"), Res.string.tool_sunmoon, Res.string.tool_sunmoon_sub, Res.drawable.tool_sunmoon),
     STARS("estrellas", setOf("stars", "star", "estrella", "polar", "polaris", "cruz-del-sur", "southern-cross", "constelaciones", "constellations", "cielo", "sky", "mapa-estelar", "star-map"), Res.string.tool_stars, Res.string.tool_stars_sub, Res.drawable.tool_stars),
+    RULER("regla", setOf("ruler", "regle", "regua", "medir", "measure", "centimetros", "cm", "mm", "pulgadas", "inches"), Res.string.tool_ruler, Res.string.tool_ruler_sub, Res.drawable.tool_ruler),
     LEVEL("nivel", setOf("level", "inclinometro", "inclinometer", "pendiente", "slope", "altura", "height"), Res.string.tool_level, Res.string.tool_level_sub, Res.drawable.tool_level),
     PEDOMETER("podometro", setOf("pedometer", "pasos", "steps", "distancia"), Res.string.tool_steps, Res.string.tool_steps_sub, Res.drawable.tool_steps),
     SENTINEL("centinela", setOf("sentinel", "sentinelle", "sentinela", "vigilancia", "guardia", "guard", "alarma-puerta", "intruso"), Res.string.tool_sentinel, Res.string.tool_sentinel_sub, Res.drawable.tool_sentinel),
@@ -168,7 +169,7 @@ object ToolLink {
 enum class ToolGroup(val title: StringResource, val tools: List<ToolId>) {
     EMERGENCY(Res.string.tools_group_emergency, listOf(ToolId.CPR, ToolId.SIGNALS, ToolId.FLASHLIGHT, ToolId.WHISTLE, ToolId.TOURNIQUET, ToolId.CHECK_IN, ToolId.FALL)),
     ORIENTATION(Res.string.tools_group_orient, listOf(ToolId.COMPASS, ToolId.GPS, ToolId.RESECTION, ToolId.MAP, ToolId.BAROMETER, ToolId.LIGHTNING, ToolId.SUN_MOON, ToolId.SOLAR, ToolId.STARS)),
-    MEASURE(Res.string.tools_group_measure, listOf(ToolId.LEVEL, ToolId.PEDOMETER, ToolId.LIGHT_ALARM, ToolId.QUAKE, ToolId.RADAR, ToolId.METAL, ToolId.CALCULATORS)),
+    MEASURE(Res.string.tools_group_measure, listOf(ToolId.LEVEL, ToolId.RULER, ToolId.PEDOMETER, ToolId.LIGHT_ALARM, ToolId.QUAKE, ToolId.RADAR, ToolId.METAL, ToolId.CALCULATORS)),
     ORGANISE(Res.string.tools_group_org, listOf(ToolId.BOARDS, ToolId.SHIFTS, ToolId.TIMERS, ToolId.MEDS, ToolId.PANTRY, ToolId.DIARY, ToolId.DOCS)),
     COMMUNICATE(Res.string.tools_group_comm, listOf(ToolId.MESSAGES, ToolId.SOUND_MSG, ToolId.QR_FILES, ToolId.BOARD, ToolId.RADIO, ToolId.PHRASES, ToolId.TRANSLATE, ToolId.PICTOS, ToolId.WHITEBOARD)),
     LEISURE(Res.string.tools_group_leisure, listOf(ToolId.GAMES)),
@@ -308,6 +309,7 @@ fun ToolScreen(id: ToolId, params: Map<String, String>, onLink: (String) -> Unit
         ToolId.SUN_MOON -> SunMoonTool(onTool)
         ToolId.STARS -> StarsTool(onTool)
         ToolId.LEVEL -> LevelTool(params["v"], onTool)
+        ToolId.RULER -> RulerTool()
         ToolId.PEDOMETER -> PedometerTool()
         ToolId.SENTINEL -> org.offark.app.sentinel.ui.SentinelTool()
         ToolId.LIGHT_ALARM -> LightAlarmTool()

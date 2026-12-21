@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_ruler">Règle</string>
+    <string name="tool_ruler_sub">Centimètres et pouces sur l’écran</string>
+    <string name="ruler_intro">Posez l’objet contre le bord gauche, à partir de la ligne du haut.</string>
+    <string name="ruler_calibrate">Étalonner avec une carte</string>
+    <string name="ruler_calibrated">Étalonnée avec une carte.</string>
+    <string name="ruler_cal_text">Posez une carte bancaire (ou toute carte de ce format : carte d’identité, permis) sur l’écran, le grand côté le long de la règle et le bord sur la ligne du haut, puis déplacez le curseur jusqu’à ce que le cadre s’arrête où finit la carte.</string>
+    <string name="ruler_cal_done">Terminé</string>
+    <string name="ruler_cal_reset">Annuler l’étalonnage</string>
+    <string name="ruler_note">Précision d’environ 1 mm si elle est étalonnée. Mesure seulement ce qui tient sur l’écran.</string>
+</resources>
