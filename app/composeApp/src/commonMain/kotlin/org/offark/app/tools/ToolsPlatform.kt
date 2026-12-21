@@ -33,6 +33,8 @@ data class GeoFix(
     val altitudeM: Double?,
     /** Wall-clock time of the fix (epoch ms). */
     val timeMillis: Long,
+    /** For a satellite fix: how far the phone's clock is ahead of the satellites' time (ms; negative = behind); null if unknown. */
+    val clockOffsetMs: Long? = null,
 )
 
 sealed interface GpsEvent {

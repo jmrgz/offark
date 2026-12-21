@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gps_clock_ok">Phone clock on time (by the satellites)</string>
+    <string name="gps_clock_ahead">The phone clock is %1$s fast. Real time: %2$s. Correct it in the phone settings: sunrise, sunset, timers and reminders depend on it.</string>
+    <string name="gps_clock_behind">The phone clock is %1$s slow. Real time: %2$s. Correct it in the phone settings: sunrise, sunset, timers and reminders depend on it.</string>
+</resources>

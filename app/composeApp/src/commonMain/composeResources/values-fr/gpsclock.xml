@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gps_clock_ok">Horloge du téléphone à l’heure (selon les satellites)</string>
+    <string name="gps_clock_ahead">L’horloge du téléphone avance de %1$s. Heure réelle : %2$s. Corrigez-la dans les réglages : lever et coucher du soleil, minuteurs et rappels en dépendent.</string>
+    <string name="gps_clock_behind">L’horloge du téléphone retarde de %1$s. Heure réelle : %2$s. Corrigez-la dans les réglages : lever et coucher du soleil, minuteurs et rappels en dépendent.</string>
+</resources>

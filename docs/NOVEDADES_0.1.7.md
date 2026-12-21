@@ -12,6 +12,7 @@ estas líneas son el nuevo NEXT. Revisar antes de subir.
 - Calculadoras: sensación térmica (viento y calor) y temperatura a otra altura.
 - ¿Cuándo dar la vuelta? (en Sol y luna): a qué hora volver para llegar antes de que anochezca, con aviso.
 - Regla en la pantalla, en centímetros o pulgadas, calibrable con una tarjeta.
+- GPS: te dice si el reloj del móvil va mal, con la hora de los satélites.
 - Centinela: dos avisos nuevos, puerta abierta (con un imán o el móvil pegado a la puerta) y luz en la oscuridad.
 - Mapa: mueve tus puntos arrastrándolos con el dedo.
 - IA más prudente: no resume ni responde sobre salud, agua, comida ni setas; para eso, las guías.
@@ -25,6 +26,7 @@ estas líneas son el nuevo NEXT. Revisar antes de subir.
 - Calculators: feels-like temperature (wind and heat) and the temperature at another altitude.
 - When to turn back (in Sun and moon): what time to head back to arrive before dark, with a reminder.
 - Ruler on the screen, in centimetres or inches, calibrated with a card.
+- GPS: tells you if the phone clock is wrong, using the satellites' time.
 - Sentinel: two new triggers, door opened (with a magnet or the phone stuck to the door) and light in the dark.
 - Map: move your points by dragging them with your finger.
 - More careful AI: no summaries or answers about health, water, food or mushrooms; the guides cover those.
@@ -38,6 +40,7 @@ estas líneas son el nuevo NEXT. Revisar antes de subir.
 - Calculatrices : température ressentie (vent et chaleur) et température à une autre altitude.
 - Quand faire demi-tour ? (dans Soleil et lune) : à quelle heure rentrer pour arriver avant la nuit, avec rappel.
 - Règle sur l’écran, en centimètres ou en pouces, étalonnable avec une carte.
+- GPS : indique si l’horloge du téléphone est fausse, avec l’heure des satellites.
 - Sentinelle : deux nouveaux déclencheurs, porte ouverte (avec un aimant ou le téléphone collé à la porte) et lumière dans le noir.
 - Carte : déplacez vos points en les faisant glisser du doigt.
 - IA plus prudente : ni résumé ni réponse sur la santé, l’eau, la nourriture ou les champignons ; les guides s’en chargent.
@@ -51,6 +54,7 @@ estas líneas son el nuevo NEXT. Revisar antes de subir.
 - Calculadoras: sensação térmica (vento e calor) e temperatura em outra altitude.
 - Quando dar meia-volta? (em Sol e lua): a que horas voltar para chegar antes de escurecer, com aviso.
 - Régua na tela, em centímetros ou polegadas, calibrável com um cartão.
+- GPS: avisa se o relógio do celular está errado, com a hora dos satélites.
 - Sentinela: dois avisos novos, porta aberta (com um ímã ou o celular preso à porta) e luz no escuro.
 - Mapa: mova seus pontos arrastando-os com o dedo.
 - IA mais prudente: não resume nem responde sobre saúde, água, comida ou cogumelos; para isso, os guias.

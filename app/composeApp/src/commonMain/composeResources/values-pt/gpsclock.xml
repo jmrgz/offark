@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gps_clock_ok">Relógio do celular certo (segundo os satélites)</string>
+    <string name="gps_clock_ahead">O relógio do celular está %1$s adiantado. Hora real: %2$s. Corrija-o nos ajustes do celular: nascer e pôr do sol, temporizadores e avisos dependem dele.</string>
+    <string name="gps_clock_behind">O relógio do celular está %1$s atrasado. Hora real: %2$s. Corrija-o nos ajustes do celular: nascer e pôr do sol, temporizadores e avisos dependem dele.</string>
+</resources>

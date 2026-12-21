@@ -226,6 +226,9 @@ actual object Device {
         accuracyM = if (hasAccuracy()) accuracy.toDouble() else null,
         altitudeM = if (hasAltitude()) altitude else null,
         timeMillis = time,
+        // A GPS fix carries the satellites' time: compare it with the phone's clock, allowing for the fix's age
+        clockOffsetMs = if (provider == LocationManager.GPS_PROVIDER && time > 0 && elapsedRealtimeNanos > 0)
+            System.currentTimeMillis() - (time + (SystemClock.elapsedRealtimeNanos() - elapsedRealtimeNanos) / 1_000_000) else null,
     )
 
     @SuppressLint("MissingPermission")

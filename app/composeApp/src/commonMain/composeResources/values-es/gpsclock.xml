@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gps_clock_ok">Reloj del móvil en hora (según los satélites)</string>
+    <string name="gps_clock_ahead">El reloj del móvil va %1$s adelantado. Hora real: %2$s. Corrígelo en los ajustes del móvil: amanecer, atardecer, temporizadores y avisos dependen de él.</string>
+    <string name="gps_clock_behind">El reloj del móvil va %1$s atrasado. Hora real: %2$s. Corrígelo en los ajustes del móvil: amanecer, atardecer, temporizadores y avisos dependen de él.</string>
+</resources>

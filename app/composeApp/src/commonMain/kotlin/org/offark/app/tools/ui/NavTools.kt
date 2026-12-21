@@ -65,6 +65,7 @@ import org.offark.app.maps.mine.CoordParse
 import org.offark.app.generated.resources.*
 import org.offark.app.platform.formatDateTime
 import org.offark.app.platform.nowMillis
+import org.offark.app.platform.formatTime
 import org.offark.app.platform.shareText
 import org.offark.app.tools.CompassReading
 import org.offark.app.tools.Countries
@@ -447,10 +448,18 @@ fun GpsTool() {
                         listOfNotNull(
                             f.accuracyM?.let { "±${it.roundToInt()} m" },
                             satText,
-                            stringResource(Res.string.gps_age, clock(now - f.timeMillis)),
+                            stringResource(Res.string.gps_age, clock((now - (f.clockOffsetMs ?: 0L) - f.timeMillis).coerceAtLeast(0L))),
                         ).joinToString("  ·  "),
                         style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
                     )
+                    f.clockOffsetMs?.let { off ->
+                        val real = formatTime(now - off, lang)
+                        when {
+                            kotlin.math.abs(off) < 30_000L -> Text(stringResource(Res.string.gps_clock_ok), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            off > 0 -> NoteCard(stringResource(Res.string.gps_clock_ahead, offsetText(off), real), warning = true)
+                            else -> NoteCard(stringResource(Res.string.gps_clock_behind, offsetText(-off), real), warning = true)
+                        }
+                    }
                 }
             }
         }
@@ -644,3 +653,6 @@ private fun ConverterBody() {
         }
     }
 }
+
+/** "45 s" under a minute, else like [ago]. */
+private fun offsetText(ms: Long): String = if (ms < 60_000L) "${ms / 1000} s" else ago(ms)
