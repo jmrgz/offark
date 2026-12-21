@@ -107,4 +107,51 @@ class SoundModemTest {
         for (i in sound.size / 2 until sound.size / 2 + SoundModem.SYMBOL * 2) sound[i] = 0
         assertEquals(null, SoundModem.decode(sound))
     }
+
+    /** A room's echo: the sound again [d1] samples later at [a1] and [d2] later at [a2]. */
+    private fun echo(x: ShortArray, d1: Int, a1: Double, d2: Int, a2: Double): ShortArray = ShortArray(x.size + d2) { i ->
+        val v = (if (i < x.size) x[i].toDouble() else 0.0) +
+            (if (i - d1 in x.indices) a1 * x[i - d1] else 0.0) + (if (i - d2 in x.indices) a2 * x[i - d2] else 0.0)
+        v.roundToInt().coerceIn(-32768, 32767).toShort()
+    }
+
+    @Test
+    fun throughARoomsEcho() {
+        val msg = "Estamos bien, en el refugio norte. Agua para 2 días."
+        val sound = SoundModem.encode(msg, amplitude = 0.5)
+        val results = listOf(
+            Triple(400, 0.35, 960) to 0.2, Triple(240, 0.5, 800) to 0.3, Triple(160, 0.6, 560) to 0.35,
+        ).map { (a, a2) ->
+            val (d1, a1, d2) = a
+            val got = SoundModem.decode(hear(echo(sound, d1, a1, d2, a2), noise = 0.01, delay = 321, seed = d1))?.text
+            "$d1/$a1/$d2/$a2 -> " + (if (got == msg) "ok" else "FAIL")
+        }
+        assertTrue(results.all { it.endsWith("ok") }, results.toString())
+    }
+
+    /** A bare, tiled room: a diffuse tail that dies away 60 dB in [rt60] seconds (random reflections from 5 ms on). */
+    private fun reverb(x: ShortArray, rt60: Double, wet: Double, seed: Int): ShortArray {
+        val rate = SoundModem.RATE
+        val len = (rt60 * rate).toInt()
+        val rnd = Random(seed)
+        val taps = (0 until 400).map { val d = rate / 200 + rnd.nextInt(len - rate / 200); d to (rnd.nextDouble(-1.0, 1.0) * 10.0.pow(-3.0 * d / len)) }
+        val norm = wet / kotlin.math.sqrt(taps.sumOf { it.second * it.second })
+        val out = DoubleArray(x.size + len)
+        for (i in x.indices) out[i] += x[i].toDouble()
+        for ((d, g) in taps) { val k = g * norm; for (i in x.indices) out[i + d] += k * x[i] }
+        return ShortArray(out.size) { out[it].roundToInt().coerceIn(-32768, 32767).toShort() }
+    }
+
+    @Test
+    fun throughAReverberantRoom() {
+        val msg = "Estamos bien, en el refugio norte. Agua para 2 días."
+        val sound = SoundModem.encode(msg, amplitude = 0.4)
+        val results = listOf(0.3 to 0.5, 0.5 to 0.7, 0.8 to 1.0).map { (rt, wet) ->
+            val got = SoundModem.decode(hear(reverb(sound, rt, wet, 5), noise = 0.01, delay = 99))?.text
+            "rt60 $rt wet $wet -> " + (if (got == msg) "ok" else "FAIL")
+        }
+        // A living room or a tiled bathroom must work; a hall with 0.8 s of reverb as loud as the voice (far from the
+        // speaker) does not, which is why the screen says 0.5-2 m (21 dec 2026)
+        assertTrue(results.take(2).all { it.endsWith("ok") }, results.toString())
+    }
 }
