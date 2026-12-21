@@ -33,7 +33,6 @@ import org.offark.app.tools.Device
 import org.offark.app.tools.KeepScreenOn
 import org.offark.app.tools.Sound
 import org.offark.app.tools.algo.Lightning
-import org.offark.app.tools.algo.MetalDetector
 import org.offark.app.tools.algo.MetalDetector3D
 import kotlin.math.roundToInt
 
@@ -87,51 +86,39 @@ fun LightningTool() = ToolColumn {
 }
 
 /**
- * Metal detector with the magnetometer: learns the field, then beeps and vibrates on changes. Two modes while the
- * owner compares them (20 dec 2026): "new" (field vector in room axes, automatic threshold) and "classic" (strength).
+ * Metal detector with the magnetometer: learns the field vector in room axes, then beeps and vibrates on changes.
+ * Threshold automatic (5 × the sensor's noise) or by hand.
  */
 @Composable
 fun MetalTool() = ToolColumn {
     Text(stringResource(Res.string.md_intro), style = MaterialTheme.typography.bodyLarge)
     if (!Device.hasCompass()) { NoteCard(stringResource(Res.string.md_no_sensor), warning = true); return@ToolColumn }
     KeepScreenOn()
-    var vector by remember { mutableStateOf(true) }
     var auto by remember { mutableStateOf(true) }
     var threshold by remember { mutableStateOf(8f) }
     var sound by remember { mutableStateOf(true) }
-    val classic = remember { MetalDetector() }
     val modern = remember { MetalDetector3D() }
     var delta by remember { mutableStateOf<Double?>(null) }
     var field by remember { mutableDoubleStateOf(0.0) }
     val trace = remember { mutableStateListOf<Float>() }
     DisposableEffect(Unit) { onDispose { Sound.stop() } }
-    ChoiceChips(listOf(true to stringResource(Res.string.md_mode_new), false to stringResource(Res.string.md_mode_classic)), vector, {
-        vector = it; classic.recalibrate(); modern.recalibrate(); delta = null; trace.clear()
-    })
-    LaunchedEffect(vector) {
-        if (vector) Device.magneticWorld().collect { v ->
+    LaunchedEffect(Unit) {
+        Device.magneticWorld().collect { v ->
             field = v.norm
             delta = modern.add(v)
             trace.add((delta ?: 0.0).toFloat()); if (trace.size > 200) trace.removeAt(0)
-        } else Device.compass().collect { r ->
-            val f = r.fieldMicroTesla ?: return@collect
-            field = f
-            delta = classic.add(f)
-            trace.add((delta ?: 0.0).toFloat()); if (trace.size > 200) trace.removeAt(0)
         }
     }
-    classic.thresholdUt = threshold.toDouble()
     modern.auto = auto; modern.manualThresholdUt = threshold.toDouble()
-    val limit = if (vector) modern.thresholdUt else classic.thresholdUt
+    val limit = modern.thresholdUt
     val d = delta
     val hit = d != null && d >= limit
     if (hit && sound) LaunchedEffect(Unit) {
         while (true) {
             val now = delta ?: break
-            val lim = if (vector) modern.thresholdUt else classic.thresholdUt
-            if (now < lim) break
+            if (now < modern.thresholdUt) break
             Sound.beep(1200, 60); Device.vibrate(40)
-            delay(if (vector) modern.beepEveryMs(now) else classic.beepEveryMs(now))
+            delay(modern.beepEveryMs(now))
         }
     }
     if (d == null) Text(stringResource(Res.string.md_learning), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
@@ -153,11 +140,11 @@ fun MetalTool() = ToolColumn {
         val step = size.width / 199f
         for (i in 1 until trace.size) drawLine(lineColor, Offset((i - 1) * step, y(trace[i - 1])), Offset(i * step, y(trace[i])), 4f)
     }
-    if (vector) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(Res.string.md_auto), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
         Switch(checked = auto, onCheckedChange = { auto = it })
     }
-    if (vector && auto) {
+    if (auto) {
         Text(
             if (modern.learning) stringResource(Res.string.md_auto_learning)
             else stringResource(Res.string.md_auto_value, oneDec(modern.thresholdUt), oneDec(modern.noiseUt)),
@@ -165,14 +152,14 @@ fun MetalTool() = ToolColumn {
         )
     } else {
         Text(stringResource(Res.string.md_threshold, threshold.roundToInt().toString()), style = MaterialTheme.typography.labelLarge)
-        Slider(value = threshold, onValueChange = { threshold = it }, valueRange = if (vector) 1f..40f else 2f..40f)
+        Slider(value = threshold, onValueChange = { threshold = it }, valueRange = 1f..40f)
     }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(Res.string.md_sound), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
         Switch(checked = sound, onCheckedChange = { sound = it; if (!it) Sound.stop() })
     }
-    OutlinedButton(onClick = { classic.recalibrate(); modern.recalibrate(); delta = null; trace.clear() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.md_recal)) }
-    NoteCard(stringResource(if (vector) Res.string.md_note_new else Res.string.md_note))
+    OutlinedButton(onClick = { modern.recalibrate(); delta = null; trace.clear() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.md_recal)) }
+    NoteCard(stringResource(Res.string.md_note))
 }
 
 @Composable

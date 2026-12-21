@@ -11,21 +11,6 @@ class FieldToolsTest {
     private fun near(a: Double?, b: Double, tol: Double) = assertTrue(a != null && abs(a - b) <= tol, "$a != $b ± $tol")
 
     @Test
-    fun metalDetectorLearnsThenSeesChanges() {
-        val m = MetalDetector(thresholdUt = 8.0)
-        repeat(MetalDetector.LEARN_SAMPLES - 1) { assertNull(m.add(45.0 + (it % 3) * 0.2)) }
-        m.add(45.0)
-        near(m.baseline, 45.2, 0.3)
-        var d: Double? = null
-        repeat(10) { d = m.add(46.0) }
-        assertFalse(m.detected(d))
-        repeat(10) { d = m.add(80.0) }
-        assertTrue(m.detected(d))
-        assertTrue(m.beepEveryMs(80.0) < m.beepEveryMs(10.0))
-        m.recalibrate(); assertNull(m.add(80.0))
-    }
-
-    @Test
     fun vectorDetectorSeesSidewaysChangesAndSetsItsOwnThreshold() {
         val m = MetalDetector3D()
         val rnd = kotlin.random.Random(1)

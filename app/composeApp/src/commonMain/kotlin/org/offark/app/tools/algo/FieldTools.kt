@@ -5,47 +5,10 @@ import kotlin.math.pow
 import kotlin.math.sqrt
 
 /**
- * Metal detector with the compass sensor (idea from Trail Sense, MIT; own code): iron and steel bend the Earth's
- * magnetic field (25-65 µT) near the phone. The field is learnt where there is no metal, then any change over
- * the threshold is "metal". Only magnetic metals (iron, steel, nickel), and only a few centimetres away.
- */
-class MetalDetector(var thresholdUt: Double = 8.0) {
-    private val learn = ArrayList<Double>()
-    var baseline: Double? = null
-        private set
-    private var smooth: Double? = null
-
-    /** Feeds one reading; returns the change from the learnt field in µT (null while learning). */
-    fun add(fieldUt: Double): Double? {
-        val s = smooth?.let { it * 0.6 + fieldUt * 0.4 } ?: fieldUt
-        smooth = s
-        val b = baseline
-        if (b == null) {
-            learn += fieldUt
-            if (learn.size >= LEARN_SAMPLES) baseline = learn.sorted()[learn.size / 2]
-            return null
-        }
-        return abs(s - b)
-    }
-
-    /** Learns the field again from the next readings (move the phone away from any metal first). */
-    fun recalibrate() { learn.clear(); baseline = null; smooth = null }
-
-    fun detected(delta: Double?): Boolean = delta != null && delta >= thresholdUt
-
-    /** Beep interval: faster the stronger the change (2.5 s at the threshold, 0.1 s at 10× it). */
-    fun beepEveryMs(delta: Double): Long {
-        val r = (delta / thresholdUt).coerceIn(1.0, 10.0)
-        return (2_500 / r.pow(1.4)).toLong().coerceAtLeast(100)
-    }
-
-    companion object { const val LEARN_SAMPLES = 25 }
-}
-
-/**
- * Metal detector, "new" mode (F83, owner 20 dec 2026: try it, drop it if worse): compares the whole field VECTOR in
- * fixed room axes (see Device.magneticWorld), not only its strength, so iron that bends the field sideways counts
- * and turning the phone does not. The learnt field follows slow drift (gyroscope yaw, temperature) while nothing is
+ * Metal detector with the compass sensor (F83; idea from Trail Sense, MIT; own code): iron and steel bend the Earth's
+ * magnetic field (25-65 µT) near the phone. It compares the whole field VECTOR in fixed room axes (see
+ * Device.magneticWorld), not only its strength, so iron that bends the field sideways counts and turning the phone
+ * does not. Chosen on 21 dec 2026 over the older strength-only version, which detected less. The learnt field follows slow drift (gyroscope yaw, temperature) while nothing is
  * detected. With [auto] the threshold sits at 5 times the measured noise of this phone (never under 1 µT).
  */
 class MetalDetector3D(var manualThresholdUt: Double = 8.0, var auto: Boolean = true) {

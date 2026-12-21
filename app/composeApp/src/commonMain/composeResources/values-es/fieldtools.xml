@@ -29,7 +29,6 @@
     <string name="md_threshold">Sensibilidad: avisar a partir de %1$s µT</string>
     <string name="md_sound">Pitar y vibrar</string>
     <string name="md_recal">Volver a aprender aquí</string>
-    <string name="md_note">Pasa la parte de arriba del móvil (donde suele ir la brújula) despacio, a 2-5 cm. Los altavoces, imanes, fundas con imán y el propio cargador también lo hacen saltar.</string>
     <string name="calc_tab_feels">Sensación térmica</string>
     <string name="feels_temp">Temperatura (°C)</string>
     <string name="feels_wind">Viento (km/h)</string>
@@ -50,10 +49,8 @@
     <string name="feels_alt_there">Altura a la que vas (m)</string>
     <string name="feels_alt_result">Allí harán unos %1$s °C</string>
     <string name="feels_note">Fórmulas del servicio meteorológico de EE. UU. y Canadá. La altura resta unos 6,5 °C por cada 1000 m (puede variar mucho con nubes, viento o inversión térmica).</string>
-    <string name="md_mode_new">Nuevo (dirección)</string>
-    <string name="md_mode_classic">Clásico (intensidad)</string>
     <string name="md_auto">Sensibilidad automática</string>
     <string name="md_auto_learning">Midiendo el ruido de tu sensor…</string>
     <string name="md_auto_value">Avisa a partir de %1$s µT (ruido de tu sensor: %2$s µT)</string>
-    <string name="md_note_new">Modo nuevo: compara también la dirección del campo y no le afecta girar el móvil. Recorre despacio, a 1-5 cm. Si cambias mucho de sitio o de postura, pulsa «Volver a aprender aquí». Altavoces, imanes y el cargador también lo hacen saltar.</string>
+    <string name="md_note">Compara también la dirección del campo y no le afecta girar el móvil. Recorre despacio, a 1-5 cm. Si cambias mucho de sitio o de postura, pulsa «Volver a aprender aquí». Altavoces, imanes y el cargador también lo hacen saltar.</string>
 </resources>

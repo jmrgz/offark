@@ -29,7 +29,6 @@
     <string name="md_threshold">Sensibilité : prévenir à partir de %1$s µT</string>
     <string name="md_sound">Biper et vibrer</string>
     <string name="md_recal">Réapprendre ici</string>
-    <string name="md_note">Passez le haut du téléphone (où se trouve souvent la boussole) lentement, à 2-5 cm. Les haut-parleurs, aimants, étuis aimantés et le chargeur le déclenchent aussi.</string>
     <string name="calc_tab_feels">Ressenti</string>
     <string name="feels_temp">Température (°C)</string>
     <string name="feels_wind">Vent (km/h)</string>
@@ -50,10 +49,8 @@
     <string name="feels_alt_there">Altitude où vous allez (m)</string>
     <string name="feels_alt_result">Il y fera environ %1$s °C</string>
     <string name="feels_note">Formules des services météo des États-Unis et du Canada. L’altitude retire environ 6,5 °C par 1000 m (variable selon les nuages, le vent ou une inversion de température).</string>
-    <string name="md_mode_new">Nouveau (direction)</string>
-    <string name="md_mode_classic">Classique (intensité)</string>
     <string name="md_auto">Sensibilité automatique</string>
     <string name="md_auto_learning">Mesure du bruit de votre capteur…</string>
     <string name="md_auto_value">Prévient à partir de %1$s µT (bruit de votre capteur : %2$s µT)</string>
-    <string name="md_note_new">Mode nouveau : il compare aussi la direction du champ, et tourner le téléphone ne le perturbe pas. Balayez lentement, à 1-5 cm. Si vous changez beaucoup de place ou de position, appuyez sur « Réapprendre ici ». Haut-parleurs, aimants et chargeur le déclenchent aussi.</string>
+    <string name="md_note">Il compare aussi la direction du champ, et tourner le téléphone ne le perturbe pas. Balayez lentement, à 1-5 cm. Si vous changez beaucoup de place ou de position, appuyez sur « Réapprendre ici ». Haut-parleurs, aimants et chargeur le déclenchent aussi.</string>
 </resources>

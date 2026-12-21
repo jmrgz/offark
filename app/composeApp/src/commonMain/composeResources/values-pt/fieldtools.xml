@@ -29,7 +29,6 @@
     <string name="md_threshold">Sensibilidade: avisar a partir de %1$s µT</string>
     <string name="md_sound">Apitar e vibrar</string>
     <string name="md_recal">Aprender de novo aqui</string>
-    <string name="md_note">Passe a parte de cima do celular (onde costuma ficar a bússola) devagar, a 2-5 cm. Alto-falantes, ímãs, capas com ímã e o carregador também o disparam.</string>
     <string name="calc_tab_feels">Sensação térmica</string>
     <string name="feels_temp">Temperatura (°C)</string>
     <string name="feels_wind">Vento (km/h)</string>
@@ -50,10 +49,8 @@
     <string name="feels_alt_there">Altitude para onde vai (m)</string>
     <string name="feels_alt_result">Lá estará uns %1$s °C</string>
     <string name="feels_note">Fórmulas dos serviços meteorológicos dos EUA e do Canadá. A altitude tira uns 6,5 °C a cada 1000 m (pode variar muito com nuvens, vento ou inversão térmica).</string>
-    <string name="md_mode_new">Novo (direção)</string>
-    <string name="md_mode_classic">Clássico (intensidade)</string>
     <string name="md_auto">Sensibilidade automática</string>
     <string name="md_auto_learning">Medindo o ruído do seu sensor…</string>
     <string name="md_auto_value">Avisa a partir de %1$s µT (ruído do seu sensor: %2$s µT)</string>
-    <string name="md_note_new">Modo novo: compara também a direção do campo e girar o celular não o afeta. Passe devagar, a 1-5 cm. Se mudar muito de lugar ou de posição, toque em «Aprender de novo aqui». Alto-falantes, ímãs e o carregador também o disparam.</string>
+    <string name="md_note">Compara também a direção do campo e girar o celular não o afeta. Passe devagar, a 1-5 cm. Se mudar muito de lugar ou de posição, toque em «Aprender de novo aqui». Alto-falantes, ímãs e o carregador também o disparam.</string>
 </resources>
