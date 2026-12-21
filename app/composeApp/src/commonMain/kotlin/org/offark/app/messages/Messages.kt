@@ -219,6 +219,8 @@ object Messages {
     internal var meshSecret: ByteArray = ByteArray(0)
         private set
     private const val STORE_ID = "messages-lxmf"
+    private const val KEY_HAD_IDENTITY = "messages.hadIdentity"
+    private const val KEY_READ_FAILED = "messages.readFailedAt"
 
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
     private val mutex = Mutex()
@@ -248,6 +250,14 @@ object Messages {
     /** Loads (again) from storage; creates the identity on first use. */
     suspend fun load() = mutex.withLock {
         val db = SecurePlanStore.read(STORE_ID)?.let { runCatching { json.decodeFromString(MsgDb.serializer(), it) }.getOrNull() } ?: MsgDb()
+        // There was an identity, but it could not be read now (keystore not ready, a damaged read): do not create a
+        // new one and save it over the old store, which would lose every contact. Not loaded: callers try again later.
+        // After a day of failing it is taken as lost for good (the key gone): then a new identity, as before.
+        if (db.identity == null && KeyValueStore.get(KEY_HAD_IDENTITY) == "1") {
+            val first = KeyValueStore.get(KEY_READ_FAILED)?.toLongOrNull() ?: nowMillis().also { KeyValueStore.put(KEY_READ_FAILED, it.toString()) }
+            if (nowMillis() - first < 86_400_000L) { loaded = false; return@withLock }
+        }
+        KeyValueStore.put(KEY_READ_FAILED, null)
         val id = db.identity?.let { hexToBytes(it) }?.takeIf { it.size == 64 }?.let { LxIdentity(it) } ?: LxIdentity.generate()
         identity = id
         contacts.replaceAll(db.contacts)
@@ -264,6 +274,7 @@ object Messages {
         meshSecret = secret ?: LxCrypto.randomBytes(32)
         val purged = purgeExpired()
         if (db.identity == null || secret == null || purged) saveLocked()
+        KeyValueStore.put(KEY_HAD_IDENTITY, "1")
         loaded = true
     }
 
@@ -273,6 +284,7 @@ object Messages {
         contacts.clear(); inbox.clear(); sent.clear(); carried.clear(); seen.clear(); board.clear(); boardHidden.clear()
         partials.clear()
         receipts.clear(); tombstones.clear(); meshSecret = ByteArray(0)
+        KeyValueStore.put(KEY_HAD_IDENTITY, null)
         loaded = false
     }
 

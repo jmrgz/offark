@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="al_notif">As notificações do OffArk estão desativadas: com o app fechado o aviso não será visto.</string>
+    <string name="al_notif_btn">Permitir notificações</string>
+    <string name="al_exact">Para o aviso chegar na hora mesmo com o celular dormindo, permita «Alarmes e lembretes» para o OffArk. Sem isso ele pode chegar alguns minutos atrasado.</string>
+    <string name="al_exact_btn">Permitir alarmes na hora</string>
+</resources>

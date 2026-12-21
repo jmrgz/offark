@@ -334,5 +334,8 @@ class MeshBootReceiver : BroadcastReceiver() {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         AndroidPlatform.appContext = ctx.applicationContext
         if (KeyValueStore.get("mesh.enabled") == "1" && BleTransport.hasPermissions(ctx)) MeshService.start(ctx)
+        // The fall detector, if it was on: before, it only came back when its tool was opened (type `health` may start
+        // from BOOT_COMPLETED; its prerequisite HIGH_SAMPLING_RATE_SENSORS is an install-time permission)
+        if (KeyValueStore.get("fall.on") == "1") runCatching { org.offark.app.fall.FallPlatform.start() }
     }
 }

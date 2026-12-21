@@ -123,6 +123,7 @@ fun TimersTool(prefillSeconds: Int?, prefillLabel: String?) {
                     }
                 }
             }
+            AlarmsNote()
             HorizontalDivider()
         }
         Text(stringResource(Res.string.timer_presets), style = MaterialTheme.typography.titleMedium)
@@ -266,6 +267,7 @@ fun MedsTool(onDiary: () -> Unit = {}) {
     val everyFmt = stringResource(Res.string.med_every)
     ToolColumn {
         NoteCard(stringResource(Res.string.med_explain))
+        AlarmsNote()
         OutlinedTextField(
             value = name, onValueChange = { name = it.take(40) }, singleLine = true,
             label = { Text(stringResource(Res.string.med_name)) }, modifier = Modifier.fillMaxWidth(),

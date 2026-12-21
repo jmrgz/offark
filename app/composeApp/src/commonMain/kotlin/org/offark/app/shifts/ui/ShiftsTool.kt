@@ -51,6 +51,7 @@ fun ShiftsTool() {
         val lang = AppSettings.effectiveLanguage
         var editing by remember { mutableStateOf(r.names.isEmpty()) }
         Text(stringResource(Res.string.sh_intro), style = MaterialTheme.typography.bodyLarge)
+        if (r.remind && r.me != null) org.offark.app.tools.ui.AlarmsNote()
 
         if (!editing && r.names.isNotEmpty()) {
             val cur = r.current(now)!!

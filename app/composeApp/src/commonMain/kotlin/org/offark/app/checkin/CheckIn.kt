@@ -94,10 +94,11 @@ object CheckInStore {
     fun markWarned() { load()?.let { save(it.copy(warned = true)) } }
 
     /**
-     * Sends the SOS to every chosen contact (called by the background job when the time is up). Returns how many
-     * messages were queued: they leave when the phone-to-phone network reaches someone.
+     * Sends the SOS to every chosen contact (called in the background when the time is up). Returns how many
+     * messages were queued (they leave when the phone-to-phone network reaches someone), or null when messaging is
+     * not ready yet: then nothing is marked as sent, so it can be tried again.
      */
-    suspend fun sendNow(lang: String, texts: Texts): Int {
+    suspend fun sendNow(lang: String, texts: Texts): Int? {
         val c = load() ?: return 0
         if (c.sent) return 0
         val fix = if (c.withPosition) ToolsData.lastFix else null
@@ -106,7 +107,7 @@ object CheckInStore {
             if (c.note.isNotBlank()) append(' ').append(texts.wentTo(c.note))
             if (fix != null) append(' ').append(texts.lastSeen(formatTime(fix.timeMillis, lang)))
         }
-        val n = SosSender.send(c.contacts, text, fix) ?: return 0
+        val n = SosSender.send(c.contacts, text, fix) ?: return null
         save(c.copy(sent = true))
         return n
     }

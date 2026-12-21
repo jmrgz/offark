@@ -112,7 +112,7 @@ actual object StormWatchPlatform {
 }
 
 class StormJobService : JobService() {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main) // the sensor answers on the main thread, and logPressure changes Compose state
 
     override fun onStartJob(params: JobParameters): Boolean {
         AndroidPlatform.appContext = applicationContext

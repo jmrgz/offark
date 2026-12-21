@@ -28,4 +28,14 @@ class RemindersTest {
         assertEquals(emptyList(), Reminders.due(0, 100, emptyList(), emptyList(), exp, today, today, 50))
         assertEquals(emptyList(), Reminders.due(0, 40, emptyList(), emptyList(), exp, today - 1, today, 50))
     }
+
+    @Test
+    fun pantryDaysTheAlarmMissedAreStillCounted() {
+        // phone off for two days: what expired or entered the 30-day window meanwhile is told now, once
+        val today = 20_000L
+        val exp = listOf(today - 1, today, today + 29, today + 30, today - 5)
+        assertEquals(listOf<Reminders.Notice>(Reminders.Notice.Pantry(soon = 2, expired = 2)),
+            Reminders.due(0, 100, emptyList(), emptyList(), exp, today - 3, today, 50))
+        assertEquals(emptyList(), Reminders.due(0, 100, emptyList(), emptyList(), exp, today, today, 50))
+    }
 }

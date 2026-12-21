@@ -1,6 +1,5 @@
 package org.offark.app.reminders
 
-import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -12,7 +11,10 @@ import org.offark.app.R
 import org.offark.app.platform.AndroidPlatform
 import org.offark.app.platform.NotificationIds
 
-/** Inexact alarm (setAndAllowWhileIdle: rings in Doze too, no special permission). Survives reboots via [RemindersBoot]. */
+/**
+ * One alarm that rings in Doze too: exact if the user allowed "Alarms & reminders", otherwise inexact (Android may
+ * then delay it, up to about an hour for a far one). Survives reboots via [RemindersBoot].
+ */
 actual object RemindersPlatform {
     private const val CHANNEL = "reminders"
 
@@ -22,10 +24,16 @@ actual object RemindersPlatform {
 
     actual fun schedule(at: Long?) {
         val ctx = AndroidPlatform.appContext
-        val am = ctx.getSystemService(AlarmManager::class.java) ?: return
         val pi = intent(ctx)
-        am.cancel(pi)
-        if (at != null) runCatching { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi) }
+        org.offark.app.platform.ExactAlarms.cancel(ctx, pi)
+        if (at != null) org.offark.app.platform.ExactAlarms.set(ctx, at, pi)
+    }
+
+    /** Notification ids in turn (50 of them), so an unseen dose is not covered by the next notice. */
+    private fun nextId(): Int {
+        val k = ((org.offark.app.platform.KeyValueStore.get("rem.notifId")?.toIntOrNull() ?: 0) + 1) % 50
+        org.offark.app.platform.KeyValueStore.put("rem.notifId", k.toString())
+        return NotificationIds.REMINDER + 1 + k
     }
 
     internal fun show(ctx: Context, notices: List<Reminders.Notice>) {
@@ -49,7 +57,7 @@ actual object RemindersPlatform {
                 .setContentText(text)
                 .setAutoCancel(true)
                 .setContentIntent(open)
-            runCatching { nm.notify(NotificationIds.REMINDER + 1 + (i + (System.currentTimeMillis() / 1000 % 50).toInt()) % 50, b.build()) }
+            runCatching { nm.notify(nextId(), b.build()) }
         }
     }
 }

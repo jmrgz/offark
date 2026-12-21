@@ -85,7 +85,10 @@ internal object FallSound {
         }
         runCatching {
             vibrator = ctx.applicationContext.getSystemService(Vibrator::class.java)?.apply {
-                vibrate(VibrationEffect.createWaveform(longArrayOf(0, 800, 400), 0))
+                val effect = VibrationEffect.createWaveform(longArrayOf(0, 800, 400), 0)
+                // As an alarm, so it also vibrates in silent mode / Do not disturb
+                if (Build.VERSION.SDK_INT >= 33) vibrate(effect, android.os.VibrationAttributes.createForUsage(android.os.VibrationAttributes.USAGE_ALARM))
+                else @Suppress("DEPRECATION") vibrate(effect, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build())
             }
         }
     }
@@ -103,6 +106,7 @@ internal object FallSound {
 class FallService : Service(), SensorEventListener {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var thread: HandlerThread? = null
+    private var sensorHandler: Handler? = null
     private var wake: PowerManager.WakeLock? = null
     private val detector = FallDetector()
     private var countdown: Job? = null
@@ -126,12 +130,18 @@ class FallService : Service(), SensorEventListener {
             val s = FallStore.settings
             detector.fallsOn = s.falls; detector.stillMs = s.stillMin * 60_000L
             detector.reset(System.currentTimeMillis())
-            wake = getSystemService(PowerManager::class.java)?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "offark:fall")?.apply { setReferenceCounted(false); acquire(24 * 3_600_000L) }
+            // Held for as long as the detector is on (released in onDestroy): with a time limit it used to lapse after
+            // 24 h, and with the screen off the accelerometer then stopped reaching us while the notification stayed.
+            wake = getSystemService(PowerManager::class.java)?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "offark:fall")?.apply {
+                setReferenceCounted(false)
+                @android.annotation.SuppressLint("WakelockTimeout") acquire()
+            }
             val sm = getSystemService(SensorManager::class.java)
             val acc = sm?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
             if (sm == null || acc == null) { FallStore.turn(false); stopSelf(); return START_NOT_STICKY }
             thread = HandlerThread("fall").also { it.start() }
-            sm.registerListener(this, acc, 20_000, Handler(thread!!.looper))
+            sensorHandler = Handler(thread!!.looper)
+            sm.registerListener(this, acc, 20_000, sensorHandler)
         } else {
             val s = FallStore.settings
             detector.fallsOn = s.falls; detector.stillMs = s.stillMin * 60_000L
@@ -139,8 +149,17 @@ class FallService : Service(), SensorEventListener {
         return START_STICKY
     }
 
+    /** The detector lives on the sensor thread: reset it there, never half-way through a feed. */
+    private fun resetDetector() {
+        val h = sensorHandler
+        if (h == null) detector.reset(System.currentTimeMillis()) else h.post { detector.reset(System.currentTimeMillis()) }
+    }
+
     override fun onSensorChanged(e: SensorEvent) {
-        if (FallStore.alarm != null) return
+        // Only while an alarm is counting down. Once the SOS has gone (sent != null) it keeps watching: before, it stayed
+        // deaf until "Understood" was tapped in the app, and the "sent" notice can be swiped away without opening it.
+        val a = FallStore.alarm
+        if (a != null && a.sent == null) return
         val ev = detector.feed(System.currentTimeMillis(), e.values[0], e.values[1], e.values[2]) ?: return
         scope.launch { raise(if (ev == FallDetector.Event.FALL) FallReason.FALL else FallReason.STILL) }
     }
@@ -165,10 +184,14 @@ class FallService : Service(), SensorEventListener {
             val fix = if (s.withPosition) ToolsData.lastFix else null
             val text = getString(if (reason == FallReason.FALL) R.string.fall_msg_fall else R.string.fall_msg_still, s.stillMin) +
                 (fix?.let { " " + getString(R.string.fall_msg_position, org.offark.app.platform.formatTime(it.timeMillis, resources.configuration.locales[0]?.language ?: "en")) } ?: "")
-            val n = SosSender.send(s.contacts, text, fix) ?: 0
+            // Messaging may not be ready yet (just after a reboot): keep trying for a few minutes instead of "sent to 0"
+            var sent = SosSender.send(s.contacts, text, fix)
+            var tries = 0
+            while (sent == null && tries++ < 10) { delay(30_000); sent = SosSender.send(s.contacts, text, fix) }
+            val n = sent ?: 0
             FallStore.alarm = a.copy(sent = n)
             notifySent(n)
-            detector.reset(System.currentTimeMillis())
+            resetDetector()
         }
     }
 
@@ -176,7 +199,7 @@ class FallService : Service(), SensorEventListener {
         countdown?.cancel(); countdown = null
         FallSound.stop()
         cancelAlarmNotice()
-        detector.reset(System.currentTimeMillis())
+        resetDetector()
     }
 
     private fun pending(action: String, code: Int) = PendingIntent.getService(this, code, Intent(this, FallService::class.java).setAction(action),

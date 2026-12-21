@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="al_notif">Notifications are off for OffArk: the notice will not be seen with the app closed.</string>
+    <string name="al_notif_btn">Allow notifications</string>
+    <string name="al_exact">For the notice to come on time even with the phone asleep, allow «Alarms &amp; reminders» for OffArk. Without it, it may come some minutes late.</string>
+    <string name="al_exact_btn">Allow on-time alarms</string>
+</resources>

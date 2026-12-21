@@ -10,9 +10,9 @@ import org.offark.app.tools.ToolsData
 
 /**
  * Notifications for the tools that only warned inside the app: a timer that ends, the next dose of a medicine and
- * food or medicines of the pantry that are about to expire. One inexact alarm is planned for the earliest thing due
- * (no exact-alarm permission: it may be up to a minute or so late in deep sleep); when it rings, everything due since
- * the last check is notified and the next one planned. Pantry: the expiry days only (no names) are kept unencrypted
+ * food or medicines of the pantry that are about to expire. One alarm is planned for the earliest thing due (exact
+ * if the user allowed it, otherwise Android may delay it in deep sleep); when it rings, everything due since the last
+ * check is notified and the next one planned. Pantry: the expiry days only (no names) are kept unencrypted
  * for this; the notice says how many and the names are seen in the app.
  */
 object Reminders {
@@ -47,9 +47,12 @@ object Reminders {
         timers.filter { it.endMillis in (last + 1)..now }.forEach { out += Notice.TimerDone(it.label) }
         nextDoses(meds).filter { it.second in (last + 1)..now }.forEach { out += Notice.Dose(it.first) }
         if (expiries.isNotEmpty() && (pantryDay == null || pantryDay < today) && now >= pantryTime) {
-            // New today: entering the 30-day window, or expiring today
-            val entering = expiries.count { it == today + org.offark.app.tools.Pantry.SOON_DAYS }
-            val expiring = expiries.count { it == today }
+            // New since the last pantry notice (yesterday, or earlier if the phone was off): entering the 30-day
+            // window, or expiring. Counting only "exactly today" lost the days the alarm did not ring.
+            val since = (pantryDay ?: (today - 1)).coerceIn(today - 60, today - 1)
+            val soon = org.offark.app.tools.Pantry.SOON_DAYS
+            val entering = expiries.count { it in (since + soon + 1)..(today + soon) }
+            val expiring = expiries.count { it in (since + 1)..today }
             if (entering + expiring > 0) out += Notice.Pantry(entering, expiring)
         }
         return out
@@ -83,9 +86,10 @@ object Reminders {
     /** Called when the alarm rings: what to notify now. Plans the next one. */
     fun fire(): List<Notice> {
         val now = nowMillis()
-        val last = KeyValueStore.get(KEY_LAST)?.toLongOrNull() ?: now
+        // Never in the future: if the clock went back, a "last" ahead of now would hide everything until then
+        val last = (KeyValueStore.get(KEY_LAST)?.toLongOrNull() ?: now).coerceAtMost(now)
         val today = todayEpochDay()
-        val pantryDay = KeyValueStore.get(KEY_PANTRY_DAY)?.toLongOrNull()
+        val pantryDay = KeyValueStore.get(KEY_PANTRY_DAY)?.toLongOrNull()?.takeIf { it <= today }
         val pantryTime = pantryMoment(today)
         val out = due(last, now, ToolsData.timers.toList(), ToolsData.medications.toList(), expiries(), pantryDay, today, pantryTime)
         KeyValueStore.put(KEY_LAST, now.toString())

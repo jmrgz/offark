@@ -54,6 +54,7 @@ fun CheckInTool(onOpenMessages: () -> Unit) {
         val now = rememberNow(5_000)
         val lang = AppSettings.effectiveLanguage
         val c = CheckInStore.current
+        org.offark.app.tools.ui.AlarmsNote()
         if (c != null) { Active(c, now, lang); return@ToolColumn }
 
         var note by remember { mutableStateOf("") }

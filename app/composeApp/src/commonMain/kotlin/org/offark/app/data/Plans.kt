@@ -67,6 +67,7 @@ object PlanStore {
         // My points, routes and a recording in progress (maps M2): stop recording first, so nothing is written after the wipe.
         org.offark.app.maps.mine.MyMap.forget()
         SecurePlanStore.deleteAll()
+        KeyValueStore.put("messages.hadIdentity", null) // the messaging key went too: a new one is expected
         KeyValueStore.keys(UPDATED).forEach { KeyValueStore.put(it, null) }
         updated.clear()
         AppSettings.clearAllChecks()

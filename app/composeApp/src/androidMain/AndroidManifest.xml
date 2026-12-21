@@ -62,7 +62,7 @@
   Tableros (F80): BoardsService, type connectedDevice too, only while the user has the boards open (other
   devices on this Wi-Fi read and write them in a browser); same install-time permissions, plus WAKE_LOCK.
   Install-time: FOREGROUND_SERVICE_CONNECTED_DEVICE (MeshService, type connectedDevice, only while the
-  mesh is on), RECEIVE_BOOT_COMPLETED (MeshBootReceiver restarts it after a reboot/update only if the
+  mesh is on), RECEIVE_BOOT_COMPLETED (MeshBootReceiver restarts it, and the fall detector, after a reboot/update only if the
   user had it on; also ZimTextBootReceiver and the persisted ZimTextJobService job, F44 above), REQUEST_IGNORE_BATTERY_OPTIMIZATIONS (the battery guide offers the system dialog;
   allowed for APK/F-Droid, to be reviewed before Google Play).
   Tools pack (F30, F31d, F31f, F31h): barometer, light sensor and accelerometer need NO permission.
@@ -121,6 +121,10 @@
     <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Exact alarms for "if I don't come back", guard shifts and reminders: a special access the user grants in
+         Settings > Alarms & reminders (the app offers the page only from those tools; without it they still ring,
+         inexactly). Not USE_EXACT_ALARM, which Play keeps for alarm-clock and calendar apps. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
     <!-- Tools > Podometro: step counter sensor, asked only when the user turns it on -->
@@ -268,6 +272,12 @@
             android:permission="android.permission.BIND_JOB_SERVICE" />
         <receiver
             android:name=".checkin.CheckInActionReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".checkin.CheckInAlarmReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".shifts.ShiftsAlarmReceiver"
             android:exported="false" />
         <!-- Tableros (F80): runs only while the user has the boards open (org.offark.app.community.BoardsService) -->
         <service
