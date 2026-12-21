@@ -4,6 +4,7 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
+import kotlin.math.sqrt
 
 /**
  * F75: APRS heard through a walkie-talkie (receive only: sending on amateur bands needs a licence).
@@ -12,13 +13,17 @@ import kotlin.math.sin
  * 2200 Hz space) on a fixed frequency (144.800 MHz in Europe, 144.390 in North America). With the phone next to a
  * walkie's speaker, this reads them from the same 16 kHz microphone sound as the other sound messages.
  *
- * Audio → three demodulators (walkies tilt the two tones differently: plain, space +6 dB, space -6 dB) → bit
- * clock → NRZI → HDLC (flags, bit stuffing, CRC-16/X.25) → AX.25 (callsigns, path) → APRS (position plain,
- * compressed or Mic-E; message; status). A frame with a wrong CRC is dropped.
+ * Audio → four demodulators (walkies and cheap speakers tilt the two tones differently: plain, space +3 dB, space
+ * -3 dB, and one that levels each tone by itself) → bit clock → NRZI → HDLC (flags, bit stuffing, CRC-16/X.25) →
+ * AX.25 (callsigns, path) → APRS (position plain, compressed or Mic-E; message; status). A frame with a wrong CRC
+ * is tried again with one bit (or one NRZI level, two bits) changed, as hardware modems do; only a frame whose
+ * callsigns then look right is kept. Otherwise it is dropped.
  */
 object Aprs {
     const val RATE = 16_000
     private const val BAUD = 1200.0
+    private const val MAX_RAW = 2_800
+    private const val AGC_DECAY = 0.997
 
     /** One packet as heard. [lat]/[lon] when it carries a position; [text] the comment, message or status. */
     data class Packet(
@@ -36,7 +41,7 @@ object Aprs {
 
     /** Reads packets from sound in pieces of any size (mono, [RATE]). */
     class Receiver {
-        private val demods = listOf(Demod(1.0), Demod(2.0), Demod(0.5))
+        private val demods = listOf(Demod(1.0), Demod(2.0), Demod(0.5), Demod(1.0, agc = true))
         private val recent = ArrayDeque<Pair<String, Long>>()
         private var clock = 0L
 
@@ -56,7 +61,7 @@ object Aprs {
 
     // ------------------------------------------------------------------ audio to frames
 
-    private class Demod(private val spaceGain: Double) {
+    private class Demod(private val spaceGain: Double, private val agc: Boolean = false) {
         private val n = (RATE / BAUD).toInt() // 13 samples: about one bit
         // Each sample times both tones (I and Q), kept for one bit; their running sums are the correlations
         private val mi = DoubleArray(n); private val mq = DoubleArray(n)
@@ -67,6 +72,8 @@ object Aprs {
         private var lastD = 0.0
         private var phase = 0.0
         private var lastLevel = false
+        private var peakM = 0.0
+        private var peakS = 0.0
         private val hdlc = Hdlc()
 
         fun feed(samples: ShortArray): List<ByteArray> {
@@ -85,7 +92,13 @@ object Aprs {
                 }
                 val em = smi * smi + smq * smq
                 val es = (ssi * ssi + ssq * ssq) * spaceGain
-                val d = (em - es) / (em + es + 1e-12)
+                val d = if (agc) {
+                    // Each tone against its own recent peak: a speaker 12 dB weaker on one tone still splits evenly
+                    val am = sqrt(em); val asp = sqrt(ssi * ssi + ssq * ssq)
+                    peakM = if (am > peakM) peakM + (am - peakM) * 0.5 else peakM * AGC_DECAY
+                    peakS = if (asp > peakS) peakS + (asp - peakS) * 0.5 else peakS * AGC_DECAY
+                    am / (peakM + 1e-9) - asp / (peakS + 1e-9)
+                } else (em - es) / (em + es + 1e-12)
                 // Bit clock: a transition should fall half-way between two samplings
                 if ((d > 0) != (lastD > 0)) phase -= (phase - 0.5) * 0.3
                 lastD = d
@@ -105,32 +118,57 @@ object Aprs {
     /** HDLC: flags, bit stuffing, CRC. Returns a whole AX.25 frame (CRC removed) when one ends well. */
     private class Hdlc {
         private var shift = 0
-        private var ones = 0
-        private val bits = ArrayList<Boolean>(2_600)
+        // The bits as they came (stuffed), so a bad frame can be retried with a bit changed
+        private val raw = ArrayList<Boolean>(MAX_RAW)
         private var inFrame = false
 
         fun bit(b: Boolean): ByteArray? {
             shift = (shift shr 1) or (if (b) 0x80 else 0)
             if (shift == 0x7E) { // flag: the frame before it, if any, ends here
                 val done = if (inFrame) finish() else null
-                bits.clear(); ones = 0; inFrame = true
+                raw.clear(); inFrame = true
                 return done
             }
-            if (shift and 0xFE == 0xFE) { inFrame = false; bits.clear(); ones = 0; return null } // 7 ones: abort
+            if (shift and 0xFE == 0xFE) { inFrame = false; raw.clear(); return null } // 7 ones: abort
             if (!inFrame) return null
-            if (b) ones++ else {
-                if (ones == 5) { ones = 0; return null } // a stuffed 0
-                ones = 0
-            }
-            bits += b
-            if (bits.size > 2_600) { inFrame = false; bits.clear() }
+            raw += b
+            if (raw.size > MAX_RAW) { inFrame = false; raw.clear() }
             return null
         }
 
         private fun finish(): ByteArray? {
-            val n = bits.size - 7 // the flag's first seven bits went in before it was recognised
-            if (n < 18 * 8 || n % 8 != 0) return null
-            val bytes = ByteArray(n / 8) { i ->
+            val n = raw.size - 7 // the flag's first seven bits went in before it was recognised
+            if (n < 18 * 8) return null
+            val r = BooleanArray(n) { raw[it] }
+            decode(r)?.let { return it }
+            // One wrong bit spoils the whole frame: try each bit, and each pair (one NRZI level read wrong)
+            for (i in 0 until n) {
+                r[i] = !r[i]
+                decode(r)?.takeIf { addressesLookRight(it) }?.let { return it }
+                if (i + 1 < n) {
+                    r[i + 1] = !r[i + 1]
+                    decode(r)?.takeIf { addressesLookRight(it) }?.let { return it }
+                    r[i + 1] = !r[i + 1]
+                }
+                r[i] = !r[i]
+            }
+            return null
+        }
+
+        /** Unstuffs, packs (least significant bit first) and checks the CRC. */
+        private fun decode(r: BooleanArray): ByteArray? {
+            val bits = BooleanArray(r.size)
+            var m = 0
+            var ones = 0
+            for (b in r) {
+                if (b) { ones++; if (ones > 5) return null } else {
+                    if (ones == 5) { ones = 0; continue } // a stuffed 0
+                    ones = 0
+                }
+                bits[m++] = b
+            }
+            if (m < 18 * 8 || m % 8 != 0) return null
+            val bytes = ByteArray(m / 8) { i ->
                 var v = 0
                 for (k in 0 until 8) if (bits[i * 8 + k]) v = v or (1 shl k)
                 v.toByte()
@@ -139,6 +177,23 @@ object Aprs {
             val fcs = (bytes[bytes.size - 2].toInt() and 0xff) or ((bytes[bytes.size - 1].toInt() and 0xff) shl 8)
             return if (crcX25(body) == fcs) body else null
         }
+    }
+
+    /** Callsigns of capital letters and digits, padded with spaces: a repaired frame must look like a real one. */
+    internal fun addressesLookRight(f: ByteArray): Boolean {
+        var i = 0
+        while (i + 7 <= f.size) {
+            var pad = false
+            for (k in 0 until 6) {
+                val c = ((f[i + k].toInt() and 0xff) shr 1).toChar()
+                if (c == ' ') pad = true
+                else if (pad || !(c in 'A'..'Z' || c in '0'..'9')) return false
+            }
+            if (((f[i].toInt() and 0xff) shr 1) == ' '.code) return false // no empty callsign
+            if (f[i + 6].toInt() and 1 == 1) return i >= 7 && i + 9 <= f.size && f[i + 7].toInt() and 0xff == 0x03
+            i += 7
+        }
+        return false
     }
 
     /** CRC-16/X.25 (the AX.25 frame check). */

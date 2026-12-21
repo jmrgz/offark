@@ -98,9 +98,68 @@ class AprsTest {
         val noise = ShortArray(16_000 * 10) { (r.nextDouble(-1.0, 1.0) * 9000).toInt().toShort() }
         assertEquals(0, Aprs.Receiver().feed(noise).size)
         assertEquals(0, Aprs.Receiver().feed(org.offark.app.tools.algo.SoundModem.encode("hola que tal")).size)
-        // a damaged packet (one byte changed after the CRC was made) is dropped
-        val f = frame("EA1ABC", "APRS", emptyList(), "!4024.50N/00342.20W>x"); f[20] = (f[20] + 1).toByte()
+        // a packet damaged in several places is dropped (one bit or one NRZI level is repaired: see below)
+        val f = frame("EA1ABC", "APRS", emptyList(), "!4024.50N/00342.20W>x"); f[20] = (f[20].toInt() xor 0x5A).toByte()
         assertEquals(0, hear(afsk(f)).size)
         assertNotNull(Aprs.parse(frame("EA1ABC", "APRS", emptyList(), ">ok").copyOfRange(0, 19)))
+    }
+
+    // ---- through the air: a speaker, a room and a phone's microphone (diagnostic matrix, printed)
+    private fun air(x: ShortArray, echo: Double, delayMs: Int, rt60: Double, wet: Double, stretch: Double, seed: Int): ShortArray {
+        val rate = 16_000
+        val rnd = Random(seed)
+        // a different sample clock in the speaker: resample by [stretch]
+        val n = (x.size / stretch).toInt()
+        val y = DoubleArray(n) { i -> val p = i * stretch; val k = p.toInt(); val f = p - k
+            if (k + 1 < x.size) x[k] * (1 - f) + x[k + 1] * f else 0.0 }
+        val out = y.copyOf()
+        val dl = rate * delayMs / 1000
+        if (echo > 0) for (i in dl until n) out[i] += echo * y[i - dl]
+        if (wet > 0) {
+            val len = (rt60 * rate).toInt()
+            val taps = (0 until 300).map { val d = rate / 200 + rnd.nextInt(len - rate / 200); d to (rnd.nextDouble(-1.0, 1.0) * kotlin.math.exp(-6.9 * d / len)) }
+            val norm = wet / kotlin.math.sqrt(taps.sumOf { it.second * it.second })
+            for ((d, g) in taps) { val k = g * norm; for (i in 0 until n - d) out[i + d] += k * y[i] }
+        }
+        return ShortArray(n) { out[it].toInt().coerceIn(-32768, 32767).toShort() }
+    }
+
+    /**
+     * Speaker → room → microphone. Hidden on 19 dec after it read nothing from a PC's speakers (most likely the sound
+     * went to a headset, as with DTMF on 21 dec). What it must survive; a hall's reverb (RT60 0.3 s at half the level of
+     * the sound, or longer), or one tone 12 dB under the other plus an echo, stay out of reach of 1200-baud AFSK.
+     */
+    @Test fun throughTheAir() {
+        val f = frame("EA1ABC-9", "APRS", listOf("WIDE1-1"), "!4024.50N/00342.20W>Ruta a Navacerrada")
+        val failed = ArrayList<String>()
+        for ((name, s) in listOf("flat" to afsk(f), "tilt-7dB" to afsk(f, spaceGain = 0.45), "tilt+7dB" to afsk(f, markGain = 0.45), "tilt-12dB" to afsk(f, spaceGain = 0.25)))
+            for ((label, a) in listOf(
+                "clock+0.1%" to air(s, 0.0, 0, 0.0, 0.0, 1.001, 1),
+                "clock-0.5%" to air(s, 0.0, 0, 0.0, 0.0, 0.995, 1),
+                "echo.3@2ms" to air(s, 0.3, 2, 0.0, 0.0, 1.0, 1),
+                "echo.35@25ms" to air(s, 0.35, 25, 0.0, 0.0, 1.0, 1),
+                "rev.3/.3" to air(s, 0.0, 0, 0.3, 0.3, 1.0, 2),
+            )) {
+                if (name == "tilt-12dB" && label.startsWith("echo") || label == "rev.3/.3" && name in setOf("tilt+7dB", "tilt-12dB")) continue
+                val ok = (1..3).count { seed -> hear(a, 0.03, seed).any { it.text == "Ruta a Navacerrada" } }
+                if (ok < 3) failed += "$name $label $ok/3"
+            }
+        assertTrue(failed.isEmpty(), failed.joinToString())
+    }
+
+    @Test fun oneWrongBitIsRepaired() {
+        val f = frame("EA1ABC", "APRS", emptyList(), "!4024.50N/00342.20W>arreglado")
+        f[25] = (f[25].toInt() xor 0x08).toByte()
+        assertEquals("arreglado", hear(afsk(f)).single().text)
+    }
+
+    @Test fun aMinuteOfNoiseInventsNoPacket() {
+        // the repair tries ~1000 variants of every broken frame: noise must still give nothing
+        for (seed in 1..6) {
+            val r = Random(seed)
+            var lp = 0.0
+            val noise = ShortArray(16_000 * 10) { lp = lp * 0.6 + r.nextDouble(-1.0, 1.0) * 0.4; (lp * 20000).toInt().toShort() }
+            assertEquals(0, Aprs.Receiver().feed(noise).size, "seed $seed")
+        }
     }
 }
