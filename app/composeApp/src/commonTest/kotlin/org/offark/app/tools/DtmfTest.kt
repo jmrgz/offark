@@ -52,4 +52,37 @@ class DtmfTest {
         val chord = ShortArray(16_000) { (sin(2 * PI * 440.0 * it / 16_000) * 9000 + sin(2 * PI * 554.0 * it / 16_000) * 9000).toInt().toShort() }
         assertEquals("", read(chord))
     }
+
+    /** Keys as a phone hears them from a cheap speaker across a room: uneven highs and lows, echo, noise, slightly off pitch. */
+    private fun room(keys: String, rowGain: Double, colGain: Double, offPitch: Double, noise: Double, seed: Int): ShortArray {
+        val rate = Dtmf.RATE
+        val out = ArrayList<Double>()
+        repeat(rate / 5) { out += 0.0 }
+        for (k in keys) {
+            val r = Dtmf.KEYS.indexOfFirst { k in it }
+            val c = Dtmf.KEYS[r].indexOf(k)
+            val n = rate * 250 / 1000
+            for (i in 0 until n) {
+                val t = i.toDouble() / rate
+                out += 0.3 * (rowGain * sin(2 * PI * Dtmf.ROWS[r] * offPitch * t) + colGain * sin(2 * PI * Dtmf.COLS[c] * offPitch * t))
+            }
+            repeat(rate / 4) { out += 0.0 }
+        }
+        val dry = out.toDoubleArray()
+        val wet = DoubleArray(dry.size) { i ->
+            dry[i] + (if (i >= 400) 0.35 * dry[i - 400] else 0.0) + (if (i >= 960) 0.2 * dry[i - 960] else 0.0)
+        }
+        val rnd = Random(seed)
+        return ShortArray(wet.size) { i -> ((wet[i] + rnd.nextDouble(-noise, noise)) * Short.MAX_VALUE).toInt().coerceIn(-32768, 32767).toShort() }
+    }
+
+    /** Seen on a real phone (21 dec): from a PC speaker it lost 1, 3, 7, 9 and * and read # three times. */
+    @Test fun aCheapSpeakerAcrossTheRoom() {
+        val db10 = 3.16
+        for ((rowGain, colGain) in listOf(1.0 to 1.0, 1.0 to 1 / db10, 1 / db10 to 1.0)) {
+            for (pitch in listOf(0.985, 1.0, 1.015)) {
+                assertEquals(Dtmf.ALL, read(room(Dtmf.ALL, rowGain, colGain, pitch, 0.04, 7)), "rows $rowGain cols $colGain pitch $pitch")
+            }
+        }
+    }
 }

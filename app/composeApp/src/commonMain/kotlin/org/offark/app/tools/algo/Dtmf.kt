@@ -52,6 +52,10 @@ object Dtmf {
         private var held = 0
         private var reported: Char? = null
         private var quiet = 0
+        private var peak = 0.0
+        private var lastEnded: Char? = null
+        private var lastPeak = 0.0
+        private var sinceEnd = 1_000
 
         /** Feeds samples; returns the keys finished in them (usually none or one). */
         fun feed(samples: ShortArray): String {
@@ -62,7 +66,9 @@ object Dtmf {
                 samples.copyInto(block, filled, i, i + take)
                 filled += take; i += take
                 if (filled == N) {
-                    step(detect(block))?.let { out.append(it) }
+                    var e = 0.0
+                    for (v in block) e += v.toDouble() * v
+                    step(detect(block, reported), e)?.let { out.append(it) }
                     // Blocks overlap by half: a new one every 12.8 ms, so short keys are not missed
                     block.copyInto(block, 0, HOP, N)
                     filled = N - HOP
@@ -71,46 +77,67 @@ object Dtmf {
             return out.toString()
         }
 
-        private fun step(key: Char?): Char? {
+        private fun step(key: Char?, energy: Double): Char? {
+            sinceEnd++
             if (key == null) {
                 // three silent blocks (about 38 ms, the shortest pause the DTMF standard allows) end the key: the
                 // same key can then come again. Fewer, and a dip of the sound in the middle of a key read it twice
-                if (++quiet >= 3) reported = null
+                // While the sound stays loud it is the same key blurred by the room, not a pause
+                val silent = reported == null || energy < peak * 0.25
+                if (silent && ++quiet >= 3 && reported != null) { lastEnded = reported; lastPeak = peak; sinceEnd = 0; reported = null }
                 candidate = null; held = 0
                 return null
             }
             quiet = 0
             if (key == candidate) held++ else { candidate = key; held = 1 }
-            if (held >= 2 && key != reported) { reported = key; return key }
-            return null
+            if (key == reported) { if (energy > peak) peak = energy; return null }
+            if (held < 2) return null
+            // The room's echo of the key that has just ended (much weaker, within ~150 ms) is not a new key
+            if (key == lastEnded && sinceEnd < ECHO_BLOCKS && energy < lastPeak * ECHO_SHARE) return null
+            reported = key; peak = energy
+            return key
         }
     }
 
     private const val N = 410
     private const val HOP = N / 2
+    /** Row and column may differ by up to 12 dB (a cheap speaker, a room that swallows some notes). */
+    private const val TWIST = 16.0
+    /** Share of the block's sound that the two tones must carry (the rest: noise, echo of the last key). */
+    private const val TONAL = 0.5
+    /** An echo is under this share of the key's loudest block (−3 dB) and within this many blocks (~150 ms). */
+    private const val ECHO_SHARE = 0.5
+    private const val ECHO_BLOCKS = 12
 
-    /** The key in one block, or null. */
-    internal fun detect(x: ShortArray): Char? {
+    /** The key in one block, or null. [holding] is the key heard just before: it may go on with looser checks (a dip, an echo). */
+    internal fun detect(x: ShortArray, holding: Char? = null): Char? {
         var energy = 0.0
         for (s in x) energy += s.toDouble() * s
         // Too quiet to be a key (below about -60 dBFS)
         if (energy / x.size < 1e3 * 1.07) return null
-        val rows = DoubleArray(4) { goertzel(x, ROWS[it]) }
-        val cols = DoubleArray(4) { goertzel(x, COLS[it]) }
+        // Each tone is looked for a little above and below too: the standard lets a sender be 1.5 % off pitch
+        val rows = DoubleArray(4) { tone(x, ROWS[it]) }
+        val cols = DoubleArray(4) { tone(x, COLS[it]) }
         val r = rows.indices.maxBy { rows[it] }
         val c = cols.indices.maxBy { cols[it] }
-        // Each must stand out over the rest of its group (6 dB)...
+        val key = KEYS[r][c]
+        val going = key == holding
+        val over = if (going) 2.0 else 4.0
+        // Each must stand out over the rest of its group (6 dB; 3 dB to go on)...
         for (k in 0 until 4) {
-            if (k != r && rows[k] * 4 > rows[r]) return null
-            if (k != c && cols[k] * 4 > cols[c]) return null
+            if (k != r && rows[k] * over > rows[r]) return null
+            if (k != c && cols[k] * over > cols[c]) return null
         }
-        // ...be within 8 dB of each other (twist)...
-        if (rows[r] > cols[c] * 6.3 || cols[c] > rows[r] * 6.3) return null
+        // ...be within 12 dB of each other (twist; 20 dB to go on)...
+        val twist = if (going) 100.0 else TWIST
+        if (rows[r] > cols[c] * twist || cols[c] > rows[r] * twist) return null
         // ...and carry most of the sound: Goertzel power of a pure tone is about N/2 × the mean square × N
         val tonal = (rows[r] + cols[c]) * 2.0 / N
-        if (tonal < energy * 0.6) return null
-        return KEYS[r][c]
+        if (tonal < energy * (if (going) TONAL / 2 else TONAL)) return null
+        return key
     }
+
+    private fun tone(x: ShortArray, f: Double): Double = maxOf(goertzel(x, f), goertzel(x, f * 0.988), goertzel(x, f * 1.012))
 
     private fun goertzel(x: ShortArray, f: Double): Double {
         val w = 2 * cos(2 * PI * f / RATE)
