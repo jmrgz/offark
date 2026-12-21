@@ -77,6 +77,8 @@ import java.util.concurrent.ConcurrentHashMap
 @SuppressLint("MissingPermission") // every call site checks hasPermissions() or catches SecurityException
 class BleTransport(private val ctx: Context) : MeshRadio {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    /** Only for closing GATT clients: never cancelled, so a close started by stop() still finishes. */
+    private val cleanup = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val manager = ctx.getSystemService(BluetoothManager::class.java)
     private val adapter: BluetoothAdapter? get() = manager?.adapter
     private var listener: MeshRadioListener? = null
@@ -529,7 +531,8 @@ class BleTransport(private val ctx: Context) : MeshRadio {
             clientLinks.remove(device.address, this)
             val g = gatt ?: return
             // A short grace so the last write response is processed, then disconnect and free the client (avoids leaking GATT clients -> 133).
-            scope.launch {
+            // On its own scope: stop() cancels [scope] right after tearDown(), which used to skip the close (leaked clients)
+            cleanup.launch {
                 delay(300)
                 guarded("disconnect") { g.disconnect() }
                 delay(200)

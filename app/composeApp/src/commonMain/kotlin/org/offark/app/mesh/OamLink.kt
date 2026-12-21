@@ -18,7 +18,9 @@ object OamLink {
         for (f in session.start(clock())) pipe.send(f)
         while (!session.isDone) {
             val frame = pipe.receive(pollMs)
-            val out = if (frame != null) session.onFrame(frame, clock()) else session.onTick(clock())
+            // The time limits are checked after every frame too: a peer sending a byte now and then (never a second of
+            // silence) used to keep its session, and with it the mesh's other work, open for hours.
+            val out = if (frame != null) session.onFrame(frame, clock()) + session.onTick(clock()) else session.onTick(clock())
             for (f in out) pipe.send(f)
             if (frame == null && pipe.isClosed && !session.isDone) session.linkLost()
         }

@@ -35,7 +35,7 @@ object MessagesMeshStore : MeshStore {
         MessagesMesh.commit(b)
         val (boardLoud, boardQuiet) = BoardAlerts.classify(Tablon.entries().filter { it.item.id !in boardBefore })
         val newMessages = Messages.inbox.filter { it.id !in inboxBefore }
-            .map { (Messages.contact(it.from)?.name ?: it.from.take(8)) to (it.kind == MsgKind.SOS.code) }
+            .map { (Messages.senderContact(it)?.name ?: it.from.take(8)) to (it.kind == MsgKind.SOS.code) }
         val handed = ArrayList<Pair<String, Int>>()
         val delivered = ArrayList<String>()
         for (s in Messages.sent) {

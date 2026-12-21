@@ -469,7 +469,10 @@ private fun InboxRow(m: InboxItem, lang: String, onClick: () -> Unit) {
                 tint = if (sos && !night) brand.emergency else MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(senderName(m.from), style = MaterialTheme.typography.titleSmall, fontWeight = if (m.read) FontWeight.Normal else FontWeight.Bold)
+                Text(
+                    Messages.senderContact(m)?.name ?: if (m.verified == false) "⚠ " + stringResource(Res.string.msg_address_short, m.from.take(8)) else senderName(m.from),
+                    style = MaterialTheme.typography.titleSmall, fontWeight = if (m.read) FontWeight.Normal else FontWeight.Bold,
+                )
                 Text(m.text, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
                 Text(formatDateTime(m.sentAt, lang), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -875,7 +878,7 @@ private fun MessageView(id: String) {
                     .padding(horizontal = 12.dp, vertical = 4.dp),
             )
         }
-        val c = Messages.contact(m.from)
+        val c = Messages.senderContact(m)
         Text(
             if (c != null) stringResource(Res.string.msg_from, c.name) else stringResource(Res.string.msg_from_unknown, m.from.chunked(8).joinToString(" ")),
             style = MaterialTheme.typography.headlineSmall,

@@ -103,7 +103,11 @@ object MessagesMesh {
         val box = bridge.node.box
         val now = nowMillis()
         // Carried: what the box holds now + what the app added since the snapshot.
+        // Deleted by the user while the session ran (in the snapshot, gone from Messages now): stays deleted
+        val nowCarried = Messages.carried.mapTo(HashSet()) { it.tid }
+        val deleted = bridge.baseCarried.filterTo(HashSet()) { it !in nowCarried }
         val fromBox = box.heldMessages.filter { !it.own }.map { carriedItem(it.env, it.receivedAt, handed = it.handed) }
+            .filter { it.tid !in deleted }
         val boxTids = fromBox.mapTo(HashSet()) { it.tid }
         val added = Messages.carried.filter { it.tid !in bridge.baseCarried && it.tid !in boxTids && !box.hasTombstone(hexToBytes(it.tid)!!) }
         val keptUris = Messages.carried.associate { it.tid to it.uri }

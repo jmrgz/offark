@@ -156,6 +156,11 @@ class MuleBox(val phoneSecret: ByteArray, var config: MuleConfig = MuleConfig())
     private fun offerMessage(env: Envelope, now: Long, isForMe: (ByteArray) -> Boolean): Offer {
         val k = env.id.key()
         if (k in tombstones) return Offer.Duplicate
+        // For me: before looking at receipts. The ackHash travels unsigned, so a peer holding the message could send
+        // a receipt it made up plus the message with a matching hash, and the receipt check below would bury it here,
+        // at its destination. Messages for me are never held, so here a tombstone only comes from deliveredToMe.
+        // (Hops do not matter any more: it has arrived.)
+        if (isForMe(env.destination)) return Offer.ForMe(env)
         messages[k]?.let { held ->
             mergeSketchInto(held, env.sketch, now)
             return Offer.Duplicate
@@ -169,7 +174,6 @@ class MuleBox(val phoneSecret: ByteArray, var config: MuleConfig = MuleConfig())
             }
         }
         if (env.hops >= Envelope.MAX_HOPS) return Offer.Rejected("too many hops")
-        if (isForMe(env.destination)) return Offer.ForMe(env)
         val stored = env.withHops(env.hops + 1).withSketch(markMine(env.sketch, env.id))
         put(HeldMessage(stored, now, own = false))
         trimToQuota(MeshDay.of(now))

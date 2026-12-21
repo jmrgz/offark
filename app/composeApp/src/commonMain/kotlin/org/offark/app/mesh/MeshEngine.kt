@@ -361,7 +361,9 @@ class MeshEngine(
             if (global && now - (lastLogged[key] ?: 0L) >= 5_000) {
                 lastLogged[key] = now
                 if (lastLogged.size > 256) lastLogged.entries.removeAll { now - it.value > 600_000 }
-                MeshDiag.peerSeen(now, key.removePrefix("mac:").take(8), rssi, txPower)
+                // The ephemeral id as is; a Bluetooth address (peers without our advert) only as a short hash, never itself
+                val shown = if (key.startsWith("mac:")) "mac#" + (key.hashCode().toUInt() % 65536u).toString(16) else key.take(8)
+                MeshDiag.peerSeen(now, shown, rssi, txPower)
             }
             val n = peers.nearby(now, profile.nearbyWindowMs)
             if (n != nearby) { nearby = n; if (global) MeshState.nearby = n; host.onStatusChanged() }

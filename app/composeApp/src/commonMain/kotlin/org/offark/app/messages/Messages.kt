@@ -338,6 +338,12 @@ object Messages {
 
     fun contact(address: String) = contacts.firstOrNull { it.address == address }
 
+    /**
+     * The contact's name for a received message, only if its signature did not fail: anyone with my public address
+     * can write "from Mum" on a message, and an SOS with a made-up position must not show as hers.
+     */
+    fun senderContact(m: InboxItem): Contact? = if (m.verified == false) null else contact(m.from)
+
     fun displayName(address: String): String? = contact(address)?.name ?: if (address == identity?.address?.toHex()) "" else null
 
     suspend fun addContact(publicKey: ByteArray, name: String): Contact {

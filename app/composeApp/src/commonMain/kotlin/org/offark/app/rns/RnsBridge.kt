@@ -54,7 +54,7 @@ object RnsBridge {
                 if (!Messages.loaded) runCatching { Messages.load() }
                 val r = runCatching { Messages.ingestNetworkPaper(e.paper) }.getOrNull()
                 if (r is Ingest.NewMessage) {
-                    val name = Messages.contact(r.item.from)?.name ?: node.peer(r.item.from)?.name ?: r.item.from.take(8)
+                    val name = Messages.senderContact(r.item)?.name ?: r.item.from.take(8)
                     news += name to (r.item.kind == org.offark.app.messages.MsgKind.SOS.code)
                 }
             }
@@ -62,7 +62,7 @@ object RnsBridge {
                 if (!Messages.loaded) runCatching { Messages.load() }
                 val r = runCatching { Messages.ingestNetworkPacked(e.packed) }.getOrNull()
                 if (r is Ingest.NewMessage) {
-                    val name = Messages.contact(r.item.from)?.name ?: node.peer(r.item.from)?.name ?: r.item.from.take(8)
+                    val name = Messages.senderContact(r.item)?.name ?: r.item.from.take(8)
                     news += name to (r.item.kind == org.offark.app.messages.MsgKind.SOS.code)
                 }
             }

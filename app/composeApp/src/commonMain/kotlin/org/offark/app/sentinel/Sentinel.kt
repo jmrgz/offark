@@ -144,7 +144,7 @@ object SentinelGuard {
         var seen = KeyValueStore.get(K_MESH_SEEN)?.toLongOrNull() ?: 0L
         val now = nowMillis()
         // By this phone's own clock (when it arrived): an old sentinel phone with the wrong time must still ring
-        val fresh = Messages.inbox.filter { it.kind == MsgKind.SENTINEL.code && it.from == from && it.receivedAt > seen }.sortedBy { it.receivedAt }
+        val fresh = Messages.inbox.filter { it.kind == MsgKind.SENTINEL.code && it.from == from && it.verified != false && it.receivedAt > seen } // a bad signature is someone else.sortedBy { it.receivedAt }
         for (m in fresh) {
             seen = maxOf(seen, m.receivedAt)
             if (now - m.receivedAt > MESH_FRESH_MS) continue

@@ -75,6 +75,23 @@ class MuleAndSimulatorTest {
     }
 
     @Test
+    fun aForgedReceiptCannotBuryAMessageAtItsDestination() {
+        // a peer holding M makes up a secret, sends its receipt and then M with the ackHash swapped to match it
+        val me = ByteArray(16).also { rnd.nextBytes(it) }
+        val forMe: (ByteArray) -> Boolean = { it.contentEquals(me) }
+        val evil = Receipts.newSecret()
+        val body = paper(me)
+        val m = Envelope.message(body, today, 14, Receipts.hashOf(Receipts.newSecret()))
+        val swapped = Envelope.message(body, today, 14, Receipts.hashOf(evil))
+        val box = MuleBox(ByteArray(32))
+        box.offer(Envelope.receipt(m.id, evil, today, 14), now, forMe)
+        assertIs<Offer.ForMe>(box.offer(swapped, now, forMe))
+        // once opened, it is not taken again
+        box.deliveredToMe(m, null, false, now)
+        assertEquals(Offer.Duplicate, box.offer(m, now, forMe))
+    }
+
+    @Test
     fun receiptsPurgeAndDeliver() {
         val secret = Receipts.newSecret()
         val e = Envelope.message(paper(), today, 14, Receipts.hashOf(secret))
