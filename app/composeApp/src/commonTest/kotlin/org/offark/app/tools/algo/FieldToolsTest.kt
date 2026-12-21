@@ -43,6 +43,24 @@ class FieldToolsTest {
     }
 
     @Test
+    fun vectorDetectorStillSeesASlowApproachAfterManyPasses() {
+        val m = MetalDetector3D()
+        val rnd = kotlin.random.Random(2)
+        fun noisy(x: Double) = Vec3(x + rnd.nextDouble(-0.4, 0.4), 20.0 + rnd.nextDouble(-0.4, 0.4), -40.0 + rnd.nextDouble(-0.4, 0.4))
+        repeat(MetalDetector3D.LEARN_SAMPLES) { m.add(noisy(0.0)) }
+        val t0 = m.thresholdUt
+        // ten passes: a key brought in slowly over 4 s (50 Hz) to 5 µT, then taken away
+        repeat(10) { pass ->
+            var seen = false
+            for (i in 0..200) { if (m.detected(m.add(noisy(5.0 * i / 200)))) seen = true }
+            for (i in 200 downTo 0) m.add(noisy(5.0 * i / 200))
+            repeat(100) { m.add(noisy(0.0)) }
+            assertTrue(seen, "pass $pass, threshold ${m.thresholdUt}")
+        }
+        assertEquals(t0, m.thresholdUt)
+    }
+
+    @Test
     fun lightningThreeSecondsPerKilometre() {
         near(Lightning.distanceKm(3.0), 1.03, 0.01)
         near(Lightning.distanceKm(30.0), 10.3, 0.05)
