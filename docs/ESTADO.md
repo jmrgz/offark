@@ -5,7 +5,7 @@
 
 ## ▶ Retomar aquí (21 dic, madrugada): 0.1.7 en marcha en `feat/0.1.7`
 
-Rama `feat/0.1.7` (sale de `feat/0.1.6`), 911 pruebas, 0 fallos. Todavía con versionCode 8 / 0.1.6 en el código:
+Rama `feat/0.1.7` (sale de `feat/0.1.6`), 917 pruebas, 0 fallos (tras la revisión de código R17, 03:30). Todavía con versionCode 8 / 0.1.6 en el código:
 subir a 9 / 0.1.7 al preparar la subida (las novedades de Play ya están en `changelogs/9.txt`, 4 idiomas).
 
 | Qué | Estado |
