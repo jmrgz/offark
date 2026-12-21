@@ -7,3 +7,4 @@
 • GPS: warns if the phone clock is wrong.
 • Feels-like temperature in Calculators.
 • More careful AI with health, water and food.
+• Notices on time even with the phone asleep.

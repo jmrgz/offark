@@ -7,3 +7,4 @@
 • GPS: avisa si el reloj del móvil va mal.
 • Sensación térmica en Calculadoras.
 • IA más prudente con salud, agua y comida.
+• Avisos a su hora aunque el móvil duerma.

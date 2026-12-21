@@ -7,3 +7,4 @@
 • GPS : signale si l’horloge du téléphone est fausse.
 • Température ressentie dans Calculatrices.
 • IA plus prudente sur santé, eau et nourriture.
+• Alertes à l’heure même téléphone en veille.

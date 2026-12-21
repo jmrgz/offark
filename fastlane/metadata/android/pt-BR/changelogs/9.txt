@@ -7,3 +7,4 @@
 • GPS: avisa se o relógio do celular está errado.
 • Sensação térmica nas Calculadoras.
 • IA mais cuidadosa com saúde, água e comida.
+• Avisos na hora mesmo com o celular dormindo.
