@@ -135,6 +135,13 @@ class MuleAndSimulatorTest {
         assertTrue(box.mergeSketch(e.id.copyOf(8), other, now))
         assertTrue(Sketch.popCount(box.message(e.id)!!.env.sketch!!) >= 2)
         assertTrue(!box.mergeSketch(e.id.copyOf(8), other, now)) // nothing new
+        // a forged sketch with every bit set is refused (it would make everyone evict the message first)
+        val before = Sketch.popCount(box.message(e.id)!!.env.sketch!!)
+        assertTrue(!box.mergeSketch(e.id.copyOf(8), ByteArray(Sketch.BYTES) { -1 }, now))
+        assertEquals(before, Sketch.popCount(box.message(e.id)!!.env.sketch!!))
+        val full = Envelope.message(paper(), today, 14, sketch = ByteArray(Sketch.BYTES) { -1 })
+        box.offer(full, now, notMe)
+        assertTrue(Sketch.popCount(box.message(full.id)!!.env.sketch!!) <= 1, "a first copy with a forged sketch starts again")
         // counter off: no bit
         val quiet = MuleBox(ByteArray(32), MuleConfig(counter = false))
         quiet.offer(e, now, notMe)

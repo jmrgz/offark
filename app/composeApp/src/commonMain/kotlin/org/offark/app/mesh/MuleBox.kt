@@ -125,6 +125,11 @@ class MuleBox(val phoneSecret: ByteArray, var config: MuleConfig = MuleConfig())
 
     private fun tombstone(tid: String, untilDay: Int) {
         tombstones[tid] = maxOf(untilDay, tombstones[tid] ?: 0)
+        // Bounded: junk plus its own valid receipt makes a tombstone, and a peer could send thousands. The ones that
+        // end soonest go first.
+        if (tombstones.size > MAX_TOMBSTONES) {
+            tombstones.entries.sortedBy { it.value }.take(tombstones.size - MAX_TOMBSTONES).map { it.key }.forEach { tombstones.remove(it) }
+        }
     }
 
     // ---------------------------------------------------------------- own messages
@@ -174,7 +179,9 @@ class MuleBox(val phoneSecret: ByteArray, var config: MuleConfig = MuleConfig())
             }
         }
         if (env.hops >= Envelope.MAX_HOPS) return Offer.Rejected("too many hops")
-        val stored = env.withHops(env.hops + 1).withSketch(markMine(env.sketch, env.id))
+        // The same limit on the sketch of a first copy: an implausible one starts again from my bit
+        val incoming = env.sketch?.let { if (Sketch.popCount(it) > MAX_BITS) Sketch.empty() else it }
+        val stored = env.withHops(env.hops + 1).withSketch(markMine(incoming, env.id))
         put(HeldMessage(stored, now, own = false))
         trimToQuota(MeshDay.of(now))
         return if (k in messages) Offer.Accepted else Offer.Full
@@ -223,6 +230,9 @@ class MuleBox(val phoneSecret: ByteArray, var config: MuleConfig = MuleConfig())
         if (sketch == null) return false
         val merged = Sketch.or(mine, sketch)
         if (merged.contentEquals(mine)) return false
+        // A sketch is unsigned: one with (nearly) every bit set would mark the message as "everywhere already", so
+        // every phone would evict it first and its sender would read "~600 phones". Real ones grow a few bits at a time.
+        if (Sketch.popCount(merged) - Sketch.popCount(mine) > MAX_NEW_BITS || Sketch.popCount(merged) > MAX_BITS) return false
         held.env = held.env.withSketch(merged)
         held.sketchChangedAt = now
         if (held.own) events += MuleEvent.SketchChanged(held.id.key())
@@ -249,7 +259,8 @@ class MuleBox(val phoneSecret: ByteArray, var config: MuleConfig = MuleConfig())
         val out = ArrayList<Pair<Int, ByteArray>>(messages.size + receipts.size + tombstones.size)
         messages.values.forEach { out += it.env.createdDay to it.id }
         receipts.values.forEach { out += it.env.createdDay to it.env.id }
-        tombstones.forEach { (t, until) -> if (t !in messages) hexToBytes(t)?.let { out += until to it } }
+        // Tombstones after what I hold (a flood of them must not push my own ids out of the filter)
+        tombstones.forEach { (t, until) -> if (t !in messages) hexToBytes(t)?.let { out += (until - TOMBSTONE_RANK) to it } }
         return out.sortedByDescending { it.first }.map { it.second }
     }
 
@@ -306,6 +317,13 @@ class MuleBox(val phoneSecret: ByteArray, var config: MuleConfig = MuleConfig())
     }
 
     companion object {
+        /** Tombstones kept at most (each is a 64-character key and a day). */
+        const val MAX_TOMBSTONES = 20_000
+        /** Most bits one merge may add, and most bits a sketch may have, before it is taken as forged (of 128). */
+        const val MAX_NEW_BITS = 32
+        const val MAX_BITS = 96
+        /** Days subtracted from a tombstone's end day in [syncIds], so it ranks after every held item. */
+        private const val TOMBSTONE_RANK = 100_000
         /**
          * Carried messages in eviction order, first = first to go (§3.5): most spread (counter),
          * then oldest, then without a stamp, then the one received first. Shared with Messages.

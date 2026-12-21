@@ -220,6 +220,8 @@ object Messages {
         private set
     private const val STORE_ID = "messages-lxmf"
     private const val KEY_HAD_IDENTITY = "messages.hadIdentity"
+    /** Messages kept from unknown senders whose signature could not be checked. */
+    const val MAX_STRANGERS = 200
     private const val KEY_READ_FAILED = "messages.readFailedAt"
 
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
@@ -524,9 +526,16 @@ object Messages {
     internal fun receiveFromMesh(m: LxOpened): Boolean {
         val id = m.messageId.toHex()
         if (inbox.any { it.id == id } || id in seen) return false
-        inbox.add(0, inboxItem(m))
+        val item = inboxItem(m)
+        inbox.add(0, item)
         inbox.sortByDescending { it.sentAt }
         remember(id)
+        // Anyone with my address can write to me: strangers whose signature does not check out get a bounded share
+        // of the inbox (the oldest go first), so a flood cannot bury my contacts' messages or swell the store.
+        if (item.verified != true && contact(item.from) == null) {
+            val strangers = inbox.filter { it.verified != true && contact(it.from) == null }
+            if (strangers.size > MAX_STRANGERS) strangers.sortedBy { it.receivedAt }.take(strangers.size - MAX_STRANGERS).forEach { inbox.remove(it) }
+        }
         return true
     }
 

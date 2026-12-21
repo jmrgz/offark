@@ -373,7 +373,7 @@ class BleTransport(private val ctx: Context) : MeshRadio {
     }
 
     private inner class ServerLink(val device: BluetoothDevice, override val frameSize: Int) : MeshLink {
-        val inbox = Channel<ByteArray>(Channel.UNLIMITED)
+        val inbox = Channel<ByteArray>(MAX_QUEUED_FRAMES) // bounded: a peer writing faster than the session reads must not fill memory
         @Volatile private var closed = false
         override val isClosed: Boolean get() = closed
 
@@ -438,7 +438,7 @@ class BleTransport(private val ctx: Context) : MeshRadio {
         private val subscribed = CompletableDeferred<Int>()
         @Volatile private var writeWait: CompletableDeferred<Int>? = null
         private var rx: BluetoothGattCharacteristic? = null
-        val inbox = Channel<ByteArray>(Channel.UNLIMITED)
+        val inbox = Channel<ByteArray>(MAX_QUEUED_FRAMES) // bounded: a peer writing faster than the session reads must not fill memory
         @Volatile private var closed = false
         @Volatile override var frameSize: Int = 20
             private set
@@ -493,12 +493,12 @@ class BleTransport(private val ctx: Context) : MeshRadio {
         override fun onCharacteristicWrite(g: BluetoothGatt, c: BluetoothGattCharacteristic, status: Int) { writeWait?.complete(status) }
 
         override fun onCharacteristicChanged(g: BluetoothGatt, c: BluetoothGattCharacteristic, value: ByteArray) {
-            if (c.uuid == TX) inbox.trySend(value.copyOf())
+            if (c.uuid == TX && inbox.trySend(value.copyOf()).isFailure) close() // a gap would corrupt the stream
         }
 
         @Deprecated("Android 12 and lower")
         override fun onCharacteristicChanged(g: BluetoothGatt, c: BluetoothGattCharacteristic) {
-            if (Build.VERSION.SDK_INT < 33 && c.uuid == TX) @Suppress("DEPRECATION") c.value?.let { inbox.trySend(it.copyOf()) }
+            if (Build.VERSION.SDK_INT < 33 && c.uuid == TX) @Suppress("DEPRECATION") c.value?.let { if (inbox.trySend(it.copyOf()).isFailure) close() }
         }
 
         override suspend fun send(frame: ByteArray) {
@@ -542,6 +542,8 @@ class BleTransport(private val ctx: Context) : MeshRadio {
     }
 
     companion object {
+        /** Frames waiting to be read per link (a 64 KB record is ~350 frames of 185 bytes). */
+        const val MAX_QUEUED_FRAMES = 1024
         /** OffArk Mesh (OAM v1) service and characteristics: random v4 UUIDs, fixed with this implementation. */
         val SERVICE: UUID = UUID.fromString("3480c7f0-0a02-4c1b-84f7-3831facc9e42")
         val RX: UUID = UUID.fromString("0bbf8f20-2d70-4e7f-8e2f-6fde8e501ac3")
