@@ -44,6 +44,7 @@
     <string name="baro_qnh_reset">Utiliser 1013,25</string>
     <string name="baro_trend_title">Tendance sur 3 heures</string>
     <string name="baro_trend_need">Il faut au moins 1 heure de relevés. Tant que cet écran est ouvert, un relevé est enregistré toutes les 10 minutes (ça ne fonctionne pas en arrière-plan, pour ne pas user la batterie). Laissez-le ouvert avec l’écran allumé ou rouvrez-le de temps en temps.</string>
+    <string name="baro_trend_need_bg">Il faut au moins 1 heure de relevés. Avec « M’avertir des tempêtes, OffArk fermé » activé, un relevé est enregistré toutes les 15 minutes même OffArk fermé : revenez dans une heure.</string>
     <string name="baro_trend_change">%1$s hPa en 3 h</string>
     <string name="baro_trend_approx">Estimé avec %1$s de relevés</string>
     <string name="baro_t_steady">Stable</string>

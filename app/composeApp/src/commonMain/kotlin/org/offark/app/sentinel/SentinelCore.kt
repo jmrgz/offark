@@ -3,6 +3,7 @@ package org.offark.app.sentinel
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 import kotlin.math.sqrt
+import org.offark.app.tools.algo.Vec3
 import kotlinx.coroutines.sync.withLock
 import org.offark.app.messages.LxCrypto
 import org.offark.app.messages.hexToBytes
@@ -14,11 +15,14 @@ import org.offark.app.messages.toHex
  * signed channel. docs/BACKLOG.md F45.
  */
 
-/** How easily a trigger fires: dB over the background noise, and m/s² of shaking. */
-enum class Sensitivity(val key: String, val noiseDb: Double, val knock: Double, val motion: Double) {
-    LOW("low", 22.0, 1.5, 0.10),
-    MEDIUM("medium", 15.0, 0.6, 0.04),
-    HIGH("high", 10.0, 0.25, 0.015);
+/**
+ * How easily a trigger fires: dB over the background noise, m/s² of shaking, share of the picture, µT of change in
+ * the magnetic field (door) and lux over twice the dark background (light).
+ */
+enum class Sensitivity(val key: String, val noiseDb: Double, val knock: Double, val motion: Double, val doorUt: Double, val lightLux: Double) {
+    LOW("low", 22.0, 1.5, 0.10, 25.0, 20.0),
+    MEDIUM("medium", 15.0, 0.6, 0.04, 12.0, 5.0),
+    HIGH("high", 10.0, 0.25, 0.015, 6.0, 2.0);
 
     companion object { fun of(key: String?) = entries.firstOrNull { it.key == key } ?: MEDIUM }
 }
@@ -161,6 +165,113 @@ class KnockDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
     companion object {
         const val WARMUP_SAMPLES = 25
         const val COOLDOWN_MS = 3_000L
+    }
+}
+
+/**
+ * Door opened (F45): the magnetometer, with a magnet on the door next to the phone on the frame, or the phone itself
+ * stuck to the door (turning it changes the Earth's field it sees by ~25 µT per 30°). Fed raw field vectors (µT,
+ * ~50 a second). The field is learnt when armed; a change over the threshold fires once, and again only after it
+ * has gone back near the learnt field ("closed"). Left open for a minute, the open field becomes the new normal,
+ * so closing it later fires too.
+ */
+class DoorDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
+    private val learn = ArrayList<Vec3>()
+    private var base: Vec3? = null
+    private var smooth: Vec3? = null
+    private var openSince = 0L
+    private var quietUntil = 0L
+    /** The last change from the learnt field, µT, for the live meter (0 while learning). */
+    var last = 0.0
+        private set
+    val learning: Boolean get() = base == null
+
+    fun feed(v: Vec3, nowMs: Long): Double? {
+        val sm = smooth?.let { Vec3(it.x * 0.7 + v.x * 0.3, it.y * 0.7 + v.y * 0.3, it.z * 0.7 + v.z * 0.3) } ?: v
+        smooth = sm
+        val b = base
+        if (b == null) {
+            learn += sm
+            if (learn.size >= WARMUP_SAMPLES) base = Vec3(learn.sumOf { it.x } / learn.size, learn.sumOf { it.y } / learn.size, learn.sumOf { it.z } / learn.size)
+            return null
+        }
+        val dx = sm.x - b.x; val dy = sm.y - b.y; val dz = sm.z - b.z
+        val d = sqrt(dx * dx + dy * dy + dz * dz)
+        last = d
+        val th = sensitivity.doorUt
+        if (openSince != 0L) {
+            if (d < th * 0.5) openSince = 0L
+            else if (nowMs - openSince > REBASE_MS) { base = sm; openSince = 0L; last = 0.0 }
+            return null
+        }
+        // Slow drift (temperature), only well below the threshold
+        if (d < th * 0.3) base = Vec3(b.x + dx * FOLLOW, b.y + dy * FOLLOW, b.z + dz * FOLLOW)
+        if (d < th) return null
+        openSince = nowMs
+        if (nowMs < quietUntil) return null
+        quietUntil = nowMs + COOLDOWN_MS
+        return d
+    }
+
+    /** Learns the field again from the next readings (on arming: the phone has just been put in place). */
+    fun relearn() { learn.clear(); base = null; smooth = null; openSince = 0L; last = 0.0 }
+
+    companion object {
+        const val WARMUP_SAMPLES = 50
+        const val COOLDOWN_MS = 3_000L
+        const val REBASE_MS = 60_000L
+        const val FOLLOW = 0.002
+    }
+}
+
+/**
+ * Light that appears in the dark (F45): someone's torch, a door to a lit room, a car's lights. Fed the light sensor
+ * (lux; it reports when the value changes). The dark background is learnt when armed and follows a darker room
+ * quickly and a brighter one very slowly; light over twice the background plus the sensitivity's lux fires, once
+ * until it is dark again (lit for a minute, that light becomes the background).
+ */
+class LightDetector(var sensitivity: Sensitivity = Sensitivity.MEDIUM) {
+    private var background: Double? = null
+    private var startedAt = 0L
+    private var lastAt = 0L
+    private var quietUntil = 0L
+    private var litSince = 0L
+    /** The last reading, lux, for the live meter. */
+    var last: Double? = null
+        private set
+    val backgroundLux: Double? get() = background
+
+    fun feed(lux: Double, nowMs: Long): Double? {
+        last = lux
+        val b = background ?: lux.also { background = it; startedAt = nowMs; lastAt = nowMs }
+        val dt = (nowMs - lastAt).coerceIn(0L, 60_000L) / 1000.0
+        lastAt = nowMs
+        val limit = b * 2 + sensitivity.lightLux
+        if (lux < limit) {
+            litSince = 0L
+            // Darker: follow at once; brighter (dawn, a screen far away): slowly, over minutes
+            background = if (lux < b) lux else b + (lux - b) * minOf(1.0, dt / RISE_S)
+            return null
+        }
+        // Still lit from the last alarm: once is enough; lit for a minute, it is the new normal
+        if (litSince != 0L) {
+            if (nowMs - litSince > REBASE_MS) { background = lux; litSince = 0L }
+            return null
+        }
+        if (nowMs - startedAt < WARMUP_MS || nowMs < quietUntil) return null
+        litSince = nowMs
+        quietUntil = nowMs + COOLDOWN_MS
+        return lux
+    }
+
+    fun relearn() { background = null; last = null; litSince = 0L }
+
+    companion object {
+        const val WARMUP_MS = 2_000L
+        const val COOLDOWN_MS = 10_000L
+        /** Seconds for the background to catch up with a slowly brighter room. */
+        const val RISE_S = 300.0
+        const val REBASE_MS = 60_000L
     }
 }
 

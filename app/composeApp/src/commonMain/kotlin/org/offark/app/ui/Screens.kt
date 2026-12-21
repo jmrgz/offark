@@ -52,6 +52,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -261,10 +262,17 @@ fun GuideScreen(library: Library, guideId: String, nav: AppNav) {
         AiTextSheet(doc, onDismiss = { aiOpen = false }, onKit = { aiOpen = false; nav.openUsb() })
     }
 
+    // Back from "Elegir en el mapa" (or any other screen) the guide opens where it was, not at the top (M2a)
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    LaunchedEffect(guide.id, blocks != null) {
+        if (blocks != null) GuideScroll.take(guide.id)?.let { (i, o) -> listState.scrollToItem(i, o) }
+    }
+    DisposableEffect(guide.id) { onDispose { GuideScroll.keep(guide.id, listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset) } }
     Centered {
       Box(Modifier.fillMaxSize()) {
        GuideTextScale {
         LazyColumn(
+            state = listState,
             contentPadding = PaddingValues(start = ScreenPadding, end = ScreenPadding, top = 8.dp, bottom = if (reader.state != ReadAloud.State.IDLE) 150.dp else 32.dp),
             verticalArrangement = Arrangement.spacedBy(if (easyOn) 20.dp else 12.dp),
             modifier = Modifier.fillMaxSize(),
@@ -736,3 +744,14 @@ private fun groupThousands(n: Int, lang: String): String =
 
 private fun formatKb(bytes: Int): String =
     if (bytes < 1_000_000) "${(bytes + 999) / 1000} KB" else "${bytes / 100_000 / 10.0} MB"
+
+/** Where each guide was left (in memory only, for 30 minutes): reopening it goes back there. */
+private object GuideScroll {
+    private class At(val index: Int, val offset: Int, val time: Long)
+    private val at = HashMap<String, At>()
+    fun keep(id: String, index: Int, offset: Int) {
+        if (index == 0 && offset == 0) at.remove(id) else at[id] = At(index, offset, org.offark.app.platform.nowMillis())
+    }
+    fun take(id: String): Pair<Int, Int>? =
+        at[id]?.takeIf { org.offark.app.platform.nowMillis() - it.time < 30 * 60_000L }?.let { it.index to it.offset }
+}

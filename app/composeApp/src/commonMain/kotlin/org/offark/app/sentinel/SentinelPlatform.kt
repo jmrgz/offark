@@ -56,6 +56,12 @@ expect object SentinelPlatform {
     fun cameraRotation(): Int
     /** Raw acceleration (m/s², gravity included), ~50 a second. */
     fun acceleration(): Flow<Vec3>
+    fun hasMagnetometer(): Boolean
+    /** Raw magnetic field in the phone's axes (µT), ~50 a second: a door opening (F45). */
+    fun magnetic(): Flow<Vec3>
+    fun hasLightSensor(): Boolean
+    /** The light sensor (lux), when it changes: light in the dark (F45). */
+    fun light(): Flow<Double>
     /** The private IPv4 addresses of this phone (hotspot first, then Wi-Fi). */
     fun lanAddresses(): List<String>
     /** Guard: listens on [port] (any free one if taken); returns the port, or -1. Each connection goes to [onLink]. */

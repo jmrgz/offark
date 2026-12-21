@@ -107,7 +107,7 @@
 
     <string name="sen_feature_title">Sentinel mode</string>
     <string name="sen_beta">BETA</string>
-    <string name="sen_feature_sub">A phone watches whatever you need (a door, a baby, the camp, the store room…) for noise, knocks, crying and movement, and alerts another phone. No internet.</string>
+    <string name="sen_feature_sub">A phone watches whatever you need (a door, a baby, the camp, the store room…) for noise, knocks, crying, movement, a door opening or light, and alerts another phone. No internet.</string>
     <string name="sen_beta_note">In testing (beta): it works on one phone, but between two phones it has had little testing. Try it before you rely on it.</string>
     <string name="sen_w_sched">Scheduled arming</string>
     <string name="sen_w_sched_text">Arms itself every day at the start time and disarms at the end time. Arming or disarming by hand is respected until the next change.</string>
@@ -163,4 +163,13 @@
     <string name="sen_w_video">Allow watching the camera live from the guard</string>
     <string name="sen_w_video_note">The guard will see what this camera sees (a few pictures a second), encrypted with this pairing. While it watches, this screen says so in big letters.</string>
     <string name="sen_w_watched">📹 The guard is watching the camera</string>
+    <string name="sen_kind_door">door</string>
+    <string name="sen_kind_light">light</string>
+    <string name="sen_w_door">Door opened (magnet)</string>
+    <string name="sen_w_door_note">Put the phone on the door frame with a magnet on the door next to it (a fridge magnet will do), or stick the phone to the door itself. The field is learnt when it arms.</string>
+    <string name="sen_w_door_level">Change in the field %1$s µT</string>
+    <string name="sen_w_light">Light in the dark</string>
+    <string name="sen_w_light_note">Phone face up in a dark room, screen off: a torch, a lamp or a door to a lit room sets it off. The dark is learnt when it arms.</string>
+    <string name="sen_w_light_level">Light %1$s lux (dark learnt: %2$s lux)</string>
+    <string name="sen_w_learning">Learning the field…</string>
 </resources>

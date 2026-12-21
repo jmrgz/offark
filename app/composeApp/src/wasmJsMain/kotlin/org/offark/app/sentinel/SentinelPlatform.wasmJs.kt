@@ -15,6 +15,10 @@ actual object SentinelPlatform {
     actual fun micPieces(): Flow<ShortArray> = emptyFlow()
     actual fun speaker(rate: Int): SoundOut? = null
     actual fun acceleration(): Flow<Vec3> = emptyFlow()
+    actual fun hasMagnetometer(): Boolean = false
+    actual fun magnetic(): Flow<Vec3> = emptyFlow()
+    actual fun hasLightSensor(): Boolean = false
+    actual fun light(): Flow<Double> = emptyFlow()
     actual fun lanAddresses(): List<String> = emptyList()
     actual fun listen(port: Int, onLink: (LineLink) -> Unit): Int = -1
     actual fun stopListening() {}

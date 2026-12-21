@@ -115,7 +115,7 @@ private fun TrendCard() {
     val trend = remember(log) { Pressure.trend(log) }
     SectionTitle(stringResource(Res.string.baro_trend_title))
     if (trend == null) {
-        NoteCard(stringResource(Res.string.baro_trend_need))
+        NoteCard(stringResource(if (ToolsData.stormWatch) Res.string.baro_trend_need_bg else Res.string.baro_trend_need))
     } else {
         val label = stringResource(
             when (trend.direction) {

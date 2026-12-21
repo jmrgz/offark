@@ -107,7 +107,7 @@
 
     <string name="sen_feature_title">Mode sentinelle</string>
     <string name="sen_beta">BÊTA</string>
-    <string name="sen_feature_sub">Un téléphone surveille ce que vous voulez (une porte, un bébé, le campement, la réserve…) : bruit, coups, pleurs et mouvement, et prévient un autre téléphone. Sans internet.</string>
+    <string name="sen_feature_sub">Un téléphone surveille ce que vous voulez (une porte, un bébé, le campement, la réserve…) : bruit, coups, pleurs, mouvement, porte ouverte ou lumière, et prévient un autre téléphone. Sans internet.</string>
     <string name="sen_beta_note">En test (bêta) : il fonctionne sur un téléphone, mais entre deux téléphones il a été peu testé. Faites un essai avant de vous y fier.</string>
     <string name="sen_w_sched">Armement programmé</string>
     <string name="sen_w_sched_text">S’arme seul chaque jour à l’heure de début et se désarme à l’heure de fin. L’armer ou le désarmer à la main est respecté jusqu’au changement suivant.</string>
@@ -163,4 +163,13 @@
     <string name="sen_w_video">Permettre de voir la caméra en direct depuis le gardien</string>
     <string name="sen_w_video_note">Le gardien verra ce que voit cette caméra (quelques images par seconde), chiffré avec cet appairage. Pendant qu’il regarde, cet écran l’affiche en grand.</string>
     <string name="sen_w_watched">📹 Le gardien regarde la caméra</string>
+    <string name="sen_kind_door">porte</string>
+    <string name="sen_kind_light">lumière</string>
+    <string name="sen_w_door">Porte ouverte (aimant)</string>
+    <string name="sen_w_door_note">Posez le téléphone sur le cadre de la porte avec un aimant sur la porte à côté (un aimant de frigo suffit), ou collez le téléphone sur la porte elle-même. Le champ est appris à l’armement.</string>
+    <string name="sen_w_door_level">Changement du champ %1$s µT</string>
+    <string name="sen_w_light">Lumière dans le noir</string>
+    <string name="sen_w_light_note">Téléphone écran vers le haut dans une pièce sombre, écran éteint : une lampe torche, une lampe ou une porte vers une pièce éclairée le déclenchent. Le noir est appris à l’armement.</string>
+    <string name="sen_w_light_level">Lumière %1$s lux (noir appris : %2$s lux)</string>
+    <string name="sen_w_learning">Apprentissage du champ…</string>
 </resources>

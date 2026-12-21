@@ -106,6 +106,36 @@ actual object SentinelPlatform {
         awaitClose { sm.unregisterListener(listener) }
     }
 
+    private fun sensorManager() = ctx.getSystemService(Context.SENSOR_SERVICE) as? SensorManager
+
+    actual fun hasMagnetometer(): Boolean = sensorManager()?.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD) != null
+
+    actual fun magnetic(): Flow<Vec3> = callbackFlow {
+        val sm = sensorManager()
+        val sensor = sm?.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD)
+        if (sm == null || sensor == null) { close(); return@callbackFlow }
+        val listener = object : SensorEventListener {
+            override fun onSensorChanged(e: SensorEvent) { trySend(Vec3(e.values[0].toDouble(), e.values[1].toDouble(), e.values[2].toDouble())) }
+            override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {}
+        }
+        sm.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_GAME)
+        awaitClose { sm.unregisterListener(listener) }
+    }
+
+    actual fun hasLightSensor(): Boolean = sensorManager()?.getDefaultSensor(Sensor.TYPE_LIGHT) != null
+
+    actual fun light(): Flow<Double> = callbackFlow {
+        val sm = sensorManager()
+        val sensor = sm?.getDefaultSensor(Sensor.TYPE_LIGHT)
+        if (sm == null || sensor == null) { close(); return@callbackFlow }
+        val listener = object : SensorEventListener {
+            override fun onSensorChanged(e: SensorEvent) { trySend(e.values[0].toDouble()) }
+            override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {}
+        }
+        sm.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_NORMAL)
+        awaitClose { sm.unregisterListener(listener) }
+    }
+
     actual fun lanAddresses(): List<String> = SentinelLink.lanAddresses()
 
     actual fun listen(port: Int, onLink: (LineLink) -> Unit): Int = SentinelLink.listen(port, onLink)

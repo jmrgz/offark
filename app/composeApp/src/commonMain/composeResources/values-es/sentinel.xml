@@ -107,7 +107,7 @@
 
     <string name="sen_feature_title">Modo centinela</string>
     <string name="sen_beta">BETA</string>
-    <string name="sen_feature_sub">Un móvil vigila lo que quieras (una puerta, a un bebé, el campamento, el almacén…) con ruido, golpes, llanto y movimiento, y avisa a otro móvil. Sin internet.</string>
+    <string name="sen_feature_sub">Un móvil vigila lo que quieras (una puerta, a un bebé, el campamento, el almacén…) con ruido, golpes, llanto, movimiento, puerta abierta o luz, y avisa a otro móvil. Sin internet.</string>
     <string name="sen_beta_note">En pruebas (beta): funciona en un móvil, pero entre dos móviles se ha probado poco. Haz una prueba antes de confiar en él.</string>
     <string name="sen_w_sched">Armado programado</string>
     <string name="sen_w_sched_text">Se arma solo cada día a la hora de inicio y se desarma a la de fin. Si lo armas o desarmas a mano, se respeta hasta el siguiente cambio.</string>
@@ -163,4 +163,13 @@
     <string name="sen_w_video">Permitir ver la cámara en directo desde el guardia</string>
     <string name="sen_w_video_note">El guardia podrá ver lo que ve esta cámara (unas imágenes por segundo), cifrado con este emparejamiento. Mientras mira, esta pantalla lo dice en grande.</string>
     <string name="sen_w_watched">📹 El guardia está mirando la cámara</string>
+    <string name="sen_kind_door">puerta</string>
+    <string name="sen_kind_light">luz</string>
+    <string name="sen_w_door">Puerta abierta (imán)</string>
+    <string name="sen_w_door_note">Pon el móvil en el marco de la puerta con un imán en la puerta a su lado (vale uno de nevera), o pega el móvil a la propia puerta. El campo se aprende al armar.</string>
+    <string name="sen_w_door_level">Cambio del campo %1$s µT</string>
+    <string name="sen_w_light">Luz en la oscuridad</string>
+    <string name="sen_w_light_note">Móvil boca arriba en un cuarto oscuro y con la pantalla apagada: una linterna, una lámpara o una puerta a un cuarto con luz lo hacen saltar. La oscuridad se aprende al armar.</string>
+    <string name="sen_w_light_level">Luz %1$s lux (oscuridad aprendida: %2$s lux)</string>
+    <string name="sen_w_learning">Aprendiendo el campo…</string>
 </resources>

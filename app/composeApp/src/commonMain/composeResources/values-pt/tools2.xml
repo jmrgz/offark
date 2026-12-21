@@ -44,6 +44,7 @@
     <string name="baro_qnh_reset">Usar 1013,25</string>
     <string name="baro_trend_title">Tendência em 3 horas</string>
     <string name="baro_trend_need">É preciso pelo menos 1 hora de leituras. Enquanto esta tela está aberta, uma leitura é guardada a cada 10 minutos (não funciona em segundo plano, para não gastar bateria). Deixe-a aberta com a tela ligada ou abra-a de novo de vez em quando.</string>
+    <string name="baro_trend_need_bg">É preciso pelo menos 1 hora de leituras. Com «Avisar de tempestades com o OffArk fechado» ligado, uma leitura é guardada a cada 15 minutos mesmo com o OffArk fechado: volte daqui a uma hora.</string>
     <string name="baro_trend_change">%1$s hPa em 3 h</string>
     <string name="baro_trend_approx">Estimado com %1$s de leituras</string>
     <string name="baro_t_steady">Estável</string>

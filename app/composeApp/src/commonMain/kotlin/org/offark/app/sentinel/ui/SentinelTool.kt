@@ -215,6 +215,8 @@ private fun stateText(s: String?): String = when {
 private fun kindText(kind: String) = when (kind) {
     "noise" -> stringResource(Res.string.sen_kind_noise)
     "knock" -> stringResource(Res.string.sen_kind_knock)
+    "door" -> stringResource(Res.string.sen_kind_door)
+    "light" -> stringResource(Res.string.sen_kind_light)
     "motion" -> stringResource(Res.string.sen_kind_motion)
     "off_restart" -> stringResource(Res.string.sen_kind_off_restart)
     "off_local" -> stringResource(Res.string.sen_kind_off_local)
@@ -332,7 +334,7 @@ private fun AlarmPhoto(img: ImageBitmap) {
 }
 
 private fun iconOf(kind: String) = when (kind) {
-    "noise" -> "🔊"; "knock" -> "💥"; "motion" -> "👁️"; "cry" -> "👶"; "listened" -> "🎧"; "watched" -> "📹"
+    "noise" -> "🔊"; "knock" -> "💥"; "door" -> "🚪"; "light" -> "💡"; "motion" -> "👁️"; "cry" -> "👶"; "listened" -> "🎧"; "watched" -> "📹"
     "armed", "sched_on" -> "🔒"; "disarmed", "sched_off" -> "🔓"
     "off_restart", "off_local" -> "⚠️"; "silent" -> "🔇"
     "link_lost" -> "📵"; "link_back" -> "📶"; "mesh", "mesh_sent" -> "📨"; "photo", "photo_sent" -> "📷"
@@ -568,6 +570,8 @@ private fun WatchScreen(onStop: () -> Unit) {
         val live = buildList {
             if (SentinelWatch.noiseOn) SentinelWatch.level?.let { add("🔊 ${it.toInt()} dB") }
             if (SentinelWatch.knockOn) add("📳 ${((SentinelWatch.jolt * 100).toInt() / 100.0)}")
+            if (SentinelWatch.doorOn) SentinelWatch.doorChange?.let { add("🚪 ${it.toInt()} µT") }
+            if (SentinelWatch.lightOn) SentinelWatch.lux?.let { add("💡 ${it.toInt()} lux") }
             if (SentinelWatch.cameraOn) SentinelWatch.motion?.let { add("📷 ${(it * 100).toInt()} %") }
         }
         if (live.isNotEmpty()) Text(live.joinToString("   "), style = MaterialTheme.typography.titleMedium)
@@ -650,6 +654,28 @@ private fun WatchScreen(onStop: () -> Unit) {
             Switch(SentinelWatch.knockOn, { SentinelWatch.updateKnock(it) })
         }
         if (SentinelWatch.knockOn) Text(stringResource(Res.string.sen_w_knock_level, ((SentinelWatch.jolt * 100).toInt() / 100.0).toString()), style = MaterialTheme.typography.bodyLarge)
+        if (SentinelPlatform.hasMagnetometer()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(Res.string.sen_w_door), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Switch(SentinelWatch.doorOn, { SentinelWatch.updateDoor(it) })
+            }
+            if (SentinelWatch.doorOn) {
+                Text(stringResource(Res.string.sen_w_door_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(SentinelWatch.doorChange?.let { stringResource(Res.string.sen_w_door_level, it.toInt().toString()) } ?: stringResource(Res.string.sen_w_learning),
+                    style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+        if (SentinelPlatform.hasLightSensor()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(Res.string.sen_w_light), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Switch(SentinelWatch.lightOn, { SentinelWatch.updateLight(it) })
+            }
+            if (SentinelWatch.lightOn) {
+                Text(stringResource(Res.string.sen_w_light_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val l = SentinelWatch.lux
+                if (l != null) Text(stringResource(Res.string.sen_w_light_level, l.toInt().toString(), (SentinelWatch.luxBackground ?: l).toInt().toString()), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
         if (SentinelPlatform.hasCamera()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(Res.string.sen_w_motion), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))

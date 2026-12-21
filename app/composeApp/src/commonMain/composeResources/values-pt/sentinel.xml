@@ -107,7 +107,7 @@
 
     <string name="sen_feature_title">Modo sentinela</string>
     <string name="sen_beta">BETA</string>
-    <string name="sen_feature_sub">Um celular vigia o que você quiser (uma porta, um bebê, o acampamento, o depósito…) com ruído, batidas, choro e movimento, e avisa outro celular. Sem internet.</string>
+    <string name="sen_feature_sub">Um celular vigia o que você quiser (uma porta, um bebê, o acampamento, o depósito…) com ruído, batidas, choro, movimento, porta aberta ou luz, e avisa outro celular. Sem internet.</string>
     <string name="sen_beta_note">Em teste (beta): funciona em um celular, mas entre dois celulares foi pouco testado. Faça um teste antes de confiar nele.</string>
     <string name="sen_w_sched">Armar por horário</string>
     <string name="sen_w_sched_text">Arma sozinho todos os dias na hora de início e desarma na hora de fim. Armar ou desarmar à mão é respeitado até a próxima mudança.</string>
@@ -163,4 +163,13 @@
     <string name="sen_w_video">Permitir ver a câmera ao vivo pelo guarda</string>
     <string name="sen_w_video_note">O guarda verá o que esta câmera vê (algumas imagens por segundo), cifrado com este pareamento. Enquanto ele olha, esta tela mostra em grande.</string>
     <string name="sen_w_watched">📹 O guarda está vendo a câmera</string>
+    <string name="sen_kind_door">porta</string>
+    <string name="sen_kind_light">luz</string>
+    <string name="sen_w_door">Porta aberta (ímã)</string>
+    <string name="sen_w_door_note">Coloque o celular no batente da porta com um ímã na porta ao lado (serve um de geladeira), ou prenda o celular na própria porta. O campo é aprendido ao armar.</string>
+    <string name="sen_w_door_level">Mudança do campo %1$s µT</string>
+    <string name="sen_w_light">Luz no escuro</string>
+    <string name="sen_w_light_note">Celular virado para cima num quarto escuro, com a tela apagada: uma lanterna, uma lâmpada ou uma porta para um cômodo iluminado o disparam. O escuro é aprendido ao armar.</string>
+    <string name="sen_w_light_level">Luz %1$s lux (escuro aprendido: %2$s lux)</string>
+    <string name="sen_w_learning">Aprendendo o campo…</string>
 </resources>

@@ -44,6 +44,7 @@
     <string name="baro_qnh_reset">Use 1013.25</string>
     <string name="baro_trend_title">3-hour trend</string>
     <string name="baro_trend_need">At least 1 hour of readings is needed. While this screen is open a reading is stored every 10 minutes (it does not run in the background, to save battery). Leave it open with the screen on, or open it again now and then.</string>
+    <string name="baro_trend_need_bg">At least 1 hour of readings is needed. With “Warn me of storms with OffArk closed” on, a reading is stored every 15 minutes even with OffArk closed: come back in an hour.</string>
     <string name="baro_trend_change">%1$s hPa in 3 h</string>
     <string name="baro_trend_approx">Estimated from %1$s of readings</string>
     <string name="baro_t_steady">Steady</string>

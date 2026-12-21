@@ -416,7 +416,7 @@ object SentinelGuard {
         // Also as a notification: seen on the lock screen with the screen off (updated by each new alarm)
         scope.launch {
             val e = a.event
-            val kind = when (e?.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "motion" -> getString(Res.string.sen_kind_motion); "cry" -> getString(Res.string.sen_kind_cry); "off_restart" -> getString(Res.string.sen_kind_off_restart); "off_local" -> getString(Res.string.sen_kind_off_local); "mesh" -> getString(Res.string.sen_kind_mesh); else -> e?.kind.orEmpty() }
+            val kind = when (e?.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "door" -> getString(Res.string.sen_kind_door); "light" -> getString(Res.string.sen_kind_light); "motion" -> getString(Res.string.sen_kind_motion); "cry" -> getString(Res.string.sen_kind_cry); "off_restart" -> getString(Res.string.sen_kind_off_restart); "off_local" -> getString(Res.string.sen_kind_off_local); "mesh" -> getString(Res.string.sen_kind_mesh); else -> e?.kind.orEmpty() }
             SentinelPlatform.alarmNotice(
                 getString(Res.string.sen_alarm_title),
                 if (e == null) getString(Res.string.sen_alarm_silent, a.from) else getString(Res.string.sen_alarm_event, a.from,
@@ -464,6 +464,8 @@ object SentinelWatch {
     private const val K_NAME = "sentinel.watch.name"
     private const val K_NOISE = "sentinel.watch.noise"
     private const val K_KNOCK = "sentinel.watch.knock"
+    private const val K_DOOR = "sentinel.watch.door"
+    private const val K_LIGHT = "sentinel.watch.light"
     private const val K_CAMERA = "sentinel.watch.camera"
     private const val K_PHOTO = "sentinel.watch.photo"
     private const val K_CRY = "sentinel.watch.cry"
@@ -496,6 +498,15 @@ object SentinelWatch {
     var name by mutableStateOf(KeyValueStore.get(K_NAME) ?: ""); private set
     var noiseOn by mutableStateOf(KeyValueStore.get(K_NOISE) != "0"); private set
     var knockOn by mutableStateOf(KeyValueStore.get(K_KNOCK) != "0"); private set
+    /** Door opened, by the magnetometer (off by default: the phone has to be placed for it). */
+    var doorOn by mutableStateOf(KeyValueStore.get(K_DOOR) == "1"); private set
+    /** Light in the dark (off by default). */
+    var lightOn by mutableStateOf(KeyValueStore.get(K_LIGHT) == "1"); private set
+    /** Change of the magnetic field from the learnt one (µT); null while off or learning. */
+    var doorChange by mutableStateOf<Double?>(null); private set
+    /** The light now (lux) and the dark learnt (lux); null while off. */
+    var lux by mutableStateOf<Double?>(null); private set
+    var luxBackground by mutableStateOf<Double?>(null); private set
     /** Off by default: the camera is asked for only when the user turns it on. */
     var cameraOn by mutableStateOf(KeyValueStore.get(K_CAMERA) == "1"); private set
     /** F46 B: a photo of each alarm to the guard (needs the camera on). Off by default: it is the only thing sent that shows the home. */
@@ -554,6 +565,10 @@ object SentinelWatch {
 
     private val noise = NoiseDetector(sensitivity)
     private val knock = KnockDetector(sensitivity)
+    private val door = DoorDetector(sensitivity)
+    private val bright = LightDetector(sensitivity)
+    private var doorJob: Job? = null
+    private var lightJob: Job? = null
     private val sight = MotionDetector(sensitivity).also { it.zone = zone }
     private var camJob: Job? = null
     private var running = false
@@ -573,6 +588,36 @@ object SentinelWatch {
     fun updateName(n: String) { name = n.take(40); KeyValueStore.put(K_NAME, name) }
     fun updateNoise(on: Boolean) { noiseOn = on; KeyValueStore.put(K_NOISE, if (on) "1" else "0"); restartMic() }
     fun updateKnock(on: Boolean) { knockOn = on; KeyValueStore.put(K_KNOCK, if (on) "1" else "0") }
+    fun updateDoor(on: Boolean) { doorOn = on; KeyValueStore.put(K_DOOR, if (on) "1" else "0"); restartDoor() }
+    fun updateLight(on: Boolean) { lightOn = on; KeyValueStore.put(K_LIGHT, if (on) "1" else "0"); restartLight() }
+
+    /** The magnetometer, only while "door" is on. */
+    private fun restartDoor() {
+        doorJob?.cancel(); doorJob = null; doorChange = null
+        if (!running || !doorOn || !SentinelPlatform.hasMagnetometer()) return
+        door.relearn()
+        doorJob = scope.launch {
+            SentinelPlatform.magnetic().collect { v ->
+                val d = door.feed(v, nowMillis())
+                doorChange = if (door.learning) null else door.last
+                if (d != null) trip("door", "${d.toInt()} µT")
+            }
+        }
+    }
+
+    /** The light sensor, only while "light" is on. */
+    private fun restartLight() {
+        lightJob?.cancel(); lightJob = null; lux = null; luxBackground = null
+        if (!running || !lightOn || !SentinelPlatform.hasLightSensor()) return
+        bright.relearn()
+        lightJob = scope.launch {
+            SentinelPlatform.light().collect { l ->
+                val hit = bright.feed(l, nowMillis())
+                lux = l; luxBackground = bright.backgroundLux
+                if (hit != null) trip("light", "${hit.toInt()} lux")
+            }
+        }
+    }
     fun updateCamera(on: Boolean) { cameraOn = on; KeyValueStore.put(K_CAMERA, if (on) "1" else "0"); restartCamera() }
     fun updatePhoto(on: Boolean) { photoOn = on; KeyValueStore.put(K_PHOTO, if (on) "1" else "0"); restartCamera() }
     fun updateCry(on: Boolean) { cryOn = on; KeyValueStore.put(K_CRY, if (on) "1" else "0"); restartMic() }
@@ -587,7 +632,7 @@ object SentinelWatch {
         if (!on) { listenUntil = 0; listened = false; sendNow("LISTENING", "refused") }
         restartMic()
     }
-    fun updateSensitivity(s: Sensitivity) { sensitivity = s; noise.sensitivity = s; knock.sensitivity = s; sight.sensitivity = s; KeyValueStore.put(K_SENS, s.key) }
+    fun updateSensitivity(s: Sensitivity) { sensitivity = s; noise.sensitivity = s; knock.sensitivity = s; sight.sensitivity = s; door.sensitivity = s; bright.sensitivity = s; KeyValueStore.put(K_SENS, s.key) }
     fun toggleZoneCell(c: Int) {
         zone = if (c in zone) zone - c else zone + c
         sight.zone = zone
@@ -647,6 +692,8 @@ object SentinelWatch {
         running = true
         restartMic()
         restartCamera()
+        restartDoor()
+        restartLight()
         jobs = listOf(
             scope.launch {
                 SentinelPlatform.acceleration().collect { v ->
@@ -721,6 +768,8 @@ object SentinelWatch {
         jobs.forEach { it.cancel() }; jobs = emptyList()
         micJob?.cancel(); micJob = null
         camJob?.cancel(); camJob = null; motion = null
+        doorJob?.cancel(); doorJob = null; doorChange = null
+        lightJob?.cancel(); lightJob = null; lux = null; luxBackground = null
         videoJob?.cancel(); videoJob = null; watched = false; videoUntil = 0
         disarm()
         conn?.close(); conn = null; channel = null
@@ -732,6 +781,8 @@ object SentinelWatch {
         armJob?.cancel()
         armJob = scope.launch {
             for (left in exitDelay downTo 1) { changeState(WatchState.arming(left)); delay(1_000) }
+            // The phone has just been put in place: learn its field and the dark from here
+            door.relearn(); bright.relearn()
             changeState(WatchState.ARMED)
             record("armed", armBy)
         }
@@ -818,7 +869,7 @@ object SentinelWatch {
         if (nowMillis() - meshSentAt < MESH_EVERY_MS || !Messages.available) return
         if (!Messages.loaded) Messages.load()
         if (Messages.identity == null) return
-        val kind = when (e.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "motion" -> getString(Res.string.sen_kind_motion); "cry" -> getString(Res.string.sen_kind_cry); else -> e.kind }
+        val kind = when (e.kind) { "noise" -> getString(Res.string.sen_kind_noise); "knock" -> getString(Res.string.sen_kind_knock); "door" -> getString(Res.string.sen_kind_door); "light" -> getString(Res.string.sen_kind_light); "motion" -> getString(Res.string.sen_kind_motion); "cry" -> getString(Res.string.sen_kind_cry); else -> e.kind }
         val text = getString(Res.string.sen_mesh_text, name.ifBlank { "Centinela" }, "$kind ${e.detail}".trim(), formatTime(e.at, AppSettings.effectiveLanguage))
         Messages.compose(Contact(g.substringBefore(':'), g.substringAfter(':'), "", 0), MsgKind.SENTINEL, text)
         meshSentAt = nowMillis()
