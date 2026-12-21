@@ -129,9 +129,12 @@ internal object SentinelCamera {
                 }, handler)
             }.onFailure { if (surfaces.size == 2) startSession(d, false) else close() }
         }
+        val ended = java.util.concurrent.atomic.AtomicBoolean(false) // set on one thread, read on the camera thread
         val opened = runCatching {
             cm.openCamera(id, object : CameraDevice.StateCallback() {
                 override fun onOpened(d: CameraDevice) {
+                    // Stopped while it was opening: close it, or it stays open (green dot, camera busy)
+                    if (ended.get()) { d.close(); thread.quitSafely(); return }
                     device = d
                     startSession(d, photos)
                 }
@@ -148,7 +151,9 @@ internal object SentinelCamera {
             runCatching { device?.close() }
             runCatching { reader.close() }
             runCatching { jpegReader?.close() }
-            thread.quitSafely()
+            ended.set(true)
+            // Still opening: let onOpened (on this thread) arrive and close the camera; it quits the thread then
+            if (opened && device == null) handler.postDelayed({ thread.quitSafely() }, 5_000) else thread.quitSafely()
         }
     }
 

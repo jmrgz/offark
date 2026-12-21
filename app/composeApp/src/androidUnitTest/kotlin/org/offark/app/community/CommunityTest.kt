@@ -103,7 +103,7 @@ class CommunityWebTest {
 
     private fun req(method: String, path: String, form: Map<String, String> = emptyMap(), admin: Boolean = false, name: String? = null) =
         CommunityRequest(method, path, emptyMap(), form, buildMap {
-            if (admin) put("ofk_admin", key)
+            if (admin) put("ofk_admin", CommunityWeb.adminCookie(key))
             if (name != null) put("ofk_name", CommunityWeb.encode(name))
         }, "es-ES,es;q=0.9", "192.168.1.5")
 
@@ -166,7 +166,9 @@ class CommunityWebTest {
         val repo = Repo()
         assertTrue(go(repo, req("POST", "/c/admin", mapOf("t" to token, "key" to "000000"))).location!!.contains("admin_bad"))
         val ok = go(repo, req("POST", "/c/admin", mapOf("t" to token, "key" to key)))
-        assertTrue(ok.cookies.single().startsWith("ofk_admin=$key;"))
+        assertTrue(ok.cookies.single().startsWith("ofk_admin=${CommunityWeb.adminCookie(key)};"))
+        // the key itself as the cookie is no longer an admin
+        assertFalse(CommunityWeb.adminCookie(key) == key)
         assertTrue("HttpOnly" in ok.cookies.single() && "SameSite=Strict" in ok.cookies.single())
     }
 

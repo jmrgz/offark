@@ -143,10 +143,11 @@ object SentinelGuard {
         val from = KeyValueStore.get(K_SENTINEL_MESH)?.substringBefore(':') ?: return
         var seen = KeyValueStore.get(K_MESH_SEEN)?.toLongOrNull() ?: 0L
         val now = nowMillis()
-        val fresh = Messages.inbox.filter { it.kind == MsgKind.SENTINEL.code && it.from == from && it.sentAt > seen }.sortedBy { it.sentAt }
+        // By this phone's own clock (when it arrived): an old sentinel phone with the wrong time must still ring
+        val fresh = Messages.inbox.filter { it.kind == MsgKind.SENTINEL.code && it.from == from && it.receivedAt > seen }.sortedBy { it.receivedAt }
         for (m in fresh) {
-            seen = maxOf(seen, m.sentAt)
-            if (now - m.receivedAt > MESH_FRESH_MS || now - m.sentAt > MESH_FRESH_MS) continue
+            seen = maxOf(seen, m.receivedAt)
+            if (now - m.receivedAt > MESH_FRESH_MS) continue
             val name = peer?.name ?: m.text.substringAfter('«', "").substringBefore('»').ifBlank { "?" }
             // "🚨 Centinela «Salón»: ruido +15 dB · 14:03" -> "ruido +15 dB" (the time is the event's own)
             val e = SentinelEvent("mesh", m.text.substringAfter(": ", m.text).substringBeforeLast(" · ").trim(), m.sentAt)
@@ -483,6 +484,8 @@ object SentinelWatch {
     private const val K_GUARD_MESH = "sentinel.watch.guardMesh"
     /** The guard unheard this long: an alarm also goes by the mesh (phone to phone, Bluetooth). */
     const val MESH_AFTER_MS = 15_000L
+    /** Alarms kept while the guard is out of reach (the latest ones). */
+    const val MAX_UNSENT = 50
     /** At most one mesh alarm this often (each is a message carried by everyone's phones). */
     const val MESH_EVERY_MS = 60_000L
     private const val K_DELAY = "sentinel.watch.delay"
@@ -713,7 +716,13 @@ object SentinelWatch {
         level = null; crying = false; listened = false
         if (!running || !(noiseOn || cryOn || listenAllowed) || !SentinelPlatform.micPermission()) return
         micJob = scope.launch {
+          // The microphone can end by itself (the audio service restarts, another app takes it): try again, like
+          // the camera, instead of staying deaf while armed
+          var wait = 2_000L
+          while (isActive) {
+            var got = 0
             SentinelPlatform.micPieces().collect { piece ->
+                got++
                 val now = nowMillis()
                 val db = levelOf(piece)
                 level = db
@@ -733,6 +742,12 @@ object SentinelWatch {
                 }
                 if (hearing) sendAudio(LiveAudio.encode(piece))
             }
+            if (!running || !SentinelPlatform.micPermission()) break
+            level = null
+            if (got > 50) wait = 2_000L else wait = (wait * 2).coerceAtMost(60_000L)
+            SentinelPlatform.log("watch microphone ended (pieces=$got), retry in ${wait / 1000} s")
+            delay(wait)
+          }
         }
     }
 
@@ -772,7 +787,10 @@ object SentinelWatch {
         lightJob?.cancel(); lightJob = null; lux = null; luxBackground = null
         videoJob?.cancel(); videoJob = null; watched = false; videoUntil = 0
         disarm()
-        conn?.close(); conn = null; channel = null
+        // disarm() sends STATE in the background: close a moment later, or the guard never learns it was stopped
+        val c = conn
+        conn = null; channel = null
+        if (c != null) scope.launch { delay(500); c.close() }
         link = Link.NONE
     }
 
@@ -805,7 +823,13 @@ object SentinelWatch {
         if (state != WatchState.ARMED) return
         val e = SentinelEvent(kind, detail, nowMillis())
         record(kind, detail, e.at)
-        if (!sendNow("EVENT", "$kind|$detail")) unsent.addLast(e)
+        // Not heard from the guard for a while: the link may be half dead (written, never delivered). Keep it to send
+        // again when it is back too; a repeated alarm is better than a lost one.
+        val doubtful = nowMillis() - guardHeard > 2 * BEAT_MS
+        if (!sendNow("EVENT", "$kind|$detail") || doubtful) {
+            unsent.addLast(e)
+            while (unsent.size > MAX_UNSENT) unsent.removeFirst()
+        }
         if (photoOn && cameraOn && camJob != null && e.at - photoAt >= PHOTO_EVERY_MS) {
             photoAt = e.at
             scope.launch { runCatching { sendPhoto() } }
@@ -891,6 +915,7 @@ object SentinelWatch {
             link = Link.CONNECTING
             val c = SentinelPlatform.connect(p.hosts, p.port)
             if (c == null) { link = Link.FAILED; delay(3_000); continue }
+            try {
             val ch = SignedChannel(p.key, 's')
             val ok = c.send(ch.hello()) && (withTimeoutOrNull(5_000) { c.readLine() }?.let { ch.takeHello(it) } ?: false) &&
                 ch.sendOn(c, "HELLO", name.ifBlank { "Centinela" })
@@ -902,7 +927,11 @@ object SentinelWatch {
             guardHeard = nowMillis()
             ch.sendOn(c, "STATE", state)
             SentinelGuard.myMesh()?.let { ch.sendOn(c, "MESH", it.substringBefore(':')) }
-            while (unsent.isNotEmpty()) { val e = unsent.removeFirst(); ch.sendOn(c, "EVENT", "${e.kind}|${e.detail}") }
+            while (unsent.isNotEmpty()) {
+                val e = unsent.first()
+                if (!ch.sendOn(c, "EVENT", "${e.kind}|${e.detail}")) break // still in the queue for the next link
+                unsent.removeFirst()
+            }
             val beat = scope.launch { while (isActive) { delay(BEAT_MS); if (!ch.sendOn(c, "BEAT", state)) { c.close(); break } } }
             while (true) {
                 val line = c.readLine() ?: break
@@ -932,6 +961,10 @@ object SentinelWatch {
             videoUntil = 0
             if (conn === c) { conn = null; channel = null }
             if (running && state == WatchState.ARMED && !lostWhileArmed) { record("link_lost"); lostWhileArmed = true }
+            } finally {
+                // Stopped while connecting or talking (this job cancelled): never leave the socket open
+                if (!running || conn !== c) c.close()
+            }
             if (running) { link = Link.FAILED; delay(2_000) }
         }
     }

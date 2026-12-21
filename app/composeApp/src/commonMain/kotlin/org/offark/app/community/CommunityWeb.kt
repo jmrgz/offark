@@ -1,5 +1,7 @@
 package org.offark.app.community
 
+import org.offark.app.messages.toHex
+
 /*
  * The community pages (F80) for any browser on the sharing phone's Wi-Fi, under "/c/". Plain HTML forms, no
  * script: they work in any browser, old ones too. Every POST answers with a redirect (303) so reloading never
@@ -40,6 +42,28 @@ object CommunityWeb {
     private const val COOKIE_NAME = "ofk_name"
     private const val COOKIE_ADMIN = "ofk_admin"
 
+    /**
+     * The admin cookie is not the key itself (6 digits, which every GET would let anyone on the Wi-Fi try without a
+     * limit) but a value derived from it with a secret of this run, given only after a right POST /admin, which is
+     * rate-limited. A new key, or a new run, makes old cookies worthless.
+     */
+    private val session: ByteArray by lazy {
+        runCatching { org.offark.app.messages.LxCrypto.randomBytes(32) }.getOrNull() ?: kotlin.random.Random.nextBytes(32)
+    }
+
+    internal fun adminCookie(adminKey: String): String {
+        val mac = runCatching { org.offark.app.messages.LxCrypto.hmacSha256(session, adminKey.encodeToByteArray()) }.getOrNull()
+            ?: (session + adminKey.encodeToByteArray()).contentHashCode().toString().encodeToByteArray()
+        return mac.toHex()
+    }
+
+    private fun sameText(a: String?, b: String): Boolean {
+        if (a == null || a.length != b.length) return false
+        var d = 0
+        for (i in b.indices) d = d or (a[i].code xor b[i].code)
+        return d == 0
+    }
+
     /** "/c…" or null when the address is not a community page. */
     fun handle(r: CommunityRequest, repo: CommunityRepo, adminKey: String, token: String, hostLang: String, now: Long): CommunityReply? {
         if (r.path == "/c") return CommunityReply(303, "", PREFIX)
@@ -53,7 +77,7 @@ object CommunityWeb {
     private class Ctx(val lang: String, val repo: CommunityRepo, val r: CommunityRequest, val adminKey: String, val token: String, val now: Long) {
         fun t(k: String) = CommunityText.t(lang, k)
         val name: String = CommunityOps.clean(r.cookies[COOKIE_NAME]?.let { decode(it) }, CommunityLimits.NAME)
-        val admin: Boolean = adminKey.isNotEmpty() && r.cookies[COOKIE_ADMIN] == adminKey
+        val admin: Boolean = adminKey.isNotEmpty() && sameText(r.cookies[COOKIE_ADMIN], adminCookie(adminKey))
         val author: String get() = name.ifEmpty { t("anon") }
         fun f(k: String) = r.form[k]
     }
@@ -87,7 +111,7 @@ object CommunityWeb {
                 val k = c.f("key")?.trim().orEmpty()
                 if (k.isEmpty()) return CommunityReply(303, "", PREFIX, listOf(cookie(COOKIE_ADMIN, "", true)))
                 if (!c.repo.allowWrite(c.r.remote, c.now)) return see(PREFIX, "too_fast")
-                return if (k == c.adminKey) CommunityReply(303, "", PREFIX, listOf(cookie(COOKIE_ADMIN, k, false))) else see(PREFIX, "admin_bad")
+                return if (k == c.adminKey) CommunityReply(303, "", PREFIX, listOf(cookie(COOKIE_ADMIN, adminCookie(k), false))) else see(PREFIX, "admin_bad")
             }
         }
         if (!c.repo.allowWrite(c.r.remote, c.now)) return see(back, "too_fast")

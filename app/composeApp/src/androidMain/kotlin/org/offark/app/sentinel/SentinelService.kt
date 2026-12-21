@@ -73,7 +73,10 @@ class SentinelService : Service() {
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setContentIntent(openIntent(this))
-            .addAction(0, stopLabel, stop)
+            // Stopping asks to unlock the phone first (Android 12+): someone who finds it must not switch it off
+            .addAction(NotificationCompat.Action.Builder(0, stopLabel, stop).setAuthenticationRequired(true).build())
+            // and on the lock screen only "OffArk is watching" shows, without the button
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
     }

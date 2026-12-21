@@ -52,6 +52,7 @@ class BoardsService : Service() {
             val type = if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE else 0
             // Android may refuse it (e.g. 12+ from the background): then the boards stay open only while the app is.
             if (runCatching { ServiceCompat.startForeground(this, NotificationIds.BOARDS, n, type) }.isFailure) {
+                running = null // so the next status change tries again
                 stopSelf(); return START_NOT_STICKY
             }
             started = true
@@ -78,7 +79,9 @@ class BoardsService : Service() {
     private fun acquireLocks() {
         runCatching {
             wake = getSystemService(PowerManager::class.java)?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "OffArk:boards")?.apply {
-                setReferenceCounted(false); acquire(12L * 60 * 60 * 1000)
+                // For as long as the boards are open (released in onDestroy): a 12 h limit left them unanswered after that
+                setReferenceCounted(false)
+                @android.annotation.SuppressLint("WakelockTimeout") acquire()
             }
         }
         runCatching {

@@ -1,8 +1,6 @@
 package org.offark.app.sentinel
 
 import android.util.Log
-import java.io.BufferedReader
-import java.io.InputStreamReader
 import java.io.OutputStream
 import java.net.Inet4Address
 import java.net.Inet6Address
@@ -23,6 +21,7 @@ import kotlinx.coroutines.withContext
 internal object SentinelLink {
     private const val TAG = "OffArkSentinel"
     private const val MAX_LINE = 4096
+    private const val READ_TIMEOUT_MS = 20_000
     @Volatile private var server: ServerSocket? = null
 
     /** Wi-Fi, hotspot and wired interfaces; never mobile data (rmnet, ccmni…), whose 10.x is the carrier's network. */
@@ -87,11 +86,28 @@ internal object SentinelLink {
 
     private class TcpLine(private val s: Socket) : LineLink {
         override val remote: String = s.inetAddress?.hostAddress.orEmpty()
-        private val reader = BufferedReader(InputStreamReader(s.getInputStream(), Charsets.UTF_8), MAX_LINE)
+        private val input = java.io.BufferedInputStream(s.getInputStream(), MAX_LINE)
         private val out: OutputStream = s.getOutputStream()
 
+        init {
+            // Both ends send something every 5 s: 20 s of silence is a dead link (or someone who connected and says
+            // nothing). Without it a read could hang for ever, and a half-dead link took TCP ~15 min to notice.
+            runCatching { s.soTimeout = READ_TIMEOUT_MS }
+        }
+
+        /** One line of at most [MAX_LINE] bytes, read before any signature check: a longer one closes the link. */
         override suspend fun readLine(): String? = withContext(Dispatchers.IO) {
-            runCatching { reader.readLine()?.take(MAX_LINE) }.getOrNull()
+            runCatching {
+                val buf = java.io.ByteArrayOutputStream(256)
+                while (true) {
+                    val b = input.read()
+                    if (b < 0) return@runCatching if (buf.size() > 0) buf.toString("UTF-8") else null
+                    if (b == '\n'.code) break
+                    if (buf.size() >= MAX_LINE) { close(); return@runCatching null }
+                    buf.write(b)
+                }
+                buf.toString("UTF-8").removeSuffix("\r")
+            }.getOrNull()
         }
 
         override suspend fun send(line: String): Boolean = withContext(Dispatchers.IO) {
