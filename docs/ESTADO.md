@@ -5,7 +5,7 @@
 
 ## ▶ Retomar aquí (21 dic, madrugada): 0.1.7 en marcha en `feat/0.1.7`
 
-Rama `feat/0.1.7` (sale de `feat/0.1.6`), 921 pruebas, 0 fallos (tras las revisiones R17 y R18). Todavía con versionCode 8 / 0.1.6 en el código:
+Rama `feat/0.1.7` (sale de `feat/0.1.6`), 922 pruebas, 0 fallos (tras las revisiones R17–R20). Todavía con versionCode 8 / 0.1.6 en el código:
 subir a 9 / 0.1.7 al preparar la subida (las novedades de Play ya están en `changelogs/9.txt`, 4 idiomas).
 
 | Qué | Estado |
@@ -19,6 +19,7 @@ subir a 9 / 0.1.7 al preparar la subida (las novedades de Play ya están en `cha
 | Ficha de Play y web: 40 herramientas, ≤ 4000 caracteres | ✅ en la rama; se publica con la subida |
 | Revisión de código R17 (lo nuevo de 0.1.7) y R18 (seguridad de 0.1.5/0.1.6: caídas, Si no vuelvo, turnos, recordatorios, mensajes) | ✅ 921 pruebas; **falta en el móvil**: permitir «Alarmas y recordatorios», caídas tras reiniciar, Si no vuelvo en reposo |
 | Revisión R19: centinela (enlace, alarmas que no se pierden, Detener con desbloqueo) y Tableros (cookie de admin) | ✅ hecho lo que no cambia el protocolo; ACK de alarmas y hora del evento **pendientes**, a probar con dos móviles |
+| Revisión R20: mensajes y mesh (censura con acuse inventado, sesión lenta que bloqueaba la mesh, SOS falso con nombre de contacto) | ✅ lo grave; pendientes de política de la mula en BACKLOG R20 |
 | APRS (oculto): más robusto, sigue oculto hasta probar con un walkie | ✅ pruebas |
 | F50 radiación con la cámara | 📄 investigado, recomendación de no hacerlo sin fuente calibrada: decide el dueño |
 | Biblioteca del campo, próxima edición (F55) | 🟡 38 candidatos en `docs/campo/F55_CANDIDATOS.md`, 8 decisiones del dueño |
